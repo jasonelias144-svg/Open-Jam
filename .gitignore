@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.py[cod]
+# macOS and Xcode
+.DS_Store
+xcuserdata/
+*.xcuserstate
+DerivedData/
+build/
+# C and C++ builds
+*.o
+*.a
+cmake-build-*/
