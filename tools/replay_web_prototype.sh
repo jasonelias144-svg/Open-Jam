@@ -52,9 +52,12 @@ python3 tests/midi.py build/recordings | tee -a "$log"
 for name in Across-the-glass.mid Eight-Invitations.mid Empty-Chair.mid The-loose-screw.mid Eight-Invitations.json; do
   cmp "build/recordings/$name" "Recordings/$name"
 done
-# MP3 bytes hold the encoder's version, so compare the decoded audio instead.
+# The MP3s depend on FFmpeg's version, so the gate is the raw audio the code
+# renders, before FFmpeg, and the committed MP3s' own hashes.
+python3 -B "$repo/tools/check_recordings.py"
+# For information only: how far this FFmpeg's encoding is from the committed one.
 for name in Empty-Chair Two-Voices Eight-Invitations; do
-  python3 -B "$repo/tools/compare_audio.py" "Recordings/$name.mp3" "build/recordings/$name.mp3"
+  python3 -B "$repo/tools/compare_audio.py" --report-only "Recordings/$name.mp3" "build/recordings/$name.mp3"
 done
 
 step "Every figure in verification.txt printed again, verbatim"

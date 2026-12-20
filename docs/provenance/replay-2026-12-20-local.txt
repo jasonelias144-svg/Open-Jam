@@ -31,9 +31,12 @@ Across-the-glass.mid duration 22.86 tracks 5 note pairs 103
 Eight-Invitations.mid duration 85.49 tracks 7 note pairs 392
 Empty-Chair.mid duration 42.28 tracks 4 note pairs 409
 The-loose-screw.mid duration 22.86 tracks 5 note pairs 105
+Empty-Chair.mp3: raw audio and MP3 as recorded
+Two-Voices.mp3: raw audio and MP3 as recorded
+Eight-Invitations.mp3: raw audio and MP3 as recorded
 build/recordings/Empty-Chair.mp3: decoded audio identical to the committed file
 build/recordings/Two-Voices.mp3: decoded audio identical to the committed file
-build/recordings/Eight-Invitations.mp3: decoded audio differs, SNR 57.6 dB, within the 40 dB limit
+build/recordings/Eight-Invitations.mp3: decoded audio differs, SNR 57.6 dB (information only)
 
 == Every figure in verification.txt printed again, verbatim
 11 figure lines, all reproduced

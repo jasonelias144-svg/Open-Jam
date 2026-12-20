@@ -1,16 +1,18 @@
 """Compare two recordings by their decoded audio, not their bytes.
 
-Usage: python3 tools/compare_audio.py COMMITTED REBUILT [--min-snr DB]
+Usage: python3 tools/compare_audio.py [--report-only] COMMITTED REBUILT [--min-snr DB]
 
 Both files are decoded by the same FFmpeg to 48 kHz stereo 32-bit floats. The
 check fails if the sample counts differ, or if the signal-to-noise ratio of the
 rebuilt audio against the committed audio is below the threshold (default
 40 dB). Bit-identical audio is reported as such.
 
-Why not bytes: an MP3's bytes also hold the encoder's version tag, and its
-audio can drift by tiny amounts between Node or FFmpeg versions. Why 40 dB: a
-real change to the sound (another instrument, a changed tone) lands far below
-it, while drift seen so far stays far above it (STATUS.md, Noticed).
+Its limits: decoded audio still depends on FFmpeg's version. With FFmpeg
+6.1.1 the rebuilt Empty Chair decodes identically to Codex's MP3; with 8.0.1
+it scores 30.7 dB. So the replay's gate is tools/check_recordings.py, which
+checks the audio before FFmpeg, and this runs with --report-only, to show
+how far one FFmpeg's encoding is from another. Without that flag it fails
+below the limit, which a changed instrument tone does (10 dB or less).
 """
 import argparse
 import array
@@ -45,15 +47,20 @@ def main(argv=None):
     parser.add_argument("committed")
     parser.add_argument("rebuilt")
     parser.add_argument("--min-snr", type=float, default=40.0)
+    parser.add_argument("--report-only", action="store_true",
+                        help="print the comparison, and never fail")
     args = parser.parse_args(argv)
     kept, built = decode(args.committed), decode(args.rebuilt)
     if len(kept) != len(built):
         print(f"{args.rebuilt}: {len(built)} samples, {len(kept)} committed")
-        return 1
+        return 0 if args.report_only else 1
     if kept.tobytes() == built.tobytes():
         print(f"{args.rebuilt}: decoded audio identical to the committed file")
         return 0
     snr = snr_db(kept, built)
+    if args.report_only:
+        print(f"{args.rebuilt}: decoded audio differs, SNR {snr:.1f} dB (information only)")
+        return 0
     verdict = "within" if snr >= args.min_snr else "BELOW"
     print(f"{args.rebuilt}: decoded audio differs, SNR {snr:.1f} dB, {verdict} the {args.min_snr:g} dB limit")
     return 0 if snr >= args.min_snr else 1

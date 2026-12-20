@@ -63,9 +63,10 @@ every pull request before it merges (P4). Intent questions go to the founder (P5
   from `dist/` (`research/portable.py`), `dist/readings.js` from
   `research/takes/` (`research/readings.py`), and the recordings
   (`research/render.sh`). CI rebuilds them and compares: the HTML, the
-  selection, the audit, the lesson and the MIDI byte for byte, the MP3s by
-  their decoded audio (40 dB), and every figure in `verification.txt`
-  verbatim. A change that alters a figure updates `verification.txt` too. A
+  selection, the audit, the lesson and the MIDI byte for byte; the MP3s by
+  the raw audio the code renders and their own hashes
+  (`tools/web-test/recordings.json`, updated with them); and every figure in
+  `verification.txt` verbatim. A change that alters a figure updates `verification.txt` too. A
   change to `dist/ear.js`, the beat tracker, also needs the public audio
   check rerun and `research/tempo.json` committed again
   (`research/README.md`); the audit fails until it is.

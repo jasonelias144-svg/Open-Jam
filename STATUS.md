@@ -62,7 +62,9 @@ the native app in Xcode last ([design note](docs/design-note.md), section 9).
 - The prototype's MP3s don't rebuild byte for byte here. Decoded, Empty Chair
   and Two Voices are identical to the committed files, and Eight Invitations
   differs slightly (SNR 57.6 dB; cause not checked: Node or FFmpeg version).
-  The replay compares decoded audio with a 40 dB limit.
+  With CI's FFmpeg 8.0.1, even Empty Chair decodes differently (30.7 dB). So
+  the replay checks the raw audio the code renders, before FFmpeg, and the
+  MP3s' own hashes (`tools/web-test/recordings.json`).
 - The handbook's REGISTRY.md row for Open-Jam still describes it as native
   first, with #1 in review. A follow-up for the handbook.
 - Codex's Field Guide PDF was left out: it links to the private hosted studio

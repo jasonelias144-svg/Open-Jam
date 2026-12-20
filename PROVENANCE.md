@@ -95,10 +95,16 @@ and in CI run 50689351321 at `08e014f`, with the script's first version
   Lavf61.7.103 for Codex), and the rest of the difference was not examined.
   The rebuilt Eight Invitations
   differs slightly in a few stretches (SNR 57.6 dB). *Not checked:* why. It
-  could be the render (Node 22 here, 24 for Codex) or the encoder. The replay
-  now compares decoded audio with a 40 dB limit. Changing the organ's tone
-  in a scratch copy took Two Voices to 10.3 dB and Eight Invitations to
-  7.9 dB, so the check fails on a real change.
+  could be the render (Node 22 here, 24 for Codex) or the encoder.
+- *Measured, in CI with FFmpeg 8.0.1:* the rebuilt Empty Chair, decoded,
+  scores 30.7 dB against the committed file, though it is identical here
+  with FFmpeg 6.1.1. So decoded audio depends on FFmpeg's version and can't
+  be the gate. The replay instead checks the raw audio the code renders,
+  before FFmpeg, and each committed MP3's hash
+  (`tools/web-test/recordings.json`, `tools/check_recordings.py`). The
+  decoded comparison is still printed, for information. Changing the organ's
+  tone in a scratch copy fails the gate for Two Voices and Eight Invitations,
+  the two pieces with an organ (decoded: 10.3 and 7.9 dB).
 - *Not checked here:* the public audio check (it downloads Freesound
   previews), the local model runs (they need the model weights), and anything
   on a real phone. Codex's own record says no real handset or browser was
