@@ -23,8 +23,9 @@ every pull request before it merges (P4). Intent questions go to the founder (P5
 - **What it is:** Open Jam, a live music partner. Now a web prototype, for
   functionality and interface; last, a native, offline app for iPhone first,
   as a standalone app and an AUv3 plug-in, with MIDI (the founder's order).
-- **Run:** open `prototype/web/Open-Jam.html` in a browser, or serve
-  `prototype/web/dist/` from an HTTPS page for the microphone.
+- **Run:** https://jasonelias144-svg.github.io/Open-Jam/ (GitHub Pages, deployed from
+  `prototype/web/dist/` by `.github/workflows/pages.yml` on pushes to `main`),
+  or open `prototype/web/Open-Jam.html` as a file, without the microphone.
 - **Test:** `python3 tools/check_links.py`,
   `python3 -B -m unittest discover -s tools`, `python3 tools/check_import.py`
   and `bash tools/replay_web_prototype.sh` (all must pass before a pull

@@ -30,10 +30,17 @@ solid." The steps are in the design note, section 9.
 ## State
 
 - **The web prototype is here,** in [prototype/web/](prototype/web/README.md):
-  Codex's Open Jam from the School of Melopoetics, brought in unchanged except
-  for one file ([PROVENANCE.md](PROVENANCE.md)). It runs in a browser with no
-  server, account or download: open `prototype/web/Open-Jam.html`, or serve
-  `prototype/web/dist/` from a secure (HTTPS) page for the microphone.
+  Codex's Open Jam from the School of Melopoetics ([PROVENANCE.md](PROVENANCE.md)).
+  It runs in a browser with no server, account or download.
+- **Try it on a phone:** https://jasonelias144-svg.github.io/Open-Jam/ (GitHub Pages, published from
+  `prototype/web/dist/` on every change to `main`). The page is static: it
+  sends nothing anywhere, and the microphone's sound stays on the phone. Use
+  headphones, and open it in Safari or Chrome rather than an app's built-in
+  viewer. Codex's guide to playing it is
+  [prototype/web/README.md](prototype/web/README.md).
+- **Without a connection:** open `prototype/web/Open-Jam.html` as a file. It
+  plays the demo, taps and MIDI, but browsers allow the microphone only on a
+  secure page.
 - **Tested so far** with synthetic signals and a simulated browser. Not yet on
   a real phone.
 - **Next:** functionality and interface work on the prototype (STATUS.md).

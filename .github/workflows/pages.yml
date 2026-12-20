@@ -1,0 +1,37 @@
+name: pages
+# Publishes the web prototype's site edition (prototype/web/dist/) to GitHub
+# Pages, so it can be opened on a phone over HTTPS, which the microphone needs.
+# The page is static: no server, no account, no analytics, and no request to
+# anywhere else. It needs Settings, Pages, Source set to "GitHub Actions".
+on:
+  push:
+    branches: [main]
+    paths:
+      - "prototype/web/dist/**"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-26.04
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: prototype/web/dist
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -169,7 +169,7 @@ async function listen(){
   if(active?.mode==='chord')finish();
   if(active)return;
   if(!navigator.mediaDevices?.getUserMedia){
-    explain('Mic access needs a secure browser page. Open the private site in Safari or start with four taps.');return
+    explain('Mic access needs a secure (https) page. Open the hosted copy in Safari, or start with four taps.');return
   }
   let s;
   try{
