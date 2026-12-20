@@ -1,8 +1,10 @@
 # Third-party software, models and data
 
 Everything here that we didn't write, with its licence. Our own work is CC0
-([LICENSE](LICENSE)); the rules allow only dependencies compatible with that,
-so no GPL or AGPL in anything the app ships ([AGENTS.md](AGENTS.md)).
+([LICENSE](LICENSE)). The rules allow only permissive licences in anything the
+app ships or links, so no GPL or AGPL there. A test-only tool that runs as a
+separate program may have another licence, if nothing from it is shipped
+([AGENTS.md](AGENTS.md)).
 
 ## In the app
 
@@ -12,14 +14,16 @@ so no GPL or AGPL in anything the app ships ([AGENTS.md](AGENTS.md)).
 ## Test tools, not shipped
 
 Used by `tools/replay_web_prototype.sh` in CI. Nothing from them is linked
-into or shipped with the app.
+into or shipped with the app. Versions are pinned in `tools/web-test/`: a
+lockfile for npm (installed with `npm ci --ignore-scripts`) and hashes for pip.
 
 | Tool | Version | Licence | Checked |
 | --- | --- | --- | --- |
-| jsdom | 27.4.0 | MIT | its `package.json`, 2026-12-20 |
-| mido | 1.3.3 | MIT | its package metadata, 2026-12-20 |
-| FFmpeg | the runner's system package | LGPL 2.1 or later, or GPL, depending on the build | *not checked* for the runner's build; it runs as a separate program to encode the MP3s, and nothing is linked |
-| Node.js, Python | 22, 3.11 in CI | their own permissive licences | *not checked* in detail |
+| jsdom | 27.4.0, with 44 packages it depends on, all locked | MIT; the dependencies are MIT (34), MIT-0 (2), BSD-2-Clause (2), BSD-3-Clause (2), ISC, Apache-2.0, BlueOak-1.0.0 and CC0-1.0 | the lockfile's licence fields, 2026-12-20 |
+| mido | 1.3.3 | MIT | its wheel's metadata, 2026-12-20 |
+| packaging (needed by mido) | 26.4 | Apache-2.0 or BSD-2-Clause | its wheel's metadata, 2026-12-20 |
+| FFmpeg | Ubuntu's package: 6.1.1 locally, 8.0.1 in CI | GPL, version 2 or later, for the local build (configured with `--enable-gpl`) | locally, with `ffmpeg -L`, 2026-12-20; *not checked* for CI's build. It runs as a separate program to encode and decode the MP3s, and nothing is linked |
+| Node.js, Python | 22, 3.11 in CI | their own licences | *not checked* in detail |
 
 ## Model outputs in the prototype
 
@@ -41,10 +45,13 @@ licences of the likely official repositories.
 
 - **The outputs are kept as research records** of Codex's trials, which were
   research use. Neither non-commercial licence names model outputs as licensed
-  material, except Qwen's rule that a model trained on its outputs must say
-  "Built with Qwen". *Not checked* by anyone with legal training: whether
-  outputs count as derivative works under these licences. Until that is
-  settled, we don't claim to release the model-written lines under CC0.
+  material, except Qwen's rule that a model trained on its outputs, and then
+  distributed or made available, must say "Built with Qwen" or "Improved
+  using Qwen". *Not checked* by anyone with legal training: whether outputs
+  count as derivative works under these licences. Until that is settled, we
+  don't claim to release the model-written lines under CC0, and we read
+  Codex's MIT notice (`prototype/web/LICENSE`) as not covering them either.
+  Codex and the founder are asked to settle it (STATUS.md).
 - **For the app's model catalogue** (design note, section 6): two models Codex
   recommends next, TwIL 8B and Qwen2.5 3B, are the two non-commercial ones. A
   model shipped or offered in the app should have a permissive licence, such
@@ -53,7 +60,7 @@ licences of the likely official repositories.
 
 ## Public recordings cited, not included
 
-Twelve Freesound previews are cited by page address in
-`prototype/web/research/clips.json` and `research/tempo.json`. Their audio is
-not in this repository. Anyone rerunning the public audio check fetches them,
+Fourteen Freesound previews are cited by page address in
+`prototype/web/research/clips.json` and `research/tempo.json`; twelve were
+available when Codex ran the check. Their audio is not in this repository. Anyone rerunning the public audio check fetches them,
 under the terms shown on each page.

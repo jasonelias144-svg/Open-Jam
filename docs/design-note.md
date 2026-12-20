@@ -54,9 +54,12 @@ What has been shown, and what hasn't:
   irregular rhythms. 165 score exchanges and 180 lesson transfers verified.
   Maestro's 51 tests pass. A real-time MCP rehearsal took, used and returned
   the baton.
-- *Measured (Claude, 2026-12-20):* the prototype's own checks give Codex's
-  figures exactly in this repository's CI environment, and its scores,
-  lesson and MIDI files rebuild byte for byte (PROVENANCE.md).
+- *Measured (Claude, 2026-12-20):* the prototype's own checks print every
+  figure in Codex's verification record again, verbatim, both locally and in
+  CI (Ubuntu 26.04, FFmpeg 8.0.1). Its audit, lesson and MIDI files rebuild
+  byte for byte ([PROVENANCE.md](../PROVENANCE.md)).
+- *Not checked* by those checks: the score files in `Scores/`, which nothing
+  rebuilds yet.
 - *Not checked:* every Codex report so far says physical iPhone testing is
   still outstanding, including the microphone. Live models are not yet in the
   apps: they use recorded model responses with live synthesis.
@@ -107,7 +110,7 @@ from one room to another.
    - *remote:* our own server on the project's website, or a provider's API.
    - *agents:* the protocol bridge (section 7).
 
-## 5. Open Jam is native from the start
+## 5. The finished Open Jam is native
 
 **Decided by the founder, 2026-12-20:** Open Jam is a native app, immediately
 responsive, fully offline for the models that run on the phone, with no server
@@ -318,7 +321,8 @@ Conservatory, can follow step 1's pattern at any time.
 1. **A repository for the apps.** Starting a project is the director's
    decision. Recommendation: one repository holding the shared runtime and
    each app, under CC0, with Codex's Open Jam and Maestro code brought in
-   with credit.
+   with credit. (Open Jam is in its own repository now; its web prototype is
+   Codex's, under MIT.)
 2. **Developer accounts, at step 5.** The founder has a Mac (2026-12-20), so
    the iPhone build can happen once the prototype is ready. The plan:
    - **The portable real-time core is built and tested on any machine,**

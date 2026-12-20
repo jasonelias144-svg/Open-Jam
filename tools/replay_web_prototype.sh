@@ -4,16 +4,25 @@
 #
 # Usage: bash tools/replay_web_prototype.sh   (from the repository root)
 #
-# Needs Node 22 or later, Python 3.11 or later, FFmpeg with libmp3lame, and two
-# test-only packages: jsdom 27.4.0 (give its folder in JSDOM_PATH, or have it on
-# Node's path) and mido 1.3.3 (on Python's path). Writes only to
-# prototype/web/build/, which git ignores. No network, model or microphone.
+# Needs Node 22 or later, Python 3.11 or later, FFmpeg with libmp3lame, and the
+# test-only tools pinned in tools/web-test/: jsdom (npm ci there, or give its
+# folder in JSDOM_PATH) and mido (pip install from requirements.txt there).
+# Writes only to prototype/web/build/, which git ignores. No network, model or
+# microphone.
 set -euo pipefail
-cd "$(dirname "$0")/../prototype/web"
+repo="$(cd "$(dirname "$0")/.." && pwd)"
+export JSDOM_PATH="${JSDOM_PATH:-$repo/tools/web-test/node_modules/jsdom}"
+cd "$repo/prototype/web"
 rm -rf build
 mkdir build
+log=build/replay.log
 
 step() { printf '\n== %s\n' "$*"; }
+
+step "Tools"
+node --version
+python3 --version
+ffmpeg -version | head -1
 
 step "Saved model answers audited (no model is run)"
 python3 -IB research/audit.py > build/audit.json
@@ -28,27 +37,33 @@ python3 -IB research/portable.py build/Open-Jam.html
 cmp build/Open-Jam.html Open-Jam.html
 
 step "Engine and score regressions"
-node tests/score.cjs
+node tests/score.cjs | tee -a "$log"
 
 step "Maestro lesson round trips"
-node tests/lesson.mjs build/demo-lesson.json
+node tests/lesson.mjs build/demo-lesson.json | tee -a "$log"
 cmp build/demo-lesson.json Recordings/Open-Jam-Maestro.json
 
 step "Interface, site and portable editions (simulated browser)"
-node tests/ui.cjs build/Open-Jam.html
+node tests/ui.cjs build/Open-Jam.html | tee -a "$log"
 
 step "Recordings re-rendered from the player code"
 bash research/render.sh build/recordings
-python3 tests/midi.py build/recordings
+python3 tests/midi.py build/recordings | tee -a "$log"
 for name in Across-the-glass.mid Eight-Invitations.mid Empty-Chair.mid The-loose-screw.mid Eight-Invitations.json; do
   cmp "build/recordings/$name" "Recordings/$name"
 done
-# MP3 bytes depend on the encoder's version, so compare their length instead.
+# MP3 bytes hold the encoder's version, so compare the decoded audio instead.
 for name in Empty-Chair Two-Voices Eight-Invitations; do
-  built=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "build/recordings/$name.mp3")
-  kept=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "Recordings/$name.mp3")
-  [ "$built" = "$kept" ] || { echo "$name.mp3: $built s rebuilt, $kept s committed"; exit 1; }
-  echo "$name.mp3 $built s, as committed"
+  python3 -B "$repo/tools/compare_audio.py" "Recordings/$name.mp3" "build/recordings/$name.mp3"
 done
+
+step "Every figure in verification.txt printed again, verbatim"
+grep -E '^(Written lead |\{|[A-Za-z-]+\.mid duration )' verification.txt > build/expected.txt
+missing=$(grep -Fxv -f "$log" build/expected.txt || true)
+if [ -n "$missing" ]; then
+  printf 'Not reproduced:\n%s\n' "$missing"
+  exit 1
+fi
+echo "$(wc -l < build/expected.txt) figure lines, all reproduced"
 
 printf '\nAll web prototype checks passed.\n'

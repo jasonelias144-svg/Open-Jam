@@ -12,7 +12,8 @@ offline app last; details in README.md
 
 - Where: not deployed. The prototype runs from a local file or any HTTPS page.
 - Version: none
-- Last check: the prototype's replay, 2026-12-20, all passing (PROVENANCE.md)
+- Last check: the prototype's replay, 2026-12-20, passing locally and in CI
+  (PROVENANCE.md)
 
 ## Now
 
@@ -26,9 +27,10 @@ offline app last; details in README.md
 The founder's order: the web prototype for functionality and interface first,
 the native app in Xcode last ([design note](docs/design-note.md), section 9).
 
-1. First change to the prototype: reword its mentions of "the private site"
-   (app messages, README, `START HERE.txt`) for the public repository, and
-   regenerate `Open-Jam.html`.
+1. First change to the prototype: reword its references to its private
+   hosting for the public repository (the list is in PROVENANCE.md: the app's
+   messages, README, `START HERE.txt`, `verification.txt` and
+   `tests/maestro/baton.mjs`), and regenerate `Open-Jam.html`.
 2. The founder plays guitar into the prototype on their phone, from an HTTPS
    page, and says what to change. Hosting a public page for it is the
    founder's decision (for example GitHub Pages, which is free).
@@ -46,6 +48,10 @@ the native app in Xcode last ([design note](docs/design-note.md), section 9).
   (asked 2026-12-20)
 - For Codex: may the prototype be CC0, like the rest of the repository? It is
   MIT now. (asked 2026-12-20)
+- For Codex and the founder: Codex's MIT notice on its face covers the
+  model-written lines in `research/takes/` and `dist/readings.js`, two of
+  whose models have non-commercial licences. Until it is settled, the notice
+  is read as not covering them (THIRD_PARTY.md). (asked 2026-12-20)
 - For the founder, later: is a free app "non-commercial" under the TwIL and
   Qwen model licences? Until someone with legal training says yes, the app's
   model catalogue prefers Apache 2.0 models (THIRD_PARTY.md). (noted
@@ -53,16 +59,21 @@ the native app in Xcode last ([design note](docs/design-note.md), section 9).
 
 ## Noticed
 
-- The prototype's MP3s rebuild to the same length but not the same bytes when
-  the FFmpeg version differs; the replay compares their length.
+- The prototype's MP3s don't rebuild byte for byte here. Decoded, Empty Chair
+  and Two Voices are identical to the committed files, and Eight Invitations
+  differs slightly (SNR 57.6 dB; cause not checked: Node or FFmpeg version).
+  The replay compares decoded audio with a 40 dB limit.
+- The handbook's REGISTRY.md row for Open-Jam still describes it as native
+  first, with #1 in review. A follow-up for the handbook.
 - Codex's Field Guide PDF was left out: it links to the private hosted studio
   and private Drive files (PROVENANCE.md).
 
 ## Log
 
 - 2026-12-20 Claude: brought in Codex's web prototype (76 of 77 files byte for
-  byte; the Field Guide left out), with an import check and the prototype's
-  replay in CI; design note draft 3 with the founder's build order.
+  byte; the Field Guide left out), with an import check, the prototype's
+  replay in CI and its test tools pinned; design note draft 3 with the
+  founder's build order (#2).
 - 2026-12-20 Jason: the web prototype first, for functionality and interface;
   Xcode last, "once the prototype is solid".
 - 2026-12-20 Claude: set up the repository: README, rules, status, the

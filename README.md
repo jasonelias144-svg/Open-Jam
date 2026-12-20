@@ -47,8 +47,15 @@ python3 tools/check_import.py            # the prototype as first committed is C
 bash tools/replay_web_prototype.sh       # the prototype's own checks, rebuilt and compared
 ```
 
-The last one needs Node, FFmpeg and two test-only packages
-([THIRD_PARTY.md](THIRD_PARTY.md)). CI runs all four.
+The last one needs Node and FFmpeg, and the test-only tools pinned in
+`tools/web-test/` ([THIRD_PARTY.md](THIRD_PARTY.md)):
+
+```sh
+npm ci --prefix tools/web-test --ignore-scripts
+python3 -m pip install --require-hashes -r tools/web-test/requirements.txt
+```
+
+CI runs all four checks.
 
 ## Licence
 

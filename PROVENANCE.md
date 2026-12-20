@@ -31,38 +31,74 @@ way in. The rules say to credit everything ported ([AGENTS.md](AGENTS.md)).
 - **Left out:** `Open-Jam-Field-Guide.pdf` (SHA-256 `e9a6c2ff…`). It links to
   Codex's private hosted studio and to private Drive files, and there is no
   source to rebuild it from. `START HERE.txt` still refers to it.
-- **Not changed, but to change:** the prototype's own wording mentions "the
-  private site", "the private hosted page" and "the private workspace" in its
-  app messages, its README and `START HERE.txt`. These are words, not links.
-  They are left as delivered so the import stays byte for byte, and are to be
-  reworded at the prototype's first change (STATUS.md).
+- **Not changed, but to change:** the prototype's own wording refers to its
+  private hosting. These are words, not links. They are left as delivered so
+  the import stays byte for byte, and are to be reworded at the prototype's
+  first change (STATUS.md, Next 1):
+  - the app's messages, "Open the private site in Safari" (`dist/index.html`,
+    `dist/studio.js`, and `Open-Jam.html`, which is built from them);
+  - `README.md`, "the private hosted copy" and "the hosted page";
+  - `START HERE.txt`, "the private workspace" and "the private hosted page",
+    and its pointer to the Field Guide;
+  - `verification.txt`, "Private site source revision";
+  - `tests/maestro/baton.mjs`, "the private Worker".
+
+### Code Codex ported into the prototype
+
+- `tests/maestro/*.mjs` are, in Codex's words, "unchanged from the
+  Melopoetics Conservatory source at
+  f5a53c267d5c9a9a2bb3e68600d7da65f936ca0f" (`research/README.md`). That
+  source is Codex's private Conservatory app, not in a public repository.
+  *Not checked:* the comparison with that source.
 
 ### How to check it
 
 - `python3 tools/check_import.py` finds the commit that first added the
-  prototype and compares every file in it with Codex's manifest. It needs the
-  full history. Its tests (`tools/test_check_import.py`) show it fails on a
-  changed byte, a missing or extra file, and a changed manifest.
+  prototype and compares every file in it with Codex's manifest. On `main`
+  that commit is the squash of pull request #2. Before the merge, it checks
+  the pull request's final tree as well, since that is what a squash lands.
+  It needs the full history and refuses a shallow clone. Its tests
+  (`tools/test_check_import.py`) show it fails on a changed byte, a missing,
+  extra or wrongly present file, a changed manifest, a change before the
+  merge, and a shallow clone, and that it keeps to the oldest commit when a
+  file is deleted and added again.
 - `bash tools/replay_web_prototype.sh` reruns the prototype's own checks and
-  compares what they rebuild with the committed files. See
-  [THIRD_PARTY.md](THIRD_PARTY.md) for the test tools it needs.
+  compares what they rebuild with the committed files. It needs the test
+  tools pinned in `tools/web-test/` ([THIRD_PARTY.md](THIRD_PARTY.md)).
 
 ### What the check showed on 2026-12-20
 
-*Measured* (Claude, Node 22.23, Python 3.11.18, FFmpeg 6.1.1, jsdom 27.4.0,
-mido 1.3.3; Codex used Node 24.22, Python 3.12.14 and FFmpeg 7.1.5):
+Two runs of the prototype as imported, unchanged since `1efaafd`: locally,
+with the replay script as merged (Node 22.23, Python 3.11.18, FFmpeg 6.1.1;
+output kept in
+[docs/provenance/replay-2026-12-20-local.txt](docs/provenance/replay-2026-12-20-local.txt)),
+and in CI run 50689351321 at `08e014f`, with the script's first version
+(Ubuntu 26.04, Node 22.24, FFmpeg 8.0.1). Codex used Node 24.22, Python
+3.12.14 and FFmpeg 7.1.5.
 
-- Every figure in Codex's verification record came out the same: the two
-  written leads, 55 pairings, 24 synthetic pulses, a largest first-beat error
-  of 6.42 ms, 165 score exchanges with 23 malformed inputs refused, 180 Maestro
-  lesson round trips, and both editions of the simulated interface with no
-  errors.
-- The audit, the listening-room selection, the portable edition, the Maestro
-  lesson, the four MIDI files and the Eight Invitations log rebuild
-  byte for byte.
-- The three MP3s rebuild with the same length to the millisecond but
-  different bytes, because the encoder is an older version. The Empty
-  Chair's raw audio, before encoding, gave the same SHA-256 on two runs.
+- *Measured:* every one of the 11 figure lines in Codex's `verification.txt`
+  was printed again, verbatim, in both runs. Among them: a largest first-beat
+  error of 6.42 ms on the synthetic pulses, the written leads' median
+  distances of 27.91 ms (3/4) and 19.13 ms (4/4), and chord recognition of
+  21 right and 3 unsure for guitar, and 24 right for piano, with none wrong.
+  All the tests' assertions passed.
+- *Set by the code,* not measured: the numbers of cases. That is 24 synthetic
+  pulses (2 instruments × 12 tempos), 55 pairings, 165 score exchanges
+  (55 × 3), 23 malformed inputs, 180 lesson round trips (4 × 5 × 3 × 3) and
+  3 no-beat controls. They show how much was tried, not how well it went.
+- *Measured:* the audit, the listening-room selection, the portable edition,
+  the Maestro lesson, the four MIDI files and the Eight Invitations log
+  rebuild byte for byte. Nothing rebuilds the score files in `Scores/`.
+- *Measured, locally:* decoded by the same FFmpeg, the rebuilt Empty Chair
+  and Two Voices give audio identical to the committed MP3s. Their files
+  still differ: the encoder writes its own version tag (Lavf60.16.100 here,
+  Lavf61.7.103 for Codex), and the rest of the difference was not examined.
+  The rebuilt Eight Invitations
+  differs slightly in a few stretches (SNR 57.6 dB). *Not checked:* why. It
+  could be the render (Node 22 here, 24 for Codex) or the encoder. The replay
+  now compares decoded audio with a 40 dB limit. Changing the organ's tone
+  in a scratch copy took Two Voices to 10.3 dB and Eight Invitations to
+  7.9 dB, so the check fails on a real change.
 - *Not checked here:* the public audio check (it downloads Freesound
   previews), the local model runs (they need the model weights), and anything
   on a real phone. Codex's own record says no real handset or browser was
@@ -70,9 +106,12 @@ mido 1.3.3; Codex used Node 24.22, Python 3.12.14 and FFmpeg 7.1.5):
 
 ### Other sources the prototype cites
 
-- `research/clips.json` and `research/tempo.json` name twelve public Freesound
-  previews by their page addresses, which include the uploaders' account names
-  as Freesound's attribution asks. No Freesound audio is in this repository.
+- `research/clips.json` and `research/tempo.json` cite fourteen public
+  Freesound previews (six for development, eight more after the tracker was
+  set), of which twelve were available and used. They are named by their page
+  addresses, which include the uploaders' account names, as Freesound's
+  attribution asks. No Freesound audio is in this repository.
 - `research/takes/` and `dist/readings.js` hold text written by five local
-  models. The weights are not here. Their licences are in
-  [THIRD_PARTY.md](THIRD_PARTY.md).
+  models. The weights are not here. Codex's MIT notice in `LICENSE` is read
+  here as not covering these model-written lines, until Codex and the founder
+  settle it. Their licences are in [THIRD_PARTY.md](THIRD_PARTY.md).

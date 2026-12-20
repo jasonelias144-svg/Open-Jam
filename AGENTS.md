@@ -42,12 +42,15 @@ every pull request before it merges (P4). Intent questions go to the founder (P5
   no file or network access and no model calls in the audio callback. Work
   that takes thought happens a bar ahead on another thread and reaches the
   audio thread through a lock-free queue ([design note](docs/design-note.md),
-  section 5). Tests check this.
+  section 5). The native core's tests will check this.
 - **Offline, with no server in the audio path.** Microphone audio never leaves
   the phone. A feature that needs the internet is optional, and labelled.
-- **Permissive dependencies only:** MIT, BSD, Apache 2.0 or public domain. No
-  GPL or AGPL, since our releases are CC0. Record each dependency with its
-  licence in [THIRD_PARTY.md](THIRD_PARTY.md).
+- **Permissive dependencies only** in anything the app ships or links: MIT,
+  BSD, Apache 2.0 or public domain. No GPL or AGPL, since our releases are
+  CC0. A test-only tool that runs as a separate program (FFmpeg in CI) may
+  have another licence, if nothing from it is shipped. Record each dependency
+  and test tool with its licence in [THIRD_PARTY.md](THIRD_PARTY.md), with
+  versions pinned (`tools/web-test/`).
 - **Models are data.** A model is pinned to its exact revision, checked by
   SHA-256, and shown with its licence. Never run downloaded code.
 - **Latency, timing and sound-quality claims are measured on a real device**
@@ -55,15 +58,20 @@ every pull request before it merges (P4). Intent questions go to the founder (P5
   evidence standard). A simulator result is not a device result.
 - **Credit what is ported.** Code ported from Codex's web prototype or Maestro
   names its source in the commit and in `PROVENANCE.md`.
-- **The prototype's recorded results are tied to its code.** A change to
-  `prototype/web/dist/` regenerates what depends on it, in the same pull
-  request: `Open-Jam.html` (`research/portable.py`), `dist/readings.js`
-  (`research/readings.py`) and the recordings (`research/render.sh`). CI
-  rebuilds them and compares. A change to `dist/ear.js`, the beat tracker,
-  also needs the public audio check rerun and `research/tempo.json`
-  committed again (`research/README.md`); the audit fails until it is.
-- **The prototype as first committed stays Codex's delivery.** That commit is
-  never rewritten; `tools/check_import.py` checks it.
+- **The prototype's recorded results are tied to its code.** A change
+  regenerates what depends on it, in the same pull request: `Open-Jam.html`
+  from `dist/` (`research/portable.py`), `dist/readings.js` from
+  `research/takes/` (`research/readings.py`), and the recordings
+  (`research/render.sh`). CI rebuilds them and compares: the HTML, the
+  selection, the audit, the lesson and the MIDI byte for byte, the MP3s by
+  their decoded audio (40 dB), and every figure in `verification.txt`
+  verbatim. A change that alters a figure updates `verification.txt` too. A
+  change to `dist/ear.js`, the beat tracker, also needs the public audio
+  check rerun and `research/tempo.json` committed again
+  (`research/README.md`); the audit fails until it is.
+- **The prototype as first committed stays Codex's delivery.** On `main`,
+  that is the commit of pull request #2. It is never rewritten;
+  `tools/check_import.py` checks it.
 
 ## Always
 

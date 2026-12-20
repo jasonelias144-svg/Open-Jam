@@ -55,7 +55,9 @@ def has_anchor(target, anchor, anchors):
 
 
 def main():
-    files = sorted(set(glob.glob("**/*.md", recursive=True) + glob.glob(".github/**/*.md", recursive=True)))
+    found = glob.glob("**/*.md", recursive=True) + glob.glob(".github/**/*.md", recursive=True)
+    # Installed packages (tools/web-test/node_modules) are not our documentation.
+    files = sorted({f for f in found if "node_modules" not in f.split(os.sep)})
     anchors = {os.path.normpath(f): destinations(text(f)) for f in files}
     problems = []
     for f in files:
