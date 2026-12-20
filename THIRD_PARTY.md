@@ -23,7 +23,7 @@ lockfile for npm (installed with `npm ci --ignore-scripts`) and hashes for pip.
 | mido | 1.3.3 | MIT | its wheel's metadata, 2026-12-20 |
 | packaging (needed by mido) | 26.4 | Apache-2.0 or BSD-2-Clause | its wheel's metadata, 2026-12-20 |
 | FFmpeg | Ubuntu's package: 6.1.1 locally, 8.0.1 in CI | GPL, version 2 or later, for the local build (configured with `--enable-gpl`) | locally, with `ffmpeg -L`, 2026-12-20; *not checked* for CI's build. It runs as a separate program to encode and decode the MP3s, and nothing is linked |
-| Node.js, Python | 22, 3.11 in CI | their own licences | *not checked* in detail |
+| Node.js, Python | 24.24.0 (pinned exactly: the recordings' raw audio depends on it), 3.11 in CI | their own licences | *not checked* in detail |
 
 ## Model outputs in the prototype
 
@@ -62,5 +62,6 @@ licences of the likely official repositories.
 
 Fourteen Freesound previews are cited by page address in
 `prototype/web/research/clips.json` and `research/tempo.json`; twelve were
-available when Codex ran the check. Their audio is not in this repository. Anyone rerunning the public audio check fetches them,
+available when Codex ran the check. Their audio is not in this repository.
+Anyone rerunning the public audio check fetches them,
 under the terms shown on each page.

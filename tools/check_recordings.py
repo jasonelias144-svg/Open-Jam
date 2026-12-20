@@ -7,6 +7,11 @@ with the prototype's own code (Node, no FFmpeg) and compares its SHA-256 with
 the recorded one, and compares the committed MP3's SHA-256 too. So a change to
 the sound fails here until the recordings are rendered again and both hashes
 updated, and FFmpeg's version never matters: it runs only after this point.
+
+Node's version does matter: another version can render a few samples
+differently in their last bit. The hashes were recorded with the version named
+in recordings.json, which CI pins. Each render command must also be the one
+research/render.sh pipes into FFmpeg, so the two can't drift apart.
 """
 import hashlib
 import json
@@ -26,19 +31,29 @@ def sha256_of_file(path):
 
 def check(record=RECORD, prototype=PROTOTYPE, node="node"):
     with open(record, encoding="utf-8") as handle:
-        pieces = json.load(handle)["pieces"]
+        data = json.load(handle)
+    version = subprocess.run([node, "--version"], check=True, capture_output=True, text=True).stdout.strip()
+    with open(os.path.join(prototype, "research", "render.sh"), encoding="utf-8") as handle:
+        render_sh = handle.read()
     problems = []
-    for piece in pieces:
+    for piece in data["pieces"]:
+        name = os.path.basename(piece["mp3"])
+        command = "node " + " ".join(piece["render"]) + " |"
+        if command not in render_sh:
+            problems.append(f"{name}: research/render.sh no longer runs '{command[:-2]}'; "
+                            "update the render command in recordings.json")
+            continue
         raw = subprocess.run([node, *piece["render"]], cwd=prototype, check=True,
                              capture_output=True).stdout
-        name = os.path.basename(piece["mp3"])
         if len(raw) != piece["raw_bytes"] or hashlib.sha256(raw).hexdigest() != piece["raw_sha256"]:
-            problems.append(f"{name}: the code now renders different audio ({len(raw)} bytes); "
-                            "render the recordings again and update both hashes")
+            hint = "" if version == data.get("node", version) else \
+                f" (this is Node {version}; the hashes were recorded with {data['node']})"
+            problems.append(f"{name}: the code renders different audio ({len(raw)} bytes){hint}; "
+                            "if the sound changed on purpose, render the recordings again and update both hashes")
         if sha256_of_file(os.path.join(prototype, piece["mp3"])) != piece["mp3_sha256"]:
             problems.append(f"{name}: the committed MP3 is not the recorded one")
         if not any(p.startswith(name) for p in problems):
-            print(f"{name}: raw audio and MP3 as recorded")
+            print(f"{name}: raw audio and MP3 as recorded (Node {version})")
     return problems
 
 

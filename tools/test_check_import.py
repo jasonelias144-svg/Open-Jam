@@ -116,6 +116,16 @@ class HistoryTest(unittest.TestCase):
         repo.commit({"dist/ear.js": b"// ear, tuned\n"})
         self.assertEqual(repo.check(), ["changed: dist/ear.js (at HEAD, before merging)"])
 
+    def test_before_merge_with_main_at_a_base_fails(self):
+        """CI's own case: origin/main exists, at a commit without the import."""
+        repo = Repo(self)
+        repo.write("LICENSE", b"CC0\n")
+        repo.commit(message="base")
+        repo.merge_into_main()
+        repo.commit(IMPORTED, "import")
+        repo.commit({"dist/ear.js": b"// ear, tuned\n"})
+        self.assertEqual(repo.check(), ["changed: dist/ear.js (at HEAD, before merging)"])
+
     def test_delete_and_readd_uses_the_oldest_commit(self):
         repo = Repo(self)
         repo.commit(IMPORTED, "import")

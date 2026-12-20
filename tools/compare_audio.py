@@ -7,9 +7,9 @@ check fails if the sample counts differ, or if the signal-to-noise ratio of the
 rebuilt audio against the committed audio is below the threshold (default
 40 dB). Bit-identical audio is reported as such.
 
-Its limits: decoded audio still depends on FFmpeg's version. With FFmpeg
-6.1.1 the rebuilt Empty Chair decodes identically to Codex's MP3; with 8.0.1
-it scores 30.7 dB. So the replay's gate is tools/check_recordings.py, which
+Its limits: FFmpeg 8.0.1 encodes differently from 6.1.1. With 6.1.1 (and
+Node 24.24.0) the rebuilt recordings decode identically to Codex's MP3s; with
+8.0.1, Empty Chair scores 30.7 dB. So the replay's gate is tools/check_recordings.py, which
 checks the audio before FFmpeg, and this runs with --report-only, to show
 how far one FFmpeg's encoding is from another. Without that flag it fails
 below the limit, which a changed instrument tone does (10 dB or less).

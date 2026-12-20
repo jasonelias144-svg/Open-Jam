@@ -47,7 +47,8 @@ python3 tools/check_import.py            # the prototype as first committed is C
 bash tools/replay_web_prototype.sh       # the prototype's own checks, rebuilt and compared
 ```
 
-The last one needs Node and FFmpeg, and the test-only tools pinned in
+The last one needs Node 24.24.0 exactly (the recordings' raw-audio hashes
+depend on it) and FFmpeg, and the test-only tools pinned in
 `tools/web-test/` ([THIRD_PARTY.md](THIRD_PARTY.md)):
 
 ```sh

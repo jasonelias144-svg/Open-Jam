@@ -68,20 +68,28 @@ way in. The rules say to credit everything ported ([AGENTS.md](AGENTS.md)).
 
 ### What the check showed on 2026-12-20
 
-Two runs of the prototype as imported, unchanged since `1efaafd`: locally,
-with the replay script as merged (Node 22.23, Python 3.11.18, FFmpeg 6.1.1;
-output kept in
-[docs/provenance/replay-2026-12-20-local.txt](docs/provenance/replay-2026-12-20-local.txt)),
-and in CI run 50689351321 at `08e014f`, with the script's first version
-(Ubuntu 26.04, Node 22.24, FFmpeg 8.0.1). Codex used Node 24.22, Python
-3.12.14 and FFmpeg 7.1.5.
+All runs are of the prototype as imported, unchanged since `1efaafd`. Codex
+used Node 24.22, Python 3.12.14 and FFmpeg 7.1.5.
+
+- **Locally** (Python 3.11.18, FFmpeg 6.1.1): with Node 24.24.0, the version
+  CI now pins, and earlier with Node 22.23. The output of the final script
+  with Node 24.24.0 is kept in
+  [docs/provenance/replay-2026-12-20-local.txt](docs/provenance/replay-2026-12-20-local.txt).
+- **In CI** (Ubuntu 26.04, FFmpeg 8.0.1): run 50689351321 at `08e014f` (Node
+  22.24, the script's first version), run 50691755225 at `a35460c` (failed
+  on the decoded comparison, below), run 50692182474 at `365faa8` (the
+  raw-audio gate, Node 22.24), and the runs on this pull request's later
+  commits, with Node 24.24.0.
+
+What they showed:
 
 - *Measured:* every one of the 11 figure lines in Codex's `verification.txt`
-  was printed again, verbatim, in both runs. Among them: a largest first-beat
-  error of 6.42 ms on the synthetic pulses, the written leads' median
-  distances of 27.91 ms (3/4) and 19.13 ms (4/4), and chord recognition of
-  21 right and 3 unsure for guitar, and 24 right for piano, with none wrong.
-  All the tests' assertions passed.
+  was printed again, verbatim, in every run, on both Node versions. Among
+  them: a largest first-beat error of 6.42 ms on the synthetic pulses, the
+  written leads' median distances of 27.91 ms (3/4) and 19.13 ms (4/4), and
+  chord recognition of 21 right and 3 unsure for guitar, and 24 right for
+  piano, with none wrong. All the tests' assertions passed. The replay now
+  checks them against `tools/web-test/figures.txt`, taken from those lines.
 - *Set by the code,* not measured: the numbers of cases. That is 24 synthetic
   pulses (2 instruments × 12 tempos), 55 pairings, 165 score exchanges
   (55 × 3), 23 malformed inputs, 180 lesson round trips (4 × 5 × 3 × 3) and
@@ -89,17 +97,21 @@ and in CI run 50689351321 at `08e014f`, with the script's first version
 - *Measured:* the audit, the listening-room selection, the portable edition,
   the Maestro lesson, the four MIDI files and the Eight Invitations log
   rebuild byte for byte. Nothing rebuilds the score files in `Scores/`.
-- *Measured, locally:* decoded by the same FFmpeg, the rebuilt Empty Chair
-  and Two Voices give audio identical to the committed MP3s. Their files
-  still differ: the encoder writes its own version tag (Lavf60.16.100 here,
-  Lavf61.7.103 for Codex), and the rest of the difference was not examined.
-  The rebuilt Eight Invitations
-  differs slightly in a few stretches (SNR 57.6 dB). *Not checked:* why. It
-  could be the render (Node 22 here, 24 for Codex) or the encoder.
-- *Measured, in CI with FFmpeg 8.0.1:* the rebuilt Empty Chair, decoded,
-  scores 30.7 dB against the committed file, though it is identical here
-  with FFmpeg 6.1.1. So decoded audio depends on FFmpeg's version and can't
-  be the gate. The replay instead checks the raw audio the code renders,
+- *Measured, locally, Node 24.24.0 and FFmpeg 6.1.1:* all three rebuilt
+  recordings decode to audio identical to Codex's committed MP3s. The files
+  themselves still differ: the encoder writes its own version tag
+  (Lavf60.16.100 here, Lavf61.7.103 for Codex), and the rest of the
+  difference was not examined.
+- *Measured, Node 22:* the raw render of Two Voices differs from Node 24's in
+  1 sample, and Eight Invitations in 21, each in the last bit (at most
+  1.5e-8), found by the independent review and confirmed here by hashing.
+  Encoded, that gave the 57.6 dB difference for Eight Invitations first seen
+  here. So the cause is Node's version, not FFmpeg's, and CI pins Node
+  exactly.
+- *Measured, CI run 50691755225:* with FFmpeg 8.0.1, the rebuilt Empty Chair
+  decodes at 30.7 dB against the committed file, though it is identical with
+  FFmpeg 6.1.1. FFmpeg 8.0.1's encoding differs, so a decoded comparison
+  can't be the gate. The replay checks the raw audio the code renders,
   before FFmpeg, and each committed MP3's hash
   (`tools/web-test/recordings.json`, `tools/check_recordings.py`). The
   decoded comparison is still printed, for information. Changing the organ's

@@ -111,6 +111,9 @@ def main():
     commit, problems = check()
     for problem in problems:
         print(problem)
+    if any(p.endswith("(at HEAD, before merging)") for p in problems):
+        print("If pull request #2 is already merged, run `git fetch origin` so that "
+              "origin/main is current, then check again.")
     if problems:
         return 1
     print(f"import {commit[:12]} matches Codex's manifest; "

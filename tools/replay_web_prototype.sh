@@ -4,9 +4,12 @@
 #
 # Usage: bash tools/replay_web_prototype.sh   (from the repository root)
 #
-# Needs Node 22 or later, Python 3.11 or later, FFmpeg with libmp3lame, and the
-# test-only tools pinned in tools/web-test/: jsdom (npm ci there, or give its
-# folder in JSDOM_PATH) and mido (pip install from requirements.txt there).
+# Needs Node 24.24.0 exactly (the recordings' raw-audio hashes depend on it;
+# tools/web-test/recordings.json), Python 3.11 or later, FFmpeg with libmp3lame,
+# and the test-only tools pinned in tools/web-test/: jsdom (npm ci there, or
+# give its folder in JSDOM_PATH) and mido (pip install from requirements.txt).
+# The expected figures are in tools/web-test/figures.txt, first taken from
+# Codex's verification.txt, which stays as Codex delivered it.
 # Writes only to prototype/web/build/, which git ignores. No network, model or
 # microphone.
 set -euo pipefail
@@ -60,13 +63,13 @@ for name in Empty-Chair Two-Voices Eight-Invitations; do
   python3 -B "$repo/tools/compare_audio.py" --report-only "Recordings/$name.mp3" "build/recordings/$name.mp3"
 done
 
-step "Every figure in verification.txt printed again, verbatim"
-grep -E '^(Written lead |\{|[A-Za-z-]+\.mid duration )' verification.txt > build/expected.txt
-missing=$(grep -Fxv -f "$log" build/expected.txt || true)
+step "Every expected figure printed again, verbatim"
+expected="$repo/tools/web-test/figures.txt"
+missing=$(grep -Fxv -f "$log" "$expected" || true)
 if [ -n "$missing" ]; then
   printf 'Not reproduced:\n%s\n' "$missing"
   exit 1
 fi
-echo "$(wc -l < build/expected.txt) figure lines, all reproduced"
+echo "$(wc -l < "$expected") figure lines, all reproduced"
 
 printf '\nAll web prototype checks passed.\n'
