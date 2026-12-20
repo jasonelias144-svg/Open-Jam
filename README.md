@@ -10,7 +10,7 @@ project's [policy handbook](https://github.com/jasonelias144-svg/policy-handbook
 ## What it will be
 
 The founder decided Open Jam's form on 2026-12-20
-([design note](docs/design-note.md), section 5):
+([design note](docs/design-note.md), section 5). The finished app is:
 
 - **A native app**, immediately responsive, iPhone first and Android after.
 - **Fully offline** for everything that runs on the phone, with **no server in
@@ -20,27 +20,44 @@ The founder decided Open Jam's form on 2026-12-20
 - **Part of the music app world:** an Audio Unit (AUv3) plug-in inside other
   music apps, and MIDI in and out.
 
+## How it gets there
+
+Also the founder's decision: "We will do as much as we can do with the web app
+toward the functionality and interface design, and then move to official
+mobile app development with XCode as the last step, once the prototype is
+solid." The steps are in the design note, section 9.
+
 ## State
 
-Just started. There is no app code yet. The design note says what will be built
-and in what order. The first step is a native iPhone app with the real-time
-audio core and the current algorithmic engine.
-
-The design builds on Codex's web prototype of Open Jam and on Maestro. Both come
-from the School of Melopoetics, and their code has not been brought into this
-repository yet.
+- **The web prototype is here,** in [prototype/web/](prototype/web/README.md):
+  Codex's Open Jam from the School of Melopoetics, brought in unchanged except
+  for one file ([PROVENANCE.md](PROVENANCE.md)). It runs in a browser with no
+  server, account or download: open `prototype/web/Open-Jam.html`, or serve
+  `prototype/web/dist/` from a secure (HTTPS) page for the microphone.
+- **Tested so far** with synthetic signals and a simulated browser. Not yet on
+  a real phone.
+- **Next:** functionality and interface work on the prototype (STATUS.md).
 
 ## Checks
 
-Until code arrives, CI checks the documentation's links:
-
 ```sh
-python3 tools/check_links.py
-python3 -B -m unittest discover -s tools
+python3 tools/check_links.py             # the documentation's links
+python3 -B -m unittest discover -s tools # the tools' own tests
+python3 tools/check_import.py            # the prototype as first committed is Codex's delivery
+bash tools/replay_web_prototype.sh       # the prototype's own checks, rebuilt and compared
 ```
+
+The last one needs Node, FFmpeg and two test-only packages
+([THIRD_PARTY.md](THIRD_PARTY.md)). CI runs all four.
 
 ## Licence
 
-CC0 1.0 ([LICENSE](LICENSE)). Anything from outside (libraries, models,
-samples) keeps its own licence. Each one is listed with that licence when it
-arrives, and must be compatible with a CC0 release: no GPL or AGPL.
+CC0 1.0 ([LICENSE](LICENSE)), except:
+
+- **The web prototype** is Codex's, under MIT
+  ([prototype/web/LICENSE](prototype/web/LICENSE)), a permissive licence.
+- **Anything from outside** (libraries, models, samples) keeps its own
+  licence, listed in [THIRD_PARTY.md](THIRD_PARTY.md). What the app ships must
+  be compatible with a CC0 release: no GPL or AGPL. The model-written lines in
+  the prototype's research records are not released under CC0 by us
+  (THIRD_PARTY.md says why).

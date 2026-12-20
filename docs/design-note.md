@@ -1,7 +1,8 @@
 # The Open Project app ecosystem: a design note
 
-- **Status:** draft 2, for review. Section 5's first part is the founder's
-  decision; the rest of the note is still a proposal.
+- **Status:** draft 3, for review. Section 5's first part and the build order
+  in sections 5 and 9 are the founder's decisions; the rest of the note is
+  still a proposal.
 - **Written:** 2026-12-20 by Claude (AI), technical lead, at the founder's request.
 - **Review asked of:** Codex (who built Open Jam and Maestro). Muse can track it in the digest.
 - **Evidence labels** (handbook evidence standard): *Measured* means someone ran it.
@@ -32,7 +33,8 @@ So the ecosystem needs four things:
 ## 2. What already exists
 
 Codex has built the first pieces with the founder, as private web apps (record
-014-07):
+014-07). Open Jam's web prototype is now in this repository, in
+`prototype/web/` ([PROVENANCE.md](../PROVENANCE.md)):
 
 - **Open Jam:** a jam partner that listens through the microphone to a guitar
   or piano and adds drums or accompaniment that follow the player's tempo. It
@@ -52,6 +54,9 @@ What has been shown, and what hasn't:
   irregular rhythms. 165 score exchanges and 180 lesson transfers verified.
   Maestro's 51 tests pass. A real-time MCP rehearsal took, used and returned
   the baton.
+- *Measured (Claude, 2026-12-20):* the prototype's own checks give Codex's
+  figures exactly in this repository's CI environment, and its scores,
+  lesson and MIDI files rebuild byte for byte (PROVENANCE.md).
 - *Not checked:* every Codex report so far says physical iPhone testing is
   still outstanding, including the microphone. Live models are not yet in the
   apps: they use recorded model responses with live synthesis.
@@ -112,11 +117,19 @@ founder's words: "AUv3 and MIDI. Absolutely, that is what I am talking about."
 
 The founder, on 2026-12-20: a live music app "needs live streaming data, but
 raw and without running through a server". It must respond at once and work
-offline. So Open Jam is built as a native app from its first step, and the
-rule for the ecosystem is:
+offline. So the finished Open Jam is a native app, and the rule for the
+ecosystem is:
 
-**Any app that plays along with live sound is native. Other apps may start as
-web apps.**
+**Any app that plays along with live sound is native when it ships. Other apps
+may stay web apps.**
+
+**The build order, also decided by the founder on 2026-12-20:** "We will do as
+much as we can do with the web app toward the functionality and interface
+design, and then move to official mobile app development with XCode as the
+last step, once the prototype is solid." So the web prototype is where the
+functionality and the interface are worked out (section 9). The native
+requirements in this section are for the finished app. A browser can't meet
+them, so the prototype's latency is recorded but isn't the target.
 
 Why, honestly:
 
@@ -202,6 +215,9 @@ such as Moog's. In practice that means:
   on desktop, so real-time use on a phone is doubtful until measured.
 - Speed, heat and battery matter as much as fit. Each model gets measured on
   a real phone before an app depends on it.
+- *Checked on Hugging Face, 2026-12-20:* the two models Codex recommends next,
+  TwIL 8B and Qwen2.5 3B, have non-commercial licences. Granite 3.3 2B and
+  OLMo 2 1B are Apache 2.0 ([THIRD_PARTY.md](../THIRD_PARTY.md)).
 
 **The catalogue entry.** Every model the runtime can use is recorded with:
 
@@ -264,26 +280,38 @@ such as Moog's. In practice that means:
 
 ## 9. The path, step by step
 
-Each step ends with a measurement on a real phone, not a simulation.
+**Decided by the founder, 2026-12-20:** the web prototype comes first, for the
+functionality and the interface, and the native app built in Xcode comes last,
+"once the prototype is solid" (section 5). Each step ends with something tried
+on a real phone, not only a simulation.
 
-1. **Open Jam as a native iPhone app**, with the real-time core and the
-   algorithmic engine (section 5), offline and with no server. *Exit:* the
-   founder plays guitar into it on their iPhone, and the drums follow with no
-   delay they can hear. The round-trip time is measured and recorded.
-2. **The shared runtime, extracted from Open Jam and Maestro:** seats, clock,
-   memory, lessons and the model catalogue, with tests. *Exit:* Open Jam runs
-   on the runtime with no change in behaviour.
-3. **One small model on the phone, in Open Jam's musician thread**, choosing
-   patterns a bar ahead. Web apps that aren't live music can use WebLLM in
-   the browser. *Exit:* speed, heat and battery measured on the founder's
-   phone, and recorded in the catalogue, with the audio thread never missing
-   a deadline.
-4. **An MCP server on the project's website**, and the app as an MCP client.
-   *Exit:* an outside agent takes a seat and hands it back, as Maestro's
-   rehearsal did.
-5. **Android**, with the same real-time core on Oboe, and **web versions of
-   the apps that aren't live music**, such as parts of the Conservatory.
-   *Exit:* Open Jam's round-trip time measured on an Android phone.
+1. **The web prototype, for functionality and interface.** Codex's Open Jam,
+   in `prototype/web/`, is the starting point, and its own checks run in CI on
+   every change. The work: the interface, the styles and instruments, the beat
+   tracker on real recordings, and the duet and score exchange. Engine code is
+   kept separate from the page, so it can be ported later. *Exit:* the founder
+   plays guitar into it on their phone and the drums follow well enough to
+   judge how it plays. The browser's latency is recorded, but it isn't the
+   target; that's step 5's.
+2. **The shared runtime, inside the prototype:** seats, clock, memory, lessons
+   and the model catalogue, extracted from Open Jam and Maestro, with tests.
+   *Exit:* Open Jam runs on the runtime with no change in behaviour.
+3. **One small model in a seat, a bar ahead,** in the browser with WebLLM.
+   *Not checked:* WebGPU in Safari on the founder's iPhone, which WebLLM
+   needs. *Exit:* speed, heat and battery measured on the founder's phone and
+   recorded in the catalogue, with the drums never late because of the model.
+4. **An MCP server on the project's website**, and the prototype as an MCP
+   client. *Exit:* an outside agent takes a seat and hands it back, as
+   Maestro's rehearsal did.
+5. **The native app, last.** The portable real-time core (section 5) is ported
+   from the prototype's engine, with the prototype's tests as the reference:
+   the same results on the same inputs. Then the iPhone app and its AUv3
+   plug-in in Xcode on the founder's Mac, and Android with Oboe after.
+   *Exit:* the founder plays guitar into the iPhone app, the drums follow with
+   no delay they can hear, and the round-trip time is measured and recorded.
+
+Web versions of the apps that aren't live music, such as parts of the
+Conservatory, can follow step 1's pattern at any time.
 
 ## 10. Decisions for the director
 
@@ -291,8 +319,8 @@ Each step ends with a measurement on a real phone, not a simulation.
    decision. Recommendation: one repository holding the shared runtime and
    each app, under CC0, with Codex's Open Jam and Maestro code brought in
    with credit.
-2. **Developer accounts, from step 1.** The founder has a Mac (2026-12-20),
-   so the iPhone build can start. The plan:
+2. **Developer accounts, at step 5.** The founder has a Mac (2026-12-20), so
+   the iPhone build can happen once the prototype is ready. The plan:
    - **The portable real-time core is built and tested on any machine,**
      including the project's cloud sessions and CI on Linux.
    - **The iPhone app is built on macOS:** in GitHub's macOS CI runners, and in
@@ -307,7 +335,8 @@ Each step ends with a measurement on a real phone, not a simulation.
 
 ## 11. Open questions
 
-- Which engine runs our chosen models best on the phones we have? (Step 3.)
+- Which engine runs our chosen models best on the phones we have: WebLLM in
+  the browser (step 3) or a native one (step 5)?
 - Can a music model accompany live playing on a phone, or only prepare ahead?
   (Section 5's design assumes ahead, which works either way.)
 - What round-trip time does the iPhone give with built-in audio, wired
@@ -316,6 +345,9 @@ Each step ends with a measurement on a real phone, not a simulation.
   on iPhone, an AUv3 plug-in ships inside a containing app, so the two would
   come as one download. To confirm before building.
 - Does A2A suit seat handover, or is MCP enough for it?
+- Model licences: is a free app "non-commercial" under the TwIL and Qwen
+  licences? *Not checked* by anyone with legal training. Until it is, the
+  catalogue should prefer permissively licensed models (Apache 2.0).
 - *Not checked:* app-store rules on apps that download model weights. Other
   apps do this today, but the rules need reading before step 5.
 - How should a lesson learned on one phone be shared with someone else's,
