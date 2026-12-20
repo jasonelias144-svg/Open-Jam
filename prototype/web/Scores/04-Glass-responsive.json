@@ -1,0 +1,20 @@
+{
+  "format": "melopoetics-score-1",
+  "scene": "glass",
+  "parts": {
+    "upper": {
+      "lines": [
+        "Glass echoes softly.",
+        "Fingertips cross in rain."
+      ],
+      "gesture": "fall"
+    },
+    "lower": {
+      "lines": [
+        "And the glass trembled, rippling with each raindrop's gentle kiss.",
+        "And her thumb traced the curve, pulling the water's edge closer."
+      ],
+      "gesture": "rise"
+    }
+  }
+}

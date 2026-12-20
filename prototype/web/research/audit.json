@@ -1,0 +1,293 @@
+{
+  "answers": 168,
+  "completions": 192,
+  "eightNewScenes": {
+    "encore": {
+      "LFM2-1.2B": {
+        "lower": {
+          "both": 0,
+          "cue": 2,
+          "form": 0,
+          "missingFinal": 0,
+          "ruleAppliedToValidLines": 0,
+          "trials": 8
+        },
+        "upper": {
+          "both": 0,
+          "cue": 1,
+          "form": 2,
+          "missingFinal": 0,
+          "ruleAppliedToValidLines": 2,
+          "trials": 8
+        }
+      },
+      "Qwen2.5-3B": {
+        "lower": {
+          "both": 0,
+          "cue": 1,
+          "form": 0,
+          "missingFinal": 2,
+          "ruleAppliedToValidLines": 0,
+          "trials": 8
+        },
+        "upper": {
+          "both": 2,
+          "cue": 2,
+          "form": 5,
+          "missingFinal": 0,
+          "ruleAppliedToValidLines": 5,
+          "trials": 8
+        }
+      },
+      "TwIL-8B-direct": {
+        "lower": {
+          "both": 5,
+          "cue": 5,
+          "form": 6,
+          "missingFinal": 0,
+          "ruleAppliedToValidLines": 6,
+          "trials": 8
+        },
+        "upper": {
+          "both": 4,
+          "cue": 5,
+          "form": 7,
+          "missingFinal": 0,
+          "ruleAppliedToValidLines": 7,
+          "trials": 8
+        }
+      }
+    }
+  },
+  "firstFourScenes": {
+    "assisted": {
+      "Granite-3.3-2B": {
+        "lower": {
+          "form": 1,
+          "missingFinal": 0,
+          "trials": 4
+        }
+      },
+      "LFM2-1.2B": {
+        "lower": {
+          "form": 3,
+          "missingFinal": 0,
+          "trials": 4
+        }
+      },
+      "OLMo-2-1B": {
+        "lower": {
+          "form": 2,
+          "missingFinal": 0,
+          "trials": 4
+        }
+      },
+      "Qwen2.5-3B": {
+        "lower": {
+          "form": 0,
+          "missingFinal": 0,
+          "trials": 4
+        }
+      },
+      "TwIL-8B-default": {
+        "lower": {
+          "form": 0,
+          "missingFinal": 0,
+          "trials": 4
+        }
+      }
+    },
+    "plain": {
+      "Granite-3.3-2B": {
+        "lower": {
+          "form": 0,
+          "missingFinal": 0,
+          "trials": 4
+        },
+        "upper": {
+          "form": 0,
+          "missingFinal": 0,
+          "trials": 4
+        }
+      },
+      "LFM2-1.2B": {
+        "lower": {
+          "form": 0,
+          "missingFinal": 0,
+          "trials": 4
+        },
+        "upper": {
+          "form": 0,
+          "missingFinal": 0,
+          "trials": 4
+        }
+      },
+      "OLMo-2-1B": {
+        "lower": {
+          "form": 0,
+          "missingFinal": 0,
+          "trials": 4
+        },
+        "upper": {
+          "form": 0,
+          "missingFinal": 0,
+          "trials": 4
+        }
+      },
+      "Qwen2.5-3B": {
+        "lower": {
+          "form": 0,
+          "missingFinal": 0,
+          "trials": 4
+        },
+        "upper": {
+          "form": 1,
+          "missingFinal": 0,
+          "trials": 4
+        }
+      },
+      "TwIL-8B-default": {
+        "lower": {
+          "form": 0,
+          "missingFinal": 4,
+          "trials": 4
+        },
+        "upper": {
+          "form": 0,
+          "missingFinal": 4,
+          "trials": 4
+        }
+      }
+    },
+    "retry-assisted": {
+      "TwIL-8B-direct": {
+        "lower": {
+          "form": 3,
+          "missingFinal": 0,
+          "trials": 4
+        }
+      }
+    },
+    "retry-plain": {
+      "TwIL-8B-direct": {
+        "lower": {
+          "form": 2,
+          "missingFinal": 0,
+          "trials": 4
+        },
+        "upper": {
+          "form": 2,
+          "missingFinal": 0,
+          "trials": 4
+        }
+      }
+    },
+    "retry-structured": {
+      "TwIL-8B-direct": {
+        "lower": {
+          "form": 4,
+          "missingFinal": 0,
+          "trials": 4
+        },
+        "upper": {
+          "form": 2,
+          "missingFinal": 0,
+          "trials": 4
+        }
+      }
+    },
+    "structured": {
+      "Granite-3.3-2B": {
+        "lower": {
+          "form": 0,
+          "missingFinal": 3,
+          "trials": 4
+        },
+        "upper": {
+          "form": 2,
+          "missingFinal": 0,
+          "trials": 4
+        }
+      },
+      "LFM2-1.2B": {
+        "lower": {
+          "form": 0,
+          "missingFinal": 0,
+          "trials": 4
+        },
+        "upper": {
+          "form": 2,
+          "missingFinal": 0,
+          "trials": 4
+        }
+      },
+      "OLMo-2-1B": {
+        "lower": {
+          "form": 0,
+          "missingFinal": 0,
+          "trials": 4
+        },
+        "upper": {
+          "form": 1,
+          "missingFinal": 0,
+          "trials": 4
+        }
+      },
+      "Qwen2.5-3B": {
+        "lower": {
+          "form": 1,
+          "missingFinal": 0,
+          "trials": 4
+        },
+        "upper": {
+          "form": 4,
+          "missingFinal": 0,
+          "trials": 4
+        }
+      },
+      "TwIL-8B-default": {
+        "lower": {
+          "form": 0,
+          "missingFinal": 4,
+          "trials": 4
+        },
+        "upper": {
+          "form": 0,
+          "missingFinal": 4,
+          "trials": 4
+        }
+      }
+    }
+  },
+  "modelWeightsSHA256": {
+    "Granite-3.3-2B": "ac71e9e32c0bea919b409c5918f69ca74339854b0319c5065e4e9fb6d95c4852",
+    "LFM2-1.2B": "55175400e3f509a9616227afeffd58d87e80b9f628a5d3d54ada884d85221fed",
+    "OLMo-2-1B": "abd8187934a438fbf7cfff0a1de5b9d2793ce913f158794df1951dcba6c93cc6",
+    "Qwen2.5-3B": "626b4a6678b86442240e33df819e00132d3ba7dddfe1cdc4fbb18e0a9615c62d",
+    "TwIL-8B": "17bda82d2608ca61b6aca48394f212349ef1515d0d9a2e6edee06619152faa0e"
+  },
+  "runnerSHA256": "7a2de30be068ff56a38502da14437258980e7a7102b632bddb8db1377a789f90",
+  "studioReadings": 21,
+  "tempo": {
+    "additional": {
+      "coveragePercent": 44.39,
+      "files": 7,
+      "fractionWithEstimate": 0.576,
+      "frames": 9537,
+      "match": 4233,
+      "medianNear": 5,
+      "observedSeconds": 110.69,
+      "samples": 5492
+    },
+    "development": {
+      "coveragePercent": 73.9,
+      "files": 5,
+      "fractionWithEstimate": 0.739,
+      "frames": 5782,
+      "match": 4273,
+      "medianNear": 4,
+      "observedSeconds": 67.1,
+      "samples": 4273
+    }
+  }
+}

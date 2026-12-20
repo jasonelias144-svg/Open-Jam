@@ -1,0 +1,551 @@
+{
+ "model": "Qwen2.5-3B",
+ "weights": "626b4a6678b86442240e33df819e00132d3ba7dddfe1cdc4fbb18e0a9615c62d",
+ "runner": "7a2de30be068ff56a38502da14437258980e7a7102b632bddb8db1377a789f90",
+ "samples": [
+  {
+   "key": "chair",
+   "role": "upper",
+   "request": {
+    "messages": [
+     {
+      "role": "user",
+      "content": "Write new English verse for a duet. One chair is empty by the door. A guitarist plays to it. The last string keeps sounding.\nYou hear this musical cue. Three short repeated notes, then a longer lower one. Leave space for a visitor.\nMake two very short lines, 2 to 5 words in each. Leave a concrete detail hanging in the air. Let the reader supply what happened.\nUse the exact word chair once in the poem. Avoid abstractions and explanations.\nPut one line in each of line1 and line2. Choose one gesture for your partner in a separate field. Only the poem belongs in the two lines. No headings, tags or commentary."
+     }
+    ],
+    "temperature": 0.69,
+    "top_p": 0.92,
+    "top_k": 40,
+    "max_tokens": 112,
+    "seed": 144,
+    "stream": false,
+    "cache_prompt": false,
+    "response_format": {
+     "type": "json_schema",
+     "json_schema": {
+      "name": "duet",
+      "strict": true,
+      "schema": {
+       "type": "object",
+       "properties": {
+        "line1": {
+         "type": "string"
+        },
+        "line2": {
+         "type": "string"
+        },
+        "gesture": {
+         "type": "string",
+         "enum": [
+          "rise",
+          "fall",
+          "hold",
+          "turn"
+         ]
+        }
+       },
+       "required": [
+        "line1",
+        "line2",
+        "gesture"
+       ],
+       "additionalProperties": false
+      }
+     }
+    }
+   },
+   "raw": "{\n    \"line1\": \"Chair still stands empty there.\",\n    \"line2\": \"Guitarist stops, breathes deep.\",\n    \"gesture\": \"fall\"\n    }",
+   "answer": "Chair still stands empty there.\nGuitarist stops, breathes deep.\nfall",
+   "stop": "stop",
+   "seconds": 7.212,
+   "words": [
+    5,
+    4
+   ],
+   "checks": {
+    "lines": true,
+    "length": true,
+    "hinge": true,
+    "entrance": true,
+    "gesture": true
+   },
+   "passed": true
+  },
+  {
+   "key": "chair",
+   "role": "lower",
+   "request": {
+    "messages": [
+     {
+      "role": "user",
+      "content": "Write new English verse for a duet. One chair is empty by the door. A guitarist plays to it. The last string keeps sounding.\nYou hear this musical cue. Three short repeated notes, then a longer lower one. Leave space for a visitor.\nMake two long lines, 9 to 14 words in each. Start each line with And. Let the breath carry a list of physical actions out into the world.\nUse the exact word chair once in the poem. Avoid abstractions and explanations.\nPut one line in each of line1 and line2. Choose one gesture for your partner in a separate field. Only the poem belongs in the two lines. No headings, tags or commentary."
+     }
+    ],
+    "temperature": 0.69,
+    "top_p": 0.92,
+    "top_k": 40,
+    "max_tokens": 112,
+    "seed": 144,
+    "stream": false,
+    "cache_prompt": false,
+    "response_format": {
+     "type": "json_schema",
+     "json_schema": {
+      "name": "duet",
+      "strict": true,
+      "schema": {
+       "type": "object",
+       "properties": {
+        "line1": {
+         "type": "string"
+        },
+        "line2": {
+         "type": "string"
+        },
+        "gesture": {
+         "type": "string",
+         "enum": [
+          "rise",
+          "fall",
+          "hold",
+          "turn"
+         ]
+        }
+       },
+       "required": [
+        "line1",
+        "line2",
+        "gesture"
+       ],
+       "additionalProperties": false
+      }
+     }
+    }
+   },
+   "raw": "{ \"line1\": \"And And a gentle hand, a chair to wipe, / And And a soft smile, a door to open.\",\n    \"line2\": \"And And a quiet step, the floor to tread, / And And a whispered word, for one to read.\",\n    \"gesture\": \"hold\" }",
+   "answer": "And And a gentle hand, a chair to wipe, / And And a soft smile, a door to open.\nAnd And a quiet step, the floor to tread, / And And a whispered word, for one to read.\nhold",
+   "stop": "stop",
+   "seconds": 8.065,
+   "words": [
+    18,
+    18
+   ],
+   "checks": {
+    "lines": true,
+    "length": false,
+    "hinge": true,
+    "entrance": true,
+    "gesture": true
+   },
+   "passed": false
+  },
+  {
+   "key": "stone",
+   "role": "upper",
+   "request": {
+    "messages": [
+     {
+      "role": "user",
+      "content": "Write new English verse for a duet. Someone has balanced a flat stone above running water. Snow lies in the gap below it.\nYou hear this musical cue. Four pitches climb. The fourth surprises us by skipping a step. Carry the stream onward.\nMake two very short lines, 2 to 5 words in each. Leave a concrete detail hanging in the air. Let the reader supply what happened.\nUse the exact word stone once in the poem. Avoid abstractions and explanations.\nPut one line in each of line1 and line2. Choose one gesture for your partner in a separate field. Only the poem belongs in the two lines. No headings, tags or commentary."
+     }
+    ],
+    "temperature": 0.69,
+    "top_p": 0.92,
+    "top_k": 40,
+    "max_tokens": 112,
+    "seed": 145,
+    "stream": false,
+    "cache_prompt": false,
+    "response_format": {
+     "type": "json_schema",
+     "json_schema": {
+      "name": "duet",
+      "strict": true,
+      "schema": {
+       "type": "object",
+       "properties": {
+        "line1": {
+         "type": "string"
+        },
+        "line2": {
+         "type": "string"
+        },
+        "gesture": {
+         "type": "string",
+         "enum": [
+          "fall",
+          "hold",
+          "turn",
+          "rise"
+         ]
+        }
+       },
+       "required": [
+        "line1",
+        "line2",
+        "gesture"
+       ],
+       "additionalProperties": false
+      }
+     }
+    }
+   },
+   "raw": "{\"line1\": \"Stone tilts, water sighs.\", \"line2\": \"Skipped step, stream flows.\",\"gesture\": \"fall\"}",
+   "answer": "Stone tilts, water sighs.\nSkipped step, stream flows.\nfall",
+   "stop": "stop",
+   "seconds": 5.702,
+   "words": [
+    4,
+    4
+   ],
+   "checks": {
+    "lines": true,
+    "length": true,
+    "hinge": true,
+    "entrance": true,
+    "gesture": true
+   },
+   "passed": true
+  },
+  {
+   "key": "stone",
+   "role": "lower",
+   "request": {
+    "messages": [
+     {
+      "role": "user",
+      "content": "Write new English verse for a duet. Someone has balanced a flat stone above running water. Snow lies in the gap below it.\nYou hear this musical cue. Four pitches climb. The fourth surprises us by skipping a step. Carry the stream onward.\nMake two long lines, 9 to 14 words in each. Start each line with And. Let the breath carry a list of physical actions out into the world.\nUse the exact word stone once in the poem. Avoid abstractions and explanations.\nPut one line in each of line1 and line2. Choose one gesture for your partner in a separate field. Only the poem belongs in the two lines. No headings, tags or commentary."
+     }
+    ],
+    "temperature": 0.69,
+    "top_p": 0.92,
+    "top_k": 40,
+    "max_tokens": 112,
+    "seed": 145,
+    "stream": false,
+    "cache_prompt": false,
+    "response_format": {
+     "type": "json_schema",
+     "json_schema": {
+      "name": "duet",
+      "strict": true,
+      "schema": {
+       "type": "object",
+       "properties": {
+        "line1": {
+         "type": "string"
+        },
+        "line2": {
+         "type": "string"
+        },
+        "gesture": {
+         "type": "string",
+         "enum": [
+          "fall",
+          "hold",
+          "turn",
+          "rise"
+         ]
+        }
+       },
+       "required": [
+        "line1",
+        "line2",
+        "gesture"
+       ],
+       "additionalProperties": false
+      }
+     }
+    }
+   },
+   "raw": "{\n      \"line1\": \"And stone balances, a silent vow,\",\n      \"line2\": \"And stream carries on, a song of flow.\",\n      \"gesture\": \"hold\"\n    }",
+   "answer": "And stone balances, a silent vow,\nAnd stream carries on, a song of flow.\nhold",
+   "stop": "stop",
+   "seconds": 6.898,
+   "words": [
+    6,
+    8
+   ],
+   "checks": {
+    "lines": true,
+    "length": false,
+    "hinge": true,
+    "entrance": true,
+    "gesture": true
+   },
+   "passed": false
+  },
+  {
+   "key": "glass",
+   "role": "upper",
+   "request": {
+    "messages": [
+     {
+      "role": "user",
+      "content": "Write new English verse for a duet. Two people put a fingertip to opposite sides of the glass as the rain starts.\nYou hear this musical cue. A falling pair overlaps a rising pair. At the crossing one note belongs to both.\nMake two very short lines, 2 to 5 words in each. Leave a concrete detail hanging in the air. Let the reader supply what happened.\nUse the exact word glass once in the poem. Avoid abstractions and explanations.\nPut one line in each of line1 and line2. Choose one gesture for your partner in a separate field. Only the poem belongs in the two lines. No headings, tags or commentary."
+     }
+    ],
+    "temperature": 0.69,
+    "top_p": 0.92,
+    "top_k": 40,
+    "max_tokens": 112,
+    "seed": 146,
+    "stream": false,
+    "cache_prompt": false,
+    "response_format": {
+     "type": "json_schema",
+     "json_schema": {
+      "name": "duet",
+      "strict": true,
+      "schema": {
+       "type": "object",
+       "properties": {
+        "line1": {
+         "type": "string"
+        },
+        "line2": {
+         "type": "string"
+        },
+        "gesture": {
+         "type": "string",
+         "enum": [
+          "hold",
+          "turn",
+          "rise",
+          "fall"
+         ]
+        }
+       },
+       "required": [
+        "line1",
+        "line2",
+        "gesture"
+       ],
+       "additionalProperties": false
+      }
+     }
+    }
+   },
+   "raw": "{\n  \"line1\": \"Glass echoes softly.\",\n  \"line2\": \"Fingertips cross in rain.\",\n  \"gesture\": \"fall\"\n}",
+   "answer": "Glass echoes softly.\nFingertips cross in rain.\nfall",
+   "stop": "stop",
+   "seconds": 6.087,
+   "words": [
+    3,
+    4
+   ],
+   "checks": {
+    "lines": true,
+    "length": true,
+    "hinge": true,
+    "entrance": true,
+    "gesture": true
+   },
+   "passed": true
+  },
+  {
+   "key": "glass",
+   "role": "lower",
+   "request": {
+    "messages": [
+     {
+      "role": "user",
+      "content": "Write new English verse for a duet. Two people put a fingertip to opposite sides of the glass as the rain starts.\nYou hear this musical cue. A falling pair overlaps a rising pair. At the crossing one note belongs to both.\nMake two long lines, 9 to 14 words in each. Start each line with And. Let the breath carry a list of physical actions out into the world.\nUse the exact word glass once in the poem. Avoid abstractions and explanations.\nPut one line in each of line1 and line2. Choose one gesture for your partner in a separate field. Only the poem belongs in the two lines. No headings, tags or commentary."
+     }
+    ],
+    "temperature": 0.69,
+    "top_p": 0.92,
+    "top_k": 40,
+    "max_tokens": 112,
+    "seed": 146,
+    "stream": false,
+    "cache_prompt": false,
+    "response_format": {
+     "type": "json_schema",
+     "json_schema": {
+      "name": "duet",
+      "strict": true,
+      "schema": {
+       "type": "object",
+       "properties": {
+        "line1": {
+         "type": "string"
+        },
+        "line2": {
+         "type": "string"
+        },
+        "gesture": {
+         "type": "string",
+         "enum": [
+          "hold",
+          "turn",
+          "rise",
+          "fall"
+         ]
+        }
+       },
+       "required": [
+        "line1",
+        "line2",
+        "gesture"
+       ],
+       "additionalProperties": false
+      }
+     }
+    }
+   },
+   "raw": "{\n    \"line1\": \"And And a fingertip touches glass, a whisper's kiss.\",\n    \"line2\": \"And And in the rain's soft curtain, fingers cross in space.\",\n    \"gesture\": \"hold\"\n    }",
+   "answer": "And And a fingertip touches glass, a whisper's kiss.\nAnd And in the rain's soft curtain, fingers cross in space.\nhold",
+   "stop": "stop",
+   "seconds": 7.867,
+   "words": [
+    9,
+    11
+   ],
+   "checks": {
+    "lines": true,
+    "length": true,
+    "hinge": true,
+    "entrance": true,
+    "gesture": true
+   },
+   "passed": true
+  },
+  {
+   "key": "pick",
+   "role": "upper",
+   "request": {
+    "messages": [
+     {
+      "role": "user",
+      "content": "Write new English verse for a duet. A guitar pick falls into the sound hole. As the instrument tilts it slides inside.\nYou hear this musical cue. The pulse breaks off in midair and returns much quieter, from another direction.\nMake two very short lines, 2 to 5 words in each. Leave a concrete detail hanging in the air. Let the reader supply what happened.\nUse the exact word pick once in the poem. Avoid abstractions and explanations.\nPut one line in each of line1 and line2. Choose one gesture for your partner in a separate field. Only the poem belongs in the two lines. No headings, tags or commentary."
+     }
+    ],
+    "temperature": 0.69,
+    "top_p": 0.92,
+    "top_k": 40,
+    "max_tokens": 112,
+    "seed": 147,
+    "stream": false,
+    "cache_prompt": false,
+    "response_format": {
+     "type": "json_schema",
+     "json_schema": {
+      "name": "duet",
+      "strict": true,
+      "schema": {
+       "type": "object",
+       "properties": {
+        "line1": {
+         "type": "string"
+        },
+        "line2": {
+         "type": "string"
+        },
+        "gesture": {
+         "type": "string",
+         "enum": [
+          "turn",
+          "rise",
+          "fall",
+          "hold"
+         ]
+        }
+       },
+       "required": [
+        "line1",
+        "line2",
+        "gesture"
+       ],
+       "additionalProperties": false
+      }
+     }
+    }
+   },
+   "raw": "{\n\"line1\": \"Pick settles deep,\",\n\"line2\": \"Silence swallows its sound.\",\n\"gesture\": \"fall\"\n}",
+   "answer": "Pick settles deep,\nSilence swallows its sound.\nfall",
+   "stop": "stop",
+   "seconds": 7.131,
+   "words": [
+    3,
+    4
+   ],
+   "checks": {
+    "lines": true,
+    "length": true,
+    "hinge": true,
+    "entrance": true,
+    "gesture": true
+   },
+   "passed": true
+  },
+  {
+   "key": "pick",
+   "role": "lower",
+   "request": {
+    "messages": [
+     {
+      "role": "user",
+      "content": "Write new English verse for a duet. A guitar pick falls into the sound hole. As the instrument tilts it slides inside.\nYou hear this musical cue. The pulse breaks off in midair and returns much quieter, from another direction.\nMake two long lines, 9 to 14 words in each. Start each line with And. Let the breath carry a list of physical actions out into the world.\nUse the exact word pick once in the poem. Avoid abstractions and explanations.\nPut one line in each of line1 and line2. Choose one gesture for your partner in a separate field. Only the poem belongs in the two lines. No headings, tags or commentary."
+     }
+    ],
+    "temperature": 0.69,
+    "top_p": 0.92,
+    "top_k": 40,
+    "max_tokens": 112,
+    "seed": 147,
+    "stream": false,
+    "cache_prompt": false,
+    "response_format": {
+     "type": "json_schema",
+     "json_schema": {
+      "name": "duet",
+      "strict": true,
+      "schema": {
+       "type": "object",
+       "properties": {
+        "line1": {
+         "type": "string"
+        },
+        "line2": {
+         "type": "string"
+        },
+        "gesture": {
+         "type": "string",
+         "enum": [
+          "turn",
+          "rise",
+          "fall",
+          "hold"
+         ]
+        }
+       },
+       "required": [
+        "line1",
+        "line2",
+        "gesture"
+       ],
+       "additionalProperties": false
+      }
+     }
+    }
+   },
+   "raw": "{ \"line1\": \"And And the air vibrates with a gentle twirl, / And the pick dances a slow, soft waltz in the space.\",\n  \"line2\": \"And And a hand reaches out, palm up, to catch it, / And the note, a whisper, fades into the distance.\",\n  \"gesture\": \"fall\" }",
+   "answer": "And And the air vibrates with a gentle twirl, / And the pick dances a slow, soft waltz in the space.\nAnd And a hand reaches out, palm up, to catch it, / And the note, a whisper, fades into the distance.\nfall",
+   "stop": "stop",
+   "seconds": 9.264,
+   "words": [
+    20,
+    20
+   ],
+   "checks": {
+    "lines": true,
+    "length": false,
+    "hinge": true,
+    "entrance": true,
+    "gesture": true
+   },
+   "passed": false
+  }
+ ]
+}

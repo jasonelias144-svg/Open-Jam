@@ -1,0 +1,13 @@
+{
+  "format": "melopoetics-score-1",
+  "scene": "glass",
+  "parts": {
+    "upper": {
+      "lines": [
+        "Glass between us.",
+        "One print in rain."
+      ],
+      "gesture": "turn"
+    }
+  }
+}

@@ -1,0 +1,44 @@
+
+== Tools
+v24.24.0
+Python 3.11.18
+ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers
+
+== Saved model answers audited (no model is run)
+
+== Listening-room selection rebuilt from the saved answers
+
+== Portable one-file edition rebuilt from dist/
+
+== Engine and score regressions
+Written lead 3/4 {"seconds":32.91,"firstAttack":0.226,"firstReply":2.956,"attacks":62,"starts":1,"meter":3,"replies":207,"points":44,"medianDistanceMs":27.91,"p90DistanceMs":40.5,"tempo":[87.9,93.6]}
+Written lead 4/4 {"seconds":43.51,"firstAttack":0.226,"firstReply":2.956,"attacks":76,"starts":2,"meter":4,"replies":216,"points":55,"medianDistanceMs":19.13,"p90DistanceMs":41.33,"tempo":[87.8,93.8]}
+{"curatedPairings":55,"syntheticPulses":24,"maxFirstBeatErrorMs":6.419444444444977,"maxRelativeTempoError":0.0012322766367933724,"noBeatControls":3,"chordWindows":{"guitar":{"right":21,"unsure":3,"incorrect":0},"piano":{"right":24,"unsure":0,"incorrect":0}}}
+{"exchanges":165,"malformed":23}
+
+== Maestro lesson round trips
+{"maestroRoundTrips":180,"exampleTempo":90,"scope":["percussion","circle","keys"]}
+
+== Interface, site and portable editions (simulated browser)
+{"edition":"site","contexts":20,"streamsStopped":4,"scheduled":880,"downloads":7,"errors":0}
+{"edition":"portable","contexts":20,"streamsStopped":4,"scheduled":880,"downloads":7,"errors":0}
+
+== Recordings re-rendered from the player code
+The-loose-screw 0.19 Codex Codex hold turn 105
+Across-the-glass 24.52 Qwen2.5 3B LFM2 1.2B fall rise 103
+Eight invitations 43.91 392 attacks
+Across-the-glass.mid duration 22.86 tracks 5 note pairs 103
+Eight-Invitations.mid duration 85.49 tracks 7 note pairs 392
+Empty-Chair.mid duration 42.28 tracks 4 note pairs 409
+The-loose-screw.mid duration 22.86 tracks 5 note pairs 105
+Empty-Chair.mp3: raw audio and MP3 as recorded (Node v24.24.0)
+Two-Voices.mp3: raw audio and MP3 as recorded (Node v24.24.0)
+Eight-Invitations.mp3: raw audio and MP3 as recorded (Node v24.24.0)
+build/recordings/Empty-Chair.mp3: decoded audio identical to the committed file
+build/recordings/Two-Voices.mp3: decoded audio identical to the committed file
+build/recordings/Eight-Invitations.mp3: decoded audio identical to the committed file
+
+== Every expected figure printed again, verbatim
+11 figure lines, all reproduced
+
+All web prototype checks passed.

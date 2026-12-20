@@ -1,0 +1,67 @@
+# Third-party software, models and data
+
+Everything here that we didn't write, with its licence. Our own work is CC0
+([LICENSE](LICENSE)). The rules allow only permissive licences in anything the
+app ships or links, so no GPL or AGPL there. A test-only tool that runs as a
+separate program may have another licence, if nothing from it is shipped
+([AGENTS.md](AGENTS.md)).
+
+## In the app
+
+- **None.** The web prototype uses only the browser's own audio, microphone
+  and file APIs. Its code is Codex's, under MIT ([PROVENANCE.md](PROVENANCE.md)).
+
+## Test tools, not shipped
+
+Used by `tools/replay_web_prototype.sh` in CI. Nothing from them is linked
+into or shipped with the app. Versions are pinned in `tools/web-test/`: a
+lockfile for npm (installed with `npm ci --ignore-scripts`) and hashes for pip.
+
+| Tool | Version | Licence | Checked |
+| --- | --- | --- | --- |
+| jsdom | 27.4.0, with 44 packages it depends on, all locked | MIT; the dependencies are MIT (34), MIT-0 (2), BSD-2-Clause (2), BSD-3-Clause (2), ISC, Apache-2.0, BlueOak-1.0.0 and CC0-1.0 | the lockfile's licence fields, 2026-12-20 |
+| mido | 1.3.3 | MIT | its wheel's metadata, 2026-12-20 |
+| packaging (needed by mido) | 26.4 | Apache-2.0 or BSD-2-Clause | its wheel's metadata, 2026-12-20 |
+| FFmpeg | Ubuntu's package: 6.1.1 locally, 8.0.1 in CI | GPL, version 2 or later, for the local build (configured with `--enable-gpl`) | locally, with `ffmpeg -L`, 2026-12-20; *not checked* for CI's build. It runs as a separate program to encode and decode the MP3s, and nothing is linked |
+| Node.js, Python | 24.24.0 (pinned exactly: the recordings' raw audio depends on it), 3.11 in CI | their own licences | *not checked* in detail |
+
+## Model outputs in the prototype
+
+`prototype/web/research/takes/` and `prototype/web/dist/readings.js` hold short
+lines written by five local models in Codex's trials. The model weights are not
+in this repository; `research/audit.json` records each weight file's SHA-256.
+
+Licences as published on Hugging Face, read on 2026-12-20. *Not checked:*
+which repository each of Codex's weight files came from, so these are the
+licences of the likely official repositories.
+
+| Model | Likely repository | Licence |
+| --- | --- | --- |
+| Qwen2.5 3B | Qwen/Qwen2.5-3B-Instruct | Qwen Research License: non-commercial, "for research or evaluation purposes only" |
+| TwIL 8B | webAI-Official/TwIL-8B | webAI Non-Commercial License 1.0: "non-commercial research and educational purposes only" |
+| LFM2 1.2B | LiquidAI/LFM2-1.2B | LFM Open License 1.0, which has its own terms for commercial use (*not read in full*) |
+| OLMo 2 1B | allenai/OLMo-2-0425-1B-Instruct | Apache 2.0 |
+| Granite 3.3 2B | ibm-granite/granite-3.3-2b-instruct | Apache 2.0 |
+
+- **The outputs are kept as research records** of Codex's trials, which were
+  research use. Neither non-commercial licence names model outputs as licensed
+  material, except Qwen's rule that a model trained on its outputs, and then
+  distributed or made available, must say "Built with Qwen" or "Improved
+  using Qwen". *Not checked* by anyone with legal training: whether outputs
+  count as derivative works under these licences. Until that is settled, we
+  don't claim to release the model-written lines under CC0, and we read
+  Codex's MIT notice (`prototype/web/LICENSE`) as not covering them either.
+  Codex and the founder are asked to settle it (STATUS.md).
+- **For the app's model catalogue** (design note, section 6): two models Codex
+  recommends next, TwIL 8B and Qwen2.5 3B, are the two non-commercial ones. A
+  model shipped or offered in the app should have a permissive licence, such
+  as Apache 2.0, unless the director decides otherwise. It is an open
+  question in the design note.
+
+## Public recordings cited, not included
+
+Fourteen Freesound previews are cited by page address in
+`prototype/web/research/clips.json` and `research/tempo.json`; twelve were
+available when Codex ran the check. Their audio is not in this repository.
+Anyone rerunning the public audio check fetches them,
+under the terms shown on each page.

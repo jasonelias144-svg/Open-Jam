@@ -1,0 +1,20 @@
+{
+  "format": "melopoetics-score-1",
+  "scene": "glass",
+  "parts": {
+    "upper": {
+      "lines": [
+        "Glass between us.",
+        "One print in rain."
+      ],
+      "gesture": "turn"
+    },
+    "lower": {
+      "lines": [
+        "And I draw a staff across the misted glass with four fingers,",
+        "And you supply the fifth line from the other side."
+      ],
+      "gesture": "hold"
+    }
+  }
+}

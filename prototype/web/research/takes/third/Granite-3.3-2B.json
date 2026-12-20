@@ -1,0 +1,299 @@
+{
+ "model": "Granite-3.3-2B",
+ "weights": "ac71e9e32c0bea919b409c5918f69ca74339854b0319c5065e4e9fb6d95c4852",
+ "runner": "7a2de30be068ff56a38502da14437258980e7a7102b632bddb8db1377a789f90",
+ "samples": [
+  {
+   "key": "chair",
+   "role": "lower",
+   "partner": [
+    "Chair still stands empty there.",
+    "Guitarist stops, breathes deep.",
+    "fall"
+   ],
+   "origin": "Upper / Qwen2.5-3B, structured",
+   "phrases": [
+    {
+     "raw": "The worn chair, by the threshold, creaks softly.",
+     "text": "the worn chair, by the threshold, creaks softly.",
+     "request": {
+      "messages": [
+       {
+        "role": "user",
+        "content": "A guitarist has set this scene. One chair is empty by the door. A guitarist plays to it. The last string keeps sounding.\nThe other poet just sang: Chair still stands empty there.\nContinue the scene with one vivid physical detail in a single English sentence of 8 to 13 words. Begin with a noun or pronoun. Include the exact word chair once. No commentary, forced rhyme, quotes or heading. Only the sentence."
+       }
+      ],
+      "temperature": 0.69,
+      "top_p": 0.92,
+      "top_k": 40,
+      "max_tokens": 54,
+      "seed": 144,
+      "stream": false,
+      "stop": [
+       "\n"
+      ],
+      "cache_prompt": false
+     },
+     "stop": "stop",
+     "seconds": 4.155
+    },
+    {
+     "raw": "The worn door swings awear.",
+     "text": "the worn door swings awear.",
+     "request": {
+      "messages": [
+       {
+        "role": "user",
+        "content": "A guitarist has set this scene. One chair is empty by the door. A guitarist plays to it. The last string keeps sounding.\nThe other poet just sang: Guitarist stops, breathes deep.\nYour first line was: And the worn chair, by the threshold, creaks softly.\nContinue the scene with one vivid physical detail in a single English sentence of 8 to 13 words. Begin with a noun or pronoun. Answer this new image with a different physical action. Omit the word chair. No commentary, forced rhyme, quotes or heading. Only the sentence."
+       }
+      ],
+      "temperature": 0.69,
+      "top_p": 0.92,
+      "top_k": 40,
+      "max_tokens": 54,
+      "seed": 145,
+      "stream": false,
+      "stop": [
+       "\n"
+      ],
+      "cache_prompt": false
+     },
+     "stop": "stop",
+     "seconds": 4.495
+    }
+   ],
+   "answer": "And the worn chair, by the threshold, creaks softly.\nAnd the worn door swings awear.\nfall",
+   "words": [
+    9,
+    6
+   ],
+   "checks": {
+    "lines": true,
+    "length": false,
+    "hinge": true,
+    "entrance": true,
+    "gesture": true
+   },
+   "passed": false
+  },
+  {
+   "key": "stone",
+   "role": "lower",
+   "partner": [
+    "Stone tilts, water sighs.",
+    "Skipped step, stream flows.",
+    "fall"
+   ],
+   "origin": "Upper / Qwen2.5-3B, structured",
+   "phrases": [
+    {
+     "raw": "The sun's first rays kissed the stone's edge, painting it gold.",
+     "text": "the sun's first rays kissed the stone's edge, painting it gold.",
+     "request": {
+      "messages": [
+       {
+        "role": "user",
+        "content": "A guitarist has set this scene. Someone has balanced a flat stone above running water. Snow lies in the gap below it.\nThe other poet just sang: Stone tilts, water sighs.\nContinue the scene with one vivid physical detail in a single English sentence of 8 to 13 words. Begin with a noun or pronoun. Include the exact word stone once. No commentary, forced rhyme, quotes or heading. Only the sentence."
+       }
+      ],
+      "temperature": 0.69,
+      "top_p": 0.92,
+      "top_k": 40,
+      "max_tokens": 54,
+      "seed": 146,
+      "stream": false,
+      "stop": [
+       "\n"
+      ],
+      "cache_prompt": false
+     },
+     "stop": "stop",
+     "seconds": 4.186
+    },
+    {
+     "raw": "\"Frozen ripples, like shattered mirrors, lay still.\"",
+     "text": "\"Frozen ripples, like shattered mirrors, lay still.\"",
+     "request": {
+      "messages": [
+       {
+        "role": "user",
+        "content": "A guitarist has set this scene. Someone has balanced a flat stone above running water. Snow lies in the gap below it.\nThe other poet just sang: Skipped step, stream flows.\nYour first line was: And the sun's first rays kissed the stone's edge, painting it gold.\nContinue the scene with one vivid physical detail in a single English sentence of 8 to 13 words. Begin with a noun or pronoun. Answer this new image with a different physical action. Omit the word stone. No commentary, forced rhyme, quotes or heading. Only the sentence."
+       }
+      ],
+      "temperature": 0.69,
+      "top_p": 0.92,
+      "top_k": 40,
+      "max_tokens": 54,
+      "seed": 147,
+      "stream": false,
+      "stop": [
+       "\n"
+      ],
+      "cache_prompt": false
+     },
+     "stop": "stop",
+     "seconds": 5.002
+    }
+   ],
+   "answer": "And the sun's first rays kissed the stone's edge, painting it gold.\nAnd \"Frozen ripples, like shattered mirrors, lay still.\"\nfall",
+   "words": [
+    12,
+    8
+   ],
+   "checks": {
+    "lines": true,
+    "length": false,
+    "hinge": false,
+    "entrance": true,
+    "gesture": true
+   },
+   "passed": false
+  },
+  {
+   "key": "glass",
+   "role": "lower",
+   "partner": [
+    "Glass echoes softly.",
+    "Fingertips cross in rain.",
+    "fall"
+   ],
+   "origin": "Upper / Qwen2.5-3B, structured",
+   "phrases": [
+    {
+     "raw": "The glass, misty, reveals the star-dusted night sky.",
+     "text": "the glass, misty, reveals the star-dusted night sky.",
+     "request": {
+      "messages": [
+       {
+        "role": "user",
+        "content": "A guitarist has set this scene. Two people put a fingertip to opposite sides of the glass as the rain starts.\nThe other poet just sang: Glass echoes softly.\nContinue the scene with one vivid physical detail in a single English sentence of 8 to 13 words. Begin with a noun or pronoun. Include the exact word glass once. No commentary, forced rhyme, quotes or heading. Only the sentence."
+       }
+      ],
+      "temperature": 0.69,
+      "top_p": 0.92,
+      "top_k": 40,
+      "max_tokens": 54,
+      "seed": 148,
+      "stream": false,
+      "stop": [
+       "\n"
+      ],
+      "cache_prompt": false
+     },
+     "stop": "stop",
+     "seconds": 3.992
+    },
+    {
+     "raw": "\"Silhouettes shimmer, then fade, as rain whispers through.\"",
+     "text": "\"Silhouettes shimmer, then fade, as rain whispers through.\"",
+     "request": {
+      "messages": [
+       {
+        "role": "user",
+        "content": "A guitarist has set this scene. Two people put a fingertip to opposite sides of the glass as the rain starts.\nThe other poet just sang: Fingertips cross in rain.\nYour first line was: And the glass, misty, reveals the star-dusted night sky.\nContinue the scene with one vivid physical detail in a single English sentence of 8 to 13 words. Begin with a noun or pronoun. Answer this new image with a different physical action. Omit the word glass. No commentary, forced rhyme, quotes or heading. Only the sentence."
+       }
+      ],
+      "temperature": 0.69,
+      "top_p": 0.92,
+      "top_k": 40,
+      "max_tokens": 54,
+      "seed": 149,
+      "stream": false,
+      "stop": [
+       "\n"
+      ],
+      "cache_prompt": false
+     },
+     "stop": "stop",
+     "seconds": 4.523
+    }
+   ],
+   "answer": "And the glass, misty, reveals the star-dusted night sky.\nAnd \"Silhouettes shimmer, then fade, as rain whispers through.\"\nturn",
+   "words": [
+    10,
+    9
+   ],
+   "checks": {
+    "lines": true,
+    "length": true,
+    "hinge": true,
+    "entrance": true,
+    "gesture": true
+   },
+   "passed": true
+  },
+  {
+   "key": "pick",
+   "role": "lower",
+   "partner": [
+    "Pick settles deep,",
+    "Silence swallows its sound.",
+    "fall"
+   ],
+   "origin": "Upper / Qwen2.5-3B, structured",
+   "phrases": [
+    {
+     "raw": "The guitar, now riddled, vibrates with an unforeseen harmony.",
+     "text": "the guitar, now riddled, vibrates with an unforeseen harmony.",
+     "request": {
+      "messages": [
+       {
+        "role": "user",
+        "content": "A guitarist has set this scene. A guitar pick falls into the sound hole. As the instrument tilts it slides inside.\nThe other poet just sang: Pick settles deep,\nContinue the scene with one vivid physical detail in a single English sentence of 8 to 13 words. Begin with a noun or pronoun. Include the exact word pick once. No commentary, forced rhyme, quotes or heading. Only the sentence."
+       }
+      ],
+      "temperature": 0.69,
+      "top_p": 0.92,
+      "top_k": 40,
+      "max_tokens": 54,
+      "seed": 150,
+      "stream": false,
+      "stop": [
+       "\n"
+      ],
+      "cache_prompt": false
+     },
+     "stop": "stop",
+     "seconds": 4.016
+    },
+    {
+     "raw": "The sound hole, ajar, now whispers, as it swallows the guitar whole.",
+     "text": "the sound hole, ajar, now whispers, as it swallows the guitar whole.",
+     "request": {
+      "messages": [
+       {
+        "role": "user",
+        "content": "A guitarist has set this scene. A guitar pick falls into the sound hole. As the instrument tilts it slides inside.\nThe other poet just sang: Silence swallows its sound.\nYour first line was: And the guitar, now riddled, vibrates with an unforeseen harmony.\nContinue the scene with one vivid physical detail in a single English sentence of 8 to 13 words. Begin with a noun or pronoun. Answer this new image with a different physical action. Omit the word pick. No commentary, forced rhyme, quotes or heading. Only the sentence."
+       }
+      ],
+      "temperature": 0.69,
+      "top_p": 0.92,
+      "top_k": 40,
+      "max_tokens": 54,
+      "seed": 151,
+      "stream": false,
+      "stop": [
+       "\n"
+      ],
+      "cache_prompt": false
+     },
+     "stop": "stop",
+     "seconds": 4.6
+    }
+   ],
+   "answer": "And the guitar, now riddled, vibrates with an unforeseen harmony.\nAnd the sound hole, ajar, now whispers, as it swallows the guitar whole.\nrise",
+   "words": [
+    10,
+    13
+   ],
+   "checks": {
+    "lines": true,
+    "length": true,
+    "hinge": false,
+    "entrance": true,
+    "gesture": true
+   },
+   "passed": false
+  }
+ ]
+}

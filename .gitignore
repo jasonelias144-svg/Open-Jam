@@ -11,3 +11,5 @@ build/
 *.o
 *.a
 cmake-build-*/
+# Node test tools
+node_modules/

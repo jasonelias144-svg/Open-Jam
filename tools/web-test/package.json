@@ -1,0 +1,9 @@
+{
+  "name": "open-jam-web-test-tools",
+  "private": true,
+  "description": "Test-only tools for tools/replay_web_prototype.sh. Not shipped with the app.",
+  "license": "CC0-1.0",
+  "dependencies": {
+    "jsdom": "27.4.0"
+  }
+}

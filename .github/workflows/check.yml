@@ -7,10 +7,35 @@ permissions:
   contents: read
 jobs:
   docs:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
+          # check_import.py reads the commit that first added the prototype.
+          fetch-depth: 0
       - run: python3 tools/check_links.py
       - run: python3 -B -m unittest discover -s tools
+      - run: python3 tools/check_import.py
+  web-prototype:
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          # Exact: the recordings' raw-audio hashes depend on it.
+          node-version: "24.24.0"
+          package-manager-cache: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+      - name: Install the test-only tools (THIRD_PARTY.md)
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q ffmpeg
+          npm ci --prefix tools/web-test --ignore-scripts --no-audit --no-fund
+          python3 -m pip install --quiet --require-hashes -r tools/web-test/requirements.txt
+      - name: Replay the web prototype's checks
+        run: bash tools/replay_web_prototype.sh

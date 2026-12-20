@@ -1,0 +1,904 @@
+{
+  "title": "Eight Invitations",
+  "beatsPerMinute": 96,
+  "secondStart": 43.91,
+  "length": 86.25,
+  "passages": [
+    {
+      "scene": "lamp",
+      "ruleEnforced": false,
+      "atSeconds": 0.16,
+      "heights": [
+        2,
+        4,
+        6,
+        7
+      ],
+      "expected": "fall",
+      "answers": [
+        {
+          "chair": "Upper",
+          "model": "Qwen2.5 3B",
+          "formPass": false,
+          "lines": [
+            "At the lamp, a moth draws circles",
+            "Leaves the light, a silent sigh."
+          ],
+          "wordCounts": [
+            7,
+            6
+          ],
+          "offered": "turn",
+          "played": "turn",
+          "midiAnchors": [
+            76,
+            79,
+            76,
+            79
+          ]
+        },
+        {
+          "chair": "Lower",
+          "model": "TwIL 8B direct",
+          "formPass": true,
+          "lines": [
+            "And hum while stretching fingers toward the quiet air.",
+            "And sway with knees bending as the lamp casts soft circles."
+          ],
+          "wordCounts": [
+            9,
+            11
+          ],
+          "offered": "fall",
+          "played": "fall",
+          "midiAnchors": [
+            64,
+            61,
+            59,
+            57
+          ]
+        }
+      ]
+    },
+    {
+      "scene": "rope",
+      "ruleEnforced": false,
+      "atSeconds": 5.16,
+      "heights": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "expected": "hold",
+      "answers": [
+        {
+          "chair": "Upper",
+          "model": "Qwen2.5 3B",
+          "formPass": true,
+          "lines": [
+            "Rope hangs from the dock.",
+            "Boy shakes, rain off it."
+          ],
+          "wordCounts": [
+            5,
+            5
+          ],
+          "offered": "rise",
+          "played": "rise",
+          "midiAnchors": [
+            67,
+            69,
+            71,
+            74
+          ]
+        },
+        {
+          "chair": "Lower",
+          "model": "TwIL 8B direct",
+          "formPass": true,
+          "lines": [
+            "And the rope sways where his fingers trace the sky's wet seam,",
+            "And his palm lifts, releasing drops that fall like quiet notes."
+          ],
+          "wordCounts": [
+            12,
+            11
+          ],
+          "offered": "hold",
+          "played": "hold",
+          "midiAnchors": [
+            55,
+            55,
+            55,
+            55
+          ]
+        }
+      ]
+    },
+    {
+      "scene": "bell",
+      "ruleEnforced": false,
+      "atSeconds": 10.16,
+      "heights": [
+        8,
+        7,
+        4,
+        2
+      ],
+      "expected": "rise",
+      "answers": [
+        {
+          "chair": "Upper",
+          "model": "Qwen2.5 3B",
+          "formPass": true,
+          "lines": [
+            "Bell echoes through the air.",
+            "Sparks ignite in empty space."
+          ],
+          "wordCounts": [
+            5,
+            5
+          ],
+          "offered": "rise",
+          "played": "rise",
+          "midiAnchors": [
+            66,
+            67,
+            69,
+            73
+          ]
+        },
+        {
+          "chair": "Lower",
+          "model": "TwIL 8B direct",
+          "formPass": false,
+          "lines": [
+            "And the bell rings, and dust lifts, and wings beat slow, and feet tap stone,",
+            "And shadows stretch, and air shivers, and hearts lift, and silence settles soft,"
+          ],
+          "wordCounts": [
+            15,
+            13
+          ],
+          "offered": "fall",
+          "played": "fall",
+          "midiAnchors": [
+            57,
+            54,
+            52,
+            50
+          ]
+        }
+      ]
+    },
+    {
+      "scene": "chalk",
+      "ruleEnforced": false,
+      "atSeconds": 15.16,
+      "heights": [
+        3,
+        5,
+        3,
+        5
+      ],
+      "expected": "turn",
+      "answers": [
+        {
+          "chair": "Upper",
+          "model": "Qwen2.5 3B",
+          "formPass": false,
+          "lines": [
+            "Chalk snaps on the chalkboard's edge",
+            "Sound echoes through the hall"
+          ],
+          "wordCounts": [
+            6,
+            5
+          ],
+          "offered": "rise",
+          "played": "rise",
+          "midiAnchors": [
+            74,
+            76,
+            78,
+            81
+          ]
+        },
+        {
+          "chair": "Lower",
+          "model": "TwIL 8B direct",
+          "formPass": true,
+          "lines": [
+            "And the chalk snaps above an unfinished line of music,",
+            "And fingers rise, then fall, turning where the notes repeat."
+          ],
+          "wordCounts": [
+            10,
+            10
+          ],
+          "offered": "turn",
+          "played": "turn",
+          "midiAnchors": [
+            62,
+            66,
+            62,
+            66
+          ]
+        }
+      ]
+    },
+    {
+      "scene": "bread",
+      "ruleEnforced": false,
+      "atSeconds": 20.16,
+      "heights": [
+        5,
+        3,
+        5,
+        3
+      ],
+      "expected": "turn",
+      "answers": [
+        {
+          "chair": "Upper",
+          "model": "Qwen2.5 3B",
+          "formPass": true,
+          "lines": [
+            "Bread crumbles trail",
+            "Train wheels grow aware"
+          ],
+          "wordCounts": [
+            3,
+            4
+          ],
+          "offered": "fall",
+          "played": "fall",
+          "midiAnchors": [
+            78,
+            74,
+            73,
+            71
+          ]
+        },
+        {
+          "chair": "Lower",
+          "model": "TwIL 8B direct",
+          "formPass": true,
+          "lines": [
+            "And breath lifts paper bag, drummer breaks bread on moving rails,",
+            "And fingers rise, then fall, then rise again, turning the air."
+          ],
+          "wordCounts": [
+            11,
+            11
+          ],
+          "offered": "turn",
+          "played": "turn",
+          "midiAnchors": [
+            59,
+            62,
+            59,
+            62
+          ]
+        }
+      ]
+    },
+    {
+      "scene": "leaf",
+      "ruleEnforced": false,
+      "atSeconds": 25.16,
+      "heights": [
+        7,
+        6,
+        3,
+        1
+      ],
+      "expected": "rise",
+      "answers": [
+        {
+          "chair": "Upper",
+          "model": "Qwen2.5 3B",
+          "formPass": true,
+          "lines": [
+            "Leaf drifts, strings call out.",
+            "Rise, fall, hold, turn below."
+          ],
+          "wordCounts": [
+            5,
+            5
+          ],
+          "offered": "rise",
+          "played": "rise",
+          "midiAnchors": [
+            67,
+            69,
+            71,
+            74
+          ]
+        },
+        {
+          "chair": "Lower",
+          "model": "TwIL 8B direct",
+          "formPass": true,
+          "lines": [
+            "And wind lifts the leaf, then draws the harp’s first string down",
+            "And fingers rise, then dip, then turn, then settle in quiet hold"
+          ],
+          "wordCounts": [
+            12,
+            12
+          ],
+          "offered": "fall",
+          "played": "fall",
+          "midiAnchors": [
+            59,
+            55,
+            54,
+            52
+          ]
+        }
+      ]
+    },
+    {
+      "scene": "bench",
+      "ruleEnforced": false,
+      "atSeconds": 30.16,
+      "heights": [
+        1,
+        3,
+        4,
+        6
+      ],
+      "expected": "fall",
+      "answers": [
+        {
+          "chair": "Upper",
+          "model": "Qwen2.5 3B",
+          "formPass": true,
+          "lines": [
+            "Piano bench shakes tight.",
+            "Pencil lifts, then sighs."
+          ],
+          "wordCounts": [
+            4,
+            4
+          ],
+          "offered": "rise",
+          "played": "rise",
+          "midiAnchors": [
+            73,
+            74,
+            76,
+            79
+          ]
+        },
+        {
+          "chair": "Lower",
+          "model": "TwIL 8B direct",
+          "formPass": false,
+          "lines": [
+            "And the bench emerges, quiet as a held note, the pencil rolls onto the stage,",
+            "And breath lifts the air with turn, as partner traces the rise and fall of pitches one three four six"
+          ],
+          "wordCounts": [
+            15,
+            20
+          ],
+          "offered": "turn",
+          "played": "turn",
+          "midiAnchors": [
+            61,
+            64,
+            61,
+            64
+          ]
+        }
+      ]
+    },
+    {
+      "scene": "key",
+      "ruleEnforced": false,
+      "atSeconds": 35.16,
+      "heights": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "expected": "hold",
+      "answers": [
+        {
+          "chair": "Upper",
+          "model": "Qwen2.5 3B",
+          "formPass": false,
+          "lines": [
+            "Key slips free, breath stirs.",
+            "Key clicks open, shadows shift."
+          ],
+          "wordCounts": [
+            5,
+            5
+          ],
+          "offered": "turn",
+          "played": "turn",
+          "midiAnchors": [
+            76,
+            79,
+            76,
+            79
+          ]
+        },
+        {
+          "chair": "Lower",
+          "model": "TwIL 8B direct",
+          "formPass": true,
+          "lines": [
+            "And the key slipped from my coat into the dark, unnoticed.",
+            "And my hand rose, then fell, holding the moment, turning inward."
+          ],
+          "wordCounts": [
+            11,
+            11
+          ],
+          "offered": "hold",
+          "played": "hold",
+          "midiAnchors": [
+            61,
+            61,
+            61,
+            61
+          ]
+        }
+      ]
+    },
+    {
+      "scene": "lamp",
+      "ruleEnforced": true,
+      "atSeconds": 43.91,
+      "heights": [
+        2,
+        4,
+        6,
+        7
+      ],
+      "expected": "fall",
+      "answers": [
+        {
+          "chair": "Upper",
+          "model": "Qwen2.5 3B",
+          "formPass": false,
+          "lines": [
+            "At the lamp, a moth draws circles",
+            "Leaves the light, a silent sigh."
+          ],
+          "wordCounts": [
+            7,
+            6
+          ],
+          "offered": "turn",
+          "played": "fall",
+          "midiAnchors": [
+            79,
+            76,
+            74,
+            73
+          ]
+        },
+        {
+          "chair": "Lower",
+          "model": "TwIL 8B direct",
+          "formPass": true,
+          "lines": [
+            "And hum while stretching fingers toward the quiet air.",
+            "And sway with knees bending as the lamp casts soft circles."
+          ],
+          "wordCounts": [
+            9,
+            11
+          ],
+          "offered": "fall",
+          "played": "fall",
+          "midiAnchors": [
+            64,
+            61,
+            59,
+            57
+          ]
+        }
+      ]
+    },
+    {
+      "scene": "rope",
+      "ruleEnforced": true,
+      "atSeconds": 48.91,
+      "heights": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "expected": "hold",
+      "answers": [
+        {
+          "chair": "Upper",
+          "model": "Qwen2.5 3B",
+          "formPass": true,
+          "lines": [
+            "Rope hangs from the dock.",
+            "Boy shakes, rain off it."
+          ],
+          "wordCounts": [
+            5,
+            5
+          ],
+          "offered": "rise",
+          "played": "hold",
+          "midiAnchors": [
+            71,
+            71,
+            71,
+            71
+          ]
+        },
+        {
+          "chair": "Lower",
+          "model": "TwIL 8B direct",
+          "formPass": true,
+          "lines": [
+            "And the rope sways where his fingers trace the sky's wet seam,",
+            "And his palm lifts, releasing drops that fall like quiet notes."
+          ],
+          "wordCounts": [
+            12,
+            11
+          ],
+          "offered": "hold",
+          "played": "hold",
+          "midiAnchors": [
+            55,
+            55,
+            55,
+            55
+          ]
+        }
+      ]
+    },
+    {
+      "scene": "bell",
+      "ruleEnforced": true,
+      "atSeconds": 53.91,
+      "heights": [
+        8,
+        7,
+        4,
+        2
+      ],
+      "expected": "rise",
+      "answers": [
+        {
+          "chair": "Upper",
+          "model": "Qwen2.5 3B",
+          "formPass": true,
+          "lines": [
+            "Bell echoes through the air.",
+            "Sparks ignite in empty space."
+          ],
+          "wordCounts": [
+            5,
+            5
+          ],
+          "offered": "rise",
+          "played": "rise",
+          "midiAnchors": [
+            66,
+            67,
+            69,
+            73
+          ]
+        },
+        {
+          "chair": "Lower",
+          "model": "TwIL 8B direct",
+          "formPass": false,
+          "lines": [
+            "And the bell rings, and dust lifts, and wings beat slow, and feet tap stone,",
+            "And shadows stretch, and air shivers, and hearts lift, and silence settles soft,"
+          ],
+          "wordCounts": [
+            15,
+            13
+          ],
+          "offered": "fall",
+          "played": "rise",
+          "midiAnchors": [
+            50,
+            52,
+            54,
+            57
+          ]
+        }
+      ]
+    },
+    {
+      "scene": "chalk",
+      "ruleEnforced": true,
+      "atSeconds": 58.91,
+      "heights": [
+        3,
+        5,
+        3,
+        5
+      ],
+      "expected": "turn",
+      "answers": [
+        {
+          "chair": "Upper",
+          "model": "Qwen2.5 3B",
+          "formPass": false,
+          "lines": [
+            "Chalk snaps on the chalkboard's edge",
+            "Sound echoes through the hall"
+          ],
+          "wordCounts": [
+            6,
+            5
+          ],
+          "offered": "rise",
+          "played": "turn",
+          "midiAnchors": [
+            78,
+            81,
+            78,
+            81
+          ]
+        },
+        {
+          "chair": "Lower",
+          "model": "TwIL 8B direct",
+          "formPass": true,
+          "lines": [
+            "And the chalk snaps above an unfinished line of music,",
+            "And fingers rise, then fall, turning where the notes repeat."
+          ],
+          "wordCounts": [
+            10,
+            10
+          ],
+          "offered": "turn",
+          "played": "turn",
+          "midiAnchors": [
+            62,
+            66,
+            62,
+            66
+          ]
+        }
+      ]
+    },
+    {
+      "scene": "bread",
+      "ruleEnforced": true,
+      "atSeconds": 63.91,
+      "heights": [
+        5,
+        3,
+        5,
+        3
+      ],
+      "expected": "turn",
+      "answers": [
+        {
+          "chair": "Upper",
+          "model": "Qwen2.5 3B",
+          "formPass": true,
+          "lines": [
+            "Bread crumbles trail",
+            "Train wheels grow aware"
+          ],
+          "wordCounts": [
+            3,
+            4
+          ],
+          "offered": "fall",
+          "played": "turn",
+          "midiAnchors": [
+            74,
+            78,
+            74,
+            78
+          ]
+        },
+        {
+          "chair": "Lower",
+          "model": "TwIL 8B direct",
+          "formPass": true,
+          "lines": [
+            "And breath lifts paper bag, drummer breaks bread on moving rails,",
+            "And fingers rise, then fall, then rise again, turning the air."
+          ],
+          "wordCounts": [
+            11,
+            11
+          ],
+          "offered": "turn",
+          "played": "turn",
+          "midiAnchors": [
+            59,
+            62,
+            59,
+            62
+          ]
+        }
+      ]
+    },
+    {
+      "scene": "leaf",
+      "ruleEnforced": true,
+      "atSeconds": 68.91,
+      "heights": [
+        7,
+        6,
+        3,
+        1
+      ],
+      "expected": "rise",
+      "answers": [
+        {
+          "chair": "Upper",
+          "model": "Qwen2.5 3B",
+          "formPass": true,
+          "lines": [
+            "Leaf drifts, strings call out.",
+            "Rise, fall, hold, turn below."
+          ],
+          "wordCounts": [
+            5,
+            5
+          ],
+          "offered": "rise",
+          "played": "rise",
+          "midiAnchors": [
+            67,
+            69,
+            71,
+            74
+          ]
+        },
+        {
+          "chair": "Lower",
+          "model": "TwIL 8B direct",
+          "formPass": true,
+          "lines": [
+            "And wind lifts the leaf, then draws the harp’s first string down",
+            "And fingers rise, then dip, then turn, then settle in quiet hold"
+          ],
+          "wordCounts": [
+            12,
+            12
+          ],
+          "offered": "fall",
+          "played": "rise",
+          "midiAnchors": [
+            52,
+            54,
+            55,
+            59
+          ]
+        }
+      ]
+    },
+    {
+      "scene": "bench",
+      "ruleEnforced": true,
+      "atSeconds": 73.91,
+      "heights": [
+        1,
+        3,
+        4,
+        6
+      ],
+      "expected": "fall",
+      "answers": [
+        {
+          "chair": "Upper",
+          "model": "Qwen2.5 3B",
+          "formPass": true,
+          "lines": [
+            "Piano bench shakes tight.",
+            "Pencil lifts, then sighs."
+          ],
+          "wordCounts": [
+            4,
+            4
+          ],
+          "offered": "rise",
+          "played": "fall",
+          "midiAnchors": [
+            79,
+            76,
+            74,
+            73
+          ]
+        },
+        {
+          "chair": "Lower",
+          "model": "TwIL 8B direct",
+          "formPass": false,
+          "lines": [
+            "And the bench emerges, quiet as a held note, the pencil rolls onto the stage,",
+            "And breath lifts the air with turn, as partner traces the rise and fall of pitches one three four six"
+          ],
+          "wordCounts": [
+            15,
+            20
+          ],
+          "offered": "turn",
+          "played": "fall",
+          "midiAnchors": [
+            64,
+            61,
+            59,
+            57
+          ]
+        }
+      ]
+    },
+    {
+      "scene": "key",
+      "ruleEnforced": true,
+      "atSeconds": 78.91,
+      "heights": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "expected": "hold",
+      "answers": [
+        {
+          "chair": "Upper",
+          "model": "Qwen2.5 3B",
+          "formPass": false,
+          "lines": [
+            "Key slips free, breath stirs.",
+            "Key clicks open, shadows shift."
+          ],
+          "wordCounts": [
+            5,
+            5
+          ],
+          "offered": "turn",
+          "played": "hold",
+          "midiAnchors": [
+            76,
+            76,
+            76,
+            76
+          ]
+        },
+        {
+          "chair": "Lower",
+          "model": "TwIL 8B direct",
+          "formPass": true,
+          "lines": [
+            "And the key slipped from my coat into the dark, unnoticed.",
+            "And my hand rose, then fell, holding the moment, turning inward."
+          ],
+          "wordCounts": [
+            11,
+            11
+          ],
+          "offered": "hold",
+          "played": "hold",
+          "midiAnchors": [
+            61,
+            61,
+            61,
+            61
+          ]
+        }
+      ]
+    }
+  ]
+}

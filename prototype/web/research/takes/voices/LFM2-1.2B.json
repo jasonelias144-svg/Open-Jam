@@ -1,0 +1,279 @@
+{
+ "model": "LFM2-1.2B",
+ "weights": "55175400e3f509a9616227afeffd58d87e80b9f628a5d3d54ada884d85221fed",
+ "runner": "7a2de30be068ff56a38502da14437258980e7a7102b632bddb8db1377a789f90",
+ "samples": [
+  {
+   "key": "chair",
+   "role": "upper",
+   "request": {
+    "messages": [
+     {
+      "role": "user",
+      "content": "Write new English verse for a duet. One chair is empty by the door. A guitarist plays to it. The last string keeps sounding.\nYou hear this musical cue. Three short repeated notes, then a longer lower one. Leave space for a visitor.\nMake two very short lines, 2 to 5 words in each. Leave a concrete detail hanging in the air. Let the reader supply what happened.\nUse the exact word chair once in the poem. Avoid abstractions and explanations.\nOn a third line choose the next gesture for your partner. Write just one of these words on that line: rise, fall, hold, turn.\nOnly three lines in total. No headings, quotes, tags or commentary."
+     }
+    ],
+    "temperature": 0.69,
+    "top_p": 0.92,
+    "top_k": 40,
+    "max_tokens": 112,
+    "seed": 144,
+    "stream": false,
+    "cache_prompt": false
+   },
+   "answer": "Chair sits silent, door creaks.  \nGuitar fades, then sighs.  \nRise.",
+   "stop": "stop",
+   "seconds": 2.1,
+   "words": [
+    5,
+    4
+   ],
+   "checks": {
+    "lines": true,
+    "length": true,
+    "hinge": true,
+    "entrance": true,
+    "gesture": false
+   },
+   "passed": false
+  },
+  {
+   "key": "chair",
+   "role": "lower",
+   "request": {
+    "messages": [
+     {
+      "role": "user",
+      "content": "Write new English verse for a duet. One chair is empty by the door. A guitarist plays to it. The last string keeps sounding.\nYou hear this musical cue. Three short repeated notes, then a longer lower one. Leave space for a visitor.\nMake two long lines, 9 to 14 words in each. Start each line with And. Let the breath carry a list of physical actions out into the world.\nUse the exact word chair once in the poem. Avoid abstractions and explanations.\nOn a third line choose the next gesture for your partner. Write just one of these words on that line: rise, fall, hold, turn.\nOnly three lines in total. No headings, quotes, tags or commentary."
+     }
+    ],
+    "temperature": 0.69,
+    "top_p": 0.92,
+    "top_k": 40,
+    "max_tokens": 112,
+    "seed": 144,
+    "stream": false,
+    "cache_prompt": false
+   },
+   "answer": "And the chair waits, silent, empty door by door.  \nAnd the guitarist's fingers dance, yet the last note lingers, a hollow sound.  \nAnd she leans closer, breath in the air, fingers poised.  \nRise, then fall, hold the string, let the music draw.",
+   "stop": "stop",
+   "seconds": 3.268,
+   "words": [
+    9,
+    13
+   ],
+   "checks": {
+    "lines": false,
+    "length": true,
+    "hinge": true,
+    "entrance": true,
+    "gesture": false
+   },
+   "passed": false
+  },
+  {
+   "key": "stone",
+   "role": "upper",
+   "request": {
+    "messages": [
+     {
+      "role": "user",
+      "content": "Write new English verse for a duet. Someone has balanced a flat stone above running water. Snow lies in the gap below it.\nYou hear this musical cue. Four pitches climb. The fourth surprises us by skipping a step. Carry the stream onward.\nMake two very short lines, 2 to 5 words in each. Leave a concrete detail hanging in the air. Let the reader supply what happened.\nUse the exact word stone once in the poem. Avoid abstractions and explanations.\nOn a third line choose the next gesture for your partner. Write just one of these words on that line: rise, fall, hold, turn.\nOnly three lines in total. No headings, quotes, tags or commentary."
+     }
+    ],
+    "temperature": 0.69,
+    "top_p": 0.92,
+    "top_k": 40,
+    "max_tokens": 112,
+    "seed": 145,
+    "stream": false,
+    "cache_prompt": false
+   },
+   "answer": "Stone steady, gap wide.  \nRise, then fall, to guide.  \nWhat slipped, now steady.",
+   "stop": "stop",
+   "seconds": 2.44,
+   "words": [
+    4,
+    5
+   ],
+   "checks": {
+    "lines": true,
+    "length": true,
+    "hinge": true,
+    "entrance": true,
+    "gesture": false
+   },
+   "passed": false
+  },
+  {
+   "key": "stone",
+   "role": "lower",
+   "request": {
+    "messages": [
+     {
+      "role": "user",
+      "content": "Write new English verse for a duet. Someone has balanced a flat stone above running water. Snow lies in the gap below it.\nYou hear this musical cue. Four pitches climb. The fourth surprises us by skipping a step. Carry the stream onward.\nMake two long lines, 9 to 14 words in each. Start each line with And. Let the breath carry a list of physical actions out into the world.\nUse the exact word stone once in the poem. Avoid abstractions and explanations.\nOn a third line choose the next gesture for your partner. Write just one of these words on that line: rise, fall, hold, turn.\nOnly three lines in total. No headings, quotes, tags or commentary."
+     }
+    ],
+    "temperature": 0.69,
+    "top_p": 0.92,
+    "top_k": 40,
+    "max_tokens": 112,
+    "seed": 145,
+    "stream": false,
+    "cache_prompt": false
+   },
+   "answer": "And I lift the stone, steady and tall,  \nTo cradle the water, a silent wall.  \nThen I watch as it flows, a dance anew.  \n\nAnd I rise, hold tight, to the stream's embrace,  \nLet it carry the weight, we'll never waste.  \nTurn to its path, let it flow on.",
+   "stop": "stop",
+   "seconds": 3.459,
+   "words": [
+    8,
+    7
+   ],
+   "checks": {
+    "lines": false,
+    "length": false,
+    "hinge": true,
+    "entrance": false,
+    "gesture": false
+   },
+   "passed": false
+  },
+  {
+   "key": "glass",
+   "role": "upper",
+   "request": {
+    "messages": [
+     {
+      "role": "user",
+      "content": "Write new English verse for a duet. Two people put a fingertip to opposite sides of the glass as the rain starts.\nYou hear this musical cue. A falling pair overlaps a rising pair. At the crossing one note belongs to both.\nMake two very short lines, 2 to 5 words in each. Leave a concrete detail hanging in the air. Let the reader supply what happened.\nUse the exact word glass once in the poem. Avoid abstractions and explanations.\nOn a third line choose the next gesture for your partner. Write just one of these words on that line: rise, fall, hold, turn.\nOnly three lines in total. No headings, quotes, tags or commentary."
+     }
+    ],
+    "temperature": 0.69,
+    "top_p": 0.92,
+    "top_k": 40,
+    "max_tokens": 112,
+    "seed": 146,
+    "stream": false,
+    "cache_prompt": false
+   },
+   "answer": "Fingers touch glass,\nRain begins to fall.\nGlass cracks, a whisper.",
+   "stop": "stop",
+   "seconds": 1.548,
+   "words": [
+    3,
+    4
+   ],
+   "checks": {
+    "lines": true,
+    "length": true,
+    "hinge": true,
+    "entrance": true,
+    "gesture": false
+   },
+   "passed": false
+  },
+  {
+   "key": "glass",
+   "role": "lower",
+   "request": {
+    "messages": [
+     {
+      "role": "user",
+      "content": "Write new English verse for a duet. Two people put a fingertip to opposite sides of the glass as the rain starts.\nYou hear this musical cue. A falling pair overlaps a rising pair. At the crossing one note belongs to both.\nMake two long lines, 9 to 14 words in each. Start each line with And. Let the breath carry a list of physical actions out into the world.\nUse the exact word glass once in the poem. Avoid abstractions and explanations.\nOn a third line choose the next gesture for your partner. Write just one of these words on that line: rise, fall, hold, turn.\nOnly three lines in total. No headings, quotes, tags or commentary."
+     }
+    ],
+    "temperature": 0.69,
+    "top_p": 0.92,
+    "top_k": 40,
+    "max_tokens": 112,
+    "seed": 146,
+    "stream": false,
+    "cache_prompt": false
+   },
+   "answer": "And the glass trembles, a liquid drop, \nRain whispers secrets, a soft, gentle roar.  \nAnd our fingers, trembling, touch its still surface,",
+   "stop": "stop",
+   "seconds": 2.093,
+   "words": [
+    7,
+    7
+   ],
+   "checks": {
+    "lines": true,
+    "length": false,
+    "hinge": true,
+    "entrance": false,
+    "gesture": false
+   },
+   "passed": false
+  },
+  {
+   "key": "pick",
+   "role": "upper",
+   "request": {
+    "messages": [
+     {
+      "role": "user",
+      "content": "Write new English verse for a duet. A guitar pick falls into the sound hole. As the instrument tilts it slides inside.\nYou hear this musical cue. The pulse breaks off in midair and returns much quieter, from another direction.\nMake two very short lines, 2 to 5 words in each. Leave a concrete detail hanging in the air. Let the reader supply what happened.\nUse the exact word pick once in the poem. Avoid abstractions and explanations.\nOn a third line choose the next gesture for your partner. Write just one of these words on that line: rise, fall, hold, turn.\nOnly three lines in total. No headings, quotes, tags or commentary."
+     }
+    ],
+    "temperature": 0.69,
+    "top_p": 0.92,
+    "top_k": 40,
+    "max_tokens": 112,
+    "seed": 147,
+    "stream": false,
+    "cache_prompt": false
+   },
+   "answer": "Pick drifts, slide in.  \nSilence falls, then crackles.  \nRise.",
+   "stop": "stop",
+   "seconds": 1.64,
+   "words": [
+    4,
+    4
+   ],
+   "checks": {
+    "lines": true,
+    "length": true,
+    "hinge": true,
+    "entrance": true,
+    "gesture": false
+   },
+   "passed": false
+  },
+  {
+   "key": "pick",
+   "role": "lower",
+   "request": {
+    "messages": [
+     {
+      "role": "user",
+      "content": "Write new English verse for a duet. A guitar pick falls into the sound hole. As the instrument tilts it slides inside.\nYou hear this musical cue. The pulse breaks off in midair and returns much quieter, from another direction.\nMake two long lines, 9 to 14 words in each. Start each line with And. Let the breath carry a list of physical actions out into the world.\nUse the exact word pick once in the poem. Avoid abstractions and explanations.\nOn a third line choose the next gesture for your partner. Write just one of these words on that line: rise, fall, hold, turn.\nOnly three lines in total. No headings, quotes, tags or commentary."
+     }
+    ],
+    "temperature": 0.69,
+    "top_p": 0.92,
+    "top_k": 40,
+    "max_tokens": 112,
+    "seed": 147,
+    "stream": false,
+    "cache_prompt": false
+   },
+   "answer": "And a pick crashes, sound hole's deep,  \nIt slides down, a silent, silent speech.  \nAnd from its fall, music's breath takes flight,  \nNow whispers, echoing softly near.  \n\nAnd my fingers, steady, hold its path,  \nThen I rise, in response to its sway.",
+   "stop": "stop",
+   "seconds": 2.829,
+   "words": [
+    7,
+    7
+   ],
+   "checks": {
+    "lines": false,
+    "length": false,
+    "hinge": true,
+    "entrance": false,
+    "gesture": false
+   },
+   "passed": false
+  }
+ ]
+}

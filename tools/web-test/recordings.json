@@ -1,0 +1,37 @@
+{
+  "about": "What each committed recording is checked against. raw_sha256 is the SHA-256 of the audio the player code renders (32-bit float stereo at 24 kHz, before FFmpeg's loudness filter and MP3 encoder), rendered with Node 24.24.0 on 2026-12-20. That render, encoded with research/render.sh's FFmpeg settings (FFmpeg 6.1.1 here), decodes identically to Codex's committed MP3s. Other Node versions can differ in the last bit of a few samples (Node 22 does, for Two Voices and Eight Invitations), so CI pins Node. mp3_sha256 is the committed MP3. tools/check_recordings.py compares both, and checks that each render command is the one research/render.sh runs. When a change alters the sound, render again with research/render.sh and update both hashes together.",
+  "node": "v24.24.0",
+  "pieces": [
+    {
+      "mp3": "Recordings/Empty-Chair.mp3",
+      "render": [
+        "research/studio.cjs",
+        "sound",
+        "4"
+      ],
+      "raw_bytes": 8353056,
+      "raw_sha256": "237aaf7ad5bd6e8b06fc27d6bbe05f0e9a50a14298204e161b5246873f9179b4",
+      "mp3_sha256": "1d2a5ed9fe7e7d83b25d1b5749e2a51a445a256ed2f790d6cbd252d35cde18ae"
+    },
+    {
+      "mp3": "Recordings/Two-Voices.mp3",
+      "render": [
+        "research/voices.cjs",
+        "sound"
+      ],
+      "raw_bytes": 9378104,
+      "raw_sha256": "6704c2f1393c7363cf9117d446aafcc1fac5ca1e6c18b04839728f12ba7bd1db",
+      "mp3_sha256": "dc93be25aaba80fbee23d1cb046df3f540b90614d31db013490be3d0b04a3eb3"
+    },
+    {
+      "mp3": "Recordings/Eight-Invitations.mp3",
+      "render": [
+        "research/answer.cjs",
+        "sound"
+      ],
+      "raw_bytes": 16560000,
+      "raw_sha256": "21066febc2f75bb2c26cc55f4b245776aa76691a8d71b08ecad7da96fecde14b",
+      "mp3_sha256": "00e6d3231d1184759f88ffd91eaba1f6cb449655e555ca220768b092a3863bfc"
+    }
+  ]
+}
