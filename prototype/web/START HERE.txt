@@ -1,0 +1,32 @@
+OPEN JAM    /    A SCHOOL OF MELOPOETICS STUDY
+
+Start with the Field Guide. Its listening links require access to the private workspace.
+All three recordings are here for offline listening in the Recordings folder.
+
+Open Open-Jam.html in a web browser for a standalone instrument. Try the demo first.
+Use the private hosted page for a microphone test in your browser with permission.
+Audio stays on your device. Choose headphones for the mic. Four taps set the beat.
+
+Try an invitation
+  1. Choose Two voices, then Pass the score and Open score.
+  2. Open 01-Glass-invitation.json from Scores and read the upper contribution.
+  3. Accept the lines. Choose Join as a poet to add your own lower answer.
+  4. To return the duet, select Both poets and Save score. Choose where to send it.
+  5. Try the supplied 02-Glass-reply.json on the same scene to complete the house setting.
+
+Files 01 to 03 are by Codex. File 04 is an assisted Qwen and LFM2 pairing.
+File 05 is a parallel Qwen and TwIL pairing. The scores themselves contain no identity fields.
+The Maestro cue in Recordings is a separate lesson for a fresh conducting desk.
+Eight-Invitations.json logs the pitches and text of the listening test. It is a reference file.
+
+For the project
+  README.md            Player guide and creative choices
+  DESIGN.md            Source links, findings and proposed architecture
+  research/README.md   Replication commands
+  research/takes       Final texts and misses from local model trials
+  tests and dist       Checks and source for the complete web instrument
+  verification.txt     Observed checks and their limits
+  SHA256SUMS           Digests of every other file, relative to the extracted folder
+
+The browser does not run the external neural models. The package contains their selected
+text results and the full local score, synthesis and analysis logic.

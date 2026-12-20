@@ -1,0 +1,19 @@
+Open Jam · 20 December 2026
+Private site source revision 57e964117a4bb953a55c3ed9a71fb881216bff68
+The delivery omits host configuration, credentials, Git history, voice input, third-party audio and external model weights.
+
+Rechecking standalone source, simulator, score exchange and audition records.
+Written lead 3/4 {"seconds":32.91,"firstAttack":0.226,"firstReply":2.956,"attacks":62,"starts":1,"meter":3,"replies":207,"points":44,"medianDistanceMs":27.91,"p90DistanceMs":40.5,"tempo":[87.9,93.6]}
+Written lead 4/4 {"seconds":43.51,"firstAttack":0.226,"firstReply":2.956,"attacks":76,"starts":2,"meter":4,"replies":216,"points":55,"medianDistanceMs":19.13,"p90DistanceMs":41.33,"tempo":[87.8,93.8]}
+{"curatedPairings":55,"syntheticPulses":24,"maxFirstBeatErrorMs":6.419444444444977,"maxRelativeTempoError":0.0012322766367933724,"noBeatControls":3,"chordWindows":{"guitar":{"right":21,"unsure":3,"incorrect":0},"piano":{"right":24,"unsure":0,"incorrect":0}}}
+{"exchanges":165,"malformed":23}
+{"maestroRoundTrips":180,"exampleTempo":90,"scope":["percussion","circle","keys"]}
+{"edition":"site","contexts":20,"streamsStopped":4,"scheduled":880,"downloads":7,"errors":0}
+{"edition":"portable","contexts":20,"streamsStopped":4,"scheduled":880,"downloads":7,"errors":0}
+Across-the-glass.mid duration 22.86 tracks 5 note pairs 103
+Eight-Invitations.mid duration 85.49 tracks 7 note pairs 392
+Empty-Chair.mid duration 42.28 tracks 4 note pairs 409
+The-loose-screw.mid duration 22.86 tracks 5 note pairs 105
+Verified the 12 public preview excerpts used in the study.
+Local offline trials matched. Maestro SQLite lesson was preserved on export.
+No real handset or browser tested. File timing estimates exclude physical device latency.

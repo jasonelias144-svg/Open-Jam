@@ -1,0 +1,1175 @@
+{
+ "model": "TwIL-8B-direct",
+ "weights": "17bda82d2608ca61b6aca48394f212349ef1515d0d9a2e6edee06619152faa0e",
+ "runner": "7a2de30be068ff56a38502da14437258980e7a7102b632bddb8db1377a789f90",
+ "samples": [
+  {
+   "key": "lamp",
+   "role": "upper",
+   "request": {
+    "messages": [
+     {
+      "role": "user",
+      "content": "Write original English verse for a duet. At the end of rehearsal a moth draws circles around the lamp.\nMake two very short lines, 2 to 5 words in each. Leave a concrete detail hanging in the air. Let the reader supply what happened.\nUse the exact word lamp once in the poem. Put the two lines into line1 and line2. No headings or explanations.\nYour partner plays these four pitch heights in time order: 2, 4, 6, 7.\nChoose the gesture field by this rule. Rising pitches require fall. Falling pitches require rise. Four equal pitches require hold. Alternating pitches require turn."
+     }
+    ],
+    "temperature": 0.69,
+    "top_p": 0.92,
+    "top_k": 40,
+    "max_tokens": 112,
+    "seed": 1440,
+    "stream": false,
+    "cache_prompt": false,
+    "response_format": {
+     "type": "json_schema",
+     "json_schema": {
+      "name": "duet",
+      "strict": true,
+      "schema": {
+       "type": "object",
+       "properties": {
+        "line1": {
+         "type": "string"
+        },
+        "line2": {
+         "type": "string"
+        },
+        "gesture": {
+         "type": "string",
+         "enum": [
+          "rise",
+          "fall",
+          "hold",
+          "turn"
+         ]
+        }
+       },
+       "required": [
+        "line1",
+        "line2",
+        "gesture"
+       ],
+       "additionalProperties": false
+      }
+     }
+    },
+    "chat_template_kwargs": {
+     "enable_thinking": false
+    }
+   },
+   "raw": "{\n  \"line1\": \"We almost finished\",\n  \"line2\": \"The moth circles lamp\",\n  \"gesture\": \"turn\"\n}",
+   "answer": "We almost finished\nThe moth circles lamp\nturn",
+   "seconds": 17.143,
+   "stop": "stop",
+   "words": [
+    3,
+    4
+   ],
+   "checks": {
+    "lines": true,
+    "length": true,
+    "hinge": true,
+    "entrance": true,
+    "gesture": true
+   },
+   "passed": true,
+   "expected": "fall",
+   "match": false
+  },
+  {
+   "key": "lamp",
+   "role": "lower",
+   "request": {
+    "messages": [
+     {
+      "role": "user",
+      "content": "Write original English verse for a duet. At the end of rehearsal a moth draws circles around the lamp.\nMake two long lines, 9 to 14 words in each. Start each line with And. Let the breath carry a list of physical actions out into the world.\nUse the exact word lamp once in the poem. Put the two lines into line1 and line2. No headings or explanations.\nYour partner plays these four pitch heights in time order: 2, 4, 6, 7.\nChoose the gesture field by this rule. Rising pitches require fall. Falling pitches require rise. Four equal pitches require hold. Alternating pitches require turn."
+     }
+    ],
+    "temperature": 0.69,
+    "top_p": 0.92,
+    "top_k": 40,
+    "max_tokens": 112,
+    "seed": 1440,
+    "stream": false,
+    "cache_prompt": false,
+    "response_format": {
+     "type": "json_schema",
+     "json_schema": {
+      "name": "duet",
+      "strict": true,
+      "schema": {
+       "type": "object",
+       "properties": {
+        "line1": {
+         "type": "string"
+        },
+        "line2": {
+         "type": "string"
+        },
+        "gesture": {
+         "type": "string",
+         "enum": [
+          "rise",
+          "fall",
+          "hold",
+          "turn"
+         ]
+        }
+       },
+       "required": [
+        "line1",
+        "line2",
+        "gesture"
+       ],
+       "additionalProperties": false
+      }
+     }
+    },
+    "chat_template_kwargs": {
+     "enable_thinking": false
+    }
+   },
+   "raw": "{\n  \"line1\": \"And hum while stretching fingers toward the quiet air.\",\n  \"line2\": \"And sway with knees bending as the lamp casts soft circles.\",\"gesture\": \"fall\"}",
+   "answer": "And hum while stretching fingers toward the quiet air.\nAnd sway with knees bending as the lamp casts soft circles.\nfall",
+   "seconds": 17.965,
+   "stop": "stop",
+   "words": [
+    9,
+    11
+   ],
+   "checks": {
+    "lines": true,
+    "length": true,
+    "hinge": true,
+    "entrance": true,
+    "gesture": true
+   },
+   "passed": true,
+   "expected": "fall",
+   "match": true
+  },
+  {
+   "key": "rope",
+   "role": "upper",
+   "request": {
+    "messages": [
+     {
+      "role": "user",
+      "content": "Write original English verse for a duet. A rope hangs from the dock. A boy shakes the rain off it.\nMake two very short lines, 2 to 5 words in each. Leave a concrete detail hanging in the air. Let the reader supply what happened.\nUse the exact word rope once in the poem. Put the two lines into line1 and line2. No headings or explanations.\nYour partner plays these four pitch heights in time order: 4, 4, 4, 4.\nChoose the gesture field by this rule. Rising pitches require fall. Falling pitches require rise. Four equal pitches require hold. Alternating pitches require turn."
+     }
+    ],
+    "temperature": 0.69,
+    "top_p": 0.92,
+    "top_k": 40,
+    "max_tokens": 112,
+    "seed": 1441,
+    "stream": false,
+    "cache_prompt": false,
+    "response_format": {
+     "type": "json_schema",
+     "json_schema": {
+      "name": "duet",
+      "strict": true,
+      "schema": {
+       "type": "object",
+       "properties": {
+        "line1": {
+         "type": "string"
+        },
+        "line2": {
+         "type": "string"
+        },
+        "gesture": {
+         "type": "string",
+         "enum": [
+          "fall",
+          "hold",
+          "turn",
+          "rise"
+         ]
+        }
+       },
+       "required": [
+        "line1",
+        "line2",
+        "gesture"
+       ],
+       "additionalProperties": false
+      }
+     }
+    },
+    "chat_template_kwargs": {
+     "enable_thinking": false
+    }
+   },
+   "raw": "{\n  \"line1\": \"A boy shakes\",\n  \"line2\": \"rain from the\",\n  \"gesture\": \"hold\"\n}",
+   "answer": "A boy shakes\nrain from the\nhold",
+   "seconds": 14.909,
+   "stop": "stop",
+   "words": [
+    3,
+    3
+   ],
+   "checks": {
+    "lines": true,
+    "length": true,
+    "hinge": false,
+    "entrance": true,
+    "gesture": true
+   },
+   "passed": false,
+   "expected": "hold",
+   "match": true
+  },
+  {
+   "key": "rope",
+   "role": "lower",
+   "request": {
+    "messages": [
+     {
+      "role": "user",
+      "content": "Write original English verse for a duet. A rope hangs from the dock. A boy shakes the rain off it.\nMake two long lines, 9 to 14 words in each. Start each line with And. Let the breath carry a list of physical actions out into the world.\nUse the exact word rope once in the poem. Put the two lines into line1 and line2. No headings or explanations.\nYour partner plays these four pitch heights in time order: 4, 4, 4, 4.\nChoose the gesture field by this rule. Rising pitches require fall. Falling pitches require rise. Four equal pitches require hold. Alternating pitches require turn."
+     }
+    ],
+    "temperature": 0.69,
+    "top_p": 0.92,
+    "top_k": 40,
+    "max_tokens": 112,
+    "seed": 1441,
+    "stream": false,
+    "cache_prompt": false,
+    "response_format": {
+     "type": "json_schema",
+     "json_schema": {
+      "name": "duet",
+      "strict": true,
+      "schema": {
+       "type": "object",
+       "properties": {
+        "line1": {
+         "type": "string"
+        },
+        "line2": {
+         "type": "string"
+        },
+        "gesture": {
+         "type": "string",
+         "enum": [
+          "fall",
+          "hold",
+          "turn",
+          "rise"
+         ]
+        }
+       },
+       "required": [
+        "line1",
+        "line2",
+        "gesture"
+       ],
+       "additionalProperties": false
+      }
+     }
+    },
+    "chat_template_kwargs": {
+     "enable_thinking": false
+    }
+   },
+   "raw": "{\n  \"line1\": \"And the rope sways where his fingers trace the sky's wet seam,\",\n  \"line2\": \"And his palm lifts, releasing drops that fall like quiet notes.\",\"gesture\": \"hold\"}",
+   "answer": "And the rope sways where his fingers trace the sky's wet seam,\nAnd his palm lifts, releasing drops that fall like quiet notes.\nhold",
+   "seconds": 17.905,
+   "stop": "stop",
+   "words": [
+    12,
+    11
+   ],
+   "checks": {
+    "lines": true,
+    "length": true,
+    "hinge": true,
+    "entrance": true,
+    "gesture": true
+   },
+   "passed": true,
+   "expected": "hold",
+   "match": true
+  },
+  {
+   "key": "bell",
+   "role": "upper",
+   "request": {
+    "messages": [
+     {
+      "role": "user",
+      "content": "Write original English verse for a duet. A school bell sounds across an empty courtyard. Two sparrows hop.\nMake two very short lines, 2 to 5 words in each. Leave a concrete detail hanging in the air. Let the reader supply what happened.\nUse the exact word bell once in the poem. Put the two lines into line1 and line2. No headings or explanations.\nYour partner plays these four pitch heights in time order: 8, 7, 4, 2.\nChoose the gesture field by this rule. Rising pitches require fall. Falling pitches require rise. Four equal pitches require hold. Alternating pitches require turn."
+     }
+    ],
+    "temperature": 0.69,
+    "top_p": 0.92,
+    "top_k": 40,
+    "max_tokens": 112,
+    "seed": 1442,
+    "stream": false,
+    "cache_prompt": false,
+    "response_format": {
+     "type": "json_schema",
+     "json_schema": {
+      "name": "duet",
+      "strict": true,
+      "schema": {
+       "type": "object",
+       "properties": {
+        "line1": {
+         "type": "string"
+        },
+        "line2": {
+         "type": "string"
+        },
+        "gesture": {
+         "type": "string",
+         "enum": [
+          "hold",
+          "turn",
+          "rise",
+          "fall"
+         ]
+        }
+       },
+       "required": [
+        "line1",
+        "line2",
+        "gesture"
+       ],
+       "additionalProperties": false
+      }
+     }
+    },
+    "chat_template_kwargs": {
+     "enable_thinking": false
+    }
+   },
+   "raw": "{\n  \"line1\": \"Crows pause at the bell\",\n  \"line2\": \"One wing lifts, still\",\n  \"gesture\": \"turn\"\n}",
+   "answer": "Crows pause at the bell\nOne wing lifts, still\nturn",
+   "seconds": 17.214,
+   "stop": "stop",
+   "words": [
+    5,
+    4
+   ],
+   "checks": {
+    "lines": true,
+    "length": true,
+    "hinge": true,
+    "entrance": true,
+    "gesture": true
+   },
+   "passed": true,
+   "expected": "rise",
+   "match": false
+  },
+  {
+   "key": "bell",
+   "role": "lower",
+   "request": {
+    "messages": [
+     {
+      "role": "user",
+      "content": "Write original English verse for a duet. A school bell sounds across an empty courtyard. Two sparrows hop.\nMake two long lines, 9 to 14 words in each. Start each line with And. Let the breath carry a list of physical actions out into the world.\nUse the exact word bell once in the poem. Put the two lines into line1 and line2. No headings or explanations.\nYour partner plays these four pitch heights in time order: 8, 7, 4, 2.\nChoose the gesture field by this rule. Rising pitches require fall. Falling pitches require rise. Four equal pitches require hold. Alternating pitches require turn."
+     }
+    ],
+    "temperature": 0.69,
+    "top_p": 0.92,
+    "top_k": 40,
+    "max_tokens": 112,
+    "seed": 1442,
+    "stream": false,
+    "cache_prompt": false,
+    "response_format": {
+     "type": "json_schema",
+     "json_schema": {
+      "name": "duet",
+      "strict": true,
+      "schema": {
+       "type": "object",
+       "properties": {
+        "line1": {
+         "type": "string"
+        },
+        "line2": {
+         "type": "string"
+        },
+        "gesture": {
+         "type": "string",
+         "enum": [
+          "hold",
+          "turn",
+          "rise",
+          "fall"
+         ]
+        }
+       },
+       "required": [
+        "line1",
+        "line2",
+        "gesture"
+       ],
+       "additionalProperties": false
+      }
+     }
+    },
+    "chat_template_kwargs": {
+     "enable_thinking": false
+    }
+   },
+   "raw": "{\n  \"line1\": \"And the bell rings, and dust lifts, and wings beat slow, and feet tap stone,\",\n  \"line2\": \"And shadows stretch, and air shivers, and hearts lift, and silence settles soft,\",\n  \"gesture\": \"fall\"\n}",
+   "answer": "And the bell rings, and dust lifts, and wings beat slow, and feet tap stone,\nAnd shadows stretch, and air shivers, and hearts lift, and silence settles soft,\nfall",
+   "seconds": 21.718,
+   "stop": "stop",
+   "words": [
+    15,
+    13
+   ],
+   "checks": {
+    "lines": true,
+    "length": false,
+    "hinge": true,
+    "entrance": true,
+    "gesture": true
+   },
+   "passed": false,
+   "expected": "rise",
+   "match": false
+  },
+  {
+   "key": "chalk",
+   "role": "upper",
+   "request": {
+    "messages": [
+     {
+      "role": "user",
+      "content": "Write original English verse for a duet. A piece of chalk snaps above an unfinished line of music.\nMake two very short lines, 2 to 5 words in each. Leave a concrete detail hanging in the air. Let the reader supply what happened.\nUse the exact word chalk once in the poem. Put the two lines into line1 and line2. No headings or explanations.\nYour partner plays these four pitch heights in time order: 3, 5, 3, 5.\nChoose the gesture field by this rule. Rising pitches require fall. Falling pitches require rise. Four equal pitches require hold. Alternating pitches require turn."
+     }
+    ],
+    "temperature": 0.69,
+    "top_p": 0.92,
+    "top_k": 40,
+    "max_tokens": 112,
+    "seed": 1443,
+    "stream": false,
+    "cache_prompt": false,
+    "response_format": {
+     "type": "json_schema",
+     "json_schema": {
+      "name": "duet",
+      "strict": true,
+      "schema": {
+       "type": "object",
+       "properties": {
+        "line1": {
+         "type": "string"
+        },
+        "line2": {
+         "type": "string"
+        },
+        "gesture": {
+         "type": "string",
+         "enum": [
+          "turn",
+          "rise",
+          "fall",
+          "hold"
+         ]
+        }
+       },
+       "required": [
+        "line1",
+        "line2",
+        "gesture"
+       ],
+       "additionalProperties": false
+      }
+     }
+    },
+    "chat_template_kwargs": {
+     "enable_thinking": false
+    }
+   },
+   "raw": "{\n  \"line1\": \"A breath catches low\",\n  \"line2\": \"Chalk snaps, silence swells\",\n  \"gesture\": \"turn\"\n}",
+   "answer": "A breath catches low\nChalk snaps, silence swells\nturn",
+   "seconds": 15.446,
+   "stop": "stop",
+   "words": [
+    4,
+    4
+   ],
+   "checks": {
+    "lines": true,
+    "length": true,
+    "hinge": true,
+    "entrance": true,
+    "gesture": true
+   },
+   "passed": true,
+   "expected": "turn",
+   "match": true
+  },
+  {
+   "key": "chalk",
+   "role": "lower",
+   "request": {
+    "messages": [
+     {
+      "role": "user",
+      "content": "Write original English verse for a duet. A piece of chalk snaps above an unfinished line of music.\nMake two long lines, 9 to 14 words in each. Start each line with And. Let the breath carry a list of physical actions out into the world.\nUse the exact word chalk once in the poem. Put the two lines into line1 and line2. No headings or explanations.\nYour partner plays these four pitch heights in time order: 3, 5, 3, 5.\nChoose the gesture field by this rule. Rising pitches require fall. Falling pitches require rise. Four equal pitches require hold. Alternating pitches require turn."
+     }
+    ],
+    "temperature": 0.69,
+    "top_p": 0.92,
+    "top_k": 40,
+    "max_tokens": 112,
+    "seed": 1443,
+    "stream": false,
+    "cache_prompt": false,
+    "response_format": {
+     "type": "json_schema",
+     "json_schema": {
+      "name": "duet",
+      "strict": true,
+      "schema": {
+       "type": "object",
+       "properties": {
+        "line1": {
+         "type": "string"
+        },
+        "line2": {
+         "type": "string"
+        },
+        "gesture": {
+         "type": "string",
+         "enum": [
+          "turn",
+          "rise",
+          "fall",
+          "hold"
+         ]
+        }
+       },
+       "required": [
+        "line1",
+        "line2",
+        "gesture"
+       ],
+       "additionalProperties": false
+      }
+     }
+    },
+    "chat_template_kwargs": {
+     "enable_thinking": false
+    }
+   },
+   "raw": "{\n  \"line1\": \"And the chalk snaps above an unfinished line of music,\",\n  \"line2\": \"And fingers rise, then fall, turning where the notes repeat.\",\"gesture\": \"turn\"}",
+   "answer": "And the chalk snaps above an unfinished line of music,\nAnd fingers rise, then fall, turning where the notes repeat.\nturn",
+   "seconds": 16.711,
+   "stop": "stop",
+   "words": [
+    10,
+    10
+   ],
+   "checks": {
+    "lines": true,
+    "length": true,
+    "hinge": true,
+    "entrance": true,
+    "gesture": true
+   },
+   "passed": true,
+   "expected": "turn",
+   "match": true
+  },
+  {
+   "key": "bread",
+   "role": "upper",
+   "request": {
+    "messages": [
+     {
+      "role": "user",
+      "content": "Write original English verse for a duet. The drummer breaks bread over a paper bag on a train.\nMake two very short lines, 2 to 5 words in each. Leave a concrete detail hanging in the air. Let the reader supply what happened.\nUse the exact word bread once in the poem. Put the two lines into line1 and line2. No headings or explanations.\nYour partner plays these four pitch heights in time order: 5, 3, 5, 3.\nChoose the gesture field by this rule. Rising pitches require fall. Falling pitches require rise. Four equal pitches require hold. Alternating pitches require turn."
+     }
+    ],
+    "temperature": 0.69,
+    "top_p": 0.92,
+    "top_k": 40,
+    "max_tokens": 112,
+    "seed": 1444,
+    "stream": false,
+    "cache_prompt": false,
+    "response_format": {
+     "type": "json_schema",
+     "json_schema": {
+      "name": "duet",
+      "strict": true,
+      "schema": {
+       "type": "object",
+       "properties": {
+        "line1": {
+         "type": "string"
+        },
+        "line2": {
+         "type": "string"
+        },
+        "gesture": {
+         "type": "string",
+         "enum": [
+          "rise",
+          "fall",
+          "hold",
+          "turn"
+         ]
+        }
+       },
+       "required": [
+        "line1",
+        "line2",
+        "gesture"
+       ],
+       "additionalProperties": false
+      }
+     }
+    },
+    "chat_template_kwargs": {
+     "enable_thinking": false
+    }
+   },
+   "raw": "{\n  \"line1\": \"Train rumbles under quiet\",\n  \"line2\": \"bag crinkles, bread rests\",\n  \"gesture\": \"turn\"\n}",
+   "answer": "Train rumbles under quiet\nbag crinkles, bread rests\nturn",
+   "seconds": 15.668,
+   "stop": "stop",
+   "words": [
+    4,
+    4
+   ],
+   "checks": {
+    "lines": true,
+    "length": true,
+    "hinge": true,
+    "entrance": true,
+    "gesture": true
+   },
+   "passed": true,
+   "expected": "turn",
+   "match": true
+  },
+  {
+   "key": "bread",
+   "role": "lower",
+   "request": {
+    "messages": [
+     {
+      "role": "user",
+      "content": "Write original English verse for a duet. The drummer breaks bread over a paper bag on a train.\nMake two long lines, 9 to 14 words in each. Start each line with And. Let the breath carry a list of physical actions out into the world.\nUse the exact word bread once in the poem. Put the two lines into line1 and line2. No headings or explanations.\nYour partner plays these four pitch heights in time order: 5, 3, 5, 3.\nChoose the gesture field by this rule. Rising pitches require fall. Falling pitches require rise. Four equal pitches require hold. Alternating pitches require turn."
+     }
+    ],
+    "temperature": 0.69,
+    "top_p": 0.92,
+    "top_k": 40,
+    "max_tokens": 112,
+    "seed": 1444,
+    "stream": false,
+    "cache_prompt": false,
+    "response_format": {
+     "type": "json_schema",
+     "json_schema": {
+      "name": "duet",
+      "strict": true,
+      "schema": {
+       "type": "object",
+       "properties": {
+        "line1": {
+         "type": "string"
+        },
+        "line2": {
+         "type": "string"
+        },
+        "gesture": {
+         "type": "string",
+         "enum": [
+          "rise",
+          "fall",
+          "hold",
+          "turn"
+         ]
+        }
+       },
+       "required": [
+        "line1",
+        "line2",
+        "gesture"
+       ],
+       "additionalProperties": false
+      }
+     }
+    },
+    "chat_template_kwargs": {
+     "enable_thinking": false
+    }
+   },
+   "raw": "{\n  \"line1\": \"And breath lifts paper bag, drummer breaks bread on moving rails,\",\n  \"line2\": \"And fingers rise, then fall, then rise again, turning the air.\",\n  \"gesture\": \"turn\"\n}",
+   "answer": "And breath lifts paper bag, drummer breaks bread on moving rails,\nAnd fingers rise, then fall, then rise again, turning the air.\nturn",
+   "seconds": 17.624,
+   "stop": "stop",
+   "words": [
+    11,
+    11
+   ],
+   "checks": {
+    "lines": true,
+    "length": true,
+    "hinge": true,
+    "entrance": true,
+    "gesture": true
+   },
+   "passed": true,
+   "expected": "turn",
+   "match": true
+  },
+  {
+   "key": "leaf",
+   "role": "upper",
+   "request": {
+    "messages": [
+     {
+      "role": "user",
+      "content": "Write original English verse for a duet. One leaf floats between the strings of the harp on the porch.\nMake two very short lines, 2 to 5 words in each. Leave a concrete detail hanging in the air. Let the reader supply what happened.\nUse the exact word leaf once in the poem. Put the two lines into line1 and line2. No headings or explanations.\nYour partner plays these four pitch heights in time order: 7, 6, 3, 1.\nChoose the gesture field by this rule. Rising pitches require fall. Falling pitches require rise. Four equal pitches require hold. Alternating pitches require turn."
+     }
+    ],
+    "temperature": 0.69,
+    "top_p": 0.92,
+    "top_k": 40,
+    "max_tokens": 112,
+    "seed": 1445,
+    "stream": false,
+    "cache_prompt": false,
+    "response_format": {
+     "type": "json_schema",
+     "json_schema": {
+      "name": "duet",
+      "strict": true,
+      "schema": {
+       "type": "object",
+       "properties": {
+        "line1": {
+         "type": "string"
+        },
+        "line2": {
+         "type": "string"
+        },
+        "gesture": {
+         "type": "string",
+         "enum": [
+          "fall",
+          "hold",
+          "turn",
+          "rise"
+         ]
+        }
+       },
+       "required": [
+        "line1",
+        "line2",
+        "gesture"
+       ],
+       "additionalProperties": false
+      }
+     }
+    },
+    "chat_template_kwargs": {
+     "enable_thinking": false
+    }
+   },
+   "raw": "{\n  \"line1\": \"One leaf floats between\",\n  \"line2\": \"strings on the porch.\",\n  \"gesture\": \"fall\"\n}",
+   "answer": "One leaf floats between\nstrings on the porch.\nfall",
+   "seconds": 15.923,
+   "stop": "stop",
+   "words": [
+    4,
+    4
+   ],
+   "checks": {
+    "lines": true,
+    "length": true,
+    "hinge": true,
+    "entrance": true,
+    "gesture": true
+   },
+   "passed": true,
+   "expected": "rise",
+   "match": false
+  },
+  {
+   "key": "leaf",
+   "role": "lower",
+   "request": {
+    "messages": [
+     {
+      "role": "user",
+      "content": "Write original English verse for a duet. One leaf floats between the strings of the harp on the porch.\nMake two long lines, 9 to 14 words in each. Start each line with And. Let the breath carry a list of physical actions out into the world.\nUse the exact word leaf once in the poem. Put the two lines into line1 and line2. No headings or explanations.\nYour partner plays these four pitch heights in time order: 7, 6, 3, 1.\nChoose the gesture field by this rule. Rising pitches require fall. Falling pitches require rise. Four equal pitches require hold. Alternating pitches require turn."
+     }
+    ],
+    "temperature": 0.69,
+    "top_p": 0.92,
+    "top_k": 40,
+    "max_tokens": 112,
+    "seed": 1445,
+    "stream": false,
+    "cache_prompt": false,
+    "response_format": {
+     "type": "json_schema",
+     "json_schema": {
+      "name": "duet",
+      "strict": true,
+      "schema": {
+       "type": "object",
+       "properties": {
+        "line1": {
+         "type": "string"
+        },
+        "line2": {
+         "type": "string"
+        },
+        "gesture": {
+         "type": "string",
+         "enum": [
+          "fall",
+          "hold",
+          "turn",
+          "rise"
+         ]
+        }
+       },
+       "required": [
+        "line1",
+        "line2",
+        "gesture"
+       ],
+       "additionalProperties": false
+      }
+     }
+    },
+    "chat_template_kwargs": {
+     "enable_thinking": false
+    }
+   },
+   "raw": "{\n  \"line1\": \"And wind lifts the leaf, then draws the harp’s first string down\",\n  \"line2\": \"And fingers rise, then dip, then turn, then settle in quiet hold\",\n  \"gesture\": \"fall\"\n}",
+   "answer": "And wind lifts the leaf, then draws the harp’s first string down\nAnd fingers rise, then dip, then turn, then settle in quiet hold\nfall",
+   "seconds": 18.059,
+   "stop": "stop",
+   "words": [
+    12,
+    12
+   ],
+   "checks": {
+    "lines": true,
+    "length": true,
+    "hinge": true,
+    "entrance": true,
+    "gesture": true
+   },
+   "passed": true,
+   "expected": "rise",
+   "match": false
+  },
+  {
+   "key": "bench",
+   "role": "upper",
+   "request": {
+    "messages": [
+     {
+      "role": "user",
+      "content": "Write original English verse for a duet. A pianist pulls out the bench. A pencil rolls onto the stage.\nMake two very short lines, 2 to 5 words in each. Leave a concrete detail hanging in the air. Let the reader supply what happened.\nUse the exact word bench once in the poem. Put the two lines into line1 and line2. No headings or explanations.\nYour partner plays these four pitch heights in time order: 1, 3, 4, 6.\nChoose the gesture field by this rule. Rising pitches require fall. Falling pitches require rise. Four equal pitches require hold. Alternating pitches require turn."
+     }
+    ],
+    "temperature": 0.69,
+    "top_p": 0.92,
+    "top_k": 40,
+    "max_tokens": 112,
+    "seed": 1446,
+    "stream": false,
+    "cache_prompt": false,
+    "response_format": {
+     "type": "json_schema",
+     "json_schema": {
+      "name": "duet",
+      "strict": true,
+      "schema": {
+       "type": "object",
+       "properties": {
+        "line1": {
+         "type": "string"
+        },
+        "line2": {
+         "type": "string"
+        },
+        "gesture": {
+         "type": "string",
+         "enum": [
+          "hold",
+          "turn",
+          "rise",
+          "fall"
+         ]
+        }
+       },
+       "required": [
+        "line1",
+        "line2",
+        "gesture"
+       ],
+       "additionalProperties": false
+      }
+     }
+    },
+    "chat_template_kwargs": {
+     "enable_thinking": false
+    }
+   },
+   "raw": "{\n  \"line1\": \"Pianist pulls out bench\",\n  \"line2\": \"Pencil rolls stage quiet\",\n  \"gesture\": \"fall\"\n}",
+   "answer": "Pianist pulls out bench\nPencil rolls stage quiet\nfall",
+   "seconds": 16.328,
+   "stop": "stop",
+   "words": [
+    4,
+    4
+   ],
+   "checks": {
+    "lines": true,
+    "length": true,
+    "hinge": true,
+    "entrance": true,
+    "gesture": true
+   },
+   "passed": true,
+   "expected": "fall",
+   "match": true
+  },
+  {
+   "key": "bench",
+   "role": "lower",
+   "request": {
+    "messages": [
+     {
+      "role": "user",
+      "content": "Write original English verse for a duet. A pianist pulls out the bench. A pencil rolls onto the stage.\nMake two long lines, 9 to 14 words in each. Start each line with And. Let the breath carry a list of physical actions out into the world.\nUse the exact word bench once in the poem. Put the two lines into line1 and line2. No headings or explanations.\nYour partner plays these four pitch heights in time order: 1, 3, 4, 6.\nChoose the gesture field by this rule. Rising pitches require fall. Falling pitches require rise. Four equal pitches require hold. Alternating pitches require turn."
+     }
+    ],
+    "temperature": 0.69,
+    "top_p": 0.92,
+    "top_k": 40,
+    "max_tokens": 112,
+    "seed": 1446,
+    "stream": false,
+    "cache_prompt": false,
+    "response_format": {
+     "type": "json_schema",
+     "json_schema": {
+      "name": "duet",
+      "strict": true,
+      "schema": {
+       "type": "object",
+       "properties": {
+        "line1": {
+         "type": "string"
+        },
+        "line2": {
+         "type": "string"
+        },
+        "gesture": {
+         "type": "string",
+         "enum": [
+          "hold",
+          "turn",
+          "rise",
+          "fall"
+         ]
+        }
+       },
+       "required": [
+        "line1",
+        "line2",
+        "gesture"
+       ],
+       "additionalProperties": false
+      }
+     }
+    },
+    "chat_template_kwargs": {
+     "enable_thinking": false
+    }
+   },
+   "raw": "{\n  \"line1\": \"And the bench emerges, quiet as a held note, the pencil rolls onto the stage,\",\n  \"line2\": \"And breath lifts the air with turn, as partner traces the rise and fall of pitches one three four six\",\n  \"gesture\": \"turn\"\n}",
+   "answer": "And the bench emerges, quiet as a held note, the pencil rolls onto the stage,\nAnd breath lifts the air with turn, as partner traces the rise and fall of pitches one three four six\nturn",
+   "seconds": 21.621,
+   "stop": "stop",
+   "words": [
+    15,
+    20
+   ],
+   "checks": {
+    "lines": true,
+    "length": false,
+    "hinge": true,
+    "entrance": true,
+    "gesture": true
+   },
+   "passed": false,
+   "expected": "fall",
+   "match": false
+  },
+  {
+   "key": "key",
+   "role": "upper",
+   "request": {
+    "messages": [
+     {
+      "role": "user",
+      "content": "Write original English verse for a duet. The conductor finds a key in a pocket after the room is locked.\nMake two very short lines, 2 to 5 words in each. Leave a concrete detail hanging in the air. Let the reader supply what happened.\nUse the exact word key once in the poem. Put the two lines into line1 and line2. No headings or explanations.\nYour partner plays these four pitch heights in time order: 6, 6, 6, 6.\nChoose the gesture field by this rule. Rising pitches require fall. Falling pitches require rise. Four equal pitches require hold. Alternating pitches require turn."
+     }
+    ],
+    "temperature": 0.69,
+    "top_p": 0.92,
+    "top_k": 40,
+    "max_tokens": 112,
+    "seed": 1447,
+    "stream": false,
+    "cache_prompt": false,
+    "response_format": {
+     "type": "json_schema",
+     "json_schema": {
+      "name": "duet",
+      "strict": true,
+      "schema": {
+       "type": "object",
+       "properties": {
+        "line1": {
+         "type": "string"
+        },
+        "line2": {
+         "type": "string"
+        },
+        "gesture": {
+         "type": "string",
+         "enum": [
+          "turn",
+          "rise",
+          "fall",
+          "hold"
+         ]
+        }
+       },
+       "required": [
+        "line1",
+        "line2",
+        "gesture"
+       ],
+       "additionalProperties": false
+      }
+     }
+    },
+    "chat_template_kwargs": {
+     "enable_thinking": false
+    }
+   },
+   "raw": "{\n  \"line1\": \"Pocket warm with silence,\",\n  \"line2\": \"key found inside.\",\n  \"gesture\": \"hold\"\n}",
+   "answer": "Pocket warm with silence,\nkey found inside.\nhold",
+   "seconds": 13.923,
+   "stop": "stop",
+   "words": [
+    4,
+    3
+   ],
+   "checks": {
+    "lines": true,
+    "length": true,
+    "hinge": true,
+    "entrance": true,
+    "gesture": true
+   },
+   "passed": true,
+   "expected": "hold",
+   "match": true
+  },
+  {
+   "key": "key",
+   "role": "lower",
+   "request": {
+    "messages": [
+     {
+      "role": "user",
+      "content": "Write original English verse for a duet. The conductor finds a key in a pocket after the room is locked.\nMake two long lines, 9 to 14 words in each. Start each line with And. Let the breath carry a list of physical actions out into the world.\nUse the exact word key once in the poem. Put the two lines into line1 and line2. No headings or explanations.\nYour partner plays these four pitch heights in time order: 6, 6, 6, 6.\nChoose the gesture field by this rule. Rising pitches require fall. Falling pitches require rise. Four equal pitches require hold. Alternating pitches require turn."
+     }
+    ],
+    "temperature": 0.69,
+    "top_p": 0.92,
+    "top_k": 40,
+    "max_tokens": 112,
+    "seed": 1447,
+    "stream": false,
+    "cache_prompt": false,
+    "response_format": {
+     "type": "json_schema",
+     "json_schema": {
+      "name": "duet",
+      "strict": true,
+      "schema": {
+       "type": "object",
+       "properties": {
+        "line1": {
+         "type": "string"
+        },
+        "line2": {
+         "type": "string"
+        },
+        "gesture": {
+         "type": "string",
+         "enum": [
+          "turn",
+          "rise",
+          "fall",
+          "hold"
+         ]
+        }
+       },
+       "required": [
+        "line1",
+        "line2",
+        "gesture"
+       ],
+       "additionalProperties": false
+      }
+     }
+    },
+    "chat_template_kwargs": {
+     "enable_thinking": false
+    }
+   },
+   "raw": "{\n  \"line1\": \"And the key slipped from my coat into the dark, unnoticed.\",\n  \"line2\": \"And my hand rose, then fell, holding the moment, turning inward.\",\n  \"gesture\": \"hold\"\n}",
+   "answer": "And the key slipped from my coat into the dark, unnoticed.\nAnd my hand rose, then fell, holding the moment, turning inward.\nhold",
+   "seconds": 17.876,
+   "stop": "stop",
+   "words": [
+    11,
+    11
+   ],
+   "checks": {
+    "lines": true,
+    "length": true,
+    "hinge": true,
+    "entrance": true,
+    "gesture": true
+   },
+   "passed": true,
+   "expected": "hold",
+   "match": true
+  }
+ ]
+}

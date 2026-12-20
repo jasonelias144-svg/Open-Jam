@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fcfcf9">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="A drummer that follows guitar or piano, a keyboard partner, and a small music and poetry studio.">
+<title>Open Jam · School of Melopoetics</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2048%2048'%3E%3Cpath%20d='M24%2046C17%2046%202%2025%202%2014C2%20-1%2046%20-1%2046%2014C46%2025%2031%2046%2024%2046Z'/%3E%3Ccircle%20cx='24'%20cy='19'%20r='7'%20fill='white'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<symbol id="pick" viewBox="0 0 48 48"><path d="M24 46C17 46 2 25 2 14C2 -1 46 -1 46 14C46 25 31 46 24 46Z" fill="currentColor"/><circle cx="24" cy="19" r="9" fill="none" stroke="#fff" stroke-width="1.65"/><path d="M20 7V30M24 7V34M28 7V30" stroke="#fff" stroke-width="1.35"/></symbol>
+<symbol id="mic" viewBox="0 0 24 24"><g stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round"><rect x="8.5" y="2.2" width="7" height="12" rx="3.5"/><path d="M5 10a7 7 0 0014 0M12 17v5M9 22h6"/></g></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="m5 3 16 9-16 9Z" fill="currentColor"/></symbol>
+<symbol id="stop" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" fill="currentColor" rx="2"/></symbol>
+<symbol id="metronome" viewBox="0 0 24 24"><path d="M6 21 9 3h5l4 18ZM10 18l9-14m-5 4 3 2M5 21h14" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65"/></symbol>
+<symbol id="headset" viewBox="0 0 24 24"><path d="M3 17v-5a9 9 0 1118 0v5M7 13H3v7h4Zm10 0h4v7h-4Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></symbol>
+</defs>
+</svg>
+<div class="frame">
+<header><div class="school"><svg aria-hidden="true"><use href="#pick"/></svg><span>School of <i>Melopoetics</i></span></div>
+<nav aria-label="Studio"><button class="nav" id="navLive" aria-pressed="true">Jam</button><button class="nav" id="navDuet" aria-pressed="false">Two voices</button><button id="help" aria-label="How to play" title="How to play">?</button></nav></header>
+<noscript>Open this instrument in a browser with JavaScript and audio enabled.</noscript>
+<main>
+<section id="live">
+<div class="intro"><h1>Open <i>Jam</i></h1><p>Give me four steady strums or piano chords.<br>Once I find the pulse, I’ll join you.</p></div>
+<div class="console">
+<div class="board" role="group" aria-label="Live rhythm display">
+<div class="readout"><div class="counter"><span id="bpm">– –</span><span class="units">BPM</span></div>
+<div class="state"><span id="state">Ready</span><small id="scoreState">4/4 · Pocket</small></div></div>
+<div id="strip" aria-hidden="true"></div>
+<div id="score" aria-hidden="true"></div>
+<div class="boardfoot"><span id="inputLabel">Mic off</span><div id="meter" role="meter" aria-label="Input level" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div><span id="harmony">Drums</span></div>
+</div>
+<div class="transport">
+<div class="start">
+<button class="primary" id="listen"><svg aria-hidden="true"><use href="#mic"/></svg>Listen &amp; play</button>
+<button id="demo"><svg aria-hidden="true"><use href="#play"/></svg>Try the demo</button>
+<button id="stopLive" hidden class="primary"><svg aria-hidden="true"><use href="#stop"/></svg><span>Stop</span></button>
+<div id="progress" hidden><div></div></div>
+</div>
+<div class="tapRow"><button id="tap"><svg aria-hidden="true"><use href="#metronome"/></svg><span>Tap tempo</span></button><span id="taps">4 taps</span><button id="follow" hidden>Follow again</button></div>
+<p id="message" role="status" aria-live="polite">The demo plays an original guitar part. No microphone needed.</p>
+<input type="file" id="audioFile" hidden accept="audio/*,.wav,.m4a,.mp3,.aac,.aif,.aiff,.flac,.ogg"><button id="chooseFile" class="link">Play along with a recording</button>
+<div class="privacy"><svg aria-hidden="true"><use href="#headset"/></svg><span>Use headphones with the mic. Audio stays on this device.</span></div>
+</div>
+</div>
+<div class="split">
+<section class="desk">
+<div class="sectionTitle"><h2>Feel</h2><button class="switch" id="drums" role="switch" aria-checked="true" aria-label="Drums"><span>Drums</span><i></i></button></div>
+<div class="seg" id="feels" role="group" aria-label="Rhythm">
+<button data-feel="pocket" aria-pressed="true">Pocket</button><button data-feel="swing" aria-pressed="false">Swing</button><button data-feel="hush" aria-pressed="false">Hush</button><button data-feel="waltz" aria-pressed="false">Waltz</button>
+</div>
+<label for="amount">Drum &amp; key activity <output id="amountOut">52%</output></label><input id="amount" type="range" min="0" max="100" value="52">
+<div class="ends"><small>Leave space</small><small>Play out</small></div>
+</section>
+<section class="desk">
+<div class="sectionTitle"><h2>Keys</h2><span id="keyStatus" class="small">Optional</span></div>
+<div class="selectBox"><select id="keys" aria-label="Keyboard instrument"><option value="off">No keys</option><option value="piano">Piano</option><option value="harpsichord">Harpsichord</option><option value="organ">Organ</option><option value="synth">Synthesizer</option></select></div>
+<div id="keyHelp"><p>Try piano over the demo, or choose a chord to play along in your own key.</p><button class="link" id="enableKeys">Add piano</button></div>
+<div id="keyOptions" hidden>
+<label for="chord">Harmony</label><div class="selectBox"><select id="chord"><option value="auto">Follow clear triads</option></select></div>
+<p class="hint" id="chordHelp">Only clear major or minor triads. Ambiguous chords leave room for you.</p>
+<div class="seg" id="figures" role="group" aria-label="Chord inversion"><button data-fig="0" aria-pressed="true">5/3</button><button data-fig="1" aria-pressed="false">6</button><button data-fig="2" aria-pressed="false">6/4</button></div>
+<div class="ends"><small id="bass">Root in bass</small><button class="link" id="sample">Hear chord</button></div>
+</div>
+</section>
+</div>
+<details id="adjust">
+<summary>Timing &amp; sound</summary>
+<div class="settings">
+<div><label for="volume">Overall level <output id="volumeOut">64%</output></label><input id="volume" type="range" min="0" max="100" value="64"></div>
+<div><label for="sens">Mic sensitivity <output id="sensOut">100%</output></label><input id="sens" type="range" min="65" max="140" value="100"></div>
+<div><label for="offset">Partner timing <output id="offsetOut">0 ms</output></label><input id="offset" type="range" min="-100" max="100" step="5" value="0"><div class="ends"><small>Earlier</small><small>Later</small></div></div>
+<div><label for="startTempo">Fixed tempo <output id="fixedOut">90 BPM</output></label><div class="row"><input id="startTempo" type="range" min="54" max="180" value="90"><button id="runFixed">Play</button></div></div>
+</div><p class="hint">A tap or a fixed tempo keeps time through rests. Switch back to following to let the player set the pace again. Switching the demo between three and four beats restarts the guitar.</p>
+</details>
+<details id="take">
+<summary>Keep the accompaniment</summary>
+<p id="takeInfo">After a session, save up to five minutes of the partner’s notes. Your microphone audio is never included.</p>
+<div class="row"><button id="saveMidi" disabled>Save MIDI</button><button id="saveLesson" disabled>Maestro cue</button><button class="link" id="erase" disabled>Clear</button></div>
+<p class="hint">The cue carries only tempo, touch and section settings into a new Maestro rehearsal. Its tempo fits the conducting desk’s 64–128 BPM range.</p>
+</details>
+</section>
+<section id="duet" hidden>
+<div class="intro"><h1>Two <i>voices</i></h1><p>Listen to the lines before you see the names.<br>Each part gives the other a musical cue.</p></div>
+<div class="seg" id="scenes" role="group" aria-label="Scene"><button data-i="0" aria-pressed="true">Chair</button><button data-i="1" aria-pressed="false">Stone</button><button data-i="2" aria-pressed="false">Glass</button><button data-i="3" aria-pressed="false">Pick</button></div>
+<div class="paper">
+<div class="entryChoice"><p id="setting"></p><div class="row"><button class="link" id="houseScore">House score</button><button class="link" id="matched">Response</button><button class="link" id="audition">Parallel</button></div></div>
+<div class="poets">
+<article><div class="person"><h2>Melopoeta</h2><button class="link" id="changeUpper">Next reading</button></div><p class="verse" id="upper"></p><div class="cue" id="upperCue"></div></article>
+<article><div class="person"><h2>Melopoeus</h2><button class="link" id="changeLower">Next reading</button></div><p class="verse" id="lower"></p><div class="cue" id="lowerCue"></div></article>
+</div>
+<div id="rollWrap"><svg id="roll" role="img" aria-label="Four lines of music showing phrases and silences across eight bars" viewBox="0 0 720 154" preserveAspectRatio="none"></svg><div id="needle" hidden></div></div>
+<div class="row duetControls"><button class="primary" id="hearDuet"><svg aria-hidden="true"><use href="#play"/></svg><span>Hear the duet</span></button><button id="who" aria-pressed="false">Reveal voices</button><button id="duetMidi" class="link">Save MIDI</button></div>
+<div id="authors" hidden></div>
+<p id="duetMsg" role="status">Instrumental. Each line changes the rhythm. At the midpoint the two cues cross.</p>
+</div>
+<details id="own"><summary>Join as a poet</summary>
+<p>Write two short lines or two long ones. Choose the gesture that your partner will hear halfway through. Your lines stay on this device. Use Pass the score to save them.</p>
+<div class="compose"><label for="ownRole">Chair</label><div class="selectBox"><select id="ownRole"><option value="upper">Melopoeta · upper</option><option value="lower">Melopoeus · lower</option></select></div>
+<label for="first">First line</label><input id="first" type="text" maxlength="105" autocomplete="off"><label for="second">Second line</label><input id="second" type="text" maxlength="105" autocomplete="off">
+<label for="gesture">Gift to the other part</label><div class="selectBox"><select id="gesture"><option>rise</option><option>fall</option><option>hold</option><option>turn</option></select></div>
+<div class="row"><button id="place">Use my lines</button><button class="link" id="resetPoem">Restore readings</button></div></div>
+</details>
+<details id="exchange"><summary>Pass the score</summary>
+<p>Save one part as an invitation, or both as a duet. A partner can open the file here, take the other chair and send back a new setting. The file includes the scene, selected words and gestures. Only you decide where to send it.</p>
+<div class="compose"><label for="seats">Include</label><div class="selectBox"><select id="seats"><option value="both">Both poets</option><option value="upper">Melopoeta only</option><option value="lower">Melopoeus only</option></select></div>
+<div class="row"><button id="offer">Save score</button><button id="receive">Open score</button><input id="scoreFile" type="file" hidden accept=".json,application/json"></div></div>
+<p id="exchangeMsg" role="status"></p><div id="received" hidden><div id="previewText"></div><div class="row"><button id="accept">Use these lines</button><button class="link" id="decline">Cancel</button></div></div>
+</details>
+<details><summary>How words become music</summary>
+<p>We asked local language models to write original English lines and choose one gesture. This collection includes original settings by Codex and selected local model takes saved before this session. Response pairs an upper reading with an assisted answer to it. Parallel keeps that upper part and gives the other poet the same scene independently. Reveal voices shows the sources. A small musical rulebook plays each pair together here. There is no speech synthesis.</p>
+<p>Melopoeta plays the soprano and alto. Melopoeus plays the tenor and bass. Hear D, E, F, A rise above D, E, G, A. Word length shapes note length, commas open space and line length sets the number of attacks. Line endings get extra time. A very short line has extra notes after the words.</p>
+<p>For the second four bars, the other poet’s gesture changes the contour or sustain. With the lower assisted parts, the arranger supplies the opening “And” and a cue based on line length. Try leaving one poet in place and changing the other, or enter your own lines. Each “Next reading” moves through the selected takes for this scene.</p>
+</details>
+</section>
+</main>
+<footer><span>Open Jam <span class="v">·</span> Study IV</span><i>Equal in song and ready to answer.</i></footer>
+</div>
+<dialog id="guide" aria-labelledby="guideTitle">
+<div class="sectionTitle"><h2 id="guideTitle">Playing together</h2><button id="close">Done</button></div>
+<h3>Try the demo</h3><p><i>The Empty Chair</i> opens on a synthesized guitar. The drummer hears its sound. Add a keyboard and it follows the written chords. Change the feel while the player keeps going.</p>
+<h3>Bring a riff</h3><p>Choose an audio file from your device. Use a short recording, up to 90 seconds and 12 MB. It plays locally while the same detector listens. Only the accompaniment can be exported. A browser that cannot decode that format will tell you. Try a WAV or MP3.</p>
+<h3>Invite the drummer</h3><p>Wear headphones so the microphone hears your instrument. Open the page in your browser, tap Listen &amp; play, and allow microphone access. Play at least four clear strokes, one per beat. Keep playing. Try 60–135 BPM. After a rest, give another steady pickup.</p>
+<h3>If the rhythm slips</h3><p>Tap tempo four times on the beat. This pins the pulse. You can also start with four taps and no mic. A player can make the same notes sound twice as fast, or half as fast. You decide. If the drums feel late, try making Partner timing earlier. Wired headphones usually make that easier.</p>
+<h3>Hear a bass change</h3><p>Choose a keyboard and a held chord. On D minor, the figures 5/3, 6 and 6/4 put D, F and A under the same chord. Hear chord previews the current choice. Choose Follow for experimental major and minor detection. Dense chords, room noise and fast changes are difficult.</p>
+<h3>Your session</h3><p>Stop or hide this page to release the mic. No sound is uploaded or recorded. A temporary list holds the partner’s notes until you clear it, start another jam or leave. Use Save MIDI to keep them. On small screens, open the private site in Safari if an embedded viewer blocks your microphone.</p>
+</dialog>
+<script src="ear.js"></script>
+<script src="sound.js"></script>
+<script src="band.js"></script>
+<script src="voices.js"></script>
+<script src="readings.js"></script>
+<script src="score.js"></script>
+<script src="duet.js"></script>
+<script src="studio.js"></script>
+</body>
+</html>

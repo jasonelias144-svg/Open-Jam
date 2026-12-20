@@ -1,0 +1,20 @@
+{
+  "format": "melopoetics-score-1",
+  "scene": "chair",
+  "parts": {
+    "upper": {
+      "lines": [
+        "Chair still stands empty there.",
+        "Guitarist stops, breathes deep."
+      ],
+      "gesture": "fall"
+    },
+    "lower": {
+      "lines": [
+        "And the empty chair by the door waits for footsteps.",
+        "And the last string hums low as fingers lift, inviting arrival."
+      ],
+      "gesture": "turn"
+    }
+  }
+}

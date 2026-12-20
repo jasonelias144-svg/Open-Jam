@@ -1,0 +1,23 @@
+{
+  "format": "maestro-lesson-1",
+  "context": {
+    "entry": true,
+    "dance": false,
+    "ending": false,
+    "busy": false
+  },
+  "cue": {
+    "scope": [
+      "percussion",
+      "circle",
+      "keys"
+    ],
+    "style": "pulse",
+    "tempo": 90,
+    "level": 57,
+    "attack": 87,
+    "release": 92,
+    "tone": -2,
+    "cents": 0
+  }
+}

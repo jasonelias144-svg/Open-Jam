@@ -1,0 +1,13 @@
+{
+  "format": "melopoetics-score-1",
+  "scene": "glass",
+  "parts": {
+    "lower": {
+      "lines": [
+        "And I draw a staff across the misted glass with four fingers,",
+        "And you supply the fifth line from the other side."
+      ],
+      "gesture": "hold"
+    }
+  }
+}
