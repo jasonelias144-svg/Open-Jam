@@ -31,17 +31,19 @@ way in. The rules say to credit everything ported ([AGENTS.md](AGENTS.md)).
 - **Left out:** `Open-Jam-Field-Guide.pdf` (SHA-256 `e9a6c2ff…`). It links to
   Codex's private hosted studio and to private Drive files, and there is no
   source to rebuild it from. `START HERE.txt` still refers to it.
-- **Not changed, but to change:** the prototype's own wording refers to its
-  private hosting. These are words, not links. They are left as delivered so
-  the import stays byte for byte, and are to be reworded at the prototype's
-  first change (STATUS.md, Next 1):
-  - the app's messages, "Open the private site in Safari" (`dist/index.html`,
-    `dist/studio.js`, and `Open-Jam.html`, which is built from them);
-  - `README.md`, "the private hosted copy" and "the hosted page";
-  - `START HERE.txt`, "the private workspace" and "the private hosted page",
-    and its pointer to the Field Guide;
-  - `verification.txt`, "Private site source revision";
-  - `tests/maestro/baton.mjs`, "the private Worker".
+- **Wording about private hosting.** The prototype's text refers to Codex's
+  private hosting in words, not links. The import kept it byte for byte.
+  - **Changed after the import (pull request #3),** because the app now has a
+    public page: its two messages telling people to "open the private site in
+    Safari" now say "open the hosted copy in Safari" (`dist/studio.js`,
+    `dist/index.html`, and `Open-Jam.html`, rebuilt from them with
+    `research/portable.py`).
+  - **Kept as Codex wrote them,** as records of the delivery: `README.md`
+    ("the private hosted copy", "the hosted page"), `START HERE.txt` ("the
+    private workspace", "the private hosted page", and its pointer to the
+    Field Guide), `verification.txt` ("Private site source revision") and
+    `tests/maestro/baton.mjs` ("the private Worker"). The public page is
+    https://jasonelias144-svg.github.io/Open-Jam/, and this repository's README says so.
 
 ### Code Codex ported into the prototype
 

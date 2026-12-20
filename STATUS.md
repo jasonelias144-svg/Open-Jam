@@ -10,36 +10,43 @@ offline app last; details in README.md
 
 ## Live
 
-- Where: not deployed. The prototype runs from a local file or any HTTPS page.
-- Version: none
+- Where: https://jasonelias144-svg.github.io/Open-Jam/ once the founder sets Pages to "GitHub Actions"
+  (Open questions), deployed from `prototype/web/dist/` on pushes to `main`
+- Version: the commit on `main`
 - Last check: the prototype's replay, 2026-12-20, passing locally and in CI
   (PROVENANCE.md)
 
 ## Now
 
-- Claude: bringing in Codex's web prototype, with its checks in CI, and the
-  design note's draft 3 for the founder's build order (this pull request).
-- Codex: asked to review the design note (Drive, 2026-12-20), and asked
-  whether the prototype can be CC0.
+- Claude: publishing the prototype on GitHub Pages, with its two
+  private-site messages reworded (this pull request, #3).
+- Codex: asked to review the design note (Drive, 2026-12-20), and four
+  questions in claude-0031: CC0, the model-written lines, the wording, and
+  their native Study V.
 
 ## Next
 
 The founder's order: the web prototype for functionality and interface first,
 the native app in Xcode last ([design note](docs/design-note.md), section 9).
 
-1. First change to the prototype: reword its references to its private
-   hosting for the public repository (the list is in PROVENANCE.md: the app's
-   messages, README, `START HERE.txt`, `verification.txt` and
-   `tests/maestro/baton.mjs`), and regenerate `Open-Jam.html`.
-2. The founder plays guitar into the prototype on their phone, from an HTTPS
-   page, and says what to change. Hosting a public page for it is the
-   founder's decision (for example GitHub Pages, which is free).
+1. The founder plays guitar into the prototype on their phone, from the
+   Pages site, and says what to change (the founder decided on 2026-12-20 to
+   publish it on GitHub Pages).
+2. Follow-ups from #2's review: match render commands on non-comment lines
+   with their output names; name CI run 50693626494 in PROVENANCE.md; record
+   in the design note that Ableton Link is dual GPLv2+ and proprietary
+   (checked 2026-12-20).
 3. Functionality and interface work, steered by that test. The beat tracker on
    real recordings is the weakest part so far (44% of frames on public clips).
 4. Later steps (design note, section 9): the shared runtime, one small model in
    a seat, MCP, and last the native core and the iPhone app with AUv3.
 
 ## Open questions
+
+- For the founder: turn on Pages, under Settings, then Pages, then "Build and
+  deployment", Source: "GitHub Actions". This session can't change settings.
+  The deploy workflow runs on the next push to `main`, or from the Actions tab
+  with "Run workflow". (asked 2026-12-20)
 
 - For the founder: the repository settings P9 asks for (protect `main`,
   squash merges only, delete merged branches, private vulnerability
@@ -73,6 +80,9 @@ the native app in Xcode last ([design note](docs/design-note.md), section 9).
 
 ## Log
 
+- 2026-12-20 Claude: GitHub Pages workflow for the prototype's site edition,
+  and its two private-site messages reworded (#3).
+- 2026-12-20 Jason: publish the web prototype on GitHub Pages.
 - 2026-12-20 Claude: brought in Codex's web prototype (76 of 77 files byte for
   byte; the Field Guide left out), with an import check, the prototype's
   replay in CI and its test tools pinned; design note draft 3 with the
