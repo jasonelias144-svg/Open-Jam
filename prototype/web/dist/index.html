@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#fcfcf9">
 <meta name="referrer" content="no-referrer">
-<meta name="description" content="A drummer that follows guitar or piano, a keyboard partner, and a small music and poetry studio.">
+<meta name="description" content="Play guitar or piano with a small band. Keep a phrase, write a second voice and pass the score to another player.">
 <title>Open Jam · School of Melopoetics</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2048%2048'%3E%3Cpath%20d='M24%2046C17%2046%202%2025%202%2014C2%20-1%2046%20-1%2046%2014C46%2025%2031%2046%2024%2046Z'/%3E%3Ccircle%20cx='24'%20cy='19'%20r='7'%20fill='white'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
@@ -23,7 +23,7 @@
 </svg>
 <div class="frame">
 <header><div class="school"><svg aria-hidden="true"><use href="#pick"/></svg><span>School of <i>Melopoetics</i></span></div>
-<nav aria-label="Studio"><button class="nav" id="navLive" aria-pressed="true">Jam</button><button class="nav" id="navDuet" aria-pressed="false">Two voices</button><button id="help" aria-label="How to play" title="How to play">?</button></nav></header>
+<nav aria-label="Studio"><button class="nav" id="navLive" aria-pressed="true">Jam</button><button class="nav" id="navPage" aria-pressed="false">Score</button><button class="nav" id="navDuet" aria-pressed="false">Two voices</button><button id="help" aria-label="How to play" title="How to play">?</button></nav></header>
 <noscript>Open this instrument in a browser with JavaScript and audio enabled.</noscript>
 <main>
 <section id="live">
@@ -43,12 +43,27 @@
 <button id="stopLive" hidden class="primary"><svg aria-hidden="true"><use href="#stop"/></svg><span>Stop</span></button>
 <div id="progress" hidden><div></div></div>
 </div>
-<div class="tapRow"><button id="tap"><svg aria-hidden="true"><use href="#metronome"/></svg><span>Tap tempo</span></button><span id="taps">4 taps</span><button id="follow" hidden>Follow again</button></div>
+<div id="baton" hidden>
+<div class="seg" role="group" aria-label="Conduct the band">
+<button id="flow" aria-pressed="true" disabled>Follow</button><button id="hold" aria-pressed="false" disabled>Hold</button>
+<button id="makeRoom" aria-pressed="false" disabled>Make room</button></div>
+<div id="batonHint" role="status"></div>
+</div>
+<div class="tapRow"><button id="tap"><svg aria-hidden="true"><use href="#metronome"/></svg><span>Tap tempo</span></button><span id="taps">4 taps</span><button id="follow" hidden>Reset pulse</button></div>
 <p id="message" role="status" aria-live="polite">The demo plays an original guitar part. No microphone needed.</p>
+<button class="keepJump" id="jumpTake" hidden>Keep the last few bars</button>
 <input type="file" id="audioFile" hidden accept="audio/*,.wav,.m4a,.mp3,.aac,.aif,.aiff,.flac,.ogg"><button id="chooseFile" class="link">Play along with a recording</button>
 <div class="privacy"><svg aria-hidden="true"><use href="#headset"/></svg><span>Use headphones with the mic. Audio stays on this device.</span></div>
 </div>
 </div>
+<section class="bandLine" aria-label="Ensemble">
+<div><h2>Ensemble</h2><p class="hint" id="players">Drums</p></div>
+<div class="seg" id="presets" role="group" aria-label="Choose an ensemble">
+<button data-band="drummer" aria-pressed="true">Drummer</button>
+<button data-band="trio" aria-pressed="false">Trio</button>
+<button data-band="quartet" aria-pressed="false">Quartet</button>
+</div>
+</section>
 <div class="split">
 <section class="desk">
 <div class="sectionTitle"><h2>Feel</h2><button class="switch" id="drums" role="switch" aria-checked="true" aria-label="Drums"><span>Drums</span><i></i></button></div>
@@ -70,6 +85,32 @@
 </div>
 </section>
 </div>
+<details id="arrange"><summary>Bass, harmony &amp; response</summary>
+<div class="settings">
+<div><label for="low">Bass</label><div class="selectBox"><select id="low"><option value="off">No bass</option><option value="root">Roots with the kick</option><option value="walk">Walking triads</option></select></div>
+<p class="hint">The bass waits for a clear major or minor chord. A chart can guide the whole band.</p></div>
+<div><label for="respond">Respond</label><div class="selectBox"><select id="respond"><option value="off">No reply</option><option value="piano">Piano</option><option value="organ">Organ</option><option value="harpsichord">Harpsichord</option><option value="synth">Synthesizer</option></select></div>
+<p class="hint">The next bar echoes a few accents from your last one. If the chord is unclear, a tom answers. With a fixed beat alone, the drums supply the accents.</p></div>
+</div>
+<div class="chartBox">
+<label for="changes">Chord chart <span id="chartCount" class="small">Off</span></label>
+<input id="changes" type="text" maxlength="88" autocomplete="off" spellcheck="false" value="C Am F G" aria-describedby="changesHelp">
+<div class="row"><button id="useChart">Use chart</button><button class="link" id="blues">12-bar blues</button><button class="link" id="clearChart" hidden>Turn off chart</button></div>
+<p class="hint" id="changesHelp" role="status">One chord per bar, up to 16. Try Bb, F#m or a dash to leave the drums alone. The chart repeats.</p>
+</div></details>
+<details id="soundLab"><summary>Synthesizer</summary>
+<div class="settings">
+<div><label for="shape">Wave</label><div class="selectBox"><select id="shape"><option value="triangle">Triangle</option><option value="sine">Sine</option><option value="square">Square</option><option value="saw">Sawtooth</option></select></div></div>
+<div><label for="cut">Cutoff <output id="cutOut"></output></label><input id="cut" type="range" min="300" max="8000" step="50" value="2400"></div>
+<div><label for="attack">Attack <output id="attackOut"></output></label><input id="attack" type="range" min="0" max="500" value="9"></div>
+<div><label for="decay">Decay <output id="decayOut"></output></label><input id="decay" type="range" min="0" max="900" value="160"></div>
+<div><label for="sustain">Sustain <output id="sustainOut"></output></label><input id="sustain" type="range" min="0" max="100" value="48"></div>
+<div><label for="release">Release <output id="releaseOut"></output></label><input id="release" type="range" min="0" max="900" value="110"></div>
+</div>
+<div id="manual" class="seg" role="group" aria-label="Audition synthesizer"></div>
+<div class="row"><button class="link" id="playSynth">Use on keys</button><button class="link" id="pluck">Short pluck</button><button class="link" id="sustainPatch">Slow swell</button></div>
+<p class="hint" id="synthHint">Play a note here or use the sound on Keys and Respond. New notes take the latest settings.</p>
+</details>
 <details id="adjust">
 <summary>Timing &amp; sound</summary>
 <div class="settings">
@@ -79,13 +120,78 @@
 <div><label for="startTempo">Fixed tempo <output id="fixedOut">90 BPM</output></label><div class="row"><input id="startTempo" type="range" min="54" max="180" value="90"><button id="runFixed">Play</button></div></div>
 </div><p class="hint">A tap or a fixed tempo keeps time through rests. Switch back to following to let the player set the pace again. Switching the demo between three and four beats restarts the guitar.</p>
 </details>
+<details id="memory"><summary>Remember my setup</summary>
+<label for="policy">When four strokes shift off the beat</label>
+<div class="selectBox"><select id="policy"><option value="shift">Move with me</option><option value="steady">Keep the old beat</option></select></div>
+<div class="row"><button id="offbeatStudy"><svg aria-hidden="true"><use href="#play"/></svg>Test this choice</button><small>18 sec · Guitar</small></div>
+<p class="hint"><i>Between Two Beats.</i> The same guitar shifts by half a beat after eight strokes. Try both choices. Do you want the drummer to follow or to hold?</p>
+<p class="hint">Save your beat preference, ensemble, chart, synth and fixed tempo on this device. Every visit starts fresh until you recall them. No recordings or microphone settings.</p>
+<div class="row"><button id="remember">Save setup</button><button id="recall" disabled>Recall</button><button class="link" id="undoRecall" disabled>Undo recall</button><button class="link" id="forget" disabled>Forget</button></div>
+<p id="memoryHint" class="hint" role="status"></p>
+</details>
 <details id="take">
 <summary>Keep the accompaniment</summary>
 <p id="takeInfo">After a session, save up to five minutes of the partner’s notes. Your microphone audio is never included.</p>
+<div id="phrasePick" hidden>
+<div class="settings"><div><label for="howMany">Keep that</label><div class="selectBox"><select id="howMany"></select></div></div>
+<div><label for="ending">Ending on</label><div class="selectBox"><select id="ending"></select></div></div></div>
+<div class="row"><button id="keep" class="primary">Open in Score</button><span class="hint" id="keepHint" role="status"></span></div>
+</div>
 <div class="row"><button id="saveMidi" disabled>Save MIDI</button><button id="saveLesson" disabled>Maestro cue</button><button class="link" id="erase" disabled>Clear</button></div>
 <p class="hint">The cue carries only tempo, touch and section settings into a new Maestro rehearsal. Its tempo fits the conducting desk’s 64–128 BPM range.</p>
 </details>
 </section>
+<section id="page" hidden>
+<div class="intro"><h1>The <i>score</i></h1><p>Hear where the second voice comes in.<br>Choose a bar and give it your own answer.</p></div>
+<div class="sectionTitle workTitle">
+<div><h2 id="pieceTitle">Room to Enter</h2><small id="pieceInfo"></small></div>
+<div class="row"><button id="playPage" class="primary"><svg aria-hidden="true"><use href="#play"/></svg><span>Play</span></button>
+<button id="repeat" aria-pressed="false">Loop</button></div></div>
+<div id="manuscript" role="group" aria-label="Pick a bar to edit"></div>
+<div class="ends"><small><i class="keydot"></i> Partner &nbsp; <i class="keydot hollow"></i> Your line</small><output id="barNow"></output></div>
+<p id="pieceHelp" class="hint" role="status"></p>
+<div class="notation">
+<section class="composeLine" id="editor">
+<div class="sectionTitle"><h2>Compose</h2><div class="row"><button class="link" id="backEdit" disabled>Undo</button><button id="stepBack" aria-label="Previous bar">‹</button><small id="whichBar"></small><button id="stepAhead" aria-label="Next bar">›</button></div></div>
+<div class="seg" id="lineBeats" role="group" aria-label="Choose the beat to write"></div>
+<div class="seg" id="pitches" role="group" aria-label="Write one note"></div>
+<div class="row editRow"><button id="extend">Tie</button><button id="rest">Rest</button><button id="down" aria-label="Down one semitone">♭</button><button id="up" aria-label="Up one semitone">♯</button><button class="link" id="clearLine">Clear line</button></div>
+<div class="settings"><div><label for="oct">Register</label><div class="selectBox"><select id="oct"><option value="48">Low · C3</option><option value="60" selected>Middle · C4</option><option value="72">High · C5</option></select></div></div>
+<div><label for="pen">Instrument</label><div class="selectBox"><select id="pen"><option value="piano">Piano</option><option value="organ">Organ</option><option value="harpsichord">Harpsichord</option><option value="synth">Synthesizer</option></select></div></div></div>
+<div class="row"><button class="link" id="takeTimbre">Copy Jam synth</button><button class="link" id="space" aria-pressed="false">Rest partner here</button></div>
+<p class="hint" id="editHint">Tap a beat, then a note. Tie holds the previous note. Rest the partner in this bar to leave a space.</p>
+<div class="row"><button id="insertBar">Add bar</button><button id="doubleBar">Repeat bar</button><button id="removeBar" class="link">Remove</button></div>
+</section>
+<section class="practice">
+<div class="sectionTitle"><h2>Practice</h2><button id="fullSpan" class="link">Whole score</button></div>
+<div class="settings"><div><label for="fromBar">First bar</label><div class="selectBox"><select id="fromBar"></select></div></div>
+<div><label for="toBar">Last bar</label><div class="selectBox"><select id="toBar"></select></div></div></div>
+<label for="speed">Speed <output id="speedOut"></output></label><input id="speed" type="range" min="50" max="140" step="5" value="100">
+<label for="transpose">Transpose <output id="semitones"></output></label><input id="transpose" type="range" min="-12" max="12" step="1" value="0">
+<label for="hearPart">Listen to</label><div class="selectBox"><select id="hearPart"><option value="both">Both parts</option><option value="back">Partner alone</option><option value="line">Your line alone</option></select></div>
+<p class="hint">The loop includes rests. Changing the range, sound or notes stops playback. MIDI follows the practice controls. A score file keeps the full original tempo and key.</p>
+<div class="row"><button id="practicePlay">Play selection</button><button id="writeMidi">Save MIDI</button><button id="writeWave">Save WAV</button></div>
+<p class="hint" id="waveHint" role="status">WAV saves one pass as mono audio, up to 90 seconds. Only the score is heard.</p>
+</section>
+</div>
+<details id="library" open><summary>Choose a starting point</summary>
+<p><i>A Bar of Your Own.</i> The quartet leaves bar 3 for a guest. Write your own answer or try the harpsichord line.</p>
+<div class="row"><button id="tryInvitation">Quartet invitation</button><button id="hearReply">Hear the answer</button></div>
+<h3>Room to Enter</h3>
+<p>From Conservatory study 4. In A the second voice waits four bars. In B it enters a bar early, leaving the eighth bar for you.</p>
+<div class="row"><button id="later">A · After</button><button id="sooner">B · Together</button><button id="empty">Blank score</button><button id="reopen" class="link" disabled>Saved score</button></div>
+<p class="hint">Blank starts with your current Jam feel, fixed tempo and synth. To use the accompaniment instead, stop a jam and choose Open in Score.</p>
+</details>
+<details id="sendMusic"><summary>Save &amp; collaborate</summary>
+<p>Save one score in this browser, or pass a file to another player. A shared file contains the notes, bar timing, chord labels and synth settings. Parts silenced with Rest partner are left out. No audio or names travel.</p>
+<div class="row"><button id="fileLocal">Save on device</button><button class="link" id="dropLocal">Remove saved score</button></div>
+<label for="grant">Invitation</label><div class="selectBox"><select id="grant"><option value="answer">Add a part in a copy</option><option value="listen">Listen only</option></select></div>
+<p class="hint">The invitation is a request to the recipient. Open Jam respects it here. Anyone with the file can still read the notes. Agree on further sharing separately.</p>
+<div class="row"><button id="writeFile">Save score file</button><button id="readFile">Open score file</button>
+<input type="file" id="musicFile" accept=".json,application/json" hidden></div>
+<p class="hint" id="fileHint" role="status"></p>
+<div id="importBox" hidden><p id="scorePreview"></p><div class="row"><button id="acceptScore">Use copy</button><button class="link" id="ignoreScore">Cancel</button></div></div>
+</details></section>
 <section id="duet" hidden>
 <div class="intro"><h1>Two <i>voices</i></h1><p>Listen to the lines before you see the names.<br>Each part gives the other a musical cue.</p></div>
 <div class="seg" id="scenes" role="group" aria-label="Scene"><button data-i="0" aria-pressed="true">Chair</button><button data-i="1" aria-pressed="false">Stone</button><button data-i="2" aria-pressed="false">Glass</button><button data-i="3" aria-pressed="false">Pick</button></div>
@@ -96,7 +202,7 @@
 <article><div class="person"><h2>Melopoeus</h2><button class="link" id="changeLower">Next reading</button></div><p class="verse" id="lower"></p><div class="cue" id="lowerCue"></div></article>
 </div>
 <div id="rollWrap"><svg id="roll" role="img" aria-label="Four lines of music showing phrases and silences across eight bars" viewBox="0 0 720 154" preserveAspectRatio="none"></svg><div id="needle" hidden></div></div>
-<div class="row duetControls"><button class="primary" id="hearDuet"><svg aria-hidden="true"><use href="#play"/></svg><span>Hear the duet</span></button><button id="who" aria-pressed="false">Reveal voices</button><button id="duetMidi" class="link">Save MIDI</button></div>
+<div class="row duetControls"><button class="primary" id="hearDuet"><svg aria-hidden="true"><use href="#play"/></svg><span>Hear the duet</span></button><button id="who" aria-pressed="false">Reveal voices</button><button id="duetMidi" class="link">Save MIDI</button><button id="duetPage" class="link">Edit music in Score</button></div>
 <div id="authors" hidden></div>
 <p id="duetMsg" role="status">Instrumental. Each line changes the rhythm. At the midpoint the two cues cross.</p>
 </div>
@@ -120,20 +226,34 @@
 </details>
 </section>
 </main>
-<footer><span>Open Jam <span class="v">·</span> Study IV</span><i>Equal in song and ready to answer.</i></footer>
+<footer><span>Open Jam <span class="v">·</span> Ensemble study</span><i>Equal in song and ready to answer.</i></footer>
 </div>
 <dialog id="guide" aria-labelledby="guideTitle">
 <div class="sectionTitle"><h2 id="guideTitle">Playing together</h2><button id="close">Done</button></div>
+<h3>A one-minute rehearsal</h3>
+<p>Choose Quartet and Try the demo. Once you hear the bass, tap Hold, then Make room. The guitar has a bar alone. Choose Follow, let the band play a few more bars, then stop and keep a phrase.</p>
 <h3>Try the demo</h3><p><i>The Empty Chair</i> opens on a synthesized guitar. The drummer hears its sound. Add a keyboard and it follows the written chords. Change the feel while the player keeps going.</p>
 <h3>Bring a riff</h3><p>Choose an audio file from your device. Use a short recording, up to 90 seconds and 12 MB. It plays locally while the same detector listens. Only the accompaniment can be exported. A browser that cannot decode that format will tell you. Try a WAV or MP3.</p>
 <h3>Invite the drummer</h3><p>Wear headphones so the microphone hears your instrument. Open the page in your browser, tap Listen &amp; play, and allow microphone access. Play at least four clear strokes, one per beat. Keep playing. Try 60–135 BPM. After a rest, give another steady pickup.</p>
 <h3>If the rhythm slips</h3><p>Tap tempo four times on the beat. This pins the pulse. You can also start with four taps and no mic. A player can make the same notes sound twice as fast, or half as fast. You decide. If the drums feel late, try making Partner timing earlier. Wired headphones usually make that easier.</p>
 <h3>Hear a bass change</h3><p>Choose a keyboard and a held chord. On D minor, the figures 5/3, 6 and 6/4 put D, F and A under the same chord. Hear chord previews the current choice. Choose Follow for experimental major and minor detection. Dense chords, room noise and fast changes are difficult.</p>
-<h3>Your session</h3><p>Stop or hide this page to release the mic. No sound is uploaded or recorded. A temporary list holds the partner’s notes until you clear it, start another jam or leave. Use Save MIDI to keep them. On small screens, open the hosted copy in Safari if an embedded viewer blocks your microphone.</p>
+<h3>Conduct the band</h3><p>Hold keeps the tempo and beat through pauses. Follow listens in parallel until a clear pulse can take over at a bar line. Make room gives you the next full bar alone. Tap again before the break to cancel. Use Hold for a longer solo over a steady beat.</p>
+<h3>Keep a phrase</h3><p>Stop the band, then open Keep the accompaniment. Choose complete bars for the Score page. Set a loop, add a line, or pass someone a copy to answer. The Score page also has both entrances from the Conservatory’s fourth study.</p>
+<h3>Write an answer</h3><p>On Score, open Choose a starting point. Try Quartet invitation. Tap the notes D, E, G and A into bar 3. Play the whole score or repeat a smaller passage. Tap Hear the answer to compare a complete version. Save edits you want before replacing them.</p>
+<h3>Make it yours</h3><p>Try a 12-bar blues in Bass, harmony &amp; response. Play the same line with Short pluck and Slow swell in Synthesizer. In Remember my setup, test your beat preference on the same guitar before saving.</p>
+<h3>Two ways to collaborate</h3><p>Two voices passes words and gestures. Edit music in Score brings over only their notes. Save &amp; collaborate passes musical parts by file. A recipient can preview the invitation before opening it. There is no live connection between phones.</p>
+<h3>Your session</h3><p>Stop or hide this page to release the mic. No audio is uploaded or recorded. The last five minutes of partner notes stay in memory until cleared, replaced or closed. Only an explicit save keeps a setup or score. Clear also leaves your separate saved copies intact. On small screens, open the hosted copy in Safari if an embedded viewer blocks your microphone.</p>
 </dialog>
 <script src="ear.js"></script>
 <script src="sound.js"></script>
 <script src="band.js"></script>
+<script src="player.js"></script>
+<script src="offbeat.js"></script>
+<script src="phrases.js"></script>
+<script src="invitation.js"></script>
+<script src="mix.js"></script>
+<script src="desk.js"></script>
+<script src="workshop.js"></script>
 <script src="voices.js"></script>
 <script src="readings.js"></script>
 <script src="score.js"></script>

@@ -217,3 +217,102 @@ nav{gap:.7rem}
 #previewText{padding:.3rem 1rem 1rem;border-left:2px solid var(--ink);overflow-wrap:anywhere;line-height:1.45}
 #previewText p{margin:.55rem 0 .3rem}
 #exchangeMsg:not(:empty){margin-block:.75rem}
+/* A compact conducting row stays beside the beat. Secondary desks fold away. */
+#baton .seg{grid-template-columns:1fr .86fr 1.45fr}
+#baton .seg button{min-height:3rem;font-weight:550}
+#batonHint{margin-top:.5rem;min-height:2.7em;font-size:.92rem;color:var(--soft)}
+#batonHint:empty,.hint:empty{display:none}
+.bandLine{display:flex;align-items:center;justify-content:space-between;gap:.6rem 2rem;border-block:1px solid var(--ink);margin:1.85rem 0 0;padding:1.12rem 0}
+.bandLine .hint{line-height:1.36;margin:.31rem 0 0}
+#presets{grid-template-columns:1.1fr 1fr 1fr;flex:0 1 24rem}
+#live>.split{border:0;margin-top:0;padding-top:1.05rem}
+#live>.split .sectionTitle h2{font-size:1.58rem}
+.chartBox{max-width:42rem}
+.chartBox .row,#soundLab>.row,#memory .row,#sendMusic .row,#library .row,#importBox,.notation .row{margin-top:.9rem}
+#changes{font:1rem var(--mono);word-spacing:.32rem}
+#manual,#pitches{grid-template-columns:repeat(8,minmax(0,1fr));gap:.24rem;margin-top:.85rem}
+#manual{max-width:38rem}
+#manual button,#pitches button{border-radius:.24rem .24rem .5rem .5rem;background:white;align-items:end;min-height:4.65rem;box-shadow:inset 0 -3px var(--pale);font:1.08rem var(--face)}
+#manual button:active:not(:disabled),#pitches button:active{background:var(--ink);color:white}
+#manual button{min-height:5.25rem}
+#take .row,#memory .row,#sendMusic .row,#library .row,.editRow{gap:.58rem 1rem}
+#phrasePick{margin:1.05rem 0;padding:.85rem 0 1.15rem;border-block:1px solid var(--line)}
+#pieceTitle{font:italic 2.16rem/1.1 var(--face);margin-bottom:.36rem;letter-spacing:-.04em}
+.workTitle{margin:0;padding:1.26rem 0 1rem;border-top:1px solid var(--ink);flex-wrap:wrap}
+.workTitle .row{flex-wrap:nowrap}
+#pieceInfo,#barNow{font:.87rem var(--mono);letter-spacing:-.015em}
+#manuscript{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid var(--ink);margin-bottom:.6rem}
+#manuscript button{padding:.68rem .9rem .2rem;display:block;position:relative;border:0;border-radius:0;border-right:1px solid var(--line);text-align:left;font:.82rem var(--mono);background:transparent;color:var(--ink)}
+#manuscript button:nth-child(4n){border-right:0}
+#manuscript button:nth-child(n+5){border-top:1px solid var(--ink)}
+#manuscript button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--ink);background:var(--pale)}
+#manuscript button svg{width:100%;height:auto}
+#manuscript .sounding{background:#161715!important;color:white!important;--paper:#161715}
+#manuscript .sounding svg{color:white}
+#manuscript .omitted{opacity:.51}
+#manuscript button:focus-visible{z-index:1}
+#manuscript+.ends{gap:.4rem;flex-wrap:wrap}
+.keydot{display:inline-block;width:.68em;height:.52em;background:var(--ink);border-radius:50%;transform:rotate(-15deg);vertical-align:.055em;border:1.5px solid var(--ink)}
+.hollow{background:var(--paper)}
+#pieceHelp{margin:1rem 0 1.2rem;font:italic 1.25rem/1.4 var(--face);color:var(--ink)}
+.notation{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:1.4rem clamp(1.4rem,5vw,4rem);padding:1.28rem 0;border-top:1px solid var(--ink)}
+.notation .sectionTitle .row{margin:0}
+.notation .sectionTitle{flex-wrap:wrap}
+.notation .settings{grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;margin-top:.68rem}
+.notation .settings select{padding-left:.7rem}
+#stepBack,#stepAhead,.editRow button:not(.link){min-width:2.75rem;padding:.4rem .86rem}
+#stepBack,#stepAhead{font-size:1.5rem;line-height:1}
+#whichBar{font-size:.88rem}
+#lineBeats{grid-template-columns:repeat(var(--slots),minmax(0,1fr))}
+#lineBeats button{font-family:var(--mono)}
+#space{padding-inline:.5rem;border-radius:.4rem}
+#space[aria-pressed=true]{text-decoration:none}
+#sendMusic label,#sendMusic .selectBox{max-width:30rem}
+#scorePreview{padding:1rem;background:var(--pale)}
+#editor[hidden]+.practice{grid-column:1/-1;max-width:38rem}
+@media(max-width:815px){
+  .notation{grid-template-columns:minmax(0,1fr);padding:1.1rem 0}
+  .practice{border-top:1px solid var(--line);padding-top:1.05rem}
+  .bandLine{display:block;margin-top:1.08rem;padding-bottom:1.05rem}
+  .bandLine .hint{margin-top:.3rem}
+  #presets{margin-top:.77rem}
+  .workTitle{padding-top:1.1rem}
+  #manuscript button{padding:.45rem .46rem .24rem}
+  #live>.split{padding-top:.7rem}
+  #manuscript button svg{height:clamp(3.95rem,13vw,6.1rem)}
+  #batonHint{min-height:0}
+}
+@media(max-width:520px){
+  nav{gap:.8rem}
+  .school{font-size:1rem}
+  .school span{max-width:5rem}
+  .school svg{width:1.65rem}
+  #manuscript button{font-size:.78rem}
+  #manuscript button svg{height:auto;min-height:2.98rem}
+  #pieceTitle{font-size:1.82rem}
+  #pieceHelp{font-size:1.13rem;min-height:2.65em}
+  .notation h2{font-size:1.59rem}
+  .notation .sectionTitle .row,.editRow{gap:.45rem}
+  #manual button,#pitches button{font-size:1rem;min-height:3.9rem}
+  #arrange .settings{gap:1rem}
+  .chartBox .row,.notation .row,#soundLab .row,#library .row,#memory .row,#sendMusic .row{gap:.56rem .76rem}
+  .notation .row button:not(.link),#library .row button:not(.link){padding-inline:.62rem}
+  #baton .seg button{font-size:.95rem}
+}
+@media(max-width:385px){
+  nav{gap:.62rem}
+  .nav{font-size:.89rem}
+  .school svg{display:none}
+  .school{font-size:.95rem}
+  #manuscript button{padding-inline:.28rem}
+  #manuscript button svg{min-height:2.45rem}
+  .notation .settings select{padding-right:1.72rem}
+  .notation .selectBox:after{right:.68rem}
+  .editRow button:not(.link){min-width:2.67rem}
+}
+@media(max-width:345px){
+  nav{gap:.54rem}
+  .nav{font-size:.83rem}
+  .notation .settings{grid-template-columns:1fr}
+  #presets button{font-size:.89rem}
+}

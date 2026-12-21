@@ -42,6 +42,13 @@ cmp build/Open-Jam.html Open-Jam.html
 step "Engine and score regressions"
 node tests/score.cjs | tee -a "$log"
 
+step "Playing together, score exchange and rests"
+node tests/phase.cjs
+node tests/player.cjs build
+python3 tests/phrases.py build
+node research/ensemble.cjs fixture > build/invitation.js
+cmp build/invitation.js dist/invitation.js
+
 step "Maestro lesson round trips"
 node tests/lesson.mjs build/demo-lesson.json | tee -a "$log"
 cmp build/demo-lesson.json Recordings/Open-Jam-Maestro.json
