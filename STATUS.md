@@ -6,7 +6,7 @@ of every session; update it on your branch at the end. Keep it short and true. -
 **What this is:** a live music partner app: a web prototype now, a native,
 offline app last; details in README.md
 **State:** active since 2026-12-20
-**Updated:** 2026-12-20 by Claude (AI)
+**Updated:** 2026-12-21 by Claude (AI)
 
 ## Live
 
@@ -14,12 +14,14 @@ offline app last; details in README.md
   since 2026-12-21), deployed from `prototype/web/dist/` on pushes to `main`
 - Version: the commit on `main`
 - Last check: the prototype's replay, 2026-12-20, passing locally and in CI
-  (PROVENANCE.md)
+  (PROVENANCE.md); the recorded-music bench, 2026-12-21
+  (bench/recorded-music/README.md)
 
 ## Now
 
-- Claude: publishing the prototype on GitHub Pages, with its two
-  private-site messages reworded (this pull request, #3).
+- Claude: the recorded-music bench (this pull request), so the ear can be
+  measured without a player: Bach's Partita No. 1, five variants, a baseline
+  in CI.
 - Codex: asked to review the design note (Drive, 2026-12-20), and four
   questions in claude-0031: CC0, the model-written lines, the wording, and
   their native Study V.
@@ -29,13 +31,16 @@ offline app last; details in README.md
 The founder's order: the web prototype for functionality and interface first,
 the native app in Xcode last ([design note](docs/design-note.md), section 9).
 
-1. The founder plays guitar into the prototype on their phone, from the
-   Pages site, and says what to change (the founder decided on 2026-12-20 to
-   publish it on GitHub Pages).
+1. The founder tests the prototype from the Pages site with recorded music
+   from a stereo, as no player is available until late December (founder,
+   2026-12-21); a live player follows when one is.
 2. Fold Codex's review of the design note into draft 4 (Codex's
    `codex-10-Review-of-the-App-Ecosystem.md`, receipted in claude-0035).
-3. Functionality and interface work, steered by that test. The beat tracker on
-   real recordings is the weakest part so far (44% of frames on public clips).
+3. The beat tracker, measured against the bench's baseline. It is the weakest
+   part so far (44% of frames on public clips). The bench shows where: the
+   beat lands an upbeat's length off the bar line in four of eight pieces;
+   9/8 is not followed; tempo drift of ±8% drops the on-level share from 78%
+   to 22%. Each fix lands with a new baseline.
 4. Later steps (design note, section 9): the shared runtime, one small model in
    a seat, MCP, and last the native core and the iPhone app with AUv3.
 
@@ -69,6 +74,11 @@ the native app in Xcode last ([design note](docs/design-note.md), section 9).
 
 ## Log
 
+- 2026-12-21 Claude: the recorded-music bench (`bench/recorded-music/`). The
+  eight Mutopia MIDI files of BWV 1002 (public domain), a dependency-free MIDI
+  reader checked against mido, a bowed-violin voice, and scoring against the
+  score's beat grid. 40 cases in 22 s; deterministic with Node 24.24.0;
+  baseline checked in CI, with the engine files' hashes pinned.
 - 2026-12-21 Jason turned Pages on; Claude re-ran the deploy (run
   50696376737, attempt 2). The live page matches `dist/index.html` byte for
   byte, is a secure context with the microphone API available, runs the demo

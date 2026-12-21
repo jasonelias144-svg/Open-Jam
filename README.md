@@ -52,7 +52,12 @@ python3 tools/check_links.py             # the documentation's links
 python3 -B -m unittest discover -s tools # the tools' own tests
 python3 tools/check_import.py            # the prototype as first committed is Codex's delivery
 bash tools/replay_web_prototype.sh       # the prototype's own checks, rebuilt and compared
+node bench/recorded-music/bench.cjs --check bench/recorded-music/baseline.json  # recorded-music bench
 ```
+
+The recorded-music bench plays the eight movements of Bach's Partita No. 1
+for solo violin to the prototype's ear and scores how well it follows them;
+its [README](bench/recorded-music/README.md) has the baseline and what it shows.
 
 The last one needs Node 24.24.0 exactly (the recordings' raw-audio hashes
 depend on it) and FFmpeg, and the test-only tools pinned in

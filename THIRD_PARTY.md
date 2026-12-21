@@ -58,6 +58,16 @@ licences of the likely official repositories.
   as Apache 2.0, unless the director decides otherwise. It is an open
   question in the design note.
 
+## Scores in the recorded-music bench
+
+`bench/recorded-music/scores/` holds the eight MIDI files of J. S. Bach's
+Partita No. 1 for solo violin, BWV 1002, from the Mutopia Project
+(Mutopia-2013/01/12-180), marked Public Domain, unchanged but for their names.
+[bench/recorded-music/SOURCE.md](bench/recorded-music/SOURCE.md) gives the
+source, each file's SHA-256 and what the bench reads from the LilyPond source.
+The bench uses only Node's built-in modules; its tests compare note counts
+with mido 1.3.3 (above), run once.
+
 ## Public recordings cited, not included
 
 Fourteen Freesound previews are cited by page address in
