@@ -39,3 +39,18 @@ jobs:
           python3 -m pip install --quiet --require-hashes -r tools/web-test/requirements.txt
       - name: Replay the web prototype's checks
         run: bash tools/replay_web_prototype.sh
+  recorded-music-bench:
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          # Exact: baseline.json was measured with this version.
+          node-version: "24.24.0"
+          package-manager-cache: false
+      - name: The bench's own tests
+        run: node --test bench/recorded-music/test/bench.test.cjs
+      - name: The bench against its baseline (bench/recorded-music/README.md)
+        run: node bench/recorded-music/bench.cjs --check bench/recorded-music/baseline.json

@@ -1,0 +1,24 @@
+{
+  "about": "Pieces and variants for the recorded-music bench. Levels are the metrical levels a listener could reasonably tap: they divide the bar evenly, start at the bar line, and fall inside the tracker's range of about 52-182 BPM at the score's tempo. Times are in quarter notes.",
+  "rate": 48000,
+  "leadSeconds": 2,
+  "musicSeconds": 60,
+  "tailSeconds": 4,
+  "pieces": [
+    {"id": "1-allemanda", "title": "Allemanda", "file": "scores/1-allemanda.mid", "sha256": "76a876f07a142a7b263bbc373510c65b69281491ef52356c6b298f2140b440eb", "meter": "4/4", "quarterBpm": 32, "pickupQuarters": 0.25, "feel": "pocket", "levels": [{"name": "eighth", "quarters": 0.5}, {"name": "sixteenth", "quarters": 0.25}]},
+    {"id": "2-double", "title": "Double (of the Allemanda)", "file": "scores/2-double.mid", "sha256": "51a807104a9b04e568f2658f352b8976fea4a0c9700ff245ec98367b2439ab05", "meter": "2/2", "quarterBpm": 76, "pickupQuarters": 0.25, "feel": "pocket", "levels": [{"name": "quarter", "quarters": 1}, {"name": "eighth", "quarters": 0.5}]},
+    {"id": "3-corrente", "title": "Corrente", "file": "scores/3-corrente.mid", "sha256": "60f879c7cbdc95a9a25e60e633bd7cbcfa2c2ba3120547d277eefc5e45e019ed", "meter": "3/4", "quarterBpm": 130, "pickupQuarters": 0.5, "feel": "waltz", "levels": [{"name": "quarter", "quarters": 1}]},
+    {"id": "4-double-presto", "title": "Double (Presto)", "file": "scores/4-double-presto.mid", "sha256": "58aa23dad7494dbd8f9df52af291dbdc18c72b3515873e40a40b8969a64927b7", "meter": "3/4", "quarterBpm": 109, "pickupQuarters": 0.25, "feel": "waltz", "levels": [{"name": "quarter", "quarters": 1}]},
+    {"id": "5-sarabande", "title": "Sarabande", "file": "scores/5-sarabande.mid", "sha256": "e9f42d5799c260bd2d1937d5d1fdf78a5b002ae823767e5f2540570f12b26f2f", "meter": "3/4", "quarterBpm": 55, "pickupQuarters": 0, "feel": "waltz", "levels": [{"name": "quarter", "quarters": 1}, {"name": "eighth", "quarters": 0.5}]},
+    {"id": "6-double", "title": "Double (of the Sarabande)", "file": "scores/6-double.mid", "sha256": "35a1567aec07000122d5301488e3a2cd141da57047de524c07c0ca663131a0b4", "meter": "9/8", "quarterBpm": 140, "pickupQuarters": 0, "feel": "waltz", "levels": [{"name": "dotted quarter", "quarters": 1.5}]},
+    {"id": "7-tempo-di-borea", "title": "Tempo di Borea", "file": "scores/7-tempo-di-borea.mid", "sha256": "67924849d4045f8f63b4bca3fc6051d01c3d55e2a9be715f8b149bac5d4abbd4", "meter": "2/2", "quarterBpm": 140, "pickupQuarters": 1, "feel": "pocket", "levels": [{"name": "half", "quarters": 2}, {"name": "quarter", "quarters": 1}]},
+    {"id": "8-double", "title": "Double (of the Borea)", "file": "scores/8-double.mid", "sha256": "a873edff6f591b0da147650bcc60bc029f1283d35b2a0a14a2f2d7f33d8481ef", "meter": "2/2", "quarterBpm": 160, "pickupQuarters": 1.5, "feel": "pocket", "levels": [{"name": "half", "quarters": 2}, {"name": "quarter", "quarters": 1}]}
+  ],
+  "variants": [
+    {"id": "plucked-steady", "voice": "plucked", "tempo": "steady", "about": "Control: sharp, decaying attacks like a plucked string, the kind of onset the tracker was built for."},
+    {"id": "firm-steady", "voice": "firm", "tempo": "steady", "about": "A firmly bowed violin: 12 ms attacks, steady tempo."},
+    {"id": "bowed-steady", "voice": "bowed", "tempo": "steady", "about": "A softly bowed violin: 60 ms attacks, steady tempo."},
+    {"id": "plucked-rubato", "voice": "plucked", "tempo": "rubato", "about": "Control for rubato: plucked attacks, with tempo drifting up to 8% either way over a 10 s cycle."},
+    {"id": "bowed-rubato", "voice": "bowed", "tempo": "rubato", "about": "Softly bowed, with tempo drifting up to 8% either way over a 10 s cycle."}
+  ]
+}

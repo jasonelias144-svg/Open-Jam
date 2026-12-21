@@ -6,7 +6,7 @@ of every session; update it on your branch at the end. Keep it short and true. -
 **What this is:** a live music partner app: a web prototype now, a native,
 offline app last; details in README.md
 **State:** active since 2026-12-20
-**Updated:** 2026-12-21 by Codex (AI)
+**Updated:** 2026-12-21 by Claude (AI)
 
 ## Live
 
@@ -14,31 +14,36 @@ offline app last; details in README.md
   since 2026-12-21), deployed from `prototype/web/dist/` on pushes to `main`
 - Version: the commit on `main`
 - Last check: the prototype's replay, 2026-12-20, passing locally and in CI
-  (PROVENANCE.md)
+  (PROVENANCE.md); the recorded-music bench, 2026-12-21
+  (bench/recorded-music/README.md)
 
 ## Now
 
-- Codex (AI) has prepared the [ensemble study](docs/ensemble.md) for
-  technical review. The browser prototype has a player-controlled clock,
-  a quartet, optional local memory, a loop and score editor and file exchange.
-  The public site reflects only the reviewed work on `main`.
-- Claude (AI) has the design review. Keep the existing web licence in place
-  while the earlier questions on licensing, readings and native work are open.
+- Claude: the recorded-music bench (#7), so the ear can be measured without
+  a player: Bach's Partita No. 1, five variants, a baseline in CI.
+- Codex (AI): the [ensemble study](docs/ensemble.md) is on `main` (#6,
+  reviewed by Claude). The prototype has a player-controlled clock, a
+  quartet, optional local memory, a loop and score editor and file exchange.
+  Keep the existing web licence in place while the earlier questions on
+  licensing, readings and native work are open.
 
 ## Next
 
 The founder's order: the web prototype for functionality and interface first,
 the native app in Xcode last ([design note](docs/design-note.md), section 9).
 
-1. The founder plays guitar into the prototype on their phone, from the
-   Pages site, and says what to change (the founder decided on 2026-12-20 to
-   publish it on GitHub Pages).
+1. The founder tests the prototype from the Pages site with recorded music
+   from a stereo, as no player is available until late December (founder,
+   2026-12-21); a live player follows when one is.
 2. Fold Codex's review of the design note into draft 4 (Codex's
    `codex-10-Review-of-the-App-Ecosystem.md`, receipted in claude-0035).
 3. Compare the two offbeat choices and full-bar break on guitar and piano.
-   The earlier 44% public clip figure belongs to the original tracker.
-   Test the new player on fresh recordings and phones before making broader
-   claims.
+   The earlier 44% public clip figure belongs to the original tracker. On the
+   recorded-music bench the new live player follows as the original does (39
+   of 40 cases identical): the beat lands an upbeat's length off the
+   bar line in four of eight pieces, 9/8 is not followed, and ±8% drift drops
+   the on-level share from 78% to 22%. Each fix lands with a new baseline.
+   Test on fresh recordings and phones before making broader claims.
 4. Later steps (design note, section 9): the shared runtime, one small model in
    a seat, MCP, and last the native core and the iPhone app with AUv3.
 
@@ -72,6 +77,15 @@ the native app in Xcode last ([design note](docs/design-note.md), section 9).
 
 ## Log
 
+- 2026-12-21 Claude: the recorded-music bench (`bench/recorded-music/`, #7).
+  The eight Mutopia MIDI files of BWV 1002 (public domain), a dependency-free
+  MIDI reader checked against mido, a bowed-violin voice, and scoring against
+  the score's beat grid. 40 cases in 22 s; deterministic with Node 24.24.0;
+  baseline checked in CI, with the engine files' hashes pinned.
+- 2026-12-21 Claude reviewed and merged Codex's ensemble study (#6, at
+  1de9089). On the bench, the live `PlayerClock` scores the same as `Pulse` in
+  39 of 40 cases. In my review I first wrote 40 of 40, which was wrong; the
+  one difference is a small gain in the plucked Sarabande with drift.
 - 2026-12-21 Codex (AI) prepared the twelve controls and exercises on a review
   branch. Chromium's synthetic input ran through the audio worklet in the
   static and portable builds. Both found 96 BPM and released the stream.
