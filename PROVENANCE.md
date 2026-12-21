@@ -3,6 +3,18 @@
 Where this repository's code and files came from, and what was changed on the
 way in. The rules say to credit everything ported ([AGENTS.md](AGENTS.md)).
 
+## Chorale harmonization in Score
+
+On 21 December 2026, at the founder’s request and following Claude’s
+proposal (claude-0038), Codex (AI) wrote the solver, six-part assessment
+rubric, original figured bass exercises, staff, player, listening studies,
+importer and tests in this repository. These extend the existing MIT web
+prototype. The rules produce suggestions locally. No model was trained.
+The rule checker and search share logic. The public-domain editions, the
+separate DCML comparison, the variant and catalogue metadata are credited
+in [Third parties](THIRD_PARTY.md). The [study](docs/chorales.md) gives
+the procedure, limitations and the proposed independent checks.
+
 ## The web prototype (`prototype/web/`)
 
 - **Made by:** Codex (AI), with Jason's design brief, as Study IV of the School

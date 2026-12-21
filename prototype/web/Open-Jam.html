@@ -327,6 +327,151 @@ nav{gap:.7rem}
   .notation .settings{grid-template-columns:1fr}
   #presets button{font-size:.89rem}
 }
+/* The chorale folio. Keep the score, cursor and editor on one sheet. */
+#scoreBook,.chHeading,#chLead,.chSub,.chNav,#chCompare{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+#scoreBook{justify-content:flex-start;gap:1.6rem;border-bottom:1px solid var(--line);padding-block:.25rem}
+.chHeading{margin:1.55rem 0 .25rem}
+#chCaption,#chTime,.chNav span,#chReading,#chRate,#chPoints b{font:normal .84rem/1.4 var(--mono);color:var(--soft)}
+#chTitle{margin:.45rem 0 .15rem;font-size:clamp(2.2rem,5.5vw,3.65rem);letter-spacing:-.05em;line-height:1.02;text-wrap:balance}
+#chChoose,#chNextPhrase{flex-shrink:0}
+#chSettings{padding:.85rem 1rem;background:var(--pale);margin-top:1rem}
+#chSettings .row{align-self:end;flex-wrap:wrap}
+#chSettings small{max-width:16em}
+#chLead{font:1.22rem/1.3 var(--face);color:var(--soft);margin-bottom:.9rem}
+.chTransport{display:grid;grid-template-columns:1.08fr 1fr 1fr;gap:.5rem}
+.chTransport button{min-width:0}
+.chPaper{margin-top:1.05rem;padding:.82rem 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line)}
+#chStaff{position:relative;width:100%;height:222px;margin:.12rem 0 0}
+#chStaff svg{position:absolute;inset:0;width:100%;height:222px;font-family:var(--face)}
+#chStaff .chCount{font-family:var(--mono)}
+#chStaff button,#chStaff button[aria-pressed=true]:not(.nav){position:absolute;top:0;height:100%;min-width:0;padding:0;border:0;background:transparent;color:inherit;border-radius:4px;outline-offset:-2px}
+#chStaff button:focus-visible{outline:2px dotted var(--ink)}
+@media(hover:hover){#chStaff button:hover{background:#1416150c}}
+.chNav{max-width:27rem;margin:0 auto .45rem;text-align:center}
+.chNav button{font:1.75rem/1 var(--face);padding:.15rem 1rem .42rem;min-width:3rem;border-color:var(--line)}
+.chNav span{color:var(--ink);font-size:.91rem}
+.chWorktop{display:grid;grid-template-columns:minmax(0,1.13fr) minmax(0,1fr);gap:clamp(1.5rem,4vw,3rem);margin:1.1rem 0 1.45rem}
+.chSub{margin-bottom:.8rem}
+.chSub h2{font-size:1.88rem}
+.chSub button{padding:.62rem .8rem}
+#chParts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.36rem}
+#chParts button{display:flex;flex-direction:column;gap:.32rem;min-width:0;padding:.67rem 0 .6rem;font-size:.95rem}
+#chParts button:disabled{opacity:1;color:var(--soft);background:var(--pale);border-color:var(--pale)}
+#chParts b{font:1.55rem/1.08 var(--face);font-variant-numeric:tabular-nums}
+#chParts small{font-size:.745rem;color:inherit}
+#chPencil .ends{margin:.85rem 0 .6rem;gap:.45rem}
+#chPencil label{margin:0}
+#chPencil .selectBox{flex:1}
+#chPencil select{padding-left:.75rem;padding-right:1.8rem}
+#chPencil .selectBox:after{right:.85rem}
+#chFlat,#chSharp{font:1.45rem/1 var(--face);padding:.25rem;min-width:2.85rem}
+#chKeys{grid-template-columns:repeat(7,minmax(0,1fr));gap:.25rem}
+#chKeys button{min-height:3.55rem;font-family:var(--face);font-size:1.14rem;padding-inline:0}
+.chEdit{justify-content:space-between;margin:.15rem 0 .35rem}
+.chMake{display:grid;grid-template-columns:1fr 1fr;gap:.45rem}
+.chMake button{padding-inline:.25rem}
+#chNotice,#chLesson,#chFlags,#chMatch,#chCompareNotes{font-size:.955rem;line-height:1.47;color:var(--soft)}
+#chNotice{margin-top:.72rem;min-height:2.9em}
+#chCompare{margin:1rem 0 1.3rem}
+#chReturn{flex-shrink:0}
+#chCompareNotes p{margin:.37rem 0}
+#chGrade{font:1.32rem/1.25 var(--face)}
+#chPoints{display:grid;grid-template-columns:1fr 1fr;gap:.25rem .95rem;margin:.75rem 0}
+#chPoints div{display:flex;gap:.28rem;align-items:center;justify-content:space-between;font-size:.88rem;border-bottom:1px solid var(--line);padding:.27rem 0}
+#chPoints b{font-size:.78rem;white-space:nowrap}
+#chFlags .link{text-align:left}
+#chFlags>p{margin-top:.73rem}
+#chFlags>p:last-child{font:italic 1.06rem/1.4 var(--face)}
+#chListen .settings .row{align-self:end;margin:0}
+#chSave .row,#chListen>.row{margin-top:.8rem}
+#chSave p,#chAbout p,#chListen p{max-width:63ch}
+#chImport{border-left:2px solid var(--ink);padding-left:1rem;margin-top:1rem}
+@media(max-width:815px){
+  .chWorktop{grid-template-columns:minmax(0,1fr);gap:.9rem}
+  .chRead{border-top:1px solid var(--line);padding-top:1rem}
+  #chCompare{flex-wrap:wrap;gap:.65rem}
+  #chNotice{min-height:0}
+  #chSettings small{max-width:none;flex:1}
+}
+@media(max-width:560px){
+  #scoreBook{gap:1.25rem}
+  .chHeading{align-items:flex-start;gap:.7rem;margin:1.05rem 0 .42rem;position:relative}
+  #chCaption{display:block;font-size:.71rem}
+  #chTitle{font-size:1.95rem;margin-top:.55rem;max-width:calc(100% - 5.55rem)}
+  .chHeading>div{width:100%}
+  #chChoose{font-size:.85rem;width:5.7rem;min-height:2.9rem;padding:.35rem .4rem;position:absolute;right:0;top:1.25rem}
+  #chLead{gap:.4rem;margin:.55rem 0 .8rem;font-size:1.04rem;align-items:center}
+  #chNextPhrase{font-size:.85rem}
+  .chTransport{gap:.32rem}
+  .chTransport button{font-size:.92rem;padding:.5rem .1rem;gap:.33rem}
+  .chPaper{margin-top:.77rem;padding-top:.55rem}
+  #chReading,#chTime{font-size:.7rem;letter-spacing:-.025em}
+  #chTime{text-align:right}
+  .chNav span{font-size:.81rem}
+  .chNav{gap:.3rem}
+  .chWorktop{margin-top:.8rem}
+  .chSub{margin-bottom:.55rem;gap:.4rem}
+  .chSub h2{font-size:1.7rem}
+  .chSub button{font-size:.94rem}
+  #chParts button{font-size:.84rem}
+  #chParts small{font-size:.7rem}
+  #chPencil label{font-size:.87rem}
+  #chKeys button{font-size:1.05rem}
+  #chPoints{gap:.18rem .65rem}
+}
+@media(max-width:390px){
+  #scoreBook{gap:.94rem}
+  #scoreBook button{font-size:.885rem}
+  #chTitle{font-size:1.75rem;max-width:calc(100% - 5.5rem)}
+  .chTransport button,.chMake button{font-size:.87rem}
+  #chKeys{gap:.12rem}
+  #chKeys button{font-size:.94rem}
+  #chParts small{font-size:.65rem}
+  #chPoints{grid-template-columns:1fr}
+}
+@media(max-width:345px){
+  #chPlay svg{display:none}
+  #chLead{display:block}
+  #chLead .link{margin-bottom:-.6rem}
+  #chReading,#chTime{font-size:.65rem}
+  .chEdit button{font-size:.865rem}
+}
+#chCompare{display:block}
+#chCompare .row{margin-bottom:.72rem}
+#chTwins{padding:1.1rem 0 1.4rem;border-top:1px solid var(--ink);display:flex;justify-content:space-between;gap:1rem;align-items:center}
+#chTwins small{font:.8rem var(--mono);color:var(--soft)}
+#chTwins h2{font-size:1.86rem;margin:.45rem 0}
+#chTwins p{max-width:54ch;color:var(--soft)}
+#chTwins>div:last-child{flex:none}
+#chTwins .row{justify-content:space-between}
+#chDouble{width:100%}
+#chDouble[aria-pressed=true]{background:var(--ink)}
+#chPaper{scroll-margin-top:2rem}
+#chFlags>div{border-top:1px solid var(--line);margin-top:.75rem}
+#chListen .settings>div,#chSettings .settings>div{min-width:0}
+@media(max-width:640px){
+  #chTwins{display:block}
+  #chTwins>div:last-child{display:flex;align-items:center;gap:1rem;margin-top:.85rem}
+  #chTwins .row{flex:1;gap:.25rem}
+  #chDouble{width:auto}
+  #chCompare .row{gap:.45rem}
+  #chCompare button{font-size:.9rem;padding-inline:.5rem}
+}
+@media(max-width:360px){#chTwins>div:last-child{gap:.7rem}#chDouble{padding-inline:.6rem}}
+#chPencil .chAdvance{justify-content:flex-start;margin:.35rem 0 0;min-height:2.75rem;font-size:.925rem;color:var(--soft)}
+.chAdvance input{accent-color:var(--ink);margin:0;width:1.16rem;height:1.16rem}
+.chEdit{margin-top:0}
+#chNotice,#chLesson,#chFlags,#chMatch,#chCompareNotes{font-size:1rem}
+#chParts small,.chPaper #chTime,#chReading,#chCaption{font-size:max(.75rem,12px)}
+#chCaption{letter-spacing:-.035em}
+#chParts small{letter-spacing:-.035em}
+@media(min-width:560px){.chPaper #chTime,#chReading,#chCaption{font-size:.86rem;letter-spacing:normal}}
+@media(max-width:345px){
+  #chPencil label[for=chOctave]{position:absolute;height:1px;width:1px;overflow:hidden;clip-path:inset(50%)}
+  #chParts button{font-size:.815rem}
+  #chParts small{letter-spacing:-.06em}
+  #chChoose{font-size:.875rem}
+}
 </style>
 <script id="embeddedTap" type="text/plain">
 /* Zero-output tap. Four short blocks go to the local onset detector.
@@ -481,6 +626,96 @@ registerProcessor('openjam-tap',LocalAttacks);
 <p class="hint">The cue carries only tempo, touch and section settings into a new Maestro rehearsal. Its tempo fits the conducting desk’s 64–128 BPM range.</p>
 </details>
 </section>
+<div id="scoreBook" hidden role="group" aria-label="Score workspace">
+<button id="freeDesk" class="nav" aria-pressed="true">Free score</button>
+<button id="choraleDesk" class="nav" aria-pressed="false">Chorale harmonization</button>
+</div>
+<section id="choir" hidden aria-label="Chorale harmonization">
+<div class="chHeading">
+<div><small id="chCaption"></small><h1 id="chTitle"></h1></div>
+<button id="chChoose" aria-controls="chSettings" aria-expanded="false">Change exercise</button></div>
+<div id="chSettings" hidden>
+<div class="settings">
+<div><label for="chWork">Music</label><div class="selectBox"><select id="chWork"><option value="269">BWV 269 · G major</option><option value="347">BWV 347 · A major</option><option value="bass">Figured bass · two studies</option></select></div></div>
+<div><label for="chPhrase" id="chNumber">Phrase</label><div class="selectBox"><select id="chPhrase"></select></div></div>
+<div id="chTasks"><label for="chOpen">Write the missing parts</label><div class="selectBox"><select id="chOpen">
+<option value="A">Alto</option><option value="T">Tenor</option><option value="AT" selected>Alto &amp; tenor</option><option value="B">Bass</option><option value="ATB">All below the soprano</option>
+</select></div></div>
+<div class="row"><button id="chDone" class="primary">Done</button><small>Drafts stay here until you close or reload.</small></div></div>
+</div>
+<div id="chLead"><p id="chBrief"></p><button id="chNextPhrase" class="link">Next phrase</button></div>
+<div class="chTransport">
+<button id="chPlay" class="primary"><svg aria-hidden="true"><use href="#play"/></svg><span>Play draft</span></button>
+<button id="chGiven">Hear given</button><button id="chBach">Hear Bach</button>
+</div>
+<div id="chPaper" class="chPaper">
+<div class="ends"><span id="chReading"></span><small id="chTime"></small></div>
+<div id="chStaff" role="group" aria-label="Quarter-note reduction. Choose a column to edit."></div>
+<div class="chNav"><button id="chPrev" aria-label="Previous beat">‹</button><span id="chPlace"></span><button id="chNext" aria-label="Next beat">›</button></div>
+</div>
+<div id="chCompare" hidden>
+<div class="row"><button id="chReturn" class="primary">Back to my draft</button><button id="chPair">Hear both here</button><button id="chFind" class="link">Next difference</button></div>
+<p id="chMatch"></p></div>
+<div class="chWorktop">
+<div class="chWrite">
+<div class="chSub"><h2 id="chWriteTitle">Your voices</h2><button id="chHear">Hear chord</button></div>
+<div id="chParts" role="group" aria-label="Choose a part to write"></div>
+<div id="chPencil">
+<div class="ends"><label for="chOctave">Register</label>
+<div class="selectBox"><select id="chOctave"><option value="36">C2 – B2</option><option value="48">C3 – B3</option><option value="60" selected>C4 – B4</option><option value="72">C5 – B5</option></select></div>
+<button id="chFlat" aria-label="Lower the selected pitch one semitone">♭</button><button id="chSharp" aria-label="Raise the selected pitch one semitone">♯</button></div>
+<div id="chKeys" class="seg" role="group" aria-label="Write a pitch in this key"></div>
+<label class="chAdvance"><input type="checkbox" id="chAdvance" checked> Advance after each note</label>
+<div class="row chEdit"><button class="link" id="chErase">Erase note</button><button class="link" id="chUndo">Undo</button><button class="link" id="chClear">Start over</button></div>
+<div class="row chMake"><button id="chHint">Suggest note</button><button id="chFill" class="primary">Fill open parts</button></div>
+</div>
+<p id="chNotice" role="status"></p>
+</div>
+<div class="chRead">
+<div class="chSub"><h2>Voice leading</h2><button id="chCheck">Check draft</button></div>
+<p class="hint" id="chLesson"></p>
+<div id="chFeedback" hidden><p id="chGrade"></p><div id="chPoints"></div><div id="chFlags"></div></div>
+<div id="chCompareNotes"></div>
+</div>
+</div>
+<div id="chTwins">
+<div><small>BWV 269 · Phrases 2 and 6</small>
+<h2>One melody, two settings</h2>
+<p>The same soprano returns, note for note. Can you hear the difference in the bass? Try your own setting for each appearance.</p></div>
+<div><button id="chDouble" class="primary">Hear 2 and 6</button>
+<div class="row"><button id="chFirst" class="link">Write 2</button><button id="chLast" class="link">Write 6</button></div></div>
+</div>
+<details id="chListen"><summary>Practice &amp; listen</summary>
+<div class="settings">
+<div><label for="chSolo">Listen to</label><div class="selectBox"><select id="chSolo"><option value="all">All four parts</option><option value="S">Soprano alone</option><option value="A">Alto alone</option><option value="T">Tenor alone</option><option value="B">Bass alone</option><option value="open">The missing voices</option></select></div></div>
+<div><label for="chTone">Sound</label><div class="selectBox"><select id="chTone"><option value="organ">Organ</option><option value="piano">Piano</option><option value="quartet">Keyboard quartet</option></select></div></div>
+<div><label for="chTempo">Tempo <output id="chRate">72 BPM</output></label><input id="chTempo" type="range" min="54" max="112" step="1" value="72"></div>
+<div class="row"><button id="chBreath" aria-pressed="true">Fermata</button><button id="chLoop" aria-pressed="false">Loop</button></div></div>
+<div class="row"><button id="chLink">Hear two beats</button><button id="chFull">Whole chorale</button></div>
+<p class="hint" id="chListenHint"></p>
+<h3>What the beat misses</h3>
+<p>In BWV 347, phrase 6, the soprano and tenor land an octave apart on C♯, then on B. The check flags parallel octaves. Listen first to just the beats, then to Bach’s moving tenor. Can you hear the F♯ between the two octaves?</p>
+<div class="row"><button id="chDetail">Hear the missing F♯</button></div>
+<h3>Two editions, one note</h3>
+<p>In BWV 269, phrase 4, listen to the tenor on the second beat of the first full bar. Mutopia has A3. The DCML transcription and Luke Dahn’s score have B3. What changes in the chord when that single note moves?</p>
+<div class="row"><button id="chVariant">Hear A3, then B3</button></div></details>
+<details id="chSave"><summary>Save &amp; pass the parts</summary>
+<p>Save your work, even with empty places. A draft carries just the lesson, your notes and marks for suggestions. Anyone with a copy can continue writing.</p>
+<div class="row"><button id="chSaveFile">Save draft</button><button id="chLoadFile">Open draft</button><input type="file" id="chFile" accept=".json,application/json" hidden></div>
+<div id="chImport" hidden><p id="chPreview"></p><div class="row"><button id="chAccept">Use copy</button><button id="chIgnore">Cancel</button></div></div>
+<h3>Your draft in other instruments</h3>
+<p>MIDI and Score use separate keyboard parts and add rests before an upbeat. Score uses an even pulse. MIDI keeps your fermata. WAV starts on the first note and follows your sound, tempo and fermata. All three include every filled part of your draft.</p>
+<div class="row"><button id="chMidi">Save MIDI</button><button id="chWav">Save WAV</button><button id="chSend">Open in Score</button></div>
+<p class="hint" id="chSaveHint" role="status"></p>
+</details>
+<details id="chAbout"><summary>About this lesson</summary>
+<p>Tap a beat, choose a missing voice and write a pitch. Open dots mark work to do. A small star marks an app suggestion. Uncheck Advance to stay on the same beat. Use the flat and sharp controls on the selected note to move a semitone. Suggestions use the given voices, the stated ending and your notes. They never read Bach’s missing parts.</p>
+<p>The staff shows one pitch per quarter beat and a single held last chord. The given voices and the reference keep their smaller notes and ties in playback. A passing note may make a perfectly singable passage look strange on the staff. Listen across the bar line.</p>
+<p>After hearing the reference, choose Hear both here. You’ll hear a short passage from your draft, then the same passage from the reference. Next difference takes you to a beat where the two versions part ways.</p>
+<p>The check sets aside observations caused entirely by the supplied parts. A complete draft meets the classroom test at 80 points with no parallel perfect fifths, octaves or unisons, crossings, missed figures or wrong final chord. The reference comparison measures resemblance separately. Your ear has the last word.</p>
+<p>Music by J. S. Bach, BWV 269 and 347. Public-domain scores prepared by Laurent Ducos for the Mutopia Project, editions 378 and 379. The two figured bass studies are originals by Codex.</p>
+</details>
+</section>
 <section id="page" hidden>
 <div class="intro"><h1>The <i>score</i></h1><p>Hear where the second voice comes in.<br>Choose a bar and give it your own answer.</p></div>
 <div class="sectionTitle workTitle">
@@ -517,6 +752,7 @@ registerProcessor('openjam-tap',LocalAttacks);
 <details id="library" open><summary>Choose a starting point</summary>
 <p><i>A Bar of Your Own.</i> The quartet leaves bar 3 for a guest. Write your own answer or try the harpsichord line.</p>
 <div class="row"><button id="tryInvitation">Quartet invitation</button><button id="hearReply">Hear the answer</button></div>
+<h3>Chorale harmonization</h3><p>Take a missing voice in a Bach setting. Compare by ear, then try figured bass.</p><button id="chLibrary">Open chorales</button>
 <h3>Room to Enter</h3>
 <p>From Conservatory study 4. In A the second voice waits four bars. In B it enters a bar early, leaving the eighth bar for you.</p>
 <div class="row"><button id="later">A · After</button><button id="sooner">B · Together</button><button id="empty">Blank score</button><button id="reopen" class="link" disabled>Saved score</button></div>
@@ -581,6 +817,7 @@ registerProcessor('openjam-tap',LocalAttacks);
 <h3>Keep a phrase</h3><p>Stop the band, then open Keep the accompaniment. Choose complete bars for the Score page. Set a loop, add a line, or pass someone a copy to answer. The Score page also has both entrances from the Conservatory’s fourth study.</p>
 <h3>Write an answer</h3><p>On Score, open Choose a starting point. Try Quartet invitation. Tap the notes D, E, G and A into bar 3. Play the whole score or repeat a smaller passage. Tap Hear the answer to compare a complete version. Save edits you want before replacing them.</p>
 <h3>Make it yours</h3><p>Try a 12-bar blues in Bass, harmony &amp; response. Play the same line with Short pluck and Slow swell in Synthesizer. In Remember my setup, test your beat preference on the same guitar before saving.</p>
+<h3>Harmonize a chorale</h3><p>Choose Score, then Chorale harmonization. Listen to the given voices. Tap a pitch, try Suggest note or fill the remaining parts. Check your draft before you hear Bach. Choose Change exercise to try another voice, phrase or bass.</p>
 <h3>Two ways to collaborate</h3><p>Two voices passes words and gestures. Edit music in Score brings over only their notes. Save &amp; collaborate passes musical parts by file. A recipient can preview the invitation before opening it. There is no live connection between phones.</p>
 <h3>Your session</h3><p>Stop or hide this page to release the mic. No audio is uploaded or recorded. The last five minutes of partner notes stay in memory until cleared, replaced or closed. Only an explicit save keeps a setup or score. Clear also leaves your separate saved copies intact. On small screens, open the hosted copy in Safari if an embedded viewer blocks your microphone.</p>
 </dialog>
@@ -2414,6 +2651,1254 @@ Object.assign(J,{lineSlots,setPoem});
 
 </script>
 <script>
+/* A small, score-only SATB exercise. No book, audio, DOM, clock, random
+   choices or stored answers. Supplied pitches are constraints, never hints.
+   The harness can require this file on its own. See docs/chorales.md. */
+(function(G){
+'use strict';
+const parts=['S','A','T','B'],names=['Soprano','Alto','Tenor','Bass'];
+const limits=[[60,81],[55,74],[48,67],[40,60]];
+const pc=n=>(n%12+12)%12;
+const spell='C C♯ D D♯ E F F♯ G G♯ A A♯ B'.split(' ');
+const note=n=>n===null?'—':spell[pc(n)]+(Math.floor(n/12)-1);
+const weights={independence:28,spacing:16,harmony:18,resolution:16,line:10,cadence:12};
+const figures=['5/3','6','6/4','5/♯3'];
+const pairs=[[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]];
+const integer=(n,a,b)=>Number.isInteger(n)&&a<=n&&n<=b;
+function fields(o,keys){
+  return o&&typeof o==='object'&&!Array.isArray(o)&&Object.keys(o).length===keys.length&&keys.every(k=>Object.hasOwn(o,k));
+}
+function requireThat(test,message){if(!test)throw Error(message)}
+function check(task,answer=task?.voices){
+  requireThat(fields(task,['key','meter','pickup','hold','cadence','figures','voices']),'Check the exercise fields.');
+  const tonal=x=>integer(x.tonic,0,11)&&['major','minor'].includes(x.mode);
+  requireThat(fields(task.key,['tonic','mode'])&&tonal(task.key)&&
+    fields(task.cadence,['tonic','mode','approach'])&&tonal(task.cadence)&&
+    ['open','dominant'].includes(task.cadence.approach),'Check the key and cadence.');
+  requireThat([3,4].includes(task.meter)&&integer(task.pickup,0,task.meter-1)&&integer(task.hold,1,task.meter),
+    'Use a quarter pulse in three or four.');
+  const v=task.voices;
+  requireThat(fields(v,parts)&&fields(answer,parts)&&Array.isArray(v.S)&&integer(v.S.length,1,64),'Use four parts and 1–64 columns.');
+  const n=v.S.length;
+  for(const id of parts){
+    requireThat([v[id],answer[id]].every(a=>Array.isArray(a)&&a.length===n),'Line lengths must agree.');
+    for(let i=0;i<n;i++){
+      const given=v[id][i],pitch=answer[id][i];
+      requireThat(pitch===null||integer(pitch,24,96),'Use MIDI pitches 24–96 or an open place.');
+      requireThat(given===null||given===pitch,'The given parts must stay intact.');
+    }
+  }
+  const f=task.figures;
+  requireThat(f===null||Array.isArray(f)&&f.length===n,'Use one figure per column.');
+  for(let i=0;i<n;i++){
+    requireThat(parts.some(id=>v[id][i]!==null),'Give at least one note at each pulse.');
+    if(f)requireThat(figures.includes(f[i])&&v.B[i]!==null,'A figure needs a given bass.');
+  }
+  return n;
+}
+const rows=voices=>voices.S.map((_,i)=>parts.map(k=>voices[k][i]));
+const lines=chords=>Object.fromEntries(parts.map((k,i)=>[k,chords.map(row=>row[i])]));
+function mask(notes){let m=0;for(const n of notes)if(n!==null)m|=1<<pc(n);return m}
+const catalog=[],shapes=new Map();
+for(const [kind,intervals,suffix] of [
+  ['major',[0,4,7],''],['minor',[0,3,7],'m'],['dim',[0,3,6],'°'],
+  ['7',[0,4,7,10],'7'],['m7',[0,3,7,10],'m7'],['M7',[0,4,7,11],'maj7'],
+  ['half',[0,3,6,10],'ø7'],['dim7',[0,3,6,9],'°7'],
+  ['7',[0,4,10],'7'],['major',[0,4],''],['minor',[0,3],'m']
+]){
+  for(let root=0;root<12;root++){
+    const tones=intervals.map(d=>pc(root+d)),bits=mask(tones);
+    const seventh=intervals.length===4||kind==='7'?tones.at(-1):null;
+    const c={root,kind,tones,bits,seventh,label:spell[root]+suffix,short:!intervals.includes(7)&&['7','major','minor'].includes(kind)};
+    catalog.push(c);
+    if(!shapes.has(bits))shapes.set(bits,c);
+  }
+}
+function identify(row){return row.includes(null)?null:shapes.get(mask(row))||null}
+function figure(c,bass){
+  return c&&c.seventh===null&&!c.short?figures[c.tones.indexOf(pc(bass))]:null;
+}
+function matchesFigure(key,label,c,bass){
+  if(!c||figure(c,bass)!==(label==='5/♯3'?'5/3':label))return false;
+  if(label==='5/♯3')return key.mode==='minor'&&dominant(c,key.tonic);
+  // Count written degrees above the bass, not just pitch classes in a key.
+  // A 6 over C-sharp in D minor calls for E and A, never a respelled
+  // B-flat diminished chord (B-flat, D-flat and F-flat).
+  const degrees=key.mode==='major'?[0,2,4,5,7,9,11]:[0,2,3,5,7,8,10];
+  const step=pc(bass-key.tonic);
+  const index=key.mode==='minor'&&step===11?6:degrees.indexOf(step);
+  if(index<0)return false;
+  const intervals=label==='6'?[2,5]:label==='6/4'?[3,5]:[2,4];
+  return mask([bass,...intervals.map(j=>key.tonic+degrees[(index+j)%7])])===c.bits;
+}
+function rootName(c,bass,key){
+  const name=c?c.label+(pc(bass)===c.root?'':'/'+spell[pc(bass)]):'';
+  return key.mode==='minor'&&key.tonic===2?name.replaceAll('A♯','B♭'):name;
+}
+function scale(key){
+  return mask((key.mode==='major'?[0,2,4,5,7,9,11]:[0,2,3,5,7,8,10,11]).map(n=>key.tonic+n));
+}
+function count(row,tone){return row.filter(n=>n!==null&&pc(n)===tone).length}
+function dominant(c,tonic){return c&&pc(c.root-tonic)===7&&['major','7'].includes(c.kind)}
+function context(task){
+  const allowed=scale(task.key),target=scale(task.cadence);
+  return {task,allowed,target,n:task.voices.S.length};
+}
+// The same checks run in the editor and in the search. Keep a teacher's
+// constraints visible as observations, without charging them to the pupil.
+function texture(ctx,i,x,c,emit){
+  const {task,n}=ctx;
+  for(let v=0;v<4;v++){
+    if(x[v]===null)continue;
+    if(!integer(x[v],...limits[v]))emit('spacing','range',5,[v]);
+    if(v===3||x[v+1]===null)continue;
+    const d=x[v]-x[v+1];
+    if(d<0)emit('spacing','crossing',10,[v,v+1]);
+    if(v<2&&d>12)emit('spacing','wide',5,[v,v+1]);
+  }
+  if(x.includes(null))return;
+  if(!c)emit('harmony','colour',6,[0,1,2,3]);
+  else{
+    if(c.short&&count(x,c.root)<(c.seventh===null?3:2))emit('harmony','thin',3,[0,1,2,3]);
+    if(c.seventh!==null&&count(x,c.seventh)>1)emit('resolution','double7',6,[0,1,2,3]);
+    const leading=pc(c.root+4);
+    if((dominant(c,task.key.tonic)||dominant(c,task.cadence.tonic)||c.kind==='7')&&count(x,leading)>1){
+      emit('resolution','doubleLead',6,[0,1,2,3].filter(k=>pc(x[k])===leading));
+    }
+  }
+  if(task.figures&&!matchesFigure(task.key,task.figures[i],c,x[3]))emit('harmony','figure',9,[0,1,2,3]);
+  if(i===n-1){
+    const g=task.cadence;
+    if(c?.root!==g.tonic||c?.kind!==g.mode)emit('cadence','arrival',12,[0,1,2,3]);
+    else if(pc(x[3])!==g.tonic)emit('cadence','inversion',4,[3]);
+  }
+}
+function movement(ctx,i,x,y,c,d,emit){
+  const motion=y.map((a,v)=>a===null||x[v]===null?null:a-x[v]);
+  for(const [v,w] of pairs){
+    if(!(motion[v]*motion[w]>0))continue;
+    const a=Math.abs(x[v]-x[w])%12,b=Math.abs(y[v]-y[w])%12;
+    if(a===b&&(a===7||a===0))emit('independence',a===7?'fifths':'octaves',14,[v,w]);
+    else if(v===0&&w===3&&(b===7||b===0)&&Math.abs(motion[v])>2)emit('independence','direct',4,[v,w]);
+  }
+  for(let v=0;v<4;v++){
+    if(motion[v]===null)continue;
+    const leap=Math.abs(motion[v]);
+    if(leap>(v===3?12:7)||leap===6||leap===11)emit('line','leap',3,[v]);
+    if(v<3&&motion[v+1]!==null&&x[v]>=x[v+1]&&y[v]>=y[v+1]&&
+      (y[v]<x[v+1]||y[v+1]>x[v]))emit('line','overlap',2,[v,v+1]);
+  }
+  if(i===ctx.n-1&&ctx.task.cadence.approach==='dominant'&&!x.includes(null)&&!y.includes(null)&&!dominant(c,ctx.task.cadence.tonic)){
+    emit('cadence','approach',6,[0,1,2,3]);
+  }
+  if(!c||!d)return;
+  if(c.bits!==d.bits){
+    for(let v=0;v<4;v++){
+      if(dominant(c,d.root)&&pc(x[v])===pc(c.root+4)&&motion[v]!==1){
+        // An inner leading note can fall a third to the fifth of the tonic.
+        if(!([1,2].includes(v)&&motion[v]===-4))emit('resolution','leading',6,[v]);
+      }
+      if(pc(x[v])===c.seventh&&![0,-1,-2].includes(motion[v]))emit('resolution','seventh',5,[v]);
+    }
+  }
+}
+const guidance={
+  range:'Check the register. Try shifting this note by an octave.',
+  crossing:'The lower part sits above its neighbor. Try exchanging the two notes.',
+  wide:'Upper neighbors are more than an octave apart. Bring one closer.',
+  colour:'This stack falls outside the classroom chords. Listen for a passing tone or suspension before revising.',
+  thin:'The fifth is absent. Complete the chord or strengthen the root.',
+  double7:'Only one part should have to resolve the chordal seventh.',
+  doubleLead:'Two voices share the leading tone. Try doubling the root instead.',
+  figure:'The bass intervals do not match the written figure. Check the inversion.',
+  arrival:'The final chord misses the requested key or quality.',
+  inversion:'Place the requested root in the bass for a firmer close.',
+  fifths:'Parallel fifths. Hold a common tone or try contrary motion.',
+  octaves:'Parallel octaves or unisons. Give one part a different direction.',
+  direct:'The outer parts leap together into a perfect interval. Try a step in the top line.',
+  leap:'Listen to this leap in isolation. A nearer chord tone may sing more easily.',
+  overlap:'One line enters the previous register of its neighbor. Try retaining a common tone.',
+  leading:'At this dominant resolution, try moving the leading tone up a semitone.',
+  seventh:'Try holding the seventh or resolving it down a step.',
+  approach:'Try a major dominant or dominant seventh before this arrival.'
+};
+const blocking=new Set(['crossing','fifths','octaves','arrival','figure']);
+function review(task,answer=task?.voices){
+  const n=check(task,answer),ctx=context(task),stack=rows(answer),chords=stack.map(identify);
+  const issues=[],loss=Object.fromEntries(Object.keys(weights).map(k=>[k,0]));
+  let missing=0;
+  for(let i=0;i<n;i++){
+    missing+=stack[i].filter(n=>n===null).length;
+    function reporter(start){
+      return (category,code,points,voices)=>{
+        // A resolution warning depends on both sonorities. Writing a new
+        // harmony can make a supplied melody become a tendency tone.
+        const affected=['leading','seventh','doubleLead'].includes(code)?[0,1,2,3]:voices;
+        const fixed=affected.every(v=>task.voices[parts[v]][i]!==null&&task.voices[parts[v]][start]!==null);
+        if(!fixed)loss[category]=Math.min(weights[category],loss[category]+points);
+        issues.push({column:i,from:start,voices:voices.map(v=>parts[v]),code,category,fixed,
+          points:fixed?0:points,blocking:!fixed&&blocking.has(code),message:guidance[code]});
+      };
+    }
+    texture(ctx,i,stack[i],chords[i],reporter(i));
+    if(i)movement(ctx,i,stack[i-1],stack[i],chords[i-1],chords[i],reporter(i-1));
+  }
+  const score=missing?null:100-Object.values(loss).reduce((a,b)=>a+b,0);
+  return {missing,score,pass:score===null?null:score>=80&&!issues.some(q=>q.blocking),loss,issues,
+    chords:chords.map((c,i)=>rootName(c,stack[i][3],task.key))};
+}
+// Agreement is a separate observation. A correct alternative keeps its grade.
+function compare(task,answer,reference){
+  const n=check(task,answer);
+  check(task,reference);
+  const mine=rows(answer),theirs=rows(reference);
+  requireThat(!theirs.flat().includes(null),'A reference must be complete.');
+  const counter=()=>({matches:0,total:0});
+  const result={pitch:counter(),bass:counter(),chord:counter(),perPart:Object.fromEntries(parts.map(k=>[k,counter()]))};
+  const mark=(bucket,yes)=>{bucket.total++;if(yes)bucket.matches++};
+  for(let i=0;i<n;i++){
+    let open=false;
+    for(const id of parts)if(task.voices[id][i]===null){
+      open=true;
+      const match=answer[id][i]===reference[id][i];
+      mark(result.perPart[id],match);mark(result.pitch,match);
+      if(id==='B')mark(result.bass,match);
+    }
+    if(open)mark(result.chord,!mine[i].includes(null)&&mask(mine[i])===mask(theirs[i]));
+  }
+  return result;
+}
+const center=[70,63,56,48];
+// Generate vertical choices from the supplied notes. Try seventh chords and
+// tonicizations as well as diatonic triads. A marked suspension may have no
+// exact chord in this vocabulary, so retain the sounding note and flag it.
+function choices(ctx,i,given){
+  const maskGiven=mask(given),fixed=given.every(x=>x!==null);
+  const {task,n}=ctx,nearEnd=i>=n-3;
+  const found=new Map();
+  function collect(row){
+    const id=row.join(',');
+    if(found.has(id))return;
+    const chord=identify(row);
+    let cost=0;
+    texture(ctx,i,row,chord,(_,code,p,vs)=>{
+      if(vs.some(k=>given[k]===null))cost+=blocking.has(code)?100:p*2;
+    });
+    if(chord){
+      const bass=pc(row[3]),inv=chord.tones.indexOf(bass);
+      if(inv===1)cost+=.55;
+      if(inv>1)cost+=chord.seventh===null?3.8:1.2;
+      if(chord.short)cost+=chord.seventh===null?3:1.6;
+      if(chord.seventh!==null)cost+=1.5;
+      if(chord.kind==='dim'&&inv!==1)cost+=2.1;
+      if((chord.bits&ctx.allowed)!==chord.bits){
+        // A supplied accidental licenses that pitch, not any further ones.
+        const foreign=chord.tones.filter(t=>!((ctx.allowed|maskGiven)&(1<<t))).length;
+        const local=nearEnd&&(chord.bits&ctx.target)===chord.bits;
+        cost+=local ? .8 : 1.25+foreign*4.1;
+      }
+      if(inv===0&&count(row,chord.root)<2&&chord.seventh===null)cost+=1.1;
+      if(!i&&n>2&&chord.root!==task.key.tonic)cost+=1.4;
+    }else cost+=9;
+    row.forEach((p,k)=>{
+      if(given[k]===null)cost+=Math.abs(p-center[k])*.056;
+      if(k&&row[k-1]===p)cost+=1.8;
+    });
+    found.set(id,{row,chord,cost});
+  }
+  if(fixed)collect(given.slice());
+  else{
+    const row=given.slice();
+    function extend(c,v,loose){
+      if(v===4){
+        if(loose||mask(row)===c.bits)collect(row.slice());
+        return;
+      }
+      if(given[v]!==null){extend(c,v+1,loose);return}
+      const [low,high]=limits[v];
+      for(let pitch=low;pitch<=high;pitch++){
+        if(!(c.bits&(1<<pc(pitch))))continue;
+        if(!loose&&(v&&pitch>row[v-1]||v<3&&given[v+1]!==null&&pitch<given[v+1]))continue;
+        row[v]=pitch;
+        extend(c,v+1,loose);
+      }
+    }
+    for(const c of catalog)if((maskGiven&c.bits)===maskGiven)extend(c,0,false);
+    if(!found.size){
+      // Keep locked notes even in a chromatic or crossed assignment.
+      const overlap=c=>c.tones.filter(t=>maskGiven&(1<<t)).length;
+      const best=Math.max(...catalog.map(overlap));
+      for(const c of catalog)if(overlap(c)===best)extend(c,0,true);
+    }
+  }
+  return [...found.values()].sort((a,b)=>a.cost-b.cost).slice(0,48);
+}
+function connection(ctx,i,a,b){
+  const x=a.row,y=b.row,c=a.chord,d=b.chord;
+  let cost=0;
+  movement(ctx,i,x,y,c,d,(_,code,p)=>{cost+=blocking.has(code)?100:p*2});
+  for(let k=0;k<4;k++){
+    const move=Math.abs(y[k]-x[k]);
+    cost+=k===3?move*.12+(move>7?1.8:0):move*.255+Math.max(0,move-4)*.58;
+  }
+  if((y[0]-x[0])*(y[3]-x[3])<0)cost-=.47;
+  if(c&&d){
+    const step=pc(d.root-c.root);
+    if(step===5)cost-=1.25;
+    if(step===1||step===11)cost+=2.2;
+    if(c.root===pc(ctx.task.key.tonic+11)&&c.kind==='dim'&&step!==1)cost+=1.4;
+    if(i===ctx.n-1&&b.row[3]%12===ctx.task.cadence.tonic&&dominant(c,d.root)&&pc(x[3])===c.root)cost-=2;
+    if(step===0){
+      cost+=1.65;
+      if(x[3]===y[3])cost+=1.4;
+      if(i===ctx.n-1)cost+=3;
+    }
+    // Prefer an arrival from a dominant, unless the exercise leaves
+    // the phrase on a half close. Avoid inert inner parts over long pedals.
+    if(i===ctx.n-1&&dominant(c,d.root))cost-=2.1;
+    if(i>=2&&a.prev){
+      const prev=a.prev.row;
+      if(a.prev.chord?.root===c.root&&c.root===d.root)cost+=4;
+      for(let k=1;k<=3;k++)if(x[k]===y[k]&&prev[k]===x[k])cost+=k===3?1.3:.62;
+    }
+    if(c.kind==='7'&&step!==5&&step!==0)cost+=3;
+    if(c.kind==='dim'&&step!==1&&step!==0)cost+=2;
+    if(dominant(c,ctx.task.key.tonic)&&step===10)cost+=2;
+  }
+  return cost;
+}
+function harmonize(task){
+  check(task);
+  const ctx=context(task);
+  let layer=[];
+  rows(task.voices).forEach((row,i)=>{
+    const next=choices(ctx,i,row);
+    for(const candidate of next){
+      if(!i){candidate.total=candidate.cost;continue}
+      candidate.total=Infinity;
+      for(const last of layer){
+        const cost=last.total+candidate.cost+connection(ctx,i,last,candidate);
+        if(cost<candidate.total){candidate.total=cost;candidate.prev=last}
+      }
+    }
+    layer=next;
+  });
+  const winner=layer.reduce((a,b)=>a.total<=b.total?a:b);
+  const path=[];
+  for(let item=winner;item;item=item.prev)path.push(item.row);
+  const answer=lines(path.reverse());
+  check(task,answer);
+  return answer;
+}
+const H={harmonize,review,compare,check,weights,parts,names,limits,note,spell,rows,lines};
+if(typeof module!=='undefined'&&module.exports)module.exports=H;
+(G.OpenJam??={}).harmony=H;
+})(globalThis);
+
+</script>
+<script>
+// Mutopia 378 and 379 · J. S. Bach, engraving by Laurent Ducos, public domain.
+// Generated by research/chorales.py. Each [MIDI pitch, duration] uses sixteenths.
+globalThis.OpenJam.chorales={
+269:{"fermatas":[[40,48],[76,84],[112,120],[160,168],[208,216],[244,252]],"parts":[[[67,4],[67,8],[74,4],[71,6],[69,2],[67,4],[67,6],[69,2],[71,4],[69,8],[71,4],[74,8],[72,4],[71,4],[69,8],[67,8],[71,4],[71,4],[72,4],[74,4],[74,6],[72,2],[71,4],[69,8],[67,4],[71,8],[72,4],[74,8],[72,4],[71,12],[67,8],[71,4],[74,8],[72,4],[71,8],[69,4],[67,6],[69,2],[71,4],[69,8],[71,4],[74,8],[72,4],[71,4],[69,8],[67,8]],
+[[62,4],[62,4],[64,4],[62,4],[62,8],[59,4],[64,2],[62,2],[64,2],[66,2],[67,4],[66,8],[67,4],[62,4],[64,4],[66,4],[67,8],[66,4],[62,8],[67,6],[66,2],[64,2],[66,2],[67,6],[69,2],[67,2],[66,2],[67,4],[66,8],[64,4],[64,4],[66,2],[67,2],[69,4],[69,4],[67,6],[66,2],[67,8],[65,4],[64,8],[67,4],[69,6],[67,2],[66,4],[67,8],[66,6],[64,2],[64,2],[66,2],[67,4],[66,8],[67,4],[69,8],[67,2],[66,2],[67,8],[66,4],[62,8]],
+[[59,4],[59,4],[60,2],[59,2],[57,4],[55,4],[54,4],[55,4],[60,2],[59,2],[60,4],[62,4],[62,8],[62,4],[57,4],[59,4],[60,4],[62,4],[64,4],[62,2],[60,2],[59,8],[62,4],[62,4],[60,4],[59,2],[57,2],[59,2],[60,2],[62,4],[62,4],[62,8],[59,4],[55,4],[57,4],[64,4],[62,8],[62,4],[62,12],[60,8],[62,4],[62,2],[60,2],[59,4],[60,4],[62,8],[62,2],[60,2],[59,4],[60,4],[62,4],[62,8],[62,4],[62,8],[64,4],[64,8],[62,2],[60,2],[59,8]],
+[[43,4],[55,4],[52,4],[54,4],[55,4],[50,4],[52,4],[48,4],[47,2],[45,2],[43,4],[50,8],[43,4],[42,4],[43,4],[45,4],[47,4],[48,4],[50,4],[43,8],[43,4],[43,4],[45,4],[47,4],[47,6],[45,2],[43,4],[50,8],[52,8],[50,4],[48,4],[47,6],[48,2],[50,4],[43,2],[45,2],[47,4],[43,4],[48,8],[43,4],[42,4],[43,4],[45,4],[47,4],[43,4],[50,4],[52,2],[50,2],[48,2],[47,2],[45,2],[43,2],[50,8],[55,8],[54,4],[52,6],[50,2],[48,4],[50,4],[43,8]]]},
+347:{"fermatas":[[28,32],[60,64],[92,96],[116,128],[156,160],[196,208]],"parts":[[[69,4],[69,4],[69,4],[69,4],[71,4],[67,4],[66,4],[64,4],[71,4],[73,4],[71,4],[69,4],[68,2],[66,2],[68,4],[66,4],[64,4],[76,4],[74,4],[73,4],[71,4],[69,4],[69,2],[71,2],[73,4],[71,4],[73,4],[74,4],[73,4],[71,4],[70,4],[71,12],[64,4],[69,4],[71,4],[73,4],[74,4],[76,4],[74,2],[73,2],[71,4],[74,4],[73,4],[71,4],[76,6],[74,2],[73,2],[71,2],[69,2],[71,2],[73,4],[71,4],[69,12]],
+[[64,4],[66,4],[64,4],[66,4],[66,4],[64,4],[63,4],[59,4],[68,4],[69,4],[68,2],[66,2],[64,12],[63,4],[59,4],[73,2],[71,2],[69,4],[69,4],[68,4],[69,2],[67,2],[66,2],[68,2],[69,4],[68,4],[70,4],[71,2],[69,2],[67,4],[66,2],[64,2],[66,4],[66,12],[64,2],[62,2],[61,4],[62,4],[64,4],[66,2],[68,2],[69,8],[64,4],[71,4],[69,2],[68,2],[66,4],[64,4],[66,2],[68,2],[69,8],[69,4],[68,4],[64,12]],
+[[61,4],[61,4],[61,2],[59,2],[57,2],[56,2],[54,4],[59,6],[57,2],[56,4],[64,4],[64,4],[63,4],[61,8],[59,6],[57,2],[56,4],[56,4],[57,2],[59,2],[61,2],[62,2],[64,4],[64,4],[62,4],[64,4],[64,4],[64,4],[66,2],[59,4],[58,2],[59,4],[61,4],[62,12],[56,4],[57,4],[56,2],[54,2],[52,2],[64,2],[62,4],[61,2],[62,2],[64,2],[66,2],[68,4],[66,4],[66,2],[64,2],[62,2],[61,2],[59,4],[61,2],[62,2],[64,6],[62,2],[61,2],[66,2],[59,2],[64,1],[62,1],[61,12]],
+[[57,2],[56,2],[54,4],[49,4],[50,4],[51,4],[52,4],[47,4],[40,4],[52,4],[57,4],[59,4],[61,4],[59,2],[57,2],[59,4],[47,4],[52,4],[49,4],[54,2],[56,2],[57,4],[52,4],[49,2],[45,2],[50,4],[49,2],[50,2],[52,4],[49,4],[47,4],[49,4],[50,2],[55,2],[54,4],[47,12],[49,4],[54,4],[52,2],[50,2],[49,4],[47,4],[45,2],[47,2],[49,2],[50,2],[52,4],[47,4],[54,2],[56,2],[57,4],[56,2],[52,2],[57,6],[56,2],[54,4],[52,2],[50,2],[52,4],[45,12]]]},
+};
+
+</script>
+<script>
+/* Keep the editions and the player's draft out of the solver. The caller
+   passes only lesson.task to the seat and may retain reference for later. */
+(function(G){
+'use strict';
+const J=G.OpenJam,H=J.harmony,parts=H.parts;
+const books={
+  269:{title:'Aus meines Herzens Grunde',key:{tonic:7,mode:'major'},meter:3,
+    goals:['D','G!','D','C!','D','G!'],edition:'BWV 269'},
+  347:{title:'Ich dank dir, lieber Herre',key:{tonic:9,mode:'major'},meter:4,
+    goals:['E!','E!','E','Bm!','E','A!'],edition:'BWV 347'}
+};
+// Two original bass exercises. The supplied solution is one possibility.
+const basses=[
+  {title:'The fifth below',edition:'Bass I',meter:4,key:{tonic:0,mode:'major'},
+   figures:['5/3','6','5/3','5/3','6','6/4','5/3','5/3'],
+   example:{S:[67,67,69,69,69,72,71,72],A:[60,62,60,60,62,64,62,64],
+     T:[52,50,52,53,53,52,55,55],B:[48,47,45,41,41,43,43,48]}},
+  {title:'A raised third',edition:'Bass II',meter:4,key:{tonic:2,mode:'minor'},
+   figures:['5/3','6','5/3','6','5/3','6/4','5/♯3','5/3'],
+   example:{S:[74,69,70,72,70,69,69,69],A:[65,64,62,65,62,62,61,62],
+     T:[57,57,53,53,55,53,52,53],B:[50,49,46,45,43,45,45,50]}}
+];
+const exercises=['A','T','AT','B','ATB'];
+const copy=o=>JSON.parse(JSON.stringify(o));
+function sounds(data,first,last){
+  return data.parts.map(line=>{
+    const out=[];
+    let pos=0;
+    for(const [n,length] of line){
+      const end=pos+length;
+      if(end>first&&pos<last){
+        const start=Math.max(pos,first);
+        out.push({n,at:(start-first)/4,len:(Math.min(last,end)-start)/4});
+      }
+      pos=end;
+    }
+    return out;
+  });
+}
+function lesson(work='269',phrase=0,open='AT'){
+  const bass=work==='bass';
+  if(!['269','347','bass'].includes(work)||!Number.isInteger(phrase)||phrase<0||phrase>=(bass?2:6)||
+    !(bass?open==='SAT':exercises.includes(open)))throw Error('Choose an exercise and the parts to write.');
+  const source=bass?basses[phrase]:books[work];
+  const {title,edition,meter,key}=source;
+  const figures=bass?source.figures.slice():null;
+  let original,hold,reference,cadence;
+  if(bass){
+    hold=1;reference=copy(source.example);
+    original=parts.map(v=>reference[v].map((n,at)=>({n,at,len:1})));
+    cadence={...key,approach:'dominant'};
+  }else{
+    const data=J.chorales[work];
+    const first=phrase?data.fermatas[phrase-1][1]:0;
+    const [start,end]=data.fermatas[phrase];
+    const columns=(start-first)/4+1;
+    hold=(end-start)/4;
+    original=sounds(data,first,end);
+    reference=H.lines(Array.from({length:columns},(_,i)=>original.map(line=>line.find(e=>e.at<=i&&e.at+e.len>i).n)));
+    const goal=source.goals[phrase];
+    cadence={tonic:H.spell.indexOf(goal[0]),mode:goal.includes('m')?'minor':'major',
+      approach:goal.endsWith('!')?'dominant':'open'};
+  }
+  const voices=copy(reference);
+  for(const k of open)voices[k].fill(null);
+  const task={key:{...key},meter,pickup:bass?0:1,hold,cadence,figures,voices};
+  const size=H.check(task);
+  return {work,phrase,open,title,edition,reference,original,task,size};
+}
+function labels(q){
+  const t=q.task;
+  return {key:H.spell[t.key.tonic]+' '+t.key.mode,
+    close:H.spell[t.cadence.tonic]+' '+t.cadence.mode,
+    reference:q.work==='bass'?'Example':'Bach'};
+}
+function atBeat(q,i){
+  const {meter,pickup}=q.task;
+  if(i<pickup)return 'Pickup';
+  return 'Bar '+(1+Math.floor((i-pickup)/meter))+' · '+(1+(i-pickup)%meter);
+}
+function state(q){
+  return {answer:copy(q.task.voices),assisted:Object.fromEntries([...q.open].map(k=>[k,Array(q.size).fill(false)]))};
+}
+// Draft format is an exercise locator and the editable cells only. Given
+// voices, instructions, sounds and comparison material always come from here.
+function pack(q,s){
+  H.check(q.task,s.answer);
+  const draft={};
+  for(const k of q.open)draft[k]=s.answer[k].map((n,i)=>n===null?null:[n,s.assisted[k][i]]);
+  return JSON.stringify({format:'open-jam-chorale-1',work:q.work,phrase:q.phrase,open:q.open,draft})+'\n';
+}
+function unpack(text){
+  const ok=x=>{if(!x)throw Error('Choose a valid Open Jam chorale draft.')};
+  const keys=(o,set)=>o&&typeof o==='object'&&!Array.isArray(o)&&Object.keys(o).length===set.length&&set.every(k=>Object.hasOwn(o,k));
+  ok(typeof text==='string'&&text.length<=8192);
+  const f=JSON.parse(text);
+  ok(keys(f,['format','work','phrase','open','draft'])&&f.format==='open-jam-chorale-1');
+  const q=lesson(f.work,f.phrase,f.open),s=state(q);
+  ok(keys(f.draft,[...q.open]));
+  for(const k of q.open){
+    const part=f.draft[k];
+    ok(Array.isArray(part)&&part.length===q.size);
+    part.forEach((v,i)=>{
+      if(v===null)return;
+      ok(Array.isArray(v)&&v.length===2&&typeof v[1]==='boolean'&&Number.isInteger(v[0])&&v[0]>=24&&v[0]<=96);
+      s.answer[k][i]=v[0];s.assisted[k][i]=v[1];
+    });
+  }
+  H.check(q.task,s.answer);
+  return {q,s};
+}
+// The source edition has more notes than the writing grid. Preserve its
+// subdivisions, durations and ties for every given part and every comparison.
+function lines(q,answer,read='draft'){
+  H.check(q.task,answer);
+  if(!['draft','given','source','outline'].includes(read))throw Error('Unknown reading.');
+  return parts.map((k,v)=>{
+    if(read==='source'||read!=='outline'&&!q.open.includes(k))return q.original[v].map(e=>({...e}));
+    if(read==='given')return [];
+    return answer[k].flatMap((n,at)=>n===null?[]:[{n,at,len:at===q.size-1?q.task.hold:1}]);
+  });
+}
+const quartet=['organ','harpsichord','piano','organ'];
+function reading(q,answer,options={}){
+  const {read='draft',listen='all',bpm=72,breath=true,from=0,to=q.size,colour='organ'}=options;
+  if(!Number.isInteger(bpm)||bpm<54||bpm>112||!Number.isInteger(from)||!Number.isInteger(to)||
+    from<0||to>q.size||to<=from||!['organ','quartet','piano'].includes(colour)||
+    !['all','open',...parts].includes(listen))throw Error('Check the passage and tempo.');
+  const {meter,pickup,hold}=q.task;
+  const p=60/bpm,events=[],marks=[];
+  const end=to===q.size?to-1+hold:to;
+  let t=0;
+  for(let b=from;b<end;b++){
+    const r=b-pickup,beat=(r+meter)%meter;
+    const duration=p*(b===end-1&&to===q.size&&breath?1.6:1);
+    marks.push({time:t,p:duration,meter,beat,bar:Math.floor(r/meter),column:Math.min(b,q.size-1),phrase:q.phrase});
+    t+=duration;
+  }
+  function seconds(x){
+    if(x>=end)return t;
+    const at=Math.max(x,from),m=marks[Math.floor(at)-from];
+    return m.time+(at%1)*m.p;
+  }
+  lines(q,answer,read).forEach((part,v)=>{
+    if(listen!=='all'&&(listen==='open'?!q.open.includes(parts[v]):listen!==parts[v]))return;
+    for(const e of part){
+      if(e.at+e.len<=from||e.at>=end)continue;
+      const time=seconds(e.at),dur=seconds(e.at+e.len)-time;
+      const voice=colour==='quartet'?quartet[v]:colour;
+      const event=J.event(voice,e.n,time,dur,[.32,.29,.28,.34][v],[-.32,.3,-.14,.12][v]);
+      events.push({...event,lane:H.names[v]});
+    }
+  });
+  events.sort((a,b)=>a.time-b.time);
+  return {length:t,events,marks,patch:J.setup().patch};
+}
+// Concert playback joins all the written phrases in order, without unfolding
+// the repeat. No re-attack at a tie across a phrase boundary.
+function full(work,options={}){
+  const data=J.chorales[work];
+  if(!data||!['269','347'].includes(work))throw Error('Choose a chorale.');
+  const bars=Array.from({length:6},(_,i)=>lesson(work,i));
+  const marks=[],events=[];
+  let t=0;
+  for(const q of bars){
+    const song=reading(q,q.reference,{...options,from:0,to:q.size,read:'source',listen:'all'});
+    marks.push(...song.marks.map(m=>({...m,time:t+m.time})));
+    t+=song.length;
+  }
+  const seconds=b=>b>=marks.length?t:marks[Math.floor(b)].time+(b%1)*marks[Math.floor(b)].p;
+  const length=data.fermatas.at(-1)[1];
+  sounds(data,0,length).forEach((line,v)=>{
+    for(const {at,n,len} of line){
+      const voice=options.colour==='quartet'?quartet[v]:options.colour||'organ';
+      events.push({...J.event(voice,n,seconds(at),seconds(at+len)-seconds(at),[.32,.29,.28,.34][v],[-.32,.3,-.14,.12][v]),lane:H.names[v]});
+    }
+  });
+  return {length:t,events:events.sort((a,b)=>a.time-b.time),marks,patch:J.setup().patch};
+}
+// A short pause between hearings makes room for the release of the organ.
+// Keep the two scores at the same tempo. The marks identify each view.
+function together(songs,breakTime=.85){
+  const events=[],marks=[];
+  let t=0;
+  for(const {read,song} of songs){
+    if(t)t+=breakTime;
+    events.push(...song.events.map(e=>({...e,time:t+e.time})));
+    marks.push(...song.marks.map(m=>({...m,time:t+m.time,read})));
+    t+=song.length;
+  }
+  return {events,marks,length:t,patch:songs[0].song.patch};
+}
+function twins(options={}){
+  return together([1,5].map(i=>{
+    const l=lesson('269',i,'ATB'), read='source';
+    return {read,song:reading(l,l.reference,{...options,from:0,to:l.size,read})};
+  }));
+}
+function pair(q,answer,column,options={}){
+  if(!Number.isInteger(column)||column<0||column>=q.size)throw Error('Choose a beat.');
+  const from=Math.max(0,column-1),to=Math.min(q.size,column+2);
+  return together(['draft','source'].map(read=>({read,song:reading(q,answer,{...options,from,to,read})})));
+}
+// BWV 347, last phrase. A beat-only sample conceals the tenor's F-sharp
+// between two octaves. Isolate just the two relevant lines in both hearings.
+function octaves(options={}){
+  const q=lesson('347',5);
+  return together(['outline','source'].map(read=>{
+    const song=reading(q,q.reference,{...options,from:6,to:q.size,listen:'all',read});
+    song.events=song.events.filter(e=>e.lane==='Soprano'||e.lane==='Tenor');
+    return {read,song};
+  }));
+}
+// Mutopia 378 has A3, DCML 001 has B3 at 32 quarters from the start.
+// In both hearings retain the other voices and all of their subdivisions.
+function variants(options={}){
+  const a=lesson('269',3,'T'),b=copy(a);
+  const n=b.original[2].find(e=>e.at===2);
+  if(n?.n!==57||n.len!==1)throw Error('Recheck the edition before playing this comparison.');
+  n.n=b.reference.T[2]=59;
+  const pair=together([a,b].map((q,i)=>({
+    read:i?'variant':'source',song:reading(q,q.reference,{...options,read:'source',listen:'all',from:0,to:5})
+  })));
+  return {...pair,variant:b.reference};
+}
+// A DAW treats tick zero as the downbeat. Prepend the silent portion of
+// the pickup bar to the MIDI, preserving changes of pulse at the fermatas.
+function midi(song){
+  if(!song?.marks.length)throw Error('Choose a passage.');
+  const {p,beat,meter}=song.marks[0],offset=p*beat;
+  if(!offset)return J.phraseMidi(song);
+  const events=song.events.map(e=>({...e,time:e.time+offset}));
+  const marks=[{p,time:0,beat:0,meter},...song.marks.map(e=>({...e,time:e.time+offset}))];
+  return J.phraseMidi({events,marks,length:song.length+offset});
+}
+// Preserve the pickup in Score by padding with rests. Use distinct keyboard
+// channels so simultaneous unisons survive standard MIDI playback.
+function phrase(q,answer,bpm){
+  if(!Number.isInteger(bpm)||bpm<54||bpm>112)throw Error('Check the tempo.');
+  const {meter,pickup,hold}=q.task,pad=pickup?meter-pickup:0;
+  const bars=Array.from({length:Math.ceil((pad+q.size-1+hold)/meter)},()=>J.blankBar(meter===3?'waltz':'pocket',bpm));
+  lines(q,answer).forEach((part,v)=>{
+    for(const {at,n,len} of part){
+      const x=at+pad;
+      bars[Math.floor(x/meter)].notes.push({voice:quartet[v],at:x%meter,n,len,vol:[.32,.29,.28,.34][v],
+        pan:[-.32,.3,-.14,.12][v],lane:H.names[v]});
+    }
+  });
+  return J.readPhrase(JSON.stringify(J.makePhrase(bars)));
+}
+J.chorale={books,basses,exercises,lesson,labels,atBeat,state,pack,unpack,lines,reading,full,twins,pair,octaves,variants,midi,phrase};
+})(globalThis);
+
+</script>
+<script>
+/* A responsive grand staff for the harmonic reduction. Equal quarter
+   columns are an explicit exercise grid, not an engraved full edition. */
+(function(G){
+'use strict';
+const J=G.OpenJam,H=J.harmony;
+function svg(parent,tag,props={},word){
+  const e=document.createElementNS('http://www.w3.org/2000/svg',tag);
+  for(const [name,value] of Object.entries(props))e.setAttribute(name,value);
+  if(word!==undefined)e.textContent=word;
+  parent.append(e);return e;
+}
+const ink='currentColor';
+function path(parent,d,width=1){
+  return svg(parent,'path',{d,stroke:ink,fill:'none','stroke-width':width,'stroke-linecap':'round','stroke-linejoin':'round'});
+}
+function oval(parent,x,y,rx,ry,fill=ink){
+  return svg(parent,'ellipse',{cx:x,cy:y,rx,ry,fill});
+}
+function text(parent,x,y,word,size){
+  return svg(parent,'text',{x,y,'text-anchor':'middle','font-size':size,fill:ink},word);
+}
+// B4 and D3 occupy the two middle lines.
+const bases=[55,137];
+// Place the *written* letter on the staff. D minor needs B-flat and
+// C-sharp on the same page. A single flat/sharp switch would misplace one.
+function coordinate(q,n,staff){
+  const degree=Math.floor(n/12)*7+'CDEFGAB'.indexOf(spelling(q,n)[0]);
+  const middle=staff?4*7+1:5*7+6;
+  return bases[staff]+(middle-degree)*5;
+}
+function sign(parent,x,y,symbol){
+  const g=svg(parent,'g',{transform:'translate('+x+' '+y+')'});
+  if(symbol==='♯'){
+    path(g,'M-2 -9v20 M2 -11v20',1.1);path(g,'M-4 -2l8 -3 M-4 5l8 -3',2.5);
+  }else if(symbol==='♭'){
+    path(g,'M-2 -13V5 Q6 0 3 -3 Q1 -5 -2 -1',1.4);
+  }else{
+    path(g,'M-2 -10V5 L2 3 M2 10V-5 L-2 -3',1.35);
+  }
+}
+function clefs(g){
+  // Treble curl through the G line and two bass dots around the F line.
+  const top=svg(g,'g',{transform:'translate(23 65)'});
+  path(top,'M-1 4 C-10 -4 0 -14 6 -7 C17 5 0 14 -9 5 C-20 -7 11 -24 3 -45 C-8 -36 2 -7 4 15 C6 27 -7 26 -6 19',1.9);
+  path(top,'M-10 2 C-17 -12 8 -18 4 -39 M-4 0 C-7 -10 7 -13 8 -2',3);
+  oval(top,-5,19,3.1,3);
+  const low=svg(g,'g',{transform:'translate(21 127)'});
+  oval(low,-6,0,3.8,3.6);oval(low,12,-4.7,1.7,1.7);oval(low,12,4.7,1.7,1.7);
+  path(low,'M-9 0 C-8 -13 11 -13 6 3 C4 10 -3 16 -10 20',1.6);
+  path(low,'M1 -8 C11 -6 7 9 -3 15',2.8);
+}
+function signature(q){
+  return q.work==='347'?['F','C','G']:q.work==='269'?['F']:q.phrase===1?['B']:[];
+}
+function spelling(q,n){
+  if(n===null)return '—';
+  const names=q.work==='bass'&&q.phrase===1?'C C♯ D E♭ E F F♯ G G♯ A B♭ B'.split(' '):H.spell;
+  return names[n%12]+(Math.floor(n/12)-1);
+}
+function drawStaff(node,q,voices,view,choose){
+  const {task:t,size}=q;
+  const width=Math.max(276,Math.round(node.clientWidth||700));
+  const key=signature(q),flat=key[0]==='B',meter=t.meter;
+  const start=65+key.length*10,capacity=Math.max(3,Math.floor((width-start-5)/49));
+  const count=Math.min(size,capacity);
+  let lo=Math.max(0,Math.min(view.left,size-count));
+  const cursor=view.playing>=0?view.playing:view.selected;
+  if(cursor<lo||cursor>=lo+count)lo=Math.min(size-count,Math.max(0,cursor-Math.floor(count/2)));
+  const pitch=(width-start-5)/count;
+  const focus=node.contains(document.activeElement);
+  node.replaceChildren();
+  const g=svg(node,'svg',{viewBox:'0 0 '+width+' 222','aria-hidden':'true',preserveAspectRatio:'none'});
+  const margin=svg(g,'g');
+  for(const y of bases){
+    for(let a=-2;a<=2;a++)path(margin,'M5 '+(y+a*10)+' H'+(width-4),.85);
+  }
+  path(margin,'M5 35 V157');clefs(margin);
+  for(let j=0;j<key.length;j++){
+    sign(g,44+j*10,flat?55:[35,50,30][j],flat?'♭':'♯');
+    sign(g,44+j*10,flat?147:[127,142,122][j],flat?'♭':'♯');
+  }
+  for(const y of bases){
+    text(g,start-12,y-1,meter,19).setAttribute('font-weight','bold');
+    text(g,start-12,y+17,4,19).setAttribute('font-weight','bold');
+  }
+  const chords=H.rows(voices);
+  const memory=new Map();
+  for(let i=0;i<lo+count;i++){
+    const edge=start+(i-lo)*pitch,x=edge+pitch/2;
+    const bar=(i-t.pickup)%meter===0;
+    if(bar||i===lo)memory.clear();
+    const visible=i>=lo;
+    if(!visible)continue;
+    const isCurrent=i===cursor;
+    const group=svg(g,'g',{'class':isCurrent?'chosen':''});
+    if(isCurrent)svg(group,'rect',{x:edge+1,y:1,width:pitch-2,height:218,rx:5,fill:ink,opacity:view.playing>=0?.155:.068});
+    if(bar&&i>lo)path(group,'M'+edge+' 35 V157',1);
+    const last=i===size-1;
+    if(last){
+      path(group,'M'+(x-11)+' 20 Q'+x+' -3 '+(x+11)+' 20',1.9);oval(group,x,17,2.25,2.25);
+    }else{
+      text(group,x,17,i<t.pickup?'↑':(i+meter-t.pickup)%meter+1,12).setAttribute('class','chCount');
+    }
+    const row=chords[i];
+    for(let v=0;v<4;v++){
+      const n=row[v],staff=v>>1,up=v%2===0;
+      if(n===null){
+        const y=bases[staff]+(up?-12:12);
+        const open=oval(group,x,y,5,3.7,'var(--paper)');
+        open.setAttribute('stroke',ink);open.setAttribute('stroke-dasharray','2 1.8');
+        open.setAttribute('opacity','.65');continue;
+      }
+      const y=coordinate(q,n,staff);
+      const neighbor=row[v^1];
+      const close=neighbor!==null&&Math.abs(coordinate(q,neighbor,staff)-y)<10;
+      const cx=x+(close?(up?5:-5):0);
+      for(let pos=bases[staff]-30;pos>=y;pos-=10)path(group,'M'+(cx-9)+' '+pos+'h18');
+      for(let pos=bases[staff]+30;pos<=y;pos+=10)path(group,'M'+(cx-9)+' '+pos+'h18');
+      const printed=spelling(q,n),letter=printed[0],mark=printed[1]==='♯'||printed[1]==='♭'?printed[1]:'♮';
+      const written=staff+'-'+y;
+      const natural=key.includes(letter)?flat?'♭':'♯':'♮';
+      if(mark!==(memory.get(written)||natural))sign(group,cx-(close&&up?20:13),y,mark);
+      memory.set(written,mark);
+      const head=oval(group,cx,y,6,4.15);
+      head.setAttribute('data-voice',H.parts[v]);
+      head.setAttribute('transform','rotate(-19 '+cx+' '+y+')');
+      if(last&&t.hold>=2){
+        const inside=oval(group,cx,y,4.7,2.15,'var(--paper)');
+        inside.setAttribute('transform','rotate(-28 '+cx+' '+y+')');
+        if(t.hold===3)oval(group,cx+10,y-(y%10===5?4:0),1.4,1.4);
+      }
+      const stem=cx+(up?5.45:-5.45);
+      // Shorten a stem near the edge before it touches a count or label.
+      path(group,'M'+stem+' '+y+'v'+(up?-Math.min(24,Math.max(10,y-22)):Math.min(24,Math.max(10,189-y))),1.3);
+    }
+    const label=t.figures?.[i]||view.labels[i]||'·';
+    const caption=text(group,x,207,label,Math.min(16,pitch/(label.length*.64)));
+    caption.setAttribute('font-weight',isCurrent?'bold':'normal');
+    const button=document.createElement('button');
+    button.style.left=edge+'px';button.style.width=pitch+'px';
+    button.setAttribute('aria-pressed',String(i===view.selected));
+    button.setAttribute('aria-label',J.chorale.atBeat(q,i)+'. '+row.map((n,v)=>H.names[v]+' '+(n===null?'open':spelling(q,n))).join(', ')+(label!=='·'?', '+label:''));
+    button.onclick=()=>choose(i);node.append(button);
+    if(focus&&isCurrent)button.focus({preventScroll:true});
+  }
+  if(lo+count===size)path(g,'M'+(width-8)+' 35 V157 M'+(width-4)+' 35 V157',1.8);
+  else path(g,'M'+(width-4)+' 35 V157');
+  return {left:lo,count};
+}
+J.stave={drawStaff,spelling,signature};
+})(globalThis);
+
+</script>
+<script>
+/* Score / Chorale harmonization. Each (work, phrase, assignment) owns an
+   independent draft. A reference is a read-only view, never an edit. */
+(function(G){
+'use strict';
+const J=G.OpenJam,H=J.harmony,C=J.chorale,$=id=>document.getElementById(id);
+const txt=(id,t)=>{$(id).textContent=t};
+const press=(id,on)=>$(id).setAttribute('aria-pressed',String(on));
+const copy=o=>JSON.parse(JSON.stringify(o));
+const person=k=>H.names[H.parts.indexOf(k)];
+function add(parent,tag,label,click){
+  const e=document.createElement(tag);
+  e.textContent=label;
+  if(click)e.onclick=click;
+  parent.append(e);return e;
+}
+// Each prompt points at something audible in this phrase.
+const prompts={
+  269:[
+    'The bass jumps an octave while the soprano repeats G. Can an inner voice stay still? Listen to the pickup and the downbeat together.',
+    'The bass walks up from F♯. Give a voice above it a reason to move the other way. Save a draft to compare with phrase 6.',
+    'The opening B returns. Keep it audible while the lower parts change. Try a different route to the closing D.',
+    'Where does the sound turn toward C? Look for a note that changes the color of G major. Try resolving it down by step.',
+    'Let the long notes in the soprano breathe. Listen for quicker notes in the bass near the end. What does a single pitch per beat leave out?',
+    'This is the same melody as phrase 2. Can you find a second path to G? Compare both of Bach’s settings below.'
+  ],
+  347:[
+    'A sounds four times at the top. How much can the harmony travel while one pitch stays in place?',
+    'A high bass narrows the room for the tenor. Listen to those two parts alone in turn before you move the whole chord.',
+    'Follow the soprano down from E. Is there a voice you can move in the other direction?',
+    'How does A♯ lean into B? Decide which other voice should stand still through the close in B minor.',
+    'The outer voices spread apart. Can an inner line bridge that distance without leaping? Listen closely to the approach to E.',
+    'Listen for the change from quicker movement into the held A major chord. Try singing a slower inner voice through the approach.'
+  ],
+  bass:[
+    'Count intervals from the bass. A 6 asks for a third and sixth. Over the last two Gs, try moving the fourth and sixth down to the third and fifth.',
+    'Count from the bass in D minor. The sharp raises the third above A. Listen to it move up by a semitone at the final D.'
+  ]
+};
+function bindChoir(desk){
+  const drafts=new Map();
+  const spot=G.location.hash;
+  let q,d,beat=0,part='A',left=0,playing=-1,shown=false,compared=false,checked=false;
+  const special=['twins','full','detail','variants'];
+  let performance=null,pending=null,ticket=0,loop=false,breath=true;
+  const current=()=>d.work.answer;
+  const selection=()=>compared?q.reference:current();
+  const active=()=>desk.active()?.mode==='choir';
+  function stop(){if(active())desk.finish()}
+  const say=t=>txt('chNotice',t);
+  const name=n=>J.stave.spelling(q,n);
+  const token=l=>[l.work,l.phrase,l.open].join('/');
+  function invalidate(){
+    ++ticket;pending=null;$('chImport').hidden=true;
+  }
+  function open(l,session){
+    stop();invalidate();
+    q=l;left=beat=0;part=q.open[0];checked=compared=false;
+    const k=token(q);
+    if(session||!drafts.has(k))drafts.set(k,{work:session||C.state(q),undo:[]});
+    d=drafts.get(k);
+    $('chWork').value=q.work;
+    $('chOpen').value=q.work==='bass'?'AT':q.open;
+    $('chTasks').hidden=q.work==='bass';
+    const bass=q.work==='bass',f=$('chPhrase');
+    f.replaceChildren();
+    txt('chNumber',bass?'Exercise':'Phrase');
+    for(let i=0;i<(bass?2:6);i++){
+      const caption=bass?C.basses[i].title:'Phrase '+(i+1)+' of 6';
+      f.add(new Option(caption,String(i)));
+    }
+    f.value=String(q.phrase);
+    $('chSolo').value='all';
+    $('chFull').hidden=bass;
+    txt('chTitle',q.title);
+    const words=C.labels(q);
+    txt('chCaption',(bass?'Open Jam':'J. S. Bach')+'  /  '+q.edition+'  ·  '+words.key+'  ·  '+q.task.meter+'/4');
+    const list=a=>a.map((k,i)=>(i===0?'':i===a.length-1?' and ':', ')+person(k).toLowerCase()).join('');
+    const given=list(H.parts.filter(k=>!q.open.includes(k)));
+    txt('chBrief',(bass?'Realize the figures above the bass.':'Keep the '+given+'. Write the '+list([...q.open])+'.')+
+      ' Land on '+words.close+(q.task.cadence.approach==='dominant'?' via its dominant.':'.'));
+    txt('chNextPhrase',bass?'Other bass':'Next phrase');
+    txt('chBach',bass?'Example':'Hear Bach');
+    txt('chLesson',prompts[q.work][q.phrase]);
+    txt('chListenHint','Fermata extends the last beat by 60%. Loop repeats a phrase or a pair of beats.'+
+      (bass?'':' Whole chorale plays all six phrases once, with all four voices and no repeat.'));
+    txt('chSaveHint','');
+    register();paint();
+    say(session?'Draft opened. Suggestions keep their stars.':'Tap an open voice and write a note, or let Open Jam fill the gaps.');
+  }
+  function choose(){
+    const id=$('chWork').value;
+    open(C.lesson(id,id===q.work?+$('chPhrase').value:0,id==='bass'?'SAT':$('chOpen').value));
+  }
+  function settings(on){
+    $('chSettings').hidden=!on;
+    $('chChoose').setAttribute('aria-expanded',String(on));
+    txt('chChoose',on?'Close':'Change exercise');
+  }
+  function register(){
+    const n=current()[part][beat]??{S:72,A:60,T:48,B:48}[part];
+    $('chOctave').value=String(J.clip(Math.floor(n/12)*12,36,72));
+  }
+  function options(){
+    return {bpm:+$('chTempo').value,listen:$('chSolo').value,colour:$('chTone').value,breath};
+  }
+  function show(){
+    if(!shown){
+      shown=true;
+      const w=spot==='#figures'?'bass':spot==='#bwv347'?'347':'269';
+      open(spot==='#same-tune'?C.lesson('269',1,'ATB'):C.lesson(w,0,w==='bass'?'SAT':'AT'));
+    }else paint();
+  }
+  function draw(){
+    const l=performance?.q||q,voices=performance?.voices||selection();
+    const labels=performance?.labels||H.review(l.task,voices).chords;
+    const view=J.stave.drawStaff($('chStaff'),l,voices,{playing,selected:beat,left,labels},select);
+    left=view.left;
+    const i=playing<0?beat:playing;
+    txt('chTime',(l.work==='bass'?'Four beats':'Phrase '+(1+l.phrase)+' / 6')+'  ·  '+(i+1)+' / '+l.size);
+    txt('chPlace',C.atBeat(l,i)+(i===l.size-1?' · Fermata':'')+(l.task.figures?' · '+l.task.figures[i]:''));
+    const caption=performance?.title||(compared?C.labels(q).reference:'Your draft');
+    txt('chReading',caption+' · beat outline');
+    $('chPrev').disabled=i===0;$('chNext').disabled=i===l.size-1;
+    if(compared)renderParts();
+  }
+  function keys(){
+    const n=current()[part][beat],oct=+$('chOctave').value;
+    const key=J.stave.signature(q);
+    for(let j=0;j<7;j++){
+      const b=$('chKeys').children[j],a='CDEFGAB'[j];
+      const pitch=oct+[0,2,4,5,7,9,11][j]+(key.includes(a)?(a==='B'?-1:1):0);
+      b.dataset.pitch=String(pitch);b.textContent=name(pitch);
+      b.setAttribute('aria-label','Write '+name(pitch)+' for '+person(part));
+      b.setAttribute('aria-pressed',String(n===pitch));
+    }
+    $('chFlat').disabled=n===null||n===24;
+    $('chSharp').disabled=n===null||n===96;
+    $('chErase').disabled=n===null;
+  }
+  function renderParts(){
+    const now=compared&&performance,at=now?playing:beat;
+    const a=now?performance.voices:selection(),marks=d.work.assisted;
+    for(const [i,k] of H.parts.entries()){
+      const b=$('chParts').children[i],editable=q.open.includes(k)&&!compared;
+      b.disabled=!editable;
+      b.setAttribute('aria-pressed',String(editable&&k===part));
+      const pitch=a[k][at],star=editable&&marks[k][at];
+      const sub=now?'Playing':!editable?'Given':star?'Suggested':pitch===null?'Open':'Written';
+      b.children[1].textContent=pitch===null?'· · ·':name(pitch)+(star?' *':'');
+      b.setAttribute('aria-label',person(k)+' '+name(pitch)+', '+sub);
+      b.children[2].textContent=sub;
+    }
+    $('chPencil').hidden=compared;
+    txt('chWriteTitle',now?performance.title:compared?q.work==='bass'?'Example':'Bach’s parts':person(part)+' · '+(beat+1));
+    if(!compared)keys();
+    $('chUndo').disabled=!d.undo.length;
+    const n=H.review(q.task,current()).missing;
+    $('chClear').disabled=n===q.size*q.open.length;
+    $('chFill').disabled=!n;
+    $('chHint').disabled=current()[part][beat]!==null;
+  }
+  function differences(){
+    return Array.from({length:q.size},(_,i)=>i).filter(i=>[...q.open].some(k=>current()[k][i]!==null&&current()[k][i]!==q.reference[k][i]));
+  }
+  function comparison(){
+    $('chCompare').hidden=!compared;
+    const box=$('chCompareNotes');box.replaceChildren();
+    if(!compared)return;
+    const left=H.review(q.task,current()).missing;
+    $('chFind').hidden=!differences().length;
+    $('chPair').hidden=left===q.open.length*q.size;
+    if(left)txt('chMatch',left===1?'One place remains open in your draft.':left+' places remain open in your draft.');
+    else{
+      const result=H.compare(q.task,current(),q.reference),ratio=v=>v.matches+'/'+v.total;
+      txt('chMatch','Same pitches in the open parts · '+ratio(result.pitch)+'. Same pitch classes in the chords · '+
+        ratio(result.chord)+'.'+(result.bass.total?' Same bass · '+ratio(result.bass)+'.':' Bass supplied.')+' None of these change your grade.');
+    }
+    add(box,'h3','At this beat');
+    for(const k of q.open){
+      const mine=current()[k][beat],other=q.reference[k][beat];
+      add(box,'p',person(k)+' · '+(mine===null?'open':name(mine))+' → '+name(other));
+    }
+    if(q.work==='269'&&q.phrase===3)add(box,'p','Bar 1, beat 2 · Mutopia has A3 in the tenor. Other editions have B3. Compare both under Practice & listen.');
+    add(box,'p','The outline samples the beat. Listen for movement between the notes.');
+  }
+  function explain(){
+    $('chFeedback').hidden=!checked;
+    $('chLesson').hidden=checked;
+    if(!checked)return;
+    const r=H.review(q.task,current());
+    const points=$('chPoints'),flags=$('chFlags');points.replaceChildren();flags.replaceChildren();
+    txt('chGrade',r.missing?r.missing+(r.missing===1?' note':' notes')+' still open. No grade yet.':r.score+' / 100 · '+(r.pass?'Classroom check met':'Try another connection'));
+    if(!r.missing){
+      for(const [k,value] of Object.entries(H.weights)){
+        const label={line:'Melody',spacing:'Spacing',resolution:'Resolution',harmony:'Harmony',independence:'Independence',cadence:'Cadence'}[k];
+        const item=add(points,'div','');add(item,'span',label);add(item,'b',(value-r.loss[k])+' / '+value);
+      }
+    }
+    if(!r.issues.some(v=>!v.fixed)){
+      add(flags,'p',r.missing?'No issue in the notes checked so far. Finish the empty places to hear how the chords move.':
+        'This draft clears these checks. Sing the tenor alone. Does each note lead somewhere?');
+    }
+    for(const v of r.issues.sort((a,b)=>a.fixed-b.fixed||b.points-a.points||a.column-b.column)){
+      const li=add(flags,'div','');
+      const where=C.atBeat(q,v.column);
+      const b=add(li,'button','Hear '+where+' · '+v.voices.join(' / '),()=>{
+        select(v.column);if(!v.fixed)pick(v.voices.find(k=>q.open.includes(k))||part);
+        $('chStaff').scrollIntoView({block:'center'});
+        play('draft',v.from,v.column+1,true);
+      });
+      b.className='link';
+      add(li,'p',(v.fixed?'Supplied · no deduction. ':'')+v.message);
+    }
+    add(flags,'p','Checks use the beat outline. A deliberate suspension can sound right even when flagged.');
+  }
+  function paint(){draw();renderParts();comparison();explain()}
+  function select(i){
+    const playingLesson=performance?.q;
+    stop();
+    if(playingLesson&&token(playingLesson)!==token(q)){open(playingLesson);compared=true}
+    if(i<0||i>=q.size)return;
+    beat=i;register();paint();
+    if(!compared)say(person(part)+' · '+C.atBeat(q,i)+'. Choose a pitch or listen to the chord.');
+    else say('Use Hear both here to compare the same few beats.');
+  }
+  function pick(k){
+    if(compared||!q.open.includes(k))return;
+    stop();part=k;register();renderParts();
+    const range=H.limits[H.parts.indexOf(k)];
+    say(person(k)+' · Aim for '+name(range[0])+' to '+name(range[1])+'.');
+  }
+  function startEdit(){
+    stop();checked=compared=false;
+    d.undo.push({work:copy(d.work),beat,part});if(d.undo.length>64)d.undo.shift();
+  }
+  function advance(){
+    const n=q.size,at=q.open.indexOf(part)*n+beat;
+    for(let j=1;j<=n*q.open.length;j++){
+      const next=(at+j)%(n*q.open.length),k=q.open[Math.floor(next/n)];
+      if(current()[k][next%n]===null){
+        beat=next%n;
+        if(part!==k){part=k;register()}
+        return;
+      }
+    }
+  }
+  function enter(n,move=true){
+    if(compared)return;
+    const i=beat,k=part;
+    startEdit();current()[k][i]=n;d.work.assisted[k][i]=false;
+    if(move&&$('chAdvance').checked)advance();
+    else register();
+    paint();say(n===null?'Note erased.':person(k)+' · '+name(n)+' written. Undo restores the previous note.');
+    if(n!==null)play('draft',i,i+1,true);
+  }
+  function suggest(all){
+    if(compared||!all&&current()[part][beat]!==null)return;
+    const proposed=H.harmonize({...q.task,voices:current()});
+    startEdit();
+    for(const k of q.open)for(let i=0;i<q.size;i++){
+      if(current()[k][i]===null&&(all||k===part&&i===beat)){
+        current()[k][i]=proposed[k][i];d.work.assisted[k][i]=true;
+      }
+    }
+    register();paint();
+    if(all)say('Stars mark suggested notes. Your notes stayed in place. Check the draft or play it now.');
+    else{
+      const n=proposed[part][beat],prev=proposed[part][beat-1],chord=H.review(q.task,proposed).chords[beat];
+      const move=beat===0?'':prev===n?' It holds the previous pitch.':
+        ' It moves '+(n>prev?'up':'down')+' '+(Math.abs(n-prev)<=2?'by step.':'by a leap.');
+      say('One possible line uses '+name(n)+(chord?' over '+chord:' here')+'.'+move+
+        ' Only this note was added.');
+    }
+    if(!all)play('draft',beat,beat+1,true);
+  }
+  function playLabel(what){
+    $('chPlay').querySelector('span').textContent=what==='draft'?'Stop':'Play draft';
+    $('chPlay').querySelector('use').setAttribute('href',what==='draft'?'#stop':'#play');
+    txt('chGiven',what==='given'?'Stop':'Hear given');
+    txt('chBach',(what==='source'||special.includes(what))?'Stop':q.work==='bass'?'Example':'Hear Bach');
+    txt('chFull',what==='full'?'Stop':'Whole chorale');
+    txt('chLink',what==='link'?'Stop':'Hear two beats');
+    txt('chVariant',what==='variants'?'Stop':'Hear A3, then B3');
+    txt('chDetail',what==='detail'?'Stop':'Hear the missing F♯');
+    txt('chDouble',what==='twins'?'Stop':'Hear 2 and 6');
+    txt('chPair',what==='pair'?'Stop':'Hear both here');
+  }
+  function clearPlayback(reason){
+    performance=null;playing=-1;playLabel('');draw();
+    if(reason)say(reason);
+    else if(compared)say('The reference is read-only. Return to your draft to make a change.');
+  }
+  async function play(read,from=0,to=q.size,short=false,kind=read){
+    if(active()&&desk.active().button===kind&&!short){stop();return}
+    stop();
+    const full=kind==='full',opts={...options(),from,to,read};
+    if(short){opts.listen='all';opts.breath=false}
+    const title=full?'Whole chorale':read==='source'?C.labels(q).reference:read==='given'?'Given parts':'Your draft';
+    const song=full?C.full(q.work,opts):
+      kind==='twins'?C.twins(opts):
+      kind==='detail'?C.octaves(opts):
+      kind==='variants'?C.variants(opts):
+      kind==='pair'?C.pair(q,current(),beat,opts):C.reading(q,current(),opts);
+    if(!short){
+      compared=read==='source';paint();
+      if(compared)say(kind==='variants'?'Listen to the tenor · A3 first, then B3.':kind==='detail'?'Soprano and tenor · beat outline first, then all the notes.':kind==='twins'?'Bach’s two settings · phrase 2, then phrase 6.':kind==='pair'?'Your draft first, then '+C.labels(q).reference+'.':
+        'Reference only. Your draft stays as you left it.');
+      else say(read==='given'?'Hear given leaves space for you to sing or play the missing parts.':'Stars mark suggestions. Choose a beat to hear a single chord.');
+    }
+    if(!song.events.length){say('That part has no notes here. Choose another voice in Practice & listen.');return}
+    const repeats=loop&&!short&&!special.includes(kind)&&kind!=='pair';
+    let s;
+    try{
+      s=desk.create('choir');s.button=short?'preview':kind;
+      if(!short)playLabel(kind);
+      await s.resume;
+      if(desk.active()!==s)return;
+      s.ready=true;
+      const start=s.ctx.currentTime+.09;
+      let cycle=0,j=0,lastMark=-1;
+      function tick(){
+        if(desk.active()!==s)return;
+        const now=s.ctx.currentTime,dt=now-start,end=now+.12;
+        if(dt>=song.length&&!repeats){desk.finish();return}
+        if(dt>(cycle+1)*song.length+.25){desk.finish('Playback paused. Play again to resume.');return}
+        while(cycle<=Math.floor((end-start)/song.length)){
+          const origin=start+cycle*song.length;
+          while(j<song.events.length&&origin+song.events[j].time<=end){
+            const e=song.events[j++];
+            if(origin+e.time>now-.03)desk.sound(s,e,origin);
+          }
+          if(!repeats||j<song.events.length||origin+song.length>end)break;
+          cycle++;j=0;
+        }
+        if(dt<0||short&&to===from+1)return;
+        const local=dt%song.length,m=song.marks.findLast(v=>v.time<=local);
+        if(!m||m.time===lastMark)return;
+        lastMark=m.time;
+        const hearing=m.read||read;
+        if(!performance||m.phrase!==performance.q.phrase||hearing!==performance.hearing){
+          const l=full||kind==='twins'?C.lesson(q.work,m.phrase,q.open):q;
+          const voices=hearing==='variant'?song.variant:
+            ['source','outline'].includes(hearing)?l.reference:hearing==='given'?l.task.voices:current();
+          const titleHere=kind==='variants'?(hearing==='variant'?'Tenor B3':'Tenor A3'):
+            hearing==='outline'?'On beats':kind==='twins'?'Bach':kind==='pair'&&hearing==='draft'?'Your draft':title;
+          performance={q:l,voices,hearing,title:titleHere,labels:H.review(l.task,voices).chords};
+        }
+        playing=m.column;draw();
+      }
+      s.timer=G.setInterval(()=>{try{tick()}catch{desk.finish('Paused. Try playing the phrase again.')}},22);tick();
+    }catch{
+      if(s&&desk.active()===s)desk.finish();
+      say('Audio unavailable. Try opening the app in a full browser.');
+    }
+  }
+  function switchBack(){
+    stop();compared=false;paint();
+    say('Your draft is unchanged.');
+  }
+  $('chChoose').onclick=()=>settings($('chSettings').hidden);
+  $('chDone').onclick=()=>settings(false);
+  for(const k of ['chWork','chPhrase','chOpen'])$(k).onchange=choose;
+  $('chNextPhrase').onclick=()=>{
+    $('chPhrase').selectedIndex=(q.phrase+1)%$('chPhrase').options.length;choose();
+  };
+  $('chNext').onclick=()=>select((playing<0?beat:playing)+1);
+  $('chPrev').onclick=()=>select((playing<0?beat:playing)-1);
+  for(const k of H.parts){
+    const b=add($('chParts'),'button','',()=>pick(k));
+    add(b,'span',person(k));add(b,'b','');add(b,'small','');
+  }
+  $('chOctave').onchange=keys;
+  for(let j=0;j<7;j++){
+    const b=add($('chKeys'),'button','',()=>enter(+b.dataset.pitch));b.type='button';
+  }
+  $('chFlat').onclick=()=>enter(current()[part][beat]-1,false);
+  $('chSharp').onclick=()=>enter(current()[part][beat]+1,false);
+  $('chErase').onclick=()=>enter(null,false);
+  $('chClear').onclick=()=>{
+    if(!G.confirm('Clear the open parts of this draft? You can undo this.'))return;
+    startEdit();d.work=C.state(q);beat=0;part=q.open[0];register();paint();say('Open parts cleared.');
+  };
+  $('chUndo').onclick=()=>{
+    if(!d.undo.length)return;
+    stop();const prev=d.undo.pop();beat=prev.beat;part=prev.part;d.work=prev.work;
+    compared=checked=false;register();paint();say('Last change undone.');
+  };
+  $('chHint').onclick=()=>suggest(false);
+  $('chFill').onclick=()=>suggest(true);
+  $('chCheck').onclick=()=>{
+    checked=true;explain();
+    if($('chGrade').getBoundingClientRect().bottom>G.innerHeight)$('chFeedback').scrollIntoView({block:'center'});
+  };
+  $('chPlay').onclick=()=>play('draft');
+  $('chGiven').onclick=()=>play('given');
+  $('chBach').onclick=()=>active()&&special.includes(desk.active().button)?stop():play('source');
+  $('chReturn').onclick=switchBack;
+  $('chPair').onclick=()=>play('source',0,q.size,false,'pair');
+  $('chFind').onclick=()=>{
+    const indexes=differences();
+    if(!indexes.length)return;
+    select(indexes.find(i=>i>beat)??indexes[0]);
+    $('chPaper').scrollIntoView({block:'center'});
+  };
+  function sameTune(phrase,both=false){
+    if(active()&&desk.active().button==='twins'&&both){stop();return}
+    open(C.lesson('269',phrase,'ATB'));settings(false);
+    if(both)play('source',0,q.size,false,'twins');
+    $('chPaper').scrollIntoView({block:'center'});
+  }
+  function closeListen(kind,l,i){
+    if(active()&&desk.active().button===kind){stop();return}
+    open(l);settings(false);select(i);
+    play('source',0,q.size,false,kind);
+    $('chPaper').scrollIntoView({block:'center'});
+  }
+  $('chDetail').onclick=()=>closeListen('detail',C.lesson('347',5),7);
+  $('chVariant').onclick=()=>closeListen('variants',C.lesson('269',3,'T'),2);
+  $('chFirst').onclick=()=>sameTune(1);
+  $('chLast').onclick=()=>sameTune(5);
+  $('chDouble').onclick=()=>sameTune(1,true);
+  $('chFull').onclick=()=>play('source',0,q.size,false,'full');
+  $('chHear').onclick=()=>play(compared?'source':'draft',beat,beat+1,true);
+  $('chLink').onclick=()=>play(compared?'source':'draft',Math.max(0,beat-1),Math.max(2,beat+1),false,'link');
+  $('chTempo').oninput=()=>{stop();txt('chRate',$('chTempo').value+' BPM')};
+  $('chTone').onchange=$('chSolo').onchange=stop;
+  $('chLoop').onclick=()=>{stop();loop=!loop;press('chLoop',loop)};
+  $('chBreath').onclick=()=>{stop();breath=!breath;press('chBreath',breath)};
+  const report=t=>txt('chSaveHint',t);
+  $('chSaveFile').onclick=()=>{
+    desk.save(C.pack(q,d.work),'application/json','Open-Jam-chorale.json');
+    report('Draft prepared. Check your downloads before leaving.');
+  };
+  $('chLoadFile').onclick=()=>$('chFile').click();
+  $('chFile').onchange=async()=>{
+    const f=$('chFile').files[0];$('chFile').value='';
+    invalidate();const request=ticket;
+    if(!f)return;
+    try{
+      if(!f.size||f.size>8192)throw Error();
+      const data=await f.text();if(ticket!==request)return;
+      pending=C.unpack(data);
+      const {q:l,s}=pending;
+      const gap=H.review(l.task,s.answer).missing;
+      txt('chPreview',l.title+' · '+(l.phrase+1)+' · '+l.open+' · '+gap+' notes open. Open this copy?');
+      $('chImport').hidden=false;report('');
+    }catch{if(ticket===request)report('Choose an Open Jam chorale draft up to 8 KB. Your work is unchanged.')}
+  };
+  $('chIgnore').onclick=()=>{invalidate();report('Copy declined.')};
+  $('chAccept').onclick=()=>{
+    if(!pending)return;
+    const {q:l,s}=pending;
+    const old=drafts.get(token(l));
+    if(old&&C.pack(l,old.work)!==C.pack(l,C.state(l))&&!G.confirm('Replace your draft for this exercise? Save it to a file first if needed.'))return;
+    open(l,s);$('choir').scrollIntoView({block:'start'});
+  };
+  $('chMidi').onclick=()=>{
+    const song=C.reading(q,current(),{...options(),colour:'quartet',listen:'all'});
+    desk.save(C.midi(song),'audio/midi','Open-Jam-chorale.mid');
+    report('Keyboard quartet MIDI prepared. A pickup follows leading rests so the downbeat lands on the bar line.');
+  };
+  $('chWav').onclick=()=>{
+    stop();const song=C.reading(q,current(),{...options(),listen:'all'});
+    desk.save(J.phraseWav(song),'audio/wav','Open-Jam-chorale.wav');
+    report('One pass of your draft prepared as mono WAV.');
+  };
+  $('chSend').onclick=()=>{
+    stop();desk.workshop.receive(C.phrase(q,current(),options().bpm),q.edition+' · Study '+(q.phrase+1),
+      'Your draft is the partner part. Add a new line or loop it. The chorale desk keeps your original.');
+  };
+  if(G.ResizeObserver)new G.ResizeObserver(()=>{if(shown&&!$('choir').hidden)draw()}).observe($('chStaff'));
+  return {show,clearPlayback};
+}
+J.bindChoir=bindChoir;
+})(globalThis);
+
+</script>
+<script>
 /* Open Jam. Browser transport. There is no API key, network inference or remote audio. */
 (function(G){
 'use strict';
@@ -2570,6 +4055,7 @@ function finish(reason){
   try{s.out.disconnect();s.ctx.close().catch(()=>{})}catch{}
   if(s.mode==='duet'){duetStop(reason);return}
   if(s.mode==='paper'){workshop.clearPlayback(reason);return}
+  if(s.mode==='choir'){choir.clearPlayback(reason);return}
   if(s.mode==='chord'||s.mode==='key'){configure();return}
   if(take&&s.clock&&take.clock===s.clock){
     take.tempo=s.lastBpm||take.tempo;take.activity=s.lastBusy||0;
@@ -3117,10 +4603,19 @@ function goto(which){
   for(const [id,v]of [['live','navLive'],['page','navPage'],['duet','navDuet']]){
     show(id,id===which);$(v).setAttribute('aria-pressed',String(id===which))
   }
+  const writing=tab==='page'||tab==='choir';
+  show('scoreBook',writing);show('choir',tab==='choir');
+  $('navPage').setAttribute('aria-pressed',String(writing));
+  $('freeDesk').setAttribute('aria-pressed',String(tab==='page'));
+  $('choraleDesk').setAttribute('aria-pressed',String(tab==='choir'));
+  if(tab==='choir')choir.show();
   if(tab==='duet')repaint()
 }
 $('navLive').onclick=()=>goto('live');$('navDuet').onclick=()=>goto('duet');
-$('navPage').onclick=()=>goto('page');
+$('navPage').onclick=$('freeDesk').onclick=()=>goto('page');
+$('choraleDesk').onclick=$('chLibrary').onclick=()=>{
+  goto('choir');$('scoreBook').scrollIntoView({block:'start'});
+};
 $('help').onclick=()=>{if($('guide').showModal)$('guide').showModal();else $('guide').setAttribute('open','')};
 $('close').onclick=()=>{if($('guide').close)$('guide').close();else $('guide').removeAttribute('open')};
 function hide(){if(active)finish('Paused because the page was hidden. Start again when you are ready.')}
@@ -3131,6 +4626,7 @@ G.addEventListener('keydown',e=>{
   if(e.code==='Space'&&!e.repeat&&e.target===document.body&&tab==='live'&&!$('guide').open&&!$('tap').disabled){e.preventDefault();tap()}
 });
 const workshop=J.bindWorkshop({create,active:()=>active,go:goto,finish,sound,save,opt,mix});
+const choir=J.bindChoir({create,active:()=>active,finish,sound,save,workshop});
 const {baton,resetBaton,ensembleView,pickBars,memoryButtons}=J.bindLiveDesk({
   create,active:()=>active,getTake:()=>take,finish,sound,save,opt,mix,keyboard,configure,
   drawGrid,forecast,explain,workshop,show,txt
@@ -3139,6 +4635,7 @@ function pitched(){return opt.keys!=='off'||mix.bass!=='off'||mix.answer!=='off'
 function listenChords(s){return ['mic','file'].includes(s.mode)&&pitched()&&opt.fixed==null&&!mix.chart.length}
 bindLive();bindDuet();drawGrid();water(0,true);configure();updateTake();
 if(G.location.hash==='#score')goto('page');
+if(['#chorale','#bwv269','#bwv347','#figures','#same-tune'].includes(G.location.hash))goto('choir');
 if(G.location.hash==='#invitation'||G.location.hash==='#reply'){
   goto('page');workshop.invitation(G.location.hash==='#reply');
 }

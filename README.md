@@ -29,6 +29,11 @@ solid." The steps are in the design note, section 9.
 
 ## State
 
+- **Harmonize a chorale.** In Score, choose Chorale harmonization. Write
+  the missing voices or ask for a suggestion. Hear the same few beats in
+  your setting and Bach’s. Try **Hear 2 and 6** to hear Bach give the same
+  melody two different answers. [The lessons and the musical checks](docs/chorales.md)
+  cover BWV 269, BWV 347 and two figured bass studies in this checkout.
 - **Play the ensemble study.** Choose Quartet, try the demo, then use Hold
   and Make room. Stop to keep a phrase, edit a second line and pass it to
   another player. [The twelve capabilities and a first rehearsal](docs/ensemble.md)

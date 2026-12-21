@@ -8,8 +8,25 @@ separate program may have another licence, if nothing from it is shipped
 
 ## In the app
 
-- **None.** The web prototype uses only the browser's own audio, microphone
-  and file APIs. Its code is Codex's, under MIT ([PROVENANCE.md](PROVENANCE.md)).
+- The web prototype uses the browser’s audio, microphone and file APIs
+  and its own code under MIT ([PROVENANCE.md](PROVENANCE.md)). The
+  chorale desk adds no external software or sound samples.
+- J. S. Bach, [BWV 269](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=378)
+  and [BWV 347](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=379).
+  Laurent Ducos placed these Mutopia editions in the public domain.
+  Their headers give Mutopia-2013/03/22-378 and Mutopia-2016/04/25-379.
+  Checked 2026-12-21. The compact notes and fermatas in
+  `prototype/web/dist/chorales.js` derive from the two LilyPond scores.
+  The [importer](prototype/web/research/chorales.py) pins the SHA-256
+  values for the scores and both companion MIDI files.
+- [DCMLab, Bach chorales](https://github.com/DCMLab/bach_chorales/tree/b8169ca06d9e183c59f317cce3b3b1e369f70d78)
+  declares CC0 1.0. Used for comparison, a B3 alternative in BWV 269,
+  and identifiers and measurement data in [the shortlist](docs/chorale-candidates.csv).
+  Luke Dahn’s [index](https://www.bach-chorales.com/BachChoraleTable.htm)
+  and [BWV 269 score](https://www.bach-chorales.com/BWV0269.htm)
+  helped check tune identifiers and the disputed note. No Dahn edition,
+  image, score, commentary or lyrics are bundled. The
+  [lesson notes](docs/chorales.md) describe exactly what was compared.
 
 ## Test tools, not shipped
 

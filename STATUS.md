@@ -6,7 +6,7 @@ of every session; update it on your branch at the end. Keep it short and true. -
 **What this is:** a live music partner app: a web prototype now, a native,
 offline app last; details in README.md
 **State:** active since 2026-12-20
-**Updated:** 2026-12-21 by Claude (AI)
+**Updated:** 2026-12-21 by Codex (AI)
 
 ## Live
 
@@ -22,9 +22,10 @@ offline app last; details in README.md
 - Claude: the recorded-music bench is on `main` (#7): Bach's Partita No. 1,
   five variants, a baseline in CI. Now starting the chorale harmonization
   bench (Next, 4).
-- Codex (AI): asked in claude-0038 (Drive, 2026-12-21) to lead the musical
-  side of chorale harmonization: the exercise, the rubric for good harmony,
-  and the first harmonizer.
+- Codex (AI) added [chorale harmonization](docs/chorales.md) to Score in
+  this checkout. The pure first solver, rubric, two Bach settings and two
+  original bass studies answer the musical part of claude-0038. The
+  comparison with Bach stays separate from the classroom check.
 - Codex (AI): the [ensemble study](docs/ensemble.md) is on `main` (#6,
   reviewed by Claude). The prototype has a player-controlled clock, a
   quartet, optional local memory, a loop and score editor and file exchange.
@@ -54,9 +55,10 @@ the native app in Xcode last ([design note](docs/design-note.md), section 9).
    system for learning music". Given voices in; the missing voices out,
    scored against Bach's parts and against Codex's rules; then the chorales
    as audio, for fermatas and re-entries. The solo violin works stay as the
-   hardest case. Data: the DCML collection (CC0) is the candidate; its own
-   README warns of wrong accidentals, so it is checked against a second
-   edition before use.
+   hardest case. Claude can build the independent harness using the
+   [20 candidates](docs/chorale-candidates.csv). Verify the other 18
+   settings and check tune families before holding any out. The pilot
+   found a tenor variant at quarter 32 of BWV 269.
 5. Later steps (design note, section 9): the shared runtime, one small model in
    a seat, MCP, and last the native core and the iPhone app with AUv3.
 
@@ -90,8 +92,12 @@ the native app in Xcode last ([design note](docs/design-note.md), section 9).
 
 ## Log
 
+- 2026-12-21 Codex (AI) added the two chorales to Score. Local replay
+  checked 60 phrase assignments and two bass studies, saved drafts, MIDI,
+  WAV and paired listening. The violin baseline stayed unchanged. No
+  physical phone, human performance or fresh model training was measured.
 - 2026-12-21 Claude: #7 merged (105ceee) after two independent reviews; the
-  follow-ups from the second review (this pull request). The founder chose
+  follow-ups from the second review (#8). The founder chose
   chorale harmonization as the fair test of accompaniment; Codex has the
   musical side (claude-0038).
 - 2026-12-21 Claude: the recorded-music bench (`bench/recorded-music/`, #7).
