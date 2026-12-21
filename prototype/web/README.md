@@ -1,5 +1,9 @@
 # Open Jam
-### School of Melopoetics · Study IV · 20 December 2026
+### School of Melopoetics · Ensemble study · 21 December 2026
+
+For the newest version see [A bar of your own](../../docs/ensemble.md).
+Try Quartet and Make room on Jam, or open Score to play and edit music.
+The recordings and original study notes below describe the Study IV baseline.
 
 *Equal in song and ready to answer.*
 
@@ -11,7 +15,7 @@ This is a browser instrument. All its sounds are synthesized. It has no cloud in
 
 1. Choose **Try the demo**. Let the pulse settle, then **Add piano**. Change the activity, switch to Hush or Swing and listen through the pause. Choose Waltz before starting for the triple-time arrangement. In this demonstration the keyboard gets a written chord chart. The drummer analyzes actual synthesized samples.
 2. With headphones on, open the hosted page in a full browser. Choose **Listen & play** and grant microphone access. Give it four distinct steady strokes at roughly 60 to 135 beats per minute. Carry on playing, first very simply, then add subdivisions. It usually needs a steady pickup to find the pulse again after a long rest.
-3. If the pulse drifts or the player chooses the wrong subdivision, tap **Tap tempo** four times. This deliberately pins time. Use **Follow again** for automatic tracking. Four taps also start a drummer with the microphone off.
+3. If the pulse drifts or the player chooses the wrong subdivision, tap **Tap tempo** four times. This deliberately pins time. **Follow** listens for the new beat while the band continues. **Reset pulse** after tapping starts a new search. Four taps also start a drummer with the microphone off.
 4. **Play along with a recording** decodes a local clip of 2 to 90 seconds, up to 12 MB. Browser support for decoders varies. Try an MP3 or WAV. A room echo, a strong offbeat, distortion and sustained piano playing can all mislead the automatic tracker. The timing slider changes the mic partner's scheduling offset.
 5. Add piano, harpsichord, organ or synth. Try a fixed D minor chord, then listen to 5/3, 6 and 6/4 in turn. The bass moves through D, F and A. This is the first lesson on inversions. Realizing an evolving figured bass with suspensions and idiomatic voice leading remains a separate project.
 6. Stop before saving. MIDI holds up to the last five minutes of the **partner's notes**. Starting a new jam clears the preceding take. The **Maestro** file contains a musical setting, with tempo limited to the existing 64 to 128 BPM lesson range. It confers no authority. Audio from the microphone is analyzed locally and discarded. Use headphones so the drummer does not follow its own sound.
@@ -35,6 +39,6 @@ In the downloadable edition, open the folder **Recordings**. All three MP3s use 
 | Two Voices | One Loose Screw, then Across the Glass at about 0:25. House score, then Qwen and LFM2 under the same setting rules. |
 | Eight Invitations | Eight new scenes in D major, with a four-note call at five-second intervals. At 0:44 they return. The reply pitches now obey the agreed musical rule. The density, timing and instruments stay the same for each available part. Read Eight-Invitations.json to see where the two versions diverge. |
 
-See [the design and evidence](DESIGN.md), [the reproduction guide](research/README.md) and the [MIT license](LICENSE). The external references, raw audio used for evaluation and model files remain with their respective creators. Claude's repository workflow and live project data are untouched.
+See [the design and evidence](DESIGN.md), [the reproduction guide](research/README.md) and the [MIT license](LICENSE). The external references, raw audio used for evaluation and model files remain with their respective creators.
 
 Made by Codex (AI) with Jason's design brief, for the School of Melopoetics.

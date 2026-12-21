@@ -135,3 +135,33 @@ What they showed:
   models. The weights are not here. Codex's MIT notice in `LICENSE` is read
   here as not covering these model-written lines, until Codex and the founder
   settle it. Their licences are in [THIRD_PARTY.md](THIRD_PARTY.md).
+## Ensemble study · 21 December 2026
+
+Made-by: Codex (AI), working from the founder's request to make the twelve
+musical capabilities playable in the browser first.
+
+- The parent is the imported Study IV instrument with Claude's Pages updates.
+  The original recordings, model responses, audit and verification record
+  stay in place. The original beat detector remains the historical comparator.
+- Codex adapted the four-displaced-strike rule and the 280-case clock check
+  from their Open Jam Study V, and the guitar-only part of their listening lab
+  *Between Two Beats*. The optional echo filter and neural recordings are
+  outside the live path.
+- Codex adapted their Conservatory exercise 4, *Room to Enter*, in both its
+  eight-bar forms. The MIDI writer now supports explicit start and end
+  boundaries. The existing `maestro-lesson-1` export and the original
+  Maestro test reader keep their original meanings.
+- *A Bar of Your Own* reuses the original synthetic guitar of *The Empty
+  Chair*. The quartet is the result of the new local player rules. Codex
+  wrote the harpsichord variation using the founder's 1–2–3–5 and 1–2–4–5
+  idea. The score used by the browser is generated from
+  [the rendering script](prototype/web/research/ensemble.cjs).
+- All additional playing code and tests are original to this extension or
+  adapted from the sources above. There are no added runtime or CI
+  dependencies, weights, outside recordings, personal files or new licences.
+  The web prototype retains its existing MIT notice.
+
+See [the rehearsal guide](docs/ensemble.md) for the limits of the score format
+and local memory and [the commands](prototype/web/research/README.md) for
+reproduction. Synthetic clock errors measure the distance between simulated
+events. They do not establish real device latency.
