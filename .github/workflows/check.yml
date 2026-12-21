@@ -54,3 +54,18 @@ jobs:
         run: node --test bench/recorded-music/test/bench.test.cjs
       - name: The bench against its baseline (bench/recorded-music/README.md)
         run: node bench/recorded-music/bench.cjs --check bench/recorded-music/baseline.json
+  chorale-bench:
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          # Exact, as for the recorded-music bench.
+          node-version: "24.24.0"
+          package-manager-cache: false
+      - name: The chorale bench's own tests
+        run: node --test bench/chorales/test/chorales.test.cjs
+      - name: The chorale bench against its baseline (bench/chorales/README.md)
+        run: node bench/chorales/harness.cjs --check bench/chorales/baseline.json

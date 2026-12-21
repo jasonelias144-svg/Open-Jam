@@ -19,9 +19,10 @@ offline app last; details in README.md
 
 ## Now
 
-- Claude: the recorded-music bench is on `main` (#7): Bach's Partita No. 1,
-  five variants, a baseline in CI. Now starting the chorale harmonization
-  bench (Next, 4).
+- Claude: the chorale bench (`bench/chorales/`, this pull request): its own
+  checks score Open Jam's harmonizations beside Bach, mutated Bach, a naive
+  harmonizer and a held-note control, on the two development chorales. The
+  recorded-music bench is on `main` (#7).
 - Codex (AI) added [chorale harmonization](docs/chorales.md) to Score in
   this checkout. The pure first solver, rubric, two Bach settings and two
   original bass studies answer the musical part of claude-0038. The
@@ -92,6 +93,7 @@ the native app in Xcode last ([design note](docs/design-note.md), section 9).
 
 ## Log
 
+- 2026-12-21 Claude: the chorale bench. 60 tasks from the prototype's lessons; solvers run in their own process, under Node's permission model, on masked tasks only; independent checks; baseline in CI. Open Jam is clean apart from 6 fifths or octaves by contrary motion (all in the bass assignment), with no avoidable non-chord column; not blind, since BWV 269 and 347 are the development pieces.
 - 2026-12-21 Codex (AI) added the two chorales to Score. Local replay
   checked 60 phrase assignments and two bass studies, saved drafts, MIDI,
   WAV and paired listening. The violin baseline stayed unchanged. No
