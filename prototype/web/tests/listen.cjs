@@ -1,0 +1,88 @@
+/* Exercise this desk in both distributions via the shared studio, fake
+   audio clock and permission trap in ui.cjs. */
+const assert=require('node:assert/strict');
+module.exports=async({W,D,$,click,change,advance,flush,contexts,files,events,frames,portable})=>{
+  const f=k=>$('lf'+k),label=k=>f(k).textContent;
+  const tap=k=>click('lf'+k);
+  const vote=i=>f('Votes').children[i].click();
+  const choice=i=>f('Votes').children[i].getAttribute('aria-pressed')==='true';
+  const play=async(k,n=.21)=>{tap(k);await flush();await advance(n)};
+  const closed=()=>assert(contexts.at(-1).state==='closed'&&!frames.size);
+  const input=note=>{f('Scene').value=note;f('Scene').dispatchEvent(new W.Event('input'))};
+  async function upload(t,size=t.length){
+    Object.defineProperty(f('File'),'files',{configurable:true,value:[{size,text:async()=>t}]});
+    f('File').dispatchEvent(new W.Event('change'));await flush();
+  }
+  click('listenDesk');
+  assert(!$('asIf').hidden&&$('classroom').hidden&&$('navPage').getAttribute('aria-pressed')==='true');
+  assert(f('Mark').disabled&&f('Key').hidden&&f('Teach').disabled&&f('Recall').hidden);
+  assert.equal(f('Staff').querySelectorAll('text').length,10);
+  assert.match(label('Time'),/7.62/);
+  await play('Solo',3.6);tap('Mark');
+  assert.match(label('When'),/Melody · 3.54/);
+  tap('Solo');closed();
+  tap('Class');await advance(.2);
+  assert(!$('classroom').hidden&&$('asIf').hidden);
+  assert.equal($('clTake').textContent,'Bach');assert.match($('clTime').textContent,/4\/8/);
+  click('listenDesk');assert(!f('Pin').hidden);
+  await play('Replay',4);closed();
+  const count=events.length;
+  await play('Around',9);closed();
+  assert.equal(events.length-count,2);
+  assert(f('Votes').children[0].disabled);
+  input('<b>sea</b>');assert(!f('Scene').querySelector('b'));
+  const row=f('Qualities').children[2],level=row.children[4];
+  level.click();assert.equal(level.getAttribute('aria-pressed'),'true');
+  level.click();assert.equal(level.getAttribute('aria-pressed'),'false');
+  await play('A');click('navLive');closed();click('listenDesk');
+  assert(f('Votes').children[0].disabled);
+  await play('Both',17);closed();
+  assert(f('Key').hidden&&!f('Votes').children[0].disabled);
+  vote(3);assert(choice(3)&&f('Teach').disabled);
+  vote(0);assert(!f('Teach').disabled&&f('Recall').hidden);
+  tap('Teach');assert(!f('Recall').hidden);
+  tap('Reveal');assert.match(label('Explain'),/232 ms.*181 ms/);
+  assert.equal(f('Graph').querySelectorAll('i').length,16);
+  assert(!f('Bass').hidden);assert.match(label('Bass'),/D♯3/);
+  tap('Wav');assert.equal(files.at(-1),'Open-Jam-347-hear-AB.wav');
+  tap('MidiA');assert.equal(files.at(-1),'Open-Jam-347-hear-A.mid');
+  tap('Sing');assert(f('Recall').hidden&&f('Votes').children[1].disabled);
+  await play('Both',.7);assert(f('Mark').disabled);assert.match(label('Now'),/cue/);
+  await advance(3.5);tap('Mark');assert.match(label('When'),/Sing with A · 2.4/);
+  await advance(17);closed();vote(1);tap('Teach');assert(choice(1));
+  tap('MidiB');assert.equal(files.at(-1),'Open-Jam-347-sing-B.mid');
+  change('lfPhrase','1');
+  assert(!f('Recall').hidden&&f('Key').hidden&&f('Moment').hidden&&!f('Scene').value);
+  await play('Use',10.2);closed();
+  tap('Forget');assert(f('Recall').hidden);
+  tap('Hear');assert(!f('Recall').hidden);tap('Forget');assert(f('Recall').hidden);
+  change('lfPhrase','0');assert.equal(f('Scene').value,'<b>sea</b>');assert(choice(0));
+  tap('Unmark');assert(f('Pin').hidden);
+  f('Pianist').open=true;
+  tap('Tap');await advance(.15);tap('Tap');assert.match(label('TapCount'),/Too close/);
+  await advance(2.3);closed();
+  tap('Tap');await advance(.4);tap('Cancel');closed();
+  for(let i=0;i<8;i++){tap('Tap');await advance(i===3?1:.52)}
+  closed();assert.equal(f('Phrase').value,'2');assert(!f('Tap').disabled);
+  assert(f('Key').hidden&&f('Votes').children[0].disabled);
+  tap('Reveal');assert.match(label('Result'),/pulse/);
+  input('Keep this take');
+  f('Pianist').open=true;
+  for(let i=0;i<8;i++){tap('Tap');if(i<7)await advance(.5)}
+  click('classDesk');await advance(.4);click('listenDesk');assert.equal(f('Scene').value,'Keep this take');
+  tap('Save');assert.equal(files.at(-1),'Open-Jam-listening.json');
+  for(const [t,n] of [['{}',2],['{',1],['{}',33000]]){
+    await upload(t,n);assert.match(label('FileMsg'),/unchanged/);assert.equal(f('Scene').value,'Keep this take');
+  }
+  const b=W.OpenJam.listening.fresh();
+  b.pages[0].note='Return';b.memory.hear='steady';b.pages[0].mark={key:'solo',ms:1800};
+  await upload(JSON.stringify(b));
+  assert.equal(f('Scene').value,'Return');assert(!f('Recall').hidden&&!f('Pin').hidden);
+  assert.equal(f('Phrase').options.length,2);
+  await play('Both');tap('Reset');closed();assert.equal(f('Scene').value,'');
+  assert(f('Key').hidden&&f('Moment').hidden&&f('Recall').hidden&&f('Mark').disabled);
+  // An audio permission/resume race must not bring back a departed desk.
+  tap('A');click('freeDesk');await flush();closed();
+  assert($('asIf').hidden);
+  console.log('As if '+(portable?'portable':'site')+' passed. Playback, votes, taps, book and MIDI.');
+};

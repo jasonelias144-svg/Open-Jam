@@ -63,6 +63,11 @@ node research/answers.cjs check
 node research/answers.cjs files build/classroom
 python3 tests/recital.py build/classroom
 
+step "Listening study, isolated parts and timing in both MIDI exports"
+mkdir -p build/listening
+node tests/listening.cjs build/listening
+python3 tests/listening.py build/listening
+
 step "Maestro lesson round trips"
 node tests/lesson.mjs build/demo-lesson.json | tee -a "$log"
 cmp build/demo-lesson.json Recordings/Open-Jam-Maestro.json

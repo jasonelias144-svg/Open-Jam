@@ -33,10 +33,11 @@ function bindClassroom(desk){
   const pitches=(what,i)=>[...q.open].map(k=>readings[what][k][i]===null?'—':J.stave.spelling(q,readings[what][k][i])).join(' / ');
   const differences=()=>q.task.voices.S.map((_,i)=>i).filter(i=>
     [...q.open].some(k=>readings.A[k][i]!==readings.B[k][i]));
-  function pick(l,i=0){
+  function pick(l,i=0,reference=false){
     if(q.work!==l.work||q.phrase!==l.phrase||q.open!==l.open){
       seat=selected='A';revealed=false;solo=false;order=null;
     }else selected='Mine';
+    if(reference){selected='Bach';solo=false}
     q=l;beat=i;left=0;frame=null;
   }
   function prepare(){
@@ -181,11 +182,11 @@ function bindClassroom(desk){
   }
   // Pause between small batches to leave room for paint and navigation.
   // Jobs are private to one revision. Never resume a superseded job.
-  function study(next,notice='',verified=null){
+  function study(next,notice='',verified=null,focus='A'){
     stop();cancelFile();
     const job=++revision;
     arrangement=null;text('MusicFile','');
-    plan=next;stats=null;trail=null;where=0;order=null;model=verified;selected=seat='A';revealed=false;
+    plan=next;stats=null;trail=null;where=0;order=null;model=verified;selected=focus;seat='A';revealed=false;
     prepare();
     if(model){say(notice);return}
     const work=L.steps(U.practice(plan));
@@ -552,7 +553,7 @@ function bindClassroom(desk){
   if(G.ResizeObserver)new G.ResizeObserver(draw).observe($('Staff'));
   return {pick,clearPlayback,show(){
     visible=true;settings(false);
-    if(model)prepare();else study(plan);
+    if(model)prepare();else study(plan,'',null,selected==='Bach'?'Bach':'A');
     if(firstEntry&&G.location.hash==='#ear-lesson')openEar();
     if(firstEntry&&G.location.hash==='#sing')$('Recital').scrollIntoView({block:'start'});
     if(firstEntry&&G.location.hash==='#one-note')$('Trail').scrollIntoView({block:'start'});

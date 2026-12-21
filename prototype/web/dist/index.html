@@ -142,10 +142,104 @@
 </details>
 </section>
 <div id="scoreBook" hidden role="group" aria-label="Score workspace">
-<button id="freeDesk" class="nav" aria-pressed="true">Free score</button>
+<button id="freeDesk" class="nav" aria-pressed="true"><span class="lfFull">Free score</span><span class="lfShort">Score</span></button>
 <button id="choraleDesk" class="nav" aria-pressed="false">Chorale<span class="clLong">&nbsp;harmonization</span></button>
 <button id="classDesk" class="nav" aria-pressed="false">Classroom</button>
+<button id="listenDesk" class="nav" aria-pressed="false">Listen</button>
 </div>
+<section id="asIf" aria-label="As if, a listening study" hidden>
+  <div class="clHeading">
+    <div><small id="lfCaption"></small><h1>As <i>if</i></h1></div>
+    <label class="lfSelect"><span class="lfScreen">Phrase</span><select id="lfPhrase">
+      <option value="0">I · BWV 347</option><option value="1">II · BWV 269</option>
+    </select></label>
+  </div>
+  <p id="lfInvite">Listen once. If this were the music for a scene, what would be happening?</p>
+  <div class="lfGrid">
+    <div class="lfMusic">
+      <div id="lfStaff" role="img"></div>
+      <div class="lfLine"><span id="lfHead"></span><i id="lfPin" hidden></i></div>
+      <div class="lfCounter"><small id="lfNow">Ready</small><small id="lfTime"></small></div>
+      <div class="lfPair lfStart">
+        <button id="lfSolo" class="primary"><svg aria-hidden="true"><use href="#play"/></svg><span>Play melody</span></button>
+        <button id="lfMark" disabled>Mark a moment</button>
+      </div>
+      <div id="lfMoment" hidden>
+        <p id="lfWhen"></p>
+        <div class="lfPair"><button id="lfReplay">Replay here</button><button id="lfAround">A &amp; B here</button></div>
+        <div class="lfCounter"><button id="lfClass" class="link">Find this beat in class</button>
+        <button id="lfUnmark" class="link">Remove mark</button></div>
+      </div>
+      <details id="lfJournal">
+        <summary>First impression</summary>
+        <label for="lfScene">What did you imagine? What changed?</label>
+        <textarea id="lfScene" rows="3" maxlength="800" autocomplete="off" spellcheck="false" placeholder="A scene, a gesture, a few words…"></textarea>
+        <p class="lfHint">How did the idea come to you? Choose any, from 1 (faint) to 5 (strong). Tap again to clear.</p>
+        <div id="lfQualities"></div>
+        <p class="lfHint">Force is how strongly it struck you. Clarity is how clearly you saw or heard it. Persistence is how long it stayed. Fittingness is how well it suited the music.</p>
+      </details>
+    </div>
+    <div class="lfMatch">
+      <h2>Two partners</h2>
+      <div class="lfPair lfTab" role="group" aria-label="Your part">
+        <button id="lfHear" aria-pressed="true">Listen</button>
+        <button id="lfSing" aria-pressed="false">Sing along</button>
+      </div>
+      <p id="lfInstruction"></p>
+      <div id="lfPlayers" role="group" aria-label="Play the partners">
+        <button id="lfA"><svg aria-hidden="true"><use href="#play"/></svg><span>A</span></button>
+        <button id="lfB"><svg aria-hidden="true"><use href="#play"/></svg><span>B</span></button>
+        <button id="lfBoth">Both in turn</button>
+      </div>
+      <p id="lfQuestion"></p>
+      <div id="lfVotes" role="group" aria-labelledby="lfQuestion"></div>
+      <div class="lfPair lfTeachRow">
+        <button id="lfTeach" class="primary" disabled>Teach this choice</button>
+        <button id="lfReveal" aria-expanded="false" aria-controls="lfKey">Show timing</button>
+      </div>
+      <p id="lfStatus" class="lfHint" role="status"></p>
+      <div id="lfKey" hidden>
+        <p id="lfResult"></p>
+        <div id="lfGraph" role="img"></div>
+        <p class="lfHint" id="lfExplain"></p>
+        <p id="lfBass" hidden></p>
+      </div>
+      <div id="lfRecall" hidden>
+        <p id="lfWhat"></p>
+        <div class="lfPair"><button id="lfUse">Use my choice</button><button id="lfForget">Forget choice</button></div>
+      </div>
+    </div>
+  </div>
+  <details id="lfPianist">
+    <summary>Play it in your own time</summary>
+    <p>Give the first phrase your timing. Tap once for each of the eight notes, leaving a quarter of a second to two seconds between taps. Try letting the fourth A linger.</p>
+    <button id="lfTap">Tap the first A</button>
+    <p id="lfTapCount" class="lfHint" role="status"></p>
+    <button id="lfCancel" hidden>Cancel take</button>
+    <p>Each tap sounds a short guide note. After eight taps, listen to your phrasing with A and B. Both partners know your whole take. A new take replaces your previous taps and their notes.</p>
+  </details>
+  <details id="lfNotes">
+    <summary>My listening book</summary>
+    <p>Each phrase has one mark and a page for your impressions. Listening and singing can have different partners. Only <b>Teach this choice</b> sets a timing preference for that role across the three pages.</p>
+    <p id="lfSummary"></p>
+    <p>Everything stays in this tab until you leave. Save a file to keep your words, marks, ratings, taps and choices. Open a saved book to continue.</p>
+    <div class="lfFiles"><button id="lfSave">Save book</button><button id="lfLoad">Open book</button>
+    <button class="link" id="lfReset">Clear book</button></div>
+    <input id="lfFile" type="file" accept=".json,application/json" hidden>
+    <p id="lfFileMsg" class="lfHint" role="status"></p>
+    <h3>Keep the music</h3>
+    <p>Save the pair as one audio file, A then B. Sing along includes the cues in the audio. The separate MIDI files have one track per part and omit the cues. Your words stay out of the music.</p>
+    <button id="lfWav">Save both · WAV</button>
+    <div class="lfPair"><button id="lfMidiA">Save A · MIDI</button><button id="lfMidiB">Save B · MIDI</button></div>
+  </details>
+  <details>
+    <summary>About this study</summary>
+    <p><i>Eva, at the piano</i> asks what one musician can hear in another’s playing. The two partners share the score, touch and instrument. The letters are shuffled separately for each phrase and stay put when you switch roles.</p>
+    <p>The soprano shows the written line. The partners play the other three parts, including their smaller notes. The mark records when you tapped after the count-in. Your reaction time and speaker delay can move it a little.</p>
+    <p>J. S. Bach, BWV 347, phrase 1, and BWV 269, phrase 3. Public-domain scores prepared by Laurent Ducos for Mutopia. Timing and piano realization by Codex. The two phrases are practice material. Your response is yours to interpret.</p>
+  </details>
+  <p class="lfHint">No microphone. No upload. Save the book before closing this tab.</p>
+</section>
 <section id="choir" hidden aria-label="Chorale harmonization">
 <div class="chHeading">
 <div><small id="chCaption"></small><h1 id="chTitle"></h1></div>
@@ -510,6 +604,7 @@
 <h3>Keep a phrase</h3><p>Stop the band, then open Keep the accompaniment. Choose complete bars for the Score page. Set a loop, add a line, or pass someone a copy to answer. The Score page also has both entrances from the Conservatory’s fourth study.</p>
 <h3>Write an answer</h3><p>On Score, open Choose a starting point. Try Quartet invitation. Tap the notes D, E, G and A into bar 3. Play the whole score or repeat a smaller passage. Tap Hear the answer to compare a complete version. Save edits you want before replacing them.</p>
 <h3>Make it yours</h3><p>Try a 12-bar blues in Bass, harmony &amp; response. Play the same line with Short pluck and Slow swell in Synthesizer. In Remember my setup, test your beat preference on the same guitar before saving.</p>
+<h3>As if</h3><p>Open Score and Listen. Hear one melody alone, then compare its two partners. Try singing the same line or tapping your own timing. Save the listening book to keep your notes and choices.</p>
 <h3>The classroom</h3><p>Open Score and Classroom. Listen to the two answers without names. Borrow a note or write your own line, then use Return to class. Switch to the practice tune to teach both students. Save the class before leaving to carry the lesson forward.</p>
 <h3>Harmonize a chorale</h3><p>Choose Score, then Chorale harmonization. Listen to the given voices. Tap a pitch, try Suggest note or fill the remaining parts. Check your draft before you hear Bach. Choose Change exercise to try another voice, phrase or bass.</p>
 <h3>Two ways to collaborate</h3><p>Two voices passes words and gestures. Edit music in Score brings over only their notes. Save &amp; collaborate passes musical parts by file. A recipient can preview the invitation before opening it. There is no live connection between phones.</p>
@@ -538,6 +633,8 @@
 <script src="apprentice.js"></script>
 <script src="seminar.js"></script>
 <script src="classroom.js"></script>
+<script src="listening.js"></script>
+<script src="listen.js"></script>
 <script src="studio.js"></script>
 </body>
 </html>

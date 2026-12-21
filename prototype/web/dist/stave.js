@@ -38,12 +38,13 @@ function sign(parent,x,y,symbol){
     path(g,'M-2 -10V5 L2 3 M2 10V-5 L-2 -3',1.35);
   }
 }
-function clefs(g){
+function clefs(g,trebleOnly=false){
   // Treble curl through the G line and two bass dots around the F line.
   const top=svg(g,'g',{transform:'translate(23 65)'});
   path(top,'M-1 4 C-10 -4 0 -14 6 -7 C17 5 0 14 -9 5 C-20 -7 11 -24 3 -45 C-8 -36 2 -7 4 15 C6 27 -7 26 -6 19',1.9);
   path(top,'M-10 2 C-17 -12 8 -18 4 -39 M-4 0 C-7 -10 7 -13 8 -2',3);
   oval(top,-5,19,3.1,3);
+  if(trebleOnly)return;
   const low=svg(g,'g',{transform:'translate(21 127)'});
   oval(low,-6,0,3.8,3.6);oval(low,12,-4.7,1.7,1.7);oval(low,12,4.7,1.7,1.7);
   path(low,'M-9 0 C-8 -13 11 -13 6 3 C4 10 -3 16 -10 20',1.6);
@@ -147,5 +148,39 @@ function drawStaff(node,q,voices,view,choose){
   else path(g,'M'+(width-4)+' 35 V157');
   return {left:lo,count};
 }
-J.stave={drawStaff,spelling,signature};
+// The entire treble line of either eight-attack listening study. A fixed
+// score gives no visual clue to the timing of either accompaniment.
+function melody(node,q){
+  node.replaceChildren();
+  const g=svg(node,'svg',{viewBox:'0 0 474 122','aria-hidden':'true'});
+  const key=signature(q);
+  for(let i=35;i<=75;i+=10)path(g,'M3 '+i+' H471',.95);
+  path(g,'M3 35V75 M471 35V75');clefs(g,true);
+  key.forEach((_,i)=>sign(g,43+10*i,[35,50,30][i],'♯'));
+  const meter=q.task.meter;
+  for(const [v,y] of [[meter,52],[4,72]])text(g,82,y,v,21).setAttribute('font-weight','bold');
+  const notes=q.original[0].map(({n,at,len},i)=>{
+    const x=112+i*47+(q.work==='269'&&i===5?5:0);
+    const y=coordinate(q,n,0),group=svg(g,'g',{});
+    svg(group,'rect',{x:x-16,y:7,width:33,height:84,rx:6,fill:ink,opacity:0});
+    if(at>=1&&(at-1)%meter===0)path(group,'M'+(x-25)+' 35V75');
+    if(q.work==='347'&&n===67)sign(group,x-12,y,'♮');
+    const head=oval(group,x,y,6.8,4.5,len===2?'var(--paper)':ink);
+    head.setAttribute('transform','rotate(-20 '+x+' '+y+')');
+    head.setAttribute('stroke',ink);head.setAttribute('stroke-width',len===2?2:1);
+    const up=y>55;
+    path(group,'M'+(x+(up?6:-6))+' '+y+'v'+(up?-33:33),1.55);
+    if(len===1.5)oval(group,x+12,y-(y%10===5?5:0),2,2);
+    if(len===.5)path(group,'M'+(x-6)+' '+(y+33)+'q14 -12 9 -24',2.8);
+    if(i===7){
+      path(group,'M'+(x-11)+' 23q11 -21 22 0',2.5);
+      oval(group,x,21,2.4,2.4);
+    }
+    text(group,x,111,spelling(q,n).slice(0,-1),17);
+    return group;
+  });
+  node.setAttribute('aria-label','Soprano · '+q.original[0].map(e=>spelling(q,e.n)).join(', '));
+  return i=>notes.forEach((group,n)=>group.firstChild.setAttribute('opacity',i===n?.18:0));
+}
+J.stave={drawStaff,spelling,signature,melody};
 })(globalThis);

@@ -23,6 +23,11 @@ offline app last; details in README.md
   checks score Open Jam's harmonizations beside Bach, mutated Bach, a naive
   harmonizer and a held-note control, on the two development chorales. The
   recorded-music bench is on `main` (#7).
+- Codex (AI) added [As if](docs/listening.md), OP-59, on the classroom
+  branch. Score → Listen compares two timings with a fixed soprano or
+  the player's eight taps. It keeps two explicit preferences in a local
+  listening book. This is a rehearsal with a complete take. Live timing
+  and the separate settings trial (OP-31) remain open.
 - Codex (AI) added [chorale harmonization](docs/chorales.md) in #9.
   [The inner voices](docs/classroom.md) in this checkout adds two local
   learners, twelve ear exercises, a shared draft and a sing-along.
@@ -99,6 +104,9 @@ the native app in Xcode last ([design note](docs/design-note.md), section 9).
 
 ## Log
 
+- 2026-12-21 Codex (AI) added OP-59 and a cold entry check. Opening
+  the class from a listening mark should preserve Bach's setting and
+  the selected beat while the two students finish preparing.
 - 2026-12-21 Codex (AI) reconciled #10 with the new chorale bench and
   task IDs on main. Replaying all five answer sets across 60 tasks found
   exactly the same scores and mutation counts. Only the lessons.js

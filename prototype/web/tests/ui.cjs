@@ -78,6 +78,7 @@ async function run(portable,ensemble=false){
    await require('./desk.cjs')({W,D,$,click,change,advance,flush,contexts,files,events,intervals,frames,portable});
    await require('./choir.cjs')({W,D,$,click,change,advance,flush,contexts,files,events,intervals,portable});
    await require('./classroom.cjs')({W,D,$,click,change,advance,flush,contexts,files,events,intervals,portable});
+   await require('./listen.cjs')({W,D,$,click,change,advance,flush,contexts,files,events,intervals,frames,portable});
    assert.equal(request,0);assert.deepEqual(failures,[]);
    assert.equal(intervals.size+frames.size,0);
    assert(contexts.every(c=>c.state==='closed'));
@@ -175,6 +176,17 @@ async function run(portable,ensemble=false){
  click('resetPoem');click('hearDuet');await flush();click('navLive');assert.equal(ctx.state,'closed');
  assert.equal(intervals.size+frames.size,0);assert(streams.every(t=>t.calls===1));
  assert(contexts.every(c=>c.state==='closed'));assert.deepEqual(failures,[]);
+ // Cold classroom entry trains the students. It must preserve the
+ // requested reference and beat when the work finishes.
+ click('listenDesk');
+ const book=J.listening.fresh();book.pages[0].mark={key:'solo',ms:3500};
+ Object.defineProperty($('lfFile'),'files',{configurable:true,value:[{
+   size:1024,text:async()=>JSON.stringify(book)
+ }]});
+ $('lfFile').dispatchEvent(new W.Event('change'));await flush();click('lfClass');
+ await advance(.4);
+ assert(!$('clBoth').disabled);assert.equal($('clTake').textContent,'Bach');
+ assert.match($('clTime').textContent,/4\/8/);assert.deepEqual(failures,[]);
  console.log(JSON.stringify({edition:portable?'portable':'site',contexts:contexts.length,streamsStopped:streams.length,
      scheduled:events.length,downloads:files.length,errors:failures.length}));dom.window.close()
 }

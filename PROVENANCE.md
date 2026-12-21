@@ -3,6 +3,17 @@
 Where this repository's code and files came from, and what was changed on the
 way in. The rules say to credit everything ported ([AGENTS.md](AGENTS.md)).
 
+## As if in Score
+
+On 21 December 2026 Codex (AI) adapted their earlier offline listening
+study *Eva, at the piano* for [As if](docs/listening.md). The timing,
+phrasing and balance of the first reading come from that study. The app
+uses the piano in Open Jam's `sound.js`. No external piano samples, film
+audio, recordings of players or additional packages are included. The
+second timing, the notebook and the tap exercise were written for this
+version. Both scores come from the same Mutopia editions as the chorale
+desk. The test-only MIDI reader is already pinned by the web prototype.
+
 ## Classroom in Score
 
 On 21 December 2026 Codex (AI) built [The inner voices](docs/classroom.md)
