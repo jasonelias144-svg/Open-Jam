@@ -1,0 +1,3616 @@
+{
+ "about": "Open Jam chorale bench (bench/chorales/README.md). Development pieces only: not blind.",
+ "node": "v24.24.0",
+ "pinned": {
+  "harmony.js": "8658a66ba1cf364383130eb2ff799848ef623677acc5d13543b615f02b5eff95",
+  "chorales.js": "3aa3495101ea8cf6aa0b17d7b32a79d7d76a95b6789b5518a2fa116312245cd3",
+  "lessons.js": "af6adbe3606ea4af06d18285edcb00a09ca07f391eea1ceff92465b30bb647ec"
+ },
+ "tasks": 60,
+ "mutationsFlagged": {
+  "detected": 28,
+  "of": 60
+ },
+ "results": {
+  "bach": {
+   "summary": {
+    "tasks": 60,
+    "valid": 60,
+    "fixedViolations": 0,
+    "events": {
+     "augmented or large leap": {
+      "per100": 0.4,
+      "solver": 3,
+      "opportunities": 744,
+      "inGivenNotes": 0
+     },
+     "contrary fifths or octaves": {
+      "per100": 0,
+      "solver": 0,
+      "opportunities": 1684,
+      "inGivenNotes": 0
+     },
+     "crossing": {
+      "per100": 0.3,
+      "solver": 4,
+      "opportunities": 1155,
+      "inGivenNotes": 0
+     },
+     "direct fifths or octaves (outer voices)": {
+      "per100": 0,
+      "solver": 0,
+      "opportunities": 176,
+      "inGivenNotes": 0
+     },
+     "doubled leading tone": {
+      "per100": 0,
+      "solver": 0,
+      "opportunities": 525,
+      "inGivenNotes": 0
+     },
+     "non-tertian": {
+      "per100": 8.6,
+      "solver": 45,
+      "opportunities": 525,
+      "inGivenNotes": 0
+     },
+     "parallel fifths": {
+      "per100": 0,
+      "solver": 0,
+      "opportunities": 1684,
+      "inGivenNotes": 0
+     },
+     "parallel octaves": {
+      "per100": 0.2,
+      "solver": 3,
+      "opportunities": 1684,
+      "inGivenNotes": 2
+     },
+     "range": {
+      "per100": 0.4,
+      "solver": 3,
+      "opportunities": 840,
+      "inGivenNotes": 0
+     },
+     "spacing": {
+      "per100": 0.5,
+      "solver": 4,
+      "opportunities": 735,
+      "inGivenNotes": 0
+     }
+    },
+    "sameNoteAsBachPct": 100,
+    "sameChordAsBachPct": 91.4,
+    "sameBassAsBachPct": 100
+   },
+   "byAssignment": {
+    "A": {
+     "tasks": 12,
+     "valid": 12,
+     "fixedViolations": 0,
+     "events": {
+      "augmented or large leap": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 93,
+       "inGivenNotes": 0
+      },
+      "contrary fifths or octaves": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 248,
+       "inGivenNotes": 0
+      },
+      "crossing": {
+       "per100": 0.5,
+       "solver": 1,
+       "opportunities": 210,
+       "inGivenNotes": 0
+      },
+      "direct fifths or octaves (outer voices)": {
+       "per100": null,
+       "solver": 0,
+       "opportunities": 0,
+       "inGivenNotes": 0
+      },
+      "doubled leading tone": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 105,
+       "inGivenNotes": 0
+      },
+      "non-tertian": {
+       "per100": 8.6,
+       "solver": 9,
+       "opportunities": 105,
+       "inGivenNotes": 0
+      },
+      "parallel fifths": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 248,
+       "inGivenNotes": 0
+      },
+      "parallel octaves": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 248,
+       "inGivenNotes": 1
+      },
+      "range": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 105,
+       "inGivenNotes": 0
+      },
+      "spacing": {
+       "per100": 0.5,
+       "solver": 1,
+       "opportunities": 210,
+       "inGivenNotes": 0
+      }
+     },
+     "sameNoteAsBachPct": 100,
+     "sameChordAsBachPct": 91.4,
+     "sameBassAsBachPct": null
+    },
+    "T": {
+     "tasks": 12,
+     "valid": 12,
+     "fixedViolations": 0,
+     "events": {
+      "augmented or large leap": {
+       "per100": 1.1,
+       "solver": 1,
+       "opportunities": 93,
+       "inGivenNotes": 0
+      },
+      "contrary fifths or octaves": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 249,
+       "inGivenNotes": 0
+      },
+      "crossing": {
+       "per100": 0.5,
+       "solver": 1,
+       "opportunities": 210,
+       "inGivenNotes": 0
+      },
+      "direct fifths or octaves (outer voices)": {
+       "per100": null,
+       "solver": 0,
+       "opportunities": 0,
+       "inGivenNotes": 0
+      },
+      "doubled leading tone": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 105,
+       "inGivenNotes": 0
+      },
+      "non-tertian": {
+       "per100": 8.6,
+       "solver": 9,
+       "opportunities": 105,
+       "inGivenNotes": 0
+      },
+      "parallel fifths": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 249,
+       "inGivenNotes": 0
+      },
+      "parallel octaves": {
+       "per100": 0.4,
+       "solver": 1,
+       "opportunities": 249,
+       "inGivenNotes": 0
+      },
+      "range": {
+       "per100": 1,
+       "solver": 1,
+       "opportunities": 105,
+       "inGivenNotes": 0
+      },
+      "spacing": {
+       "per100": 1,
+       "solver": 1,
+       "opportunities": 105,
+       "inGivenNotes": 0
+      }
+     },
+     "sameNoteAsBachPct": 100,
+     "sameChordAsBachPct": 91.4,
+     "sameBassAsBachPct": null
+    },
+    "AT": {
+     "tasks": 12,
+     "valid": 12,
+     "fixedViolations": 0,
+     "events": {
+      "augmented or large leap": {
+       "per100": 0.5,
+       "solver": 1,
+       "opportunities": 186,
+       "inGivenNotes": 0
+      },
+      "contrary fifths or octaves": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 418,
+       "inGivenNotes": 0
+      },
+      "crossing": {
+       "per100": 0.3,
+       "solver": 1,
+       "opportunities": 315,
+       "inGivenNotes": 0
+      },
+      "direct fifths or octaves (outer voices)": {
+       "per100": null,
+       "solver": 0,
+       "opportunities": 0,
+       "inGivenNotes": 0
+      },
+      "doubled leading tone": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 105,
+       "inGivenNotes": 0
+      },
+      "non-tertian": {
+       "per100": 8.6,
+       "solver": 9,
+       "opportunities": 105,
+       "inGivenNotes": 0
+      },
+      "parallel fifths": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 418,
+       "inGivenNotes": 0
+      },
+      "parallel octaves": {
+       "per100": 0.2,
+       "solver": 1,
+       "opportunities": 418,
+       "inGivenNotes": 0
+      },
+      "range": {
+       "per100": 0.5,
+       "solver": 1,
+       "opportunities": 210,
+       "inGivenNotes": 0
+      },
+      "spacing": {
+       "per100": 0.5,
+       "solver": 1,
+       "opportunities": 210,
+       "inGivenNotes": 0
+      }
+     },
+     "sameNoteAsBachPct": 100,
+     "sameChordAsBachPct": 91.4,
+     "sameBassAsBachPct": null
+    },
+    "B": {
+     "tasks": 12,
+     "valid": 12,
+     "fixedViolations": 0,
+     "events": {
+      "augmented or large leap": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 93,
+       "inGivenNotes": 0
+      },
+      "contrary fifths or octaves": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 263,
+       "inGivenNotes": 0
+      },
+      "crossing": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 105,
+       "inGivenNotes": 0
+      },
+      "direct fifths or octaves (outer voices)": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 88,
+       "inGivenNotes": 0
+      },
+      "doubled leading tone": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 105,
+       "inGivenNotes": 0
+      },
+      "non-tertian": {
+       "per100": 8.6,
+       "solver": 9,
+       "opportunities": 105,
+       "inGivenNotes": 0
+      },
+      "parallel fifths": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 263,
+       "inGivenNotes": 0
+      },
+      "parallel octaves": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 263,
+       "inGivenNotes": 1
+      },
+      "range": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 105,
+       "inGivenNotes": 0
+      }
+     },
+     "sameNoteAsBachPct": 100,
+     "sameChordAsBachPct": 91.4,
+     "sameBassAsBachPct": 100
+    },
+    "ATB": {
+     "tasks": 12,
+     "valid": 12,
+     "fixedViolations": 0,
+     "events": {
+      "augmented or large leap": {
+       "per100": 0.4,
+       "solver": 1,
+       "opportunities": 279,
+       "inGivenNotes": 0
+      },
+      "contrary fifths or octaves": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 506,
+       "inGivenNotes": 0
+      },
+      "crossing": {
+       "per100": 0.3,
+       "solver": 1,
+       "opportunities": 315,
+       "inGivenNotes": 0
+      },
+      "direct fifths or octaves (outer voices)": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 88,
+       "inGivenNotes": 0
+      },
+      "doubled leading tone": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 105,
+       "inGivenNotes": 0
+      },
+      "non-tertian": {
+       "per100": 8.6,
+       "solver": 9,
+       "opportunities": 105,
+       "inGivenNotes": 0
+      },
+      "parallel fifths": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 506,
+       "inGivenNotes": 0
+      },
+      "parallel octaves": {
+       "per100": 0.2,
+       "solver": 1,
+       "opportunities": 506,
+       "inGivenNotes": 0
+      },
+      "range": {
+       "per100": 0.3,
+       "solver": 1,
+       "opportunities": 315,
+       "inGivenNotes": 0
+      },
+      "spacing": {
+       "per100": 0.5,
+       "solver": 1,
+       "opportunities": 210,
+       "inGivenNotes": 0
+      }
+     },
+     "sameNoteAsBachPct": 100,
+     "sameChordAsBachPct": 91.4,
+     "sameBassAsBachPct": 100
+    }
+   },
+   "perTask": [
+    {
+     "id": "269/0/A",
+     "valid": true,
+     "events": 0
+    },
+    {
+     "id": "269/0/T",
+     "valid": true,
+     "events": 0
+    },
+    {
+     "id": "269/0/AT",
+     "valid": true,
+     "events": 0
+    },
+    {
+     "id": "269/0/B",
+     "valid": true,
+     "events": 0
+    },
+    {
+     "id": "269/0/ATB",
+     "valid": true,
+     "events": 0
+    },
+    {
+     "id": "269/1/A",
+     "valid": true,
+     "events": 0
+    },
+    {
+     "id": "269/1/T",
+     "valid": true,
+     "events": 0
+    },
+    {
+     "id": "269/1/AT",
+     "valid": true,
+     "events": 0
+    },
+    {
+     "id": "269/1/B",
+     "valid": true,
+     "events": 0
+    },
+    {
+     "id": "269/1/ATB",
+     "valid": true,
+     "events": 0
+    },
+    {
+     "id": "269/2/A",
+     "valid": true,
+     "events": 0
+    },
+    {
+     "id": "269/2/T",
+     "valid": true,
+     "events": 0
+    },
+    {
+     "id": "269/2/AT",
+     "valid": true,
+     "events": 0
+    },
+    {
+     "id": "269/2/B",
+     "valid": true,
+     "events": 0
+    },
+    {
+     "id": "269/2/ATB",
+     "valid": true,
+     "events": 0
+    },
+    {
+     "id": "269/3/A",
+     "valid": true,
+     "events": 2
+    },
+    {
+     "id": "269/3/T",
+     "valid": true,
+     "events": 2
+    },
+    {
+     "id": "269/3/AT",
+     "valid": true,
+     "events": 2
+    },
+    {
+     "id": "269/3/B",
+     "valid": true,
+     "events": 2
+    },
+    {
+     "id": "269/3/ATB",
+     "valid": true,
+     "events": 2
+    },
+    {
+     "id": "269/4/A",
+     "valid": true,
+     "events": 3
+    },
+    {
+     "id": "269/4/T",
+     "valid": true,
+     "events": 3
+    },
+    {
+     "id": "269/4/AT",
+     "valid": true,
+     "events": 3
+    },
+    {
+     "id": "269/4/B",
+     "valid": true,
+     "events": 3
+    },
+    {
+     "id": "269/4/ATB",
+     "valid": true,
+     "events": 3
+    },
+    {
+     "id": "269/5/A",
+     "valid": true,
+     "events": 1
+    },
+    {
+     "id": "269/5/T",
+     "valid": true,
+     "events": 1
+    },
+    {
+     "id": "269/5/AT",
+     "valid": true,
+     "events": 1
+    },
+    {
+     "id": "269/5/B",
+     "valid": true,
+     "events": 1
+    },
+    {
+     "id": "269/5/ATB",
+     "valid": true,
+     "events": 1
+    },
+    {
+     "id": "347/0/A",
+     "valid": true,
+     "events": 0
+    },
+    {
+     "id": "347/0/T",
+     "valid": true,
+     "events": 0
+    },
+    {
+     "id": "347/0/AT",
+     "valid": true,
+     "events": 0
+    },
+    {
+     "id": "347/0/B",
+     "valid": true,
+     "events": 0
+    },
+    {
+     "id": "347/0/ATB",
+     "valid": true,
+     "events": 0
+    },
+    {
+     "id": "347/1/A",
+     "valid": true,
+     "events": 0
+    },
+    {
+     "id": "347/1/T",
+     "valid": true,
+     "events": 0
+    },
+    {
+     "id": "347/1/AT",
+     "valid": true,
+     "events": 0
+    },
+    {
+     "id": "347/1/B",
+     "valid": true,
+     "events": 0
+    },
+    {
+     "id": "347/1/ATB",
+     "valid": true,
+     "events": 0
+    },
+    {
+     "id": "347/2/A",
+     "valid": true,
+     "events": 1
+    },
+    {
+     "id": "347/2/T",
+     "valid": true,
+     "events": 1
+    },
+    {
+     "id": "347/2/AT",
+     "valid": true,
+     "events": 1
+    },
+    {
+     "id": "347/2/B",
+     "valid": true,
+     "events": 0
+    },
+    {
+     "id": "347/2/ATB",
+     "valid": true,
+     "events": 1
+    },
+    {
+     "id": "347/3/A",
+     "valid": true,
+     "events": 1
+    },
+    {
+     "id": "347/3/T",
+     "valid": true,
+     "events": 1
+    },
+    {
+     "id": "347/3/AT",
+     "valid": true,
+     "events": 1
+    },
+    {
+     "id": "347/3/B",
+     "valid": true,
+     "events": 1
+    },
+    {
+     "id": "347/3/ATB",
+     "valid": true,
+     "events": 1
+    },
+    {
+     "id": "347/4/A",
+     "valid": true,
+     "events": 2
+    },
+    {
+     "id": "347/4/T",
+     "valid": true,
+     "events": 4
+    },
+    {
+     "id": "347/4/AT",
+     "valid": true,
+     "events": 4
+    },
+    {
+     "id": "347/4/B",
+     "valid": true,
+     "events": 1
+    },
+    {
+     "id": "347/4/ATB",
+     "valid": true,
+     "events": 4
+    },
+    {
+     "id": "347/5/A",
+     "valid": true,
+     "events": 1
+    },
+    {
+     "id": "347/5/T",
+     "valid": true,
+     "events": 2
+    },
+    {
+     "id": "347/5/AT",
+     "valid": true,
+     "events": 2
+    },
+    {
+     "id": "347/5/B",
+     "valid": true,
+     "events": 1
+    },
+    {
+     "id": "347/5/ATB",
+     "valid": true,
+     "events": 2
+    }
+   ]
+  },
+  "bach-mutated": {
+   "summary": {
+    "tasks": 60,
+    "valid": 60,
+    "fixedViolations": 0,
+    "events": {
+     "augmented or large leap": {
+      "per100": 1.3,
+      "solver": 10,
+      "opportunities": 744,
+      "inGivenNotes": 0
+     },
+     "contrary fifths or octaves": {
+      "per100": 0,
+      "solver": 0,
+      "opportunities": 1704,
+      "inGivenNotes": 0
+     },
+     "crossing": {
+      "per100": 0.4,
+      "solver": 5,
+      "opportunities": 1155,
+      "inGivenNotes": 0
+     },
+     "direct fifths or octaves (outer voices)": {
+      "per100": 0,
+      "solver": 0,
+      "opportunities": 175,
+      "inGivenNotes": 0
+     },
+     "doubled leading tone": {
+      "per100": 0,
+      "solver": 0,
+      "opportunities": 525,
+      "inGivenNotes": 0
+     },
+     "non-tertian": {
+      "per100": 13.7,
+      "solver": 72,
+      "opportunities": 525,
+      "inGivenNotes": 0
+     },
+     "parallel fifths": {
+      "per100": 0,
+      "solver": 0,
+      "opportunities": 1704,
+      "inGivenNotes": 0
+     },
+     "parallel octaves": {
+      "per100": 0.1,
+      "solver": 2,
+      "opportunities": 1704,
+      "inGivenNotes": 2
+     },
+     "range": {
+      "per100": 0.4,
+      "solver": 3,
+      "opportunities": 840,
+      "inGivenNotes": 0
+     },
+     "spacing": {
+      "per100": 0.8,
+      "solver": 6,
+      "opportunities": 735,
+      "inGivenNotes": 0
+     }
+    },
+    "sameNoteAsBachPct": 92.9,
+    "sameChordAsBachPct": 80.6,
+    "sameBassAsBachPct": 92.9
+   },
+   "byAssignment": {
+    "A": {
+     "tasks": 12,
+     "valid": 12,
+     "fixedViolations": 0,
+     "events": {
+      "augmented or large leap": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 93,
+       "inGivenNotes": 0
+      },
+      "contrary fifths or octaves": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 257,
+       "inGivenNotes": 0
+      },
+      "crossing": {
+       "per100": 0.5,
+       "solver": 1,
+       "opportunities": 210,
+       "inGivenNotes": 0
+      },
+      "direct fifths or octaves (outer voices)": {
+       "per100": null,
+       "solver": 0,
+       "opportunities": 0,
+       "inGivenNotes": 0
+      },
+      "doubled leading tone": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 105,
+       "inGivenNotes": 0
+      },
+      "non-tertian": {
+       "per100": 17.1,
+       "solver": 18,
+       "opportunities": 105,
+       "inGivenNotes": 0
+      },
+      "parallel fifths": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 257,
+       "inGivenNotes": 0
+      },
+      "parallel octaves": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 257,
+       "inGivenNotes": 1
+      },
+      "range": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 105,
+       "inGivenNotes": 0
+      },
+      "spacing": {
+       "per100": 0.5,
+       "solver": 1,
+       "opportunities": 210,
+       "inGivenNotes": 0
+      }
+     },
+     "sameNoteAsBachPct": 88.6,
+     "sameChordAsBachPct": 80,
+     "sameBassAsBachPct": null
+    },
+    "T": {
+     "tasks": 12,
+     "valid": 12,
+     "fixedViolations": 0,
+     "events": {
+      "augmented or large leap": {
+       "per100": 3.2,
+       "solver": 3,
+       "opportunities": 93,
+       "inGivenNotes": 0
+      },
+      "contrary fifths or octaves": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 257,
+       "inGivenNotes": 0
+      },
+      "crossing": {
+       "per100": 0.5,
+       "solver": 1,
+       "opportunities": 210,
+       "inGivenNotes": 0
+      },
+      "direct fifths or octaves (outer voices)": {
+       "per100": null,
+       "solver": 0,
+       "opportunities": 0,
+       "inGivenNotes": 0
+      },
+      "doubled leading tone": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 105,
+       "inGivenNotes": 0
+      },
+      "non-tertian": {
+       "per100": 11.4,
+       "solver": 12,
+       "opportunities": 105,
+       "inGivenNotes": 0
+      },
+      "parallel fifths": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 257,
+       "inGivenNotes": 0
+      },
+      "parallel octaves": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 257,
+       "inGivenNotes": 0
+      },
+      "range": {
+       "per100": 1,
+       "solver": 1,
+       "opportunities": 105,
+       "inGivenNotes": 0
+      },
+      "spacing": {
+       "per100": 1.9,
+       "solver": 2,
+       "opportunities": 105,
+       "inGivenNotes": 0
+      }
+     },
+     "sameNoteAsBachPct": 88.6,
+     "sameChordAsBachPct": 81.9,
+     "sameBassAsBachPct": null
+    },
+    "AT": {
+     "tasks": 12,
+     "valid": 12,
+     "fixedViolations": 0,
+     "events": {
+      "augmented or large leap": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 186,
+       "inGivenNotes": 0
+      },
+      "contrary fifths or octaves": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 421,
+       "inGivenNotes": 0
+      },
+      "crossing": {
+       "per100": 0.3,
+       "solver": 1,
+       "opportunities": 315,
+       "inGivenNotes": 0
+      },
+      "direct fifths or octaves (outer voices)": {
+       "per100": null,
+       "solver": 0,
+       "opportunities": 0,
+       "inGivenNotes": 0
+      },
+      "doubled leading tone": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 105,
+       "inGivenNotes": 0
+      },
+      "non-tertian": {
+       "per100": 13.3,
+       "solver": 14,
+       "opportunities": 105,
+       "inGivenNotes": 0
+      },
+      "parallel fifths": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 421,
+       "inGivenNotes": 0
+      },
+      "parallel octaves": {
+       "per100": 0.2,
+       "solver": 1,
+       "opportunities": 421,
+       "inGivenNotes": 0
+      },
+      "range": {
+       "per100": 0.5,
+       "solver": 1,
+       "opportunities": 210,
+       "inGivenNotes": 0
+      },
+      "spacing": {
+       "per100": 1,
+       "solver": 2,
+       "opportunities": 210,
+       "inGivenNotes": 0
+      }
+     },
+     "sameNoteAsBachPct": 94.3,
+     "sameChordAsBachPct": 80,
+     "sameBassAsBachPct": null
+    },
+    "B": {
+     "tasks": 12,
+     "valid": 12,
+     "fixedViolations": 0,
+     "events": {
+      "augmented or large leap": {
+       "per100": 4.3,
+       "solver": 4,
+       "opportunities": 93,
+       "inGivenNotes": 0
+      },
+      "contrary fifths or octaves": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 259,
+       "inGivenNotes": 0
+      },
+      "crossing": {
+       "per100": 1,
+       "solver": 1,
+       "opportunities": 105,
+       "inGivenNotes": 0
+      },
+      "direct fifths or octaves (outer voices)": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 87,
+       "inGivenNotes": 0
+      },
+      "doubled leading tone": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 105,
+       "inGivenNotes": 0
+      },
+      "non-tertian": {
+       "per100": 15.2,
+       "solver": 16,
+       "opportunities": 105,
+       "inGivenNotes": 0
+      },
+      "parallel fifths": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 259,
+       "inGivenNotes": 0
+      },
+      "parallel octaves": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 259,
+       "inGivenNotes": 1
+      },
+      "range": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 105,
+       "inGivenNotes": 0
+      }
+     },
+     "sameNoteAsBachPct": 88.6,
+     "sameChordAsBachPct": 81,
+     "sameBassAsBachPct": 88.6
+    },
+    "ATB": {
+     "tasks": 12,
+     "valid": 12,
+     "fixedViolations": 0,
+     "events": {
+      "augmented or large leap": {
+       "per100": 1.1,
+       "solver": 3,
+       "opportunities": 279,
+       "inGivenNotes": 0
+      },
+      "contrary fifths or octaves": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 510,
+       "inGivenNotes": 0
+      },
+      "crossing": {
+       "per100": 0.3,
+       "solver": 1,
+       "opportunities": 315,
+       "inGivenNotes": 0
+      },
+      "direct fifths or octaves (outer voices)": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 88,
+       "inGivenNotes": 0
+      },
+      "doubled leading tone": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 105,
+       "inGivenNotes": 0
+      },
+      "non-tertian": {
+       "per100": 11.4,
+       "solver": 12,
+       "opportunities": 105,
+       "inGivenNotes": 0
+      },
+      "parallel fifths": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 510,
+       "inGivenNotes": 0
+      },
+      "parallel octaves": {
+       "per100": 0.2,
+       "solver": 1,
+       "opportunities": 510,
+       "inGivenNotes": 0
+      },
+      "range": {
+       "per100": 0.3,
+       "solver": 1,
+       "opportunities": 315,
+       "inGivenNotes": 0
+      },
+      "spacing": {
+       "per100": 0.5,
+       "solver": 1,
+       "opportunities": 210,
+       "inGivenNotes": 0
+      }
+     },
+     "sameNoteAsBachPct": 96.2,
+     "sameChordAsBachPct": 80,
+     "sameBassAsBachPct": 97.1
+    }
+   },
+   "perTask": [
+    {
+     "id": "269/0/A",
+     "valid": true,
+     "events": 1
+    },
+    {
+     "id": "269/0/T",
+     "valid": true,
+     "events": 0
+    },
+    {
+     "id": "269/0/AT",
+     "valid": true,
+     "events": 0
+    },
+    {
+     "id": "269/0/B",
+     "valid": true,
+     "events": 0
+    },
+    {
+     "id": "269/0/ATB",
+     "valid": true,
+     "events": 0
+    },
+    {
+     "id": "269/1/A",
+     "valid": true,
+     "events": 1
+    },
+    {
+     "id": "269/1/T",
+     "valid": true,
+     "events": 0
+    },
+    {
+     "id": "269/1/AT",
+     "valid": true,
+     "events": 1
+    },
+    {
+     "id": "269/1/B",
+     "valid": true,
+     "events": 0
+    },
+    {
+     "id": "269/1/ATB",
+     "valid": true,
+     "events": 0
+    },
+    {
+     "id": "269/2/A",
+     "valid": true,
+     "events": 1
+    },
+    {
+     "id": "269/2/T",
+     "valid": true,
+     "events": 0
+    },
+    {
+     "id": "269/2/AT",
+     "valid": true,
+     "events": 1
+    },
+    {
+     "id": "269/2/B",
+     "valid": true,
+     "events": 0
+    },
+    {
+     "id": "269/2/ATB",
+     "valid": true,
+     "events": 1
+    },
+    {
+     "id": "269/3/A",
+     "valid": true,
+     "events": 2
+    },
+    {
+     "id": "269/3/T",
+     "valid": true,
+     "events": 2
+    },
+    {
+     "id": "269/3/AT",
+     "valid": true,
+     "events": 2
+    },
+    {
+     "id": "269/3/B",
+     "valid": true,
+     "events": 3
+    },
+    {
+     "id": "269/3/ATB",
+     "valid": true,
+     "events": 2
+    },
+    {
+     "id": "269/4/A",
+     "valid": true,
+     "events": 4
+    },
+    {
+     "id": "269/4/T",
+     "valid": true,
+     "events": 3
+    },
+    {
+     "id": "269/4/AT",
+     "valid": true,
+     "events": 3
+    },
+    {
+     "id": "269/4/B",
+     "valid": true,
+     "events": 3
+    },
+    {
+     "id": "269/4/ATB",
+     "valid": true,
+     "events": 3
+    },
+    {
+     "id": "269/5/A",
+     "valid": true,
+     "events": 1
+    },
+    {
+     "id": "269/5/T",
+     "valid": true,
+     "events": 2
+    },
+    {
+     "id": "269/5/AT",
+     "valid": true,
+     "events": 1
+    },
+    {
+     "id": "269/5/B",
+     "valid": true,
+     "events": 2
+    },
+    {
+     "id": "269/5/ATB",
+     "valid": true,
+     "events": 2
+    },
+    {
+     "id": "347/0/A",
+     "valid": true,
+     "events": 0
+    },
+    {
+     "id": "347/0/T",
+     "valid": true,
+     "events": 3
+    },
+    {
+     "id": "347/0/AT",
+     "valid": true,
+     "events": 0
+    },
+    {
+     "id": "347/0/B",
+     "valid": true,
+     "events": 2
+    },
+    {
+     "id": "347/0/ATB",
+     "valid": true,
+     "events": 1
+    },
+    {
+     "id": "347/1/A",
+     "valid": true,
+     "events": 1
+    },
+    {
+     "id": "347/1/T",
+     "valid": true,
+     "events": 0
+    },
+    {
+     "id": "347/1/AT",
+     "valid": true,
+     "events": 0
+    },
+    {
+     "id": "347/1/B",
+     "valid": true,
+     "events": 3
+    },
+    {
+     "id": "347/1/ATB",
+     "valid": true,
+     "events": 0
+    },
+    {
+     "id": "347/2/A",
+     "valid": true,
+     "events": 2
+    },
+    {
+     "id": "347/2/T",
+     "valid": true,
+     "events": 1
+    },
+    {
+     "id": "347/2/AT",
+     "valid": true,
+     "events": 3
+    },
+    {
+     "id": "347/2/B",
+     "valid": true,
+     "events": 2
+    },
+    {
+     "id": "347/2/ATB",
+     "valid": true,
+     "events": 2
+    },
+    {
+     "id": "347/3/A",
+     "valid": true,
+     "events": 2
+    },
+    {
+     "id": "347/3/T",
+     "valid": true,
+     "events": 2
+    },
+    {
+     "id": "347/3/AT",
+     "valid": true,
+     "events": 1
+    },
+    {
+     "id": "347/3/B",
+     "valid": true,
+     "events": 1
+    },
+    {
+     "id": "347/3/ATB",
+     "valid": true,
+     "events": 2
+    },
+    {
+     "id": "347/4/A",
+     "valid": true,
+     "events": 3
+    },
+    {
+     "id": "347/4/T",
+     "valid": true,
+     "events": 4
+    },
+    {
+     "id": "347/4/AT",
+     "valid": true,
+     "events": 4
+    },
+    {
+     "id": "347/4/B",
+     "valid": true,
+     "events": 2
+    },
+    {
+     "id": "347/4/ATB",
+     "valid": true,
+     "events": 4
+    },
+    {
+     "id": "347/5/A",
+     "valid": true,
+     "events": 2
+    },
+    {
+     "id": "347/5/T",
+     "valid": true,
+     "events": 2
+    },
+    {
+     "id": "347/5/AT",
+     "valid": true,
+     "events": 3
+    },
+    {
+     "id": "347/5/B",
+     "valid": true,
+     "events": 3
+    },
+    {
+     "id": "347/5/ATB",
+     "valid": true,
+     "events": 2
+    }
+   ]
+  },
+  "open-jam": {
+   "summary": {
+    "tasks": 60,
+    "valid": 60,
+    "fixedViolations": 0,
+    "events": {
+     "augmented or large leap": {
+      "per100": 0.1,
+      "solver": 1,
+      "opportunities": 744,
+      "inGivenNotes": 0
+     },
+     "contrary fifths or octaves": {
+      "per100": 0.3,
+      "solver": 6,
+      "opportunities": 1752,
+      "inGivenNotes": 0
+     },
+     "crossing": {
+      "per100": 0,
+      "solver": 0,
+      "opportunities": 1155,
+      "inGivenNotes": 0
+     },
+     "direct fifths or octaves (outer voices)": {
+      "per100": 0,
+      "solver": 0,
+      "opportunities": 183,
+      "inGivenNotes": 0
+     },
+     "doubled leading tone": {
+      "per100": 0.2,
+      "solver": 1,
+      "opportunities": 525,
+      "inGivenNotes": 0
+     },
+     "non-tertian": {
+      "per100": 1.7,
+      "solver": 9,
+      "opportunities": 525,
+      "inGivenNotes": 0
+     },
+     "parallel fifths": {
+      "per100": 0,
+      "solver": 0,
+      "opportunities": 1752,
+      "inGivenNotes": 0
+     },
+     "parallel octaves": {
+      "per100": 0,
+      "solver": 0,
+      "opportunities": 1752,
+      "inGivenNotes": 2
+     },
+     "range": {
+      "per100": 0,
+      "solver": 0,
+      "opportunities": 840,
+      "inGivenNotes": 0
+     },
+     "spacing": {
+      "per100": 0.1,
+      "solver": 1,
+      "opportunities": 735,
+      "inGivenNotes": 0
+     }
+    },
+    "sameNoteAsBachPct": 43.5,
+    "sameChordAsBachPct": 65.3,
+    "sameBassAsBachPct": 54.3
+   },
+   "byAssignment": {
+    "A": {
+     "tasks": 12,
+     "valid": 12,
+     "fixedViolations": 0,
+     "events": {
+      "augmented or large leap": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 93,
+       "inGivenNotes": 0
+      },
+      "contrary fifths or octaves": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 259,
+       "inGivenNotes": 0
+      },
+      "crossing": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 210,
+       "inGivenNotes": 0
+      },
+      "direct fifths or octaves (outer voices)": {
+       "per100": null,
+       "solver": 0,
+       "opportunities": 0,
+       "inGivenNotes": 0
+      },
+      "doubled leading tone": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 105,
+       "inGivenNotes": 0
+      },
+      "non-tertian": {
+       "per100": 1.9,
+       "solver": 2,
+       "opportunities": 105,
+       "inGivenNotes": 0
+      },
+      "parallel fifths": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 259,
+       "inGivenNotes": 0
+      },
+      "parallel octaves": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 259,
+       "inGivenNotes": 1
+      },
+      "range": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 105,
+       "inGivenNotes": 0
+      },
+      "spacing": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 210,
+       "inGivenNotes": 0
+      }
+     },
+     "sameNoteAsBachPct": 70.5,
+     "sameChordAsBachPct": 75.2,
+     "sameBassAsBachPct": null
+    },
+    "T": {
+     "tasks": 12,
+     "valid": 12,
+     "fixedViolations": 0,
+     "events": {
+      "augmented or large leap": {
+       "per100": 1.1,
+       "solver": 1,
+       "opportunities": 93,
+       "inGivenNotes": 0
+      },
+      "contrary fifths or octaves": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 262,
+       "inGivenNotes": 0
+      },
+      "crossing": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 210,
+       "inGivenNotes": 0
+      },
+      "direct fifths or octaves (outer voices)": {
+       "per100": null,
+       "solver": 0,
+       "opportunities": 0,
+       "inGivenNotes": 0
+      },
+      "doubled leading tone": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 105,
+       "inGivenNotes": 0
+      },
+      "non-tertian": {
+       "per100": 4.8,
+       "solver": 5,
+       "opportunities": 105,
+       "inGivenNotes": 0
+      },
+      "parallel fifths": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 262,
+       "inGivenNotes": 0
+      },
+      "parallel octaves": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 262,
+       "inGivenNotes": 0
+      },
+      "range": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 105,
+       "inGivenNotes": 0
+      },
+      "spacing": {
+       "per100": 1,
+       "solver": 1,
+       "opportunities": 105,
+       "inGivenNotes": 0
+      }
+     },
+     "sameNoteAsBachPct": 69.5,
+     "sameChordAsBachPct": 74.3,
+     "sameBassAsBachPct": null
+    },
+    "AT": {
+     "tasks": 12,
+     "valid": 12,
+     "fixedViolations": 0,
+     "events": {
+      "augmented or large leap": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 186,
+       "inGivenNotes": 0
+      },
+      "contrary fifths or octaves": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 432,
+       "inGivenNotes": 0
+      },
+      "crossing": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 315,
+       "inGivenNotes": 0
+      },
+      "direct fifths or octaves (outer voices)": {
+       "per100": null,
+       "solver": 0,
+       "opportunities": 0,
+       "inGivenNotes": 0
+      },
+      "doubled leading tone": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 105,
+       "inGivenNotes": 0
+      },
+      "non-tertian": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 105,
+       "inGivenNotes": 0
+      },
+      "parallel fifths": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 432,
+       "inGivenNotes": 0
+      },
+      "parallel octaves": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 432,
+       "inGivenNotes": 0
+      },
+      "range": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 210,
+       "inGivenNotes": 0
+      },
+      "spacing": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 210,
+       "inGivenNotes": 0
+      }
+     },
+     "sameNoteAsBachPct": 38.1,
+     "sameChordAsBachPct": 58.1,
+     "sameBassAsBachPct": null
+    },
+    "B": {
+     "tasks": 12,
+     "valid": 12,
+     "fixedViolations": 0,
+     "events": {
+      "augmented or large leap": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 93,
+       "inGivenNotes": 0
+      },
+      "contrary fifths or octaves": {
+       "per100": 2.2,
+       "solver": 6,
+       "opportunities": 269,
+       "inGivenNotes": 0
+      },
+      "crossing": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 105,
+       "inGivenNotes": 0
+      },
+      "direct fifths or octaves (outer voices)": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 91,
+       "inGivenNotes": 0
+      },
+      "doubled leading tone": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 105,
+       "inGivenNotes": 0
+      },
+      "non-tertian": {
+       "per100": 1.9,
+       "solver": 2,
+       "opportunities": 105,
+       "inGivenNotes": 0
+      },
+      "parallel fifths": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 269,
+       "inGivenNotes": 0
+      },
+      "parallel octaves": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 269,
+       "inGivenNotes": 1
+      },
+      "range": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 105,
+       "inGivenNotes": 0
+      }
+     },
+     "sameNoteAsBachPct": 48.6,
+     "sameChordAsBachPct": 73.3,
+     "sameBassAsBachPct": 64.8
+    },
+    "ATB": {
+     "tasks": 12,
+     "valid": 12,
+     "fixedViolations": 0,
+     "events": {
+      "augmented or large leap": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 279,
+       "inGivenNotes": 0
+      },
+      "contrary fifths or octaves": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 530,
+       "inGivenNotes": 0
+      },
+      "crossing": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 315,
+       "inGivenNotes": 0
+      },
+      "direct fifths or octaves (outer voices)": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 92,
+       "inGivenNotes": 0
+      },
+      "doubled leading tone": {
+       "per100": 1,
+       "solver": 1,
+       "opportunities": 105,
+       "inGivenNotes": 0
+      },
+      "non-tertian": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 105,
+       "inGivenNotes": 0
+      },
+      "parallel fifths": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 530,
+       "inGivenNotes": 0
+      },
+      "parallel octaves": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 530,
+       "inGivenNotes": 0
+      },
+      "range": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 315,
+       "inGivenNotes": 0
+      },
+      "spacing": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 210,
+       "inGivenNotes": 0
+      }
+     },
+     "sameNoteAsBachPct": 27.6,
+     "sameChordAsBachPct": 45.7,
+     "sameBassAsBachPct": 43.8
+    }
+   },
+   "perTask": [
+    {
+     "id": "269/0/A",
+     "valid": true,
+     "events": 0
+    },
+    {
+     "id": "269/0/T",
+     "valid": true,
+     "events": 0
+    },
+    {
+     "id": "269/0/AT",
+     "valid": true,
+     "events": 0
+    },
+    {
+     "id": "269/0/B",
+     "valid": true,
+     "events": 1
+    },
+    {
+     "id": "269/0/ATB",
+     "valid": true,
+     "events": 0
+    },
+    {
+     "id": "269/1/A",
+     "valid": true,
+     "events": 0
+    },
+    {
+     "id": "269/1/T",
+     "valid": true,
+     "events": 0
+    },
+    {
+     "id": "269/1/AT",
+     "valid": true,
+     "events": 0
+    },
+    {
+     "id": "269/1/B",
+     "valid": true,
+     "events": 0
+    },
+    {
+     "id": "269/1/ATB",
+     "valid": true,
+     "events": 0
+    },
+    {
+     "id": "269/2/A",
+     "valid": true,
+     "events": 0
+    },
+    {
+     "id": "269/2/T",
+     "valid": true,
+     "events": 0
+    },
+    {
+     "id": "269/2/AT",
+     "valid": true,
+     "events": 0
+    },
+    {
+     "id": "269/2/B",
+     "valid": true,
+     "events": 0
+    },
+    {
+     "id": "269/2/ATB",
+     "valid": true,
+     "events": 0
+    },
+    {
+     "id": "269/3/A",
+     "valid": true,
+     "events": 0
+    },
+    {
+     "id": "269/3/T",
+     "valid": true,
+     "events": 1
+    },
+    {
+     "id": "269/3/AT",
+     "valid": true,
+     "events": 0
+    },
+    {
+     "id": "269/3/B",
+     "valid": true,
+     "events": 2
+    },
+    {
+     "id": "269/3/ATB",
+     "valid": true,
+     "events": 0
+    },
+    {
+     "id": "269/4/A",
+     "valid": true,
+     "events": 0
+    },
+    {
+     "id": "269/4/T",
+     "valid": true,
+     "events": 3
+    },
+    {
+     "id": "269/4/AT",
+     "valid": true,
+     "events": 0
+    },
+    {
+     "id": "269/4/B",
+     "valid": true,
+     "events": 0
+    },
+    {
+     "id": "269/4/ATB",
+     "valid": true,
+     "events": 0
+    },
+    {
+     "id": "269/5/A",
+     "valid": true,
+     "events": 0
+    },
+    {
+     "id": "269/5/T",
+     "valid": true,
+     "events": 1
+    },
+    {
+     "id": "269/5/AT",
+     "valid": true,
+     "events": 0
+    },
+    {
+     "id": "269/5/B",
+     "valid": true,
+     "events": 0
+    },
+    {
+     "id": "269/5/ATB",
+     "valid": true,
+     "events": 0
+    },
+    {
+     "id": "347/0/A",
+     "valid": true,
+     "events": 0
+    },
+    {
+     "id": "347/0/T",
+     "valid": true,
+     "events": 0
+    },
+    {
+     "id": "347/0/AT",
+     "valid": true,
+     "events": 0
+    },
+    {
+     "id": "347/0/B",
+     "valid": true,
+     "events": 0
+    },
+    {
+     "id": "347/0/ATB",
+     "valid": true,
+     "events": 0
+    },
+    {
+     "id": "347/1/A",
+     "valid": true,
+     "events": 0
+    },
+    {
+     "id": "347/1/T",
+     "valid": true,
+     "events": 0
+    },
+    {
+     "id": "347/1/AT",
+     "valid": true,
+     "events": 0
+    },
+    {
+     "id": "347/1/B",
+     "valid": true,
+     "events": 0
+    },
+    {
+     "id": "347/1/ATB",
+     "valid": true,
+     "events": 1
+    },
+    {
+     "id": "347/2/A",
+     "valid": true,
+     "events": 0
+    },
+    {
+     "id": "347/2/T",
+     "valid": true,
+     "events": 0
+    },
+    {
+     "id": "347/2/AT",
+     "valid": true,
+     "events": 0
+    },
+    {
+     "id": "347/2/B",
+     "valid": true,
+     "events": 0
+    },
+    {
+     "id": "347/2/ATB",
+     "valid": true,
+     "events": 0
+    },
+    {
+     "id": "347/3/A",
+     "valid": true,
+     "events": 0
+    },
+    {
+     "id": "347/3/T",
+     "valid": true,
+     "events": 0
+    },
+    {
+     "id": "347/3/AT",
+     "valid": true,
+     "events": 0
+    },
+    {
+     "id": "347/3/B",
+     "valid": true,
+     "events": 1
+    },
+    {
+     "id": "347/3/ATB",
+     "valid": true,
+     "events": 0
+    },
+    {
+     "id": "347/4/A",
+     "valid": true,
+     "events": 1
+    },
+    {
+     "id": "347/4/T",
+     "valid": true,
+     "events": 2
+    },
+    {
+     "id": "347/4/AT",
+     "valid": true,
+     "events": 0
+    },
+    {
+     "id": "347/4/B",
+     "valid": true,
+     "events": 1
+    },
+    {
+     "id": "347/4/ATB",
+     "valid": true,
+     "events": 0
+    },
+    {
+     "id": "347/5/A",
+     "valid": true,
+     "events": 1
+    },
+    {
+     "id": "347/5/T",
+     "valid": true,
+     "events": 0
+    },
+    {
+     "id": "347/5/AT",
+     "valid": true,
+     "events": 0
+    },
+    {
+     "id": "347/5/B",
+     "valid": true,
+     "events": 3
+    },
+    {
+     "id": "347/5/ATB",
+     "valid": true,
+     "events": 0
+    }
+   ]
+  },
+  "naive": {
+   "summary": {
+    "tasks": 60,
+    "valid": 60,
+    "fixedViolations": 0,
+    "events": {
+     "augmented or large leap": {
+      "per100": 0,
+      "solver": 0,
+      "opportunities": 744,
+      "inGivenNotes": 0
+     },
+     "contrary fifths or octaves": {
+      "per100": 0.2,
+      "solver": 3,
+      "opportunities": 1446,
+      "inGivenNotes": 0
+     },
+     "crossing": {
+      "per100": 0,
+      "solver": 0,
+      "opportunities": 1155,
+      "inGivenNotes": 0
+     },
+     "direct fifths or octaves (outer voices)": {
+      "per100": 3.3,
+      "solver": 5,
+      "opportunities": 152,
+      "inGivenNotes": 0
+     },
+     "doubled leading tone": {
+      "per100": 6.5,
+      "solver": 34,
+      "opportunities": 525,
+      "inGivenNotes": 0
+     },
+     "non-tertian": {
+      "per100": 28.4,
+      "solver": 149,
+      "opportunities": 525,
+      "inGivenNotes": 0
+     },
+     "parallel fifths": {
+      "per100": 0.8,
+      "solver": 12,
+      "opportunities": 1446,
+      "inGivenNotes": 0
+     },
+     "parallel octaves": {
+      "per100": 9.3,
+      "solver": 135,
+      "opportunities": 1446,
+      "inGivenNotes": 2
+     },
+     "range": {
+      "per100": 0,
+      "solver": 0,
+      "opportunities": 840,
+      "inGivenNotes": 0
+     },
+     "spacing": {
+      "per100": 6.7,
+      "solver": 49,
+      "opportunities": 735,
+      "inGivenNotes": 0
+     }
+    },
+    "sameNoteAsBachPct": 16.4,
+    "sameChordAsBachPct": 39.6,
+    "sameBassAsBachPct": 42.4
+   },
+   "byAssignment": {
+    "A": {
+     "tasks": 12,
+     "valid": 12,
+     "fixedViolations": 0,
+     "events": {
+      "augmented or large leap": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 93,
+       "inGivenNotes": 0
+      },
+      "contrary fifths or octaves": {
+       "per100": 0.4,
+       "solver": 1,
+       "opportunities": 230,
+       "inGivenNotes": 0
+      },
+      "crossing": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 210,
+       "inGivenNotes": 0
+      },
+      "direct fifths or octaves (outer voices)": {
+       "per100": null,
+       "solver": 0,
+       "opportunities": 0,
+       "inGivenNotes": 0
+      },
+      "doubled leading tone": {
+       "per100": 1,
+       "solver": 1,
+       "opportunities": 105,
+       "inGivenNotes": 0
+      },
+      "non-tertian": {
+       "per100": 25.7,
+       "solver": 27,
+       "opportunities": 105,
+       "inGivenNotes": 0
+      },
+      "parallel fifths": {
+       "per100": 0.9,
+       "solver": 2,
+       "opportunities": 230,
+       "inGivenNotes": 0
+      },
+      "parallel octaves": {
+       "per100": 10.9,
+       "solver": 25,
+       "opportunities": 230,
+       "inGivenNotes": 1
+      },
+      "range": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 105,
+       "inGivenNotes": 0
+      },
+      "spacing": {
+       "per100": 1.4,
+       "solver": 3,
+       "opportunities": 210,
+       "inGivenNotes": 0
+      }
+     },
+     "sameNoteAsBachPct": 20,
+     "sameChordAsBachPct": 40,
+     "sameBassAsBachPct": null
+    },
+    "T": {
+     "tasks": 12,
+     "valid": 12,
+     "fixedViolations": 0,
+     "events": {
+      "augmented or large leap": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 93,
+       "inGivenNotes": 0
+      },
+      "contrary fifths or octaves": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 231,
+       "inGivenNotes": 0
+      },
+      "crossing": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 210,
+       "inGivenNotes": 0
+      },
+      "direct fifths or octaves (outer voices)": {
+       "per100": null,
+       "solver": 0,
+       "opportunities": 0,
+       "inGivenNotes": 0
+      },
+      "doubled leading tone": {
+       "per100": 17.1,
+       "solver": 18,
+       "opportunities": 105,
+       "inGivenNotes": 0
+      },
+      "non-tertian": {
+       "per100": 22.9,
+       "solver": 24,
+       "opportunities": 105,
+       "inGivenNotes": 0
+      },
+      "parallel fifths": {
+       "per100": 0.4,
+       "solver": 1,
+       "opportunities": 231,
+       "inGivenNotes": 0
+      },
+      "parallel octaves": {
+       "per100": 11.7,
+       "solver": 27,
+       "opportunities": 231,
+       "inGivenNotes": 0
+      },
+      "range": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 105,
+       "inGivenNotes": 0
+      },
+      "spacing": {
+       "per100": 13.3,
+       "solver": 14,
+       "opportunities": 105,
+       "inGivenNotes": 0
+      }
+     },
+     "sameNoteAsBachPct": 10.5,
+     "sameChordAsBachPct": 43.8,
+     "sameBassAsBachPct": null
+    },
+    "AT": {
+     "tasks": 12,
+     "valid": 12,
+     "fixedViolations": 0,
+     "events": {
+      "augmented or large leap": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 186,
+       "inGivenNotes": 0
+      },
+      "contrary fifths or octaves": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 384,
+       "inGivenNotes": 0
+      },
+      "crossing": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 315,
+       "inGivenNotes": 0
+      },
+      "direct fifths or octaves (outer voices)": {
+       "per100": null,
+       "solver": 0,
+       "opportunities": 0,
+       "inGivenNotes": 0
+      },
+      "doubled leading tone": {
+       "per100": 6.7,
+       "solver": 7,
+       "opportunities": 105,
+       "inGivenNotes": 0
+      },
+      "non-tertian": {
+       "per100": 23.8,
+       "solver": 25,
+       "opportunities": 105,
+       "inGivenNotes": 0
+      },
+      "parallel fifths": {
+       "per100": 0.8,
+       "solver": 3,
+       "opportunities": 384,
+       "inGivenNotes": 0
+      },
+      "parallel octaves": {
+       "per100": 11.7,
+       "solver": 45,
+       "opportunities": 384,
+       "inGivenNotes": 0
+      },
+      "range": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 210,
+       "inGivenNotes": 0
+      },
+      "spacing": {
+       "per100": 7.6,
+       "solver": 16,
+       "opportunities": 210,
+       "inGivenNotes": 0
+      }
+     },
+     "sameNoteAsBachPct": 13.3,
+     "sameChordAsBachPct": 30.5,
+     "sameBassAsBachPct": null
+    },
+    "B": {
+     "tasks": 12,
+     "valid": 12,
+     "fixedViolations": 0,
+     "events": {
+      "augmented or large leap": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 93,
+       "inGivenNotes": 0
+      },
+      "contrary fifths or octaves": {
+       "per100": 0.8,
+       "solver": 2,
+       "opportunities": 241,
+       "inGivenNotes": 0
+      },
+      "crossing": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 105,
+       "inGivenNotes": 0
+      },
+      "direct fifths or octaves (outer voices)": {
+       "per100": 6,
+       "solver": 5,
+       "opportunities": 84,
+       "inGivenNotes": 0
+      },
+      "doubled leading tone": {
+       "per100": 2.9,
+       "solver": 3,
+       "opportunities": 105,
+       "inGivenNotes": 0
+      },
+      "non-tertian": {
+       "per100": 26.7,
+       "solver": 28,
+       "opportunities": 105,
+       "inGivenNotes": 0
+      },
+      "parallel fifths": {
+       "per100": 2.1,
+       "solver": 5,
+       "opportunities": 241,
+       "inGivenNotes": 0
+      },
+      "parallel octaves": {
+       "per100": 3.7,
+       "solver": 9,
+       "opportunities": 241,
+       "inGivenNotes": 1
+      },
+      "range": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 105,
+       "inGivenNotes": 0
+      }
+     },
+     "sameNoteAsBachPct": 30.5,
+     "sameChordAsBachPct": 60,
+     "sameBassAsBachPct": 48.6
+    },
+    "ATB": {
+     "tasks": 12,
+     "valid": 12,
+     "fixedViolations": 0,
+     "events": {
+      "augmented or large leap": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 279,
+       "inGivenNotes": 0
+      },
+      "contrary fifths or octaves": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 360,
+       "inGivenNotes": 0
+      },
+      "crossing": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 315,
+       "inGivenNotes": 0
+      },
+      "direct fifths or octaves (outer voices)": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 68,
+       "inGivenNotes": 0
+      },
+      "doubled leading tone": {
+       "per100": 4.8,
+       "solver": 5,
+       "opportunities": 105,
+       "inGivenNotes": 0
+      },
+      "non-tertian": {
+       "per100": 42.9,
+       "solver": 45,
+       "opportunities": 105,
+       "inGivenNotes": 0
+      },
+      "parallel fifths": {
+       "per100": 0.3,
+       "solver": 1,
+       "opportunities": 360,
+       "inGivenNotes": 0
+      },
+      "parallel octaves": {
+       "per100": 8.1,
+       "solver": 29,
+       "opportunities": 360,
+       "inGivenNotes": 0
+      },
+      "range": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 315,
+       "inGivenNotes": 0
+      },
+      "spacing": {
+       "per100": 7.6,
+       "solver": 16,
+       "opportunities": 210,
+       "inGivenNotes": 0
+      }
+     },
+     "sameNoteAsBachPct": 14.6,
+     "sameChordAsBachPct": 23.8,
+     "sameBassAsBachPct": 36.2
+    }
+   },
+   "perTask": [
+    {
+     "id": "269/0/A",
+     "valid": true,
+     "events": 3
+    },
+    {
+     "id": "269/0/T",
+     "valid": true,
+     "events": 6
+    },
+    {
+     "id": "269/0/AT",
+     "valid": true,
+     "events": 7
+    },
+    {
+     "id": "269/0/B",
+     "valid": true,
+     "events": 4
+    },
+    {
+     "id": "269/0/ATB",
+     "valid": true,
+     "events": 7
+    },
+    {
+     "id": "269/1/A",
+     "valid": true,
+     "events": 5
+    },
+    {
+     "id": "269/1/T",
+     "valid": true,
+     "events": 10
+    },
+    {
+     "id": "269/1/AT",
+     "valid": true,
+     "events": 12
+    },
+    {
+     "id": "269/1/B",
+     "valid": true,
+     "events": 8
+    },
+    {
+     "id": "269/1/ATB",
+     "valid": true,
+     "events": 8
+    },
+    {
+     "id": "269/2/A",
+     "valid": true,
+     "events": 6
+    },
+    {
+     "id": "269/2/T",
+     "valid": true,
+     "events": 3
+    },
+    {
+     "id": "269/2/AT",
+     "valid": true,
+     "events": 5
+    },
+    {
+     "id": "269/2/B",
+     "valid": true,
+     "events": 1
+    },
+    {
+     "id": "269/2/ATB",
+     "valid": true,
+     "events": 5
+    },
+    {
+     "id": "269/3/A",
+     "valid": true,
+     "events": 6
+    },
+    {
+     "id": "269/3/T",
+     "valid": true,
+     "events": 11
+    },
+    {
+     "id": "269/3/AT",
+     "valid": true,
+     "events": 9
+    },
+    {
+     "id": "269/3/B",
+     "valid": true,
+     "events": 4
+    },
+    {
+     "id": "269/3/ATB",
+     "valid": true,
+     "events": 6
+    },
+    {
+     "id": "269/4/A",
+     "valid": true,
+     "events": 6
+    },
+    {
+     "id": "269/4/T",
+     "valid": true,
+     "events": 14
+    },
+    {
+     "id": "269/4/AT",
+     "valid": true,
+     "events": 12
+    },
+    {
+     "id": "269/4/B",
+     "valid": true,
+     "events": 7
+    },
+    {
+     "id": "269/4/ATB",
+     "valid": true,
+     "events": 10
+    },
+    {
+     "id": "269/5/A",
+     "valid": true,
+     "events": 5
+    },
+    {
+     "id": "269/5/T",
+     "valid": true,
+     "events": 9
+    },
+    {
+     "id": "269/5/AT",
+     "valid": true,
+     "events": 9
+    },
+    {
+     "id": "269/5/B",
+     "valid": true,
+     "events": 6
+    },
+    {
+     "id": "269/5/ATB",
+     "valid": true,
+     "events": 8
+    },
+    {
+     "id": "347/0/A",
+     "valid": true,
+     "events": 2
+    },
+    {
+     "id": "347/0/T",
+     "valid": true,
+     "events": 2
+    },
+    {
+     "id": "347/0/AT",
+     "valid": true,
+     "events": 5
+    },
+    {
+     "id": "347/0/B",
+     "valid": true,
+     "events": 4
+    },
+    {
+     "id": "347/0/ATB",
+     "valid": true,
+     "events": 5
+    },
+    {
+     "id": "347/1/A",
+     "valid": true,
+     "events": 2
+    },
+    {
+     "id": "347/1/T",
+     "valid": true,
+     "events": 5
+    },
+    {
+     "id": "347/1/AT",
+     "valid": true,
+     "events": 5
+    },
+    {
+     "id": "347/1/B",
+     "valid": true,
+     "events": 1
+    },
+    {
+     "id": "347/1/ATB",
+     "valid": true,
+     "events": 5
+    },
+    {
+     "id": "347/2/A",
+     "valid": true,
+     "events": 8
+    },
+    {
+     "id": "347/2/T",
+     "valid": true,
+     "events": 6
+    },
+    {
+     "id": "347/2/AT",
+     "valid": true,
+     "events": 9
+    },
+    {
+     "id": "347/2/B",
+     "valid": true,
+     "events": 3
+    },
+    {
+     "id": "347/2/ATB",
+     "valid": true,
+     "events": 12
+    },
+    {
+     "id": "347/3/A",
+     "valid": true,
+     "events": 3
+    },
+    {
+     "id": "347/3/T",
+     "valid": true,
+     "events": 4
+    },
+    {
+     "id": "347/3/AT",
+     "valid": true,
+     "events": 3
+    },
+    {
+     "id": "347/3/B",
+     "valid": true,
+     "events": 5
+    },
+    {
+     "id": "347/3/ATB",
+     "valid": true,
+     "events": 8
+    },
+    {
+     "id": "347/4/A",
+     "valid": true,
+     "events": 8
+    },
+    {
+     "id": "347/4/T",
+     "valid": true,
+     "events": 5
+    },
+    {
+     "id": "347/4/AT",
+     "valid": true,
+     "events": 5
+    },
+    {
+     "id": "347/4/B",
+     "valid": true,
+     "events": 6
+    },
+    {
+     "id": "347/4/ATB",
+     "valid": true,
+     "events": 6
+    },
+    {
+     "id": "347/5/A",
+     "valid": true,
+     "events": 5
+    },
+    {
+     "id": "347/5/T",
+     "valid": true,
+     "events": 9
+    },
+    {
+     "id": "347/5/AT",
+     "valid": true,
+     "events": 15
+    },
+    {
+     "id": "347/5/B",
+     "valid": true,
+     "events": 3
+    },
+    {
+     "id": "347/5/ATB",
+     "valid": true,
+     "events": 16
+    }
+   ]
+  },
+  "held": {
+   "summary": {
+    "tasks": 60,
+    "valid": 60,
+    "fixedViolations": 0,
+    "events": {
+     "augmented or large leap": {
+      "per100": 0,
+      "solver": 0,
+      "opportunities": 744,
+      "inGivenNotes": 0
+     },
+     "contrary fifths or octaves": {
+      "per100": 0,
+      "solver": 0,
+      "opportunities": 1128,
+      "inGivenNotes": 0
+     },
+     "crossing": {
+      "per100": 1,
+      "solver": 12,
+      "opportunities": 1155,
+      "inGivenNotes": 0
+     },
+     "direct fifths or octaves (outer voices)": {
+      "per100": 0,
+      "solver": 0,
+      "opportunities": 136,
+      "inGivenNotes": 0
+     },
+     "doubled leading tone": {
+      "per100": 0,
+      "solver": 0,
+      "opportunities": 525,
+      "inGivenNotes": 0
+     },
+     "non-tertian": {
+      "per100": 65,
+      "solver": 341,
+      "opportunities": 525,
+      "inGivenNotes": 0
+     },
+     "parallel fifths": {
+      "per100": 0,
+      "solver": 0,
+      "opportunities": 1128,
+      "inGivenNotes": 0
+     },
+     "parallel octaves": {
+      "per100": 0,
+      "solver": 0,
+      "opportunities": 1128,
+      "inGivenNotes": 2
+     },
+     "range": {
+      "per100": 0,
+      "solver": 0,
+      "opportunities": 840,
+      "inGivenNotes": 0
+     },
+     "spacing": {
+      "per100": 0.5,
+      "solver": 4,
+      "opportunities": 735,
+      "inGivenNotes": 0
+     }
+    },
+    "sameNoteAsBachPct": 12.1,
+    "sameChordAsBachPct": 17.1,
+    "sameBassAsBachPct": 11.4
+   },
+   "byAssignment": {
+    "A": {
+     "tasks": 12,
+     "valid": 12,
+     "fixedViolations": 0,
+     "events": {
+      "augmented or large leap": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 93,
+       "inGivenNotes": 0
+      },
+      "contrary fifths or octaves": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 213,
+       "inGivenNotes": 0
+      },
+      "crossing": {
+       "per100": 1.9,
+       "solver": 4,
+       "opportunities": 210,
+       "inGivenNotes": 0
+      },
+      "direct fifths or octaves (outer voices)": {
+       "per100": null,
+       "solver": 0,
+       "opportunities": 0,
+       "inGivenNotes": 0
+      },
+      "doubled leading tone": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 105,
+       "inGivenNotes": 0
+      },
+      "non-tertian": {
+       "per100": 43.8,
+       "solver": 46,
+       "opportunities": 105,
+       "inGivenNotes": 0
+      },
+      "parallel fifths": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 213,
+       "inGivenNotes": 0
+      },
+      "parallel octaves": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 213,
+       "inGivenNotes": 1
+      },
+      "range": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 105,
+       "inGivenNotes": 0
+      },
+      "spacing": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 210,
+       "inGivenNotes": 0
+      }
+     },
+     "sameNoteAsBachPct": 19,
+     "sameChordAsBachPct": 23.8,
+     "sameBassAsBachPct": null
+    },
+    "T": {
+     "tasks": 12,
+     "valid": 12,
+     "fixedViolations": 0,
+     "events": {
+      "augmented or large leap": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 93,
+       "inGivenNotes": 0
+      },
+      "contrary fifths or octaves": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 215,
+       "inGivenNotes": 0
+      },
+      "crossing": {
+       "per100": 1.9,
+       "solver": 4,
+       "opportunities": 210,
+       "inGivenNotes": 0
+      },
+      "direct fifths or octaves (outer voices)": {
+       "per100": null,
+       "solver": 0,
+       "opportunities": 0,
+       "inGivenNotes": 0
+      },
+      "doubled leading tone": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 105,
+       "inGivenNotes": 0
+      },
+      "non-tertian": {
+       "per100": 59,
+       "solver": 62,
+       "opportunities": 105,
+       "inGivenNotes": 0
+      },
+      "parallel fifths": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 215,
+       "inGivenNotes": 0
+      },
+      "parallel octaves": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 215,
+       "inGivenNotes": 0
+      },
+      "range": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 105,
+       "inGivenNotes": 0
+      },
+      "spacing": {
+       "per100": 3.8,
+       "solver": 4,
+       "opportunities": 105,
+       "inGivenNotes": 0
+      }
+     },
+     "sameNoteAsBachPct": 5.7,
+     "sameChordAsBachPct": 21.9,
+     "sameBassAsBachPct": null
+    },
+    "AT": {
+     "tasks": 12,
+     "valid": 12,
+     "fixedViolations": 0,
+     "events": {
+      "augmented or large leap": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 186,
+       "inGivenNotes": 0
+      },
+      "contrary fifths or octaves": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 302,
+       "inGivenNotes": 0
+      },
+      "crossing": {
+       "per100": 1.3,
+       "solver": 4,
+       "opportunities": 315,
+       "inGivenNotes": 0
+      },
+      "direct fifths or octaves (outer voices)": {
+       "per100": null,
+       "solver": 0,
+       "opportunities": 0,
+       "inGivenNotes": 0
+      },
+      "doubled leading tone": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 105,
+       "inGivenNotes": 0
+      },
+      "non-tertian": {
+       "per100": 77.1,
+       "solver": 81,
+       "opportunities": 105,
+       "inGivenNotes": 0
+      },
+      "parallel fifths": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 302,
+       "inGivenNotes": 0
+      },
+      "parallel octaves": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 302,
+       "inGivenNotes": 0
+      },
+      "range": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 210,
+       "inGivenNotes": 0
+      },
+      "spacing": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 210,
+       "inGivenNotes": 0
+      }
+     },
+     "sameNoteAsBachPct": 12.4,
+     "sameChordAsBachPct": 8.6,
+     "sameBassAsBachPct": null
+    },
+    "B": {
+     "tasks": 12,
+     "valid": 12,
+     "fixedViolations": 0,
+     "events": {
+      "augmented or large leap": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 93,
+       "inGivenNotes": 0
+      },
+      "contrary fifths or octaves": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 194,
+       "inGivenNotes": 0
+      },
+      "crossing": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 105,
+       "inGivenNotes": 0
+      },
+      "direct fifths or octaves (outer voices)": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 68,
+       "inGivenNotes": 0
+      },
+      "doubled leading tone": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 105,
+       "inGivenNotes": 0
+      },
+      "non-tertian": {
+       "per100": 44.8,
+       "solver": 47,
+       "opportunities": 105,
+       "inGivenNotes": 0
+      },
+      "parallel fifths": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 194,
+       "inGivenNotes": 0
+      },
+      "parallel octaves": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 194,
+       "inGivenNotes": 1
+      },
+      "range": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 105,
+       "inGivenNotes": 0
+      }
+     },
+     "sameNoteAsBachPct": 11.4,
+     "sameChordAsBachPct": 31.4,
+     "sameBassAsBachPct": 11.4
+    },
+    "ATB": {
+     "tasks": 12,
+     "valid": 12,
+     "fixedViolations": 0,
+     "events": {
+      "augmented or large leap": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 279,
+       "inGivenNotes": 0
+      },
+      "contrary fifths or octaves": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 204,
+       "inGivenNotes": 0
+      },
+      "crossing": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 315,
+       "inGivenNotes": 0
+      },
+      "direct fifths or octaves (outer voices)": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 68,
+       "inGivenNotes": 0
+      },
+      "doubled leading tone": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 105,
+       "inGivenNotes": 0
+      },
+      "non-tertian": {
+       "per100": 100,
+       "solver": 105,
+       "opportunities": 105,
+       "inGivenNotes": 0
+      },
+      "parallel fifths": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 204,
+       "inGivenNotes": 0
+      },
+      "parallel octaves": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 204,
+       "inGivenNotes": 0
+      },
+      "range": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 315,
+       "inGivenNotes": 0
+      },
+      "spacing": {
+       "per100": 0,
+       "solver": 0,
+       "opportunities": 210,
+       "inGivenNotes": 0
+      }
+     },
+     "sameNoteAsBachPct": 12.1,
+     "sameChordAsBachPct": 0,
+     "sameBassAsBachPct": 11.4
+    }
+   },
+   "perTask": [
+    {
+     "id": "269/0/A",
+     "valid": true,
+     "events": 3
+    },
+    {
+     "id": "269/0/T",
+     "valid": true,
+     "events": 8
+    },
+    {
+     "id": "269/0/AT",
+     "valid": true,
+     "events": 10
+    },
+    {
+     "id": "269/0/B",
+     "valid": true,
+     "events": 4
+    },
+    {
+     "id": "269/0/ATB",
+     "valid": true,
+     "events": 11
+    },
+    {
+     "id": "269/1/A",
+     "valid": true,
+     "events": 3
+    },
+    {
+     "id": "269/1/T",
+     "valid": true,
+     "events": 5
+    },
+    {
+     "id": "269/1/AT",
+     "valid": true,
+     "events": 6
+    },
+    {
+     "id": "269/1/B",
+     "valid": true,
+     "events": 3
+    },
+    {
+     "id": "269/1/ATB",
+     "valid": true,
+     "events": 8
+    },
+    {
+     "id": "269/2/A",
+     "valid": true,
+     "events": 4
+    },
+    {
+     "id": "269/2/T",
+     "valid": true,
+     "events": 6
+    },
+    {
+     "id": "269/2/AT",
+     "valid": true,
+     "events": 7
+    },
+    {
+     "id": "269/2/B",
+     "valid": true,
+     "events": 2
+    },
+    {
+     "id": "269/2/ATB",
+     "valid": true,
+     "events": 8
+    },
+    {
+     "id": "269/3/A",
+     "valid": true,
+     "events": 5
+    },
+    {
+     "id": "269/3/T",
+     "valid": true,
+     "events": 8
+    },
+    {
+     "id": "269/3/AT",
+     "valid": true,
+     "events": 9
+    },
+    {
+     "id": "269/3/B",
+     "valid": true,
+     "events": 5
+    },
+    {
+     "id": "269/3/ATB",
+     "valid": true,
+     "events": 11
+    },
+    {
+     "id": "269/4/A",
+     "valid": true,
+     "events": 5
+    },
+    {
+     "id": "269/4/T",
+     "valid": true,
+     "events": 6
+    },
+    {
+     "id": "269/4/AT",
+     "valid": true,
+     "events": 9
+    },
+    {
+     "id": "269/4/B",
+     "valid": true,
+     "events": 3
+    },
+    {
+     "id": "269/4/ATB",
+     "valid": true,
+     "events": 11
+    },
+    {
+     "id": "269/5/A",
+     "valid": true,
+     "events": 4
+    },
+    {
+     "id": "269/5/T",
+     "valid": true,
+     "events": 5
+    },
+    {
+     "id": "269/5/AT",
+     "valid": true,
+     "events": 6
+    },
+    {
+     "id": "269/5/B",
+     "valid": true,
+     "events": 4
+    },
+    {
+     "id": "269/5/ATB",
+     "valid": true,
+     "events": 8
+    },
+    {
+     "id": "347/0/A",
+     "valid": true,
+     "events": 3
+    },
+    {
+     "id": "347/0/T",
+     "valid": true,
+     "events": 3
+    },
+    {
+     "id": "347/0/AT",
+     "valid": true,
+     "events": 7
+    },
+    {
+     "id": "347/0/B",
+     "valid": true,
+     "events": 3
+    },
+    {
+     "id": "347/0/ATB",
+     "valid": true,
+     "events": 8
+    },
+    {
+     "id": "347/1/A",
+     "valid": true,
+     "events": 3
+    },
+    {
+     "id": "347/1/T",
+     "valid": true,
+     "events": 9
+    },
+    {
+     "id": "347/1/AT",
+     "valid": true,
+     "events": 10
+    },
+    {
+     "id": "347/1/B",
+     "valid": true,
+     "events": 5
+    },
+    {
+     "id": "347/1/ATB",
+     "valid": true,
+     "events": 8
+    },
+    {
+     "id": "347/2/A",
+     "valid": true,
+     "events": 4
+    },
+    {
+     "id": "347/2/T",
+     "valid": true,
+     "events": 3
+    },
+    {
+     "id": "347/2/AT",
+     "valid": true,
+     "events": 4
+    },
+    {
+     "id": "347/2/B",
+     "valid": true,
+     "events": 5
+    },
+    {
+     "id": "347/2/ATB",
+     "valid": true,
+     "events": 8
+    },
+    {
+     "id": "347/3/A",
+     "valid": true,
+     "events": 5
+    },
+    {
+     "id": "347/3/T",
+     "valid": true,
+     "events": 6
+    },
+    {
+     "id": "347/3/AT",
+     "valid": true,
+     "events": 4
+    },
+    {
+     "id": "347/3/B",
+     "valid": true,
+     "events": 3
+    },
+    {
+     "id": "347/3/ATB",
+     "valid": true,
+     "events": 6
+    },
+    {
+     "id": "347/4/A",
+     "valid": true,
+     "events": 4
+    },
+    {
+     "id": "347/4/T",
+     "valid": true,
+     "events": 4
+    },
+    {
+     "id": "347/4/AT",
+     "valid": true,
+     "events": 6
+    },
+    {
+     "id": "347/4/B",
+     "valid": true,
+     "events": 4
+    },
+    {
+     "id": "347/4/ATB",
+     "valid": true,
+     "events": 8
+    },
+    {
+     "id": "347/5/A",
+     "valid": true,
+     "events": 7
+    },
+    {
+     "id": "347/5/T",
+     "valid": true,
+     "events": 7
+    },
+    {
+     "id": "347/5/AT",
+     "valid": true,
+     "events": 7
+    },
+    {
+     "id": "347/5/B",
+     "valid": true,
+     "events": 6
+    },
+    {
+     "id": "347/5/ATB",
+     "valid": true,
+     "events": 10
+    }
+   ]
+  }
+ }
+}
