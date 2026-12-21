@@ -6,6 +6,24 @@ app ships or links, so no GPL or AGPL there. A test-only tool that runs as a
 separate program may have another licence, if nothing from it is shipped
 ([AGENTS.md](AGENTS.md)).
 
+## Glion memory in the classroom
+
+The numerical recall code in
+[`recall.js`](prototype/web/dist/recall.js) is adapted from
+[Glion, revision 69c4485](https://github.com/jasonelias144-svg/Glion/tree/69c4485b172f3b15303f7a9810ae439659231e27/inner_theater)
+under [CC0 1.0](prototype/web/tests/glion/LICENSE). The two unchanged
+Python source files live only in the offline parity tests. Their SHA-256
+digests are pinned and checked in [the replay](prototype/web/tests/lake.py).
+
+| Source under `inner_theater/` | Git blob |
+| --- | --- |
+| [memory_engram.py](prototype/web/tests/glion/inner_theater/memory_engram.py) | `a1959750d941f8e60cfd1bf3417ab44a9573a683` |
+| [subconscious_lake.py](prototype/web/tests/glion/inner_theater/subconscious_lake.py) | `bcac1631ec1140327f7bee41dce656bda59bd2c2` |
+
+The classroom uses the same two public-domain Bach editions listed below.
+The local network uses original code, deterministic initialization and
+generated weights. The new tests reuse the tools already listed here.
+
 ## In the app
 
 - The web prototype uses the browser’s audio, microphone and file APIs

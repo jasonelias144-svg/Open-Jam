@@ -143,7 +143,8 @@
 </section>
 <div id="scoreBook" hidden role="group" aria-label="Score workspace">
 <button id="freeDesk" class="nav" aria-pressed="true">Free score</button>
-<button id="choraleDesk" class="nav" aria-pressed="false">Chorale harmonization</button>
+<button id="choraleDesk" class="nav" aria-pressed="false">Chorale<span class="clLong">&nbsp;harmonization</span></button>
+<button id="classDesk" class="nav" aria-pressed="false">Classroom</button>
 </div>
 <section id="choir" hidden aria-label="Chorale harmonization">
 <div class="chHeading">
@@ -185,6 +186,7 @@
 <div class="row chMake"><button id="chHint">Suggest note</button><button id="chFill" class="primary">Fill open parts</button></div>
 </div>
 <p id="chNotice" role="status"></p>
+<button id="chToClass" class="link">Return to class</button>
 </div>
 <div class="chRead">
 <div class="chSub"><h2>Voice leading</h2><button id="chCheck">Check draft</button></div>
@@ -231,6 +233,164 @@
 <p>Music by J. S. Bach, BWV 269 and 347. Public-domain scores prepared by Laurent Ducos for the Mutopia Project, editions 378 and 379. The two figured bass studies are originals by Codex.</p>
 </details>
 </section>
+<section id="classroom" aria-label="Chorale classroom" hidden>
+<div id="clHeading" class="clHeading">
+  <div><small>School of Melopoetics &nbsp; / &nbsp; Class I</small>
+    <h1>The inner <i>voices</i></h1></div>
+  <button id="clChoose" aria-controls="clSettings" aria-expanded="false">Change lesson</button>
+</div>
+<div id="clSettings" hidden>
+  <div class="settings">
+    <div><label for="clTune">Music</label><div class="selectBox"><select id="clTune">
+      <option value="269">Practice · BWV 269</option><option value="347" selected>Transfer · BWV 347</option>
+    </select></div></div>
+    <div><label for="clNumber">Phrase</label><div class="selectBox"><select id="clNumber"></select></div></div>
+    <div><label for="clVoice">Open part</label><div class="selectBox"><select id="clVoice">
+      <option value="A">Alto</option><option value="T">Tenor</option><option value="AT">Alto and tenor together</option>
+    </select></div></div>
+    <button id="clDone" class="primary">Done</button>
+  </div>
+</div>
+<div class="ends clTitle"><span id="clTitle"></span><button class="link" id="clNext">Next phrase</button></div>
+<p id="clIntro"></p>
+<div class="clActions">
+  <button class="primary" id="clBoth" disabled>Hear A then B</button>
+  <button id="clReveal" disabled>Reveal names</button>
+  <button id="clOpen">Write mine</button>
+</div>
+<div class="chPaper">
+  <div class="ends"><small id="clTake"></small><small id="clTime"></small></div>
+  <div id="clStaff" role="group" aria-label="Beat outline of four voices. Choose a beat."></div>
+  <div class="chNav"><button id="clPrevBeat" aria-label="Previous beat">‹</button><span id="clPosition"></span><button id="clNextBeat" aria-label="Next beat">›</button></div>
+</div>
+<div class="clChoices" role="group" aria-label="Audition each answer">
+  <button id="clA" disabled><span>A</span><strong>—</strong></button>
+  <button id="clB" disabled><span>B</span><strong>—</strong></button>
+  <button id="clMine"><span>Mine</span><strong>—</strong></button>
+  <button id="clBach"><span>Bach</span><strong>—</strong></button>
+</div>
+<div class="clSub">
+  <button id="clDiff" class="link" disabled>Next difference</button>
+  <button id="clExcerpt" class="link" disabled>Hear this spot</button>
+  <button id="clSolo" aria-pressed="false">Solo alto</button>
+</div>
+<p id="clRemark" role="status"></p>
+<details id="clLens" hidden>
+  <summary>One chord or the whole line?</summary>
+  <p>Each student ranks 20 pitches for this chord. Fitting the pitches into a singable line can change that first choice. Pick a beat on the staff to see both decisions.</p>
+  <table><thead><tr><th scope="col">Student</th><th scope="col">One chord</th><th scope="col">Whole line</th></tr></thead>
+  <tbody id="clRanks"></tbody></table>
+  <p id="clMemory" class="hint"></p>
+  <div class="clPair"><button id="clLocal">Hear both</button><button id="clRevision">Next revision</button></div>
+</details>
+<div class="ends clChallenge">
+  <div><h2>Find the hidden voice</h2><p>Twelve short listening exercises. No score until you choose.</p></div>
+  <button id="clEar">Train my ear</button>
+</div>
+<details id="clTrail">
+  <summary>Follow one note</summary>
+  <p>In the first phrase of BWV 269 the alto sings B3 above an E in the bass. Try C4 instead. Does a single change here reach the other chorale?</p>
+  <div class="clPair"><button id="clDemo">Hear B3 then C4</button><button id="clApply" disabled>Teach this change</button></div>
+  <p class="hint">The example uses the six original practice phrases with just that note changed. Your written drafts stay as they are.</p>
+  <div id="clEffects" hidden>
+    <h3>What carried over?</h3>
+    <p id="clChanges" role="status"></p>
+    <div id="clFollow">
+      <p id="clTraceNote"></p>
+      <div class="clPair"><button id="clListenEffect">Hear the change</button><button id="clLater">Next change</button></div>
+    </div>
+    <button class="link" id="clUndoExamples">Restore original practice lines</button>
+  </div>
+</details>
+<details id="clRecital">
+  <summary>Sing with the class</summary>
+  <p>All six phrases of <i>Ich dank dir, lieber Herre</i> · BWV 347. Bach supplies the soprano and bass. The two students exchange the inner voices after every phrase. Take one of those parts yourself.</p>
+  <div class="settings">
+    <div><label for="clLane">My part</label><div class="selectBox"><select id="clLane">
+      <option value="A">Alto</option><option value="T">Tenor</option>
+    </select></div></div>
+    <div><label for="clLead">First alto</label><div class="selectBox"><select id="clLead">
+      <option value="net">Network</option><option value="glion">Glion</option>
+    </select></div></div>
+  </div>
+  <div class="clCue">
+    <small id="clRole"></small>
+    <div class="ends"><b id="clPitch"></b><span id="clAhead"></span></div>
+    <small id="clLine"></small>
+  </div>
+  <div class="clActions">
+    <button id="clConcert" disabled>All four</button>
+    <button id="clGuide" disabled>My line</button>
+    <button id="clMinus" class="primary" disabled>Leave space</button>
+  </div>
+  <p class="hint" id="clAccompany">One piano note, two taps, then enter on beat four. Leave space silences your part after the cue. No microphone is needed.</p>
+  <p class="hint" id="clArrival"></p>
+  <div class="clPair"><button id="clBacking" disabled>Backing WAV</button><button id="clEnsemble" disabled>Full MIDI</button></div>
+  <p id="clMusicFile" class="hint" role="status"></p>
+</details>
+<div class="clBody">
+  <section>
+    <h2>A third answer</h2>
+    <p id="clInstructions">Borrow notes from either version. Or sing the missing part while the other voices play.</p>
+    <p id="clPrompt" class="hint"></p>
+    <div class="clPair"><button id="clUseA" disabled>Borrow A</button><button id="clUseB" disabled>Borrow B</button></div>
+    <div class="clPair"><button id="clCopy" disabled>Copy line</button><button id="clGiven">Hear given</button></div>
+    <p id="clMineText" class="hint"></p>
+    <div class="clPair"><button id="clEdit">Edit my draft</button><button id="clTogether">Play together</button></div>
+    <div id="clTeachBox" hidden>
+      <h3>Be the teacher</h3>
+      <p id="clTeachHint"></p>
+      <button id="clTaught" class="link">Hear the teaching example</button>
+      <div class="clPair"><button id="clTeach">Teach my line</button><button id="clRestore">Use Bach again</button></div>
+      <p id="clTeachMsg" role="status"></p>
+    </div>
+  </section>
+  <section>
+    <h2>Does practice help?</h2>
+    <p>Glion recalls intervals from similar passages. A tiny neural network learns how to rank pitches. Both study BWV 269, then try a different tune, BWV 347.</p>
+    <div class="ends"><label for="clStudy">Phrases studied</label><output id="clCount" for="clStudy">6 / 6</output></div>
+    <input type="range" id="clStudy" min="0" max="6" step="1" value="6" aria-label="Number of practice phrases">
+    <div class="clPair"><button id="clBefore" disabled>Before practice</button><button id="clCompare" disabled>Before &amp; after</button></div>
+    <p class="hint" id="clProgress" role="status"></p>
+    <button id="clPractice" class="link">Teach a phrase</button>
+    <button id="clExam" class="link">Try the other tune</button>
+  </section>
+</div>
+<details id="clReport">
+  <summary>Read the class record</summary>
+  <p id="clResults"></p>
+  <table><thead><tr><th scope="col">Reading</th><th scope="col">Pitch matches</th><th scope="col">Rule passes</th></tr></thead>
+  <tbody id="clRows"></tbody></table>
+  <p class="hint">All six BWV 347 phrases, one part at a time. A match means the same pitch as the edition on a quarter beat. One G♯4 exceeds our tenor range and counts as a miss. The rules can flag Bach’s own music when passing notes disappear. Two tunes cannot settle which approach sounds better.</p>
+  <p id="clNote"></p>
+</details>
+<details id="clPass">
+  <summary>Save the class or the performance</summary>
+  <p>The class file carries the practice setting, 840 network parameters, Glion memories and any practice lines you explicitly taught. Other drafts stay out. Save them separately at the chorale desk.</p>
+  <div class="clPair"><button id="clSave" disabled>Save class</button><button id="clLoad">Open class</button>
+    <input id="clFile" type="file" accept=".json,application/json" hidden></div>
+  <div id="clImport" hidden><p id="clPreview"></p>
+    <div class="clPair"><button id="clAccept">Use this class</button><button id="clCancel">Cancel</button></div></div>
+  <p id="clExport"></p>
+  <div class="clPair"><button id="clMidi">Save MIDI</button><button id="clWav">Save WAV</button></div>
+  <p id="clSaved" role="status"></p>
+  <button id="clReset" class="link">Reset class</button>
+</details>
+<details>
+  <summary>Practice &amp; listening notes</summary>
+  <div class="settings">
+    <div><label for="clTone">Sound</label><div class="selectBox"><select id="clTone">
+      <option value="organ">Organ</option><option value="piano">Piano</option><option value="quartet">Keyboard quartet</option>
+    </select></div></div>
+    <div><label for="clTempo">Tempo <output id="clRate" for="clTempo">72 BPM</output></label>
+      <input type="range" id="clTempo" min="54" max="112" value="72"></div>
+  </div>
+  <p>Take A and Take B are shuffled for each new comparison. Tap a reading to play it. Choose a beat, then Hear this spot to compare a shorter passage. Solo the open part to hear just that line. Reveal names when you’re ready. Listening never trains the students.</p>
+  <p>Both have the same starting guidance for chords and motion. In a duet the harmonizer sketches a partner, then the two students revise the inner voices twice, taking one line apiece. The other take switches their roles.</p>
+  <p>Training runs on this device. Glion uses the associative memory code from the project, adapted for musical intervals. The network starts afresh at each step and studies just the selected examples. Close the page to clear this session. Save a file first if you want to return.</p>
+  <p>Music by J. S. Bach. BWV 269 and 347 from Laurent Ducos’s public-domain Mutopia editions. The staff shows beats. The original parts keep their smaller notes in playback.</p>
+</details>
+</section>
 <section id="page" hidden>
 <div class="intro"><h1>The <i>score</i></h1><p>Hear where the second voice comes in.<br>Choose a bar and give it your own answer.</p></div>
 <div class="sectionTitle workTitle">
@@ -268,6 +428,7 @@
 <p><i>A Bar of Your Own.</i> The quartet leaves bar 3 for a guest. Write your own answer or try the harpsichord line.</p>
 <div class="row"><button id="tryInvitation">Quartet invitation</button><button id="hearReply">Hear the answer</button></div>
 <h3>Chorale harmonization</h3><p>Take a missing voice in a Bach setting. Compare by ear, then try figured bass.</p><button id="chLibrary">Open chorales</button>
+<h3>The inner voices</h3><p>Play alongside two students. Take an inner voice or teach them your version.</p><button id="classEntry">Join the class</button>
 <h3>Room to Enter</h3>
 <p>From Conservatory study 4. In A the second voice waits four bars. In B it enters a bar early, leaving the eighth bar for you.</p>
 <div class="row"><button id="later">A · After</button><button id="sooner">B · Together</button><button id="empty">Blank score</button><button id="reopen" class="link" disabled>Saved score</button></div>
@@ -319,6 +480,23 @@
 </main>
 <footer><span>Open Jam <span class="v">·</span> Ensemble study</span><i>Equal in song and ready to answer.</i></footer>
 </div>
+<dialog id="clHearing" aria-labelledby="clEarTitle">
+  <div class="sectionTitle"><small id="clRound"></small><button class="link" id="clClose">Close</button></div>
+  <h2 id="clEarTitle">Which line did you hear?</h2>
+  <p id="clQuestion"></p>
+  <button class="primary" id="clHearTexture">Hear four voices</button>
+  <div class="clPair"><button id="clTestA">Play A</button><button id="clTestB">Play B</button></div>
+  <div class="clPair"><button id="clVoteA">I hear A</button><button id="clVoteB">I hear B</button></div>
+  <p id="clVerdict" role="status"></p>
+  <div id="clSolution" hidden>
+    <div id="clMini" aria-label="The reference passage after answering"></div>
+    <p id="clWhy"></p>
+    <div class="clPair"><button id="clResolved">Hear the line</button><button id="clEarNext" class="primary">Next</button></div>
+    <button class="link" id="clWorkHere">Write this part</button>
+  </div>
+  <p class="hint" id="clTally"></p>
+  <p class="hint">Three columns from a four-part Bach setting, played on the beat. The other choice changes just one pitch. You can hear both again before choosing.</p>
+</dialog>
 <dialog id="guide" aria-labelledby="guideTitle">
 <div class="sectionTitle"><h2 id="guideTitle">Playing together</h2><button id="close">Done</button></div>
 <h3>A one-minute rehearsal</h3>
@@ -332,6 +510,7 @@
 <h3>Keep a phrase</h3><p>Stop the band, then open Keep the accompaniment. Choose complete bars for the Score page. Set a loop, add a line, or pass someone a copy to answer. The Score page also has both entrances from the Conservatory’s fourth study.</p>
 <h3>Write an answer</h3><p>On Score, open Choose a starting point. Try Quartet invitation. Tap the notes D, E, G and A into bar 3. Play the whole score or repeat a smaller passage. Tap Hear the answer to compare a complete version. Save edits you want before replacing them.</p>
 <h3>Make it yours</h3><p>Try a 12-bar blues in Bass, harmony &amp; response. Play the same line with Short pluck and Slow swell in Synthesizer. In Remember my setup, test your beat preference on the same guitar before saving.</p>
+<h3>The classroom</h3><p>Open Score and Classroom. Listen to the two answers without names. Borrow a note or write your own line, then use Return to class. Switch to the practice tune to teach both students. Save the class before leaving to carry the lesson forward.</p>
 <h3>Harmonize a chorale</h3><p>Choose Score, then Chorale harmonization. Listen to the given voices. Tap a pitch, try Suggest note or fill the remaining parts. Check your draft before you hear Bach. Choose Change exercise to try another voice, phrase or bass.</p>
 <h3>Two ways to collaborate</h3><p>Two voices passes words and gestures. Edit music in Score brings over only their notes. Save &amp; collaborate passes musical parts by file. A recipient can preview the invitation before opening it. There is no live connection between phones.</p>
 <h3>Your session</h3><p>Stop or hide this page to release the mic. No audio is uploaded or recorded. The last five minutes of partner notes stay in memory until cleared, replaced or closed. Only an explicit save keeps a setup or score. Clear also leaves your separate saved copies intact. On small screens, open the hosted copy in Safari if an embedded viewer blocks your microphone.</p>
@@ -355,6 +534,10 @@
 <script src="lessons.js"></script>
 <script src="stave.js"></script>
 <script src="choir.js"></script>
+<script src="recall.js"></script>
+<script src="apprentice.js"></script>
+<script src="seminar.js"></script>
+<script src="classroom.js"></script>
 <script src="studio.js"></script>
 </body>
 </html>

@@ -2,6 +2,18 @@
 
 Work from the source root containing dist, research and tests. The listening room runs without dependencies. The scripts below are for people who want to study or reproduce the evidence. Use a fresh folder for each trial.
 
+## Classroom
+
+[The inner voices](../../../docs/classroom.md) has the practice and transfer
+split, numbers and listening guide. Rebuild the CSV and query receipts with
+`node research/classroom.cjs build`, run `node tests/seminar.cjs build`
+and compare with pinned Glion using
+`python3 -IB tests/lake.py build/class-probes.json`. Run
+`node research/answers.cjs check` to render four listening studies. For the
+MIDI and class files use `node research/answers.cjs files build/classroom`
+then `python3 tests/recital.py build/classroom`. Create `build` first.
+The repository replay runs all of these offline.
+
 ## Chorale harmonization
 
 [One melody, two settings](../../../docs/chorales.md) includes the solver

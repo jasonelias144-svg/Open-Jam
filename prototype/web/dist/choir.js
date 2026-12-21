@@ -84,6 +84,7 @@ function bindChoir(desk){
     txt('chListenHint','Fermata extends the last beat by 60%. Loop repeats a phrase or a pair of beats.'+
       (bass?'':' Whole chorale plays all six phrases once, with all four voices and no repeat.'));
     txt('chSaveHint','');
+    $('chToClass').hidden=bass||!['A','T','AT'].includes(q.open);
     register();paint();
     say(session?'Draft opened. Suggestions keep their stars.':'Tap an open voice and write a note, or let Open Jam fill the gaps.');
   }
@@ -469,7 +470,37 @@ function bindChoir(desk){
       'Your draft is the partner part. Add a new line or loop it. The chorale desk keeps your original.');
   };
   if(G.ResizeObserver)new G.ResizeObserver(()=>{if(shown&&!$('choir').hidden)draw()}).observe($('chStaff'));
-  return {show,clearPlayback};
+  // A single draft per exercise across the class and the chorale desk.
+  // Borrowing marks only the chosen cells. Every borrow has one undo.
+  function draft(l){
+    const k=token(l);
+    if(!drafts.has(k))drafts.set(k,{work:C.state(l),undo:[]});
+    return drafts.get(k);
+  }
+  function borrow(l,answer,column=null){
+    const n=H.check(l.task,answer);
+    if(column!==null&&(!Number.isInteger(column)||column<0||column>=n))throw Error('Select a beat.');
+    const record=draft(l),cells=[];
+    for(let i=0;i<n;i++)for(const k of l.open){
+      if((column===null||column===i)&&answer[k][i]!==null&&answer[k][i]!==record.work.answer[k][i])cells.push([k,i]);
+    }
+    if(!cells.length)return true;
+    if(cells.some(([k,i])=>record.work.answer[k][i]!==null&&!record.work.assisted[k][i])&&
+      !G.confirm('Replace notes you wrote? Undo is available at the chorale desk.'))return false;
+    record.undo.push({work:copy(record.work),beat:column??0,part:l.open[0]});
+    if(record.undo.length>64)record.undo.shift();
+    for(const [k,i] of cells){
+      record.work.answer[k][i]=answer[k][i];
+      record.work.assisted[k][i]=true;
+    }
+    return true;
+  }
+  function write(l,i){
+    shown=true;settings(false);open(l);select(i);
+    say('Write or revise your line. Use Return to class to compare or teach it.');
+  }
+  $('chToClass').onclick=()=>desk.study(q,beat);
+  return {show,clearPlayback,draft:l=>copy(draft(l).work),borrow,write};
 }
 J.bindChoir=bindChoir;
 })(globalThis);

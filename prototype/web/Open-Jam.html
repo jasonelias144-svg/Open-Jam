@@ -341,12 +341,12 @@ nav{gap:.7rem}
 .chTransport{display:grid;grid-template-columns:1.08fr 1fr 1fr;gap:.5rem}
 .chTransport button{min-width:0}
 .chPaper{margin-top:1.05rem;padding:.82rem 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line)}
-#chStaff{position:relative;width:100%;height:222px;margin:.12rem 0 0}
-#chStaff svg{position:absolute;inset:0;width:100%;height:222px;font-family:var(--face)}
-#chStaff .chCount{font-family:var(--mono)}
-#chStaff button,#chStaff button[aria-pressed=true]:not(.nav){position:absolute;top:0;height:100%;min-width:0;padding:0;border:0;background:transparent;color:inherit;border-radius:4px;outline-offset:-2px}
-#chStaff button:focus-visible{outline:2px dotted var(--ink)}
-@media(hover:hover){#chStaff button:hover{background:#1416150c}}
+:is(#chStaff,#clStaff){position:relative;width:100%;height:222px;margin:.12rem 0 0}
+:is(#chStaff,#clStaff) svg{position:absolute;inset:0;width:100%;height:222px;font-family:var(--face)}
+:is(#chStaff,#clStaff) .chCount{font-family:var(--mono)}
+:is(#chStaff,#clStaff) button,:is(#chStaff,#clStaff) button[aria-pressed=true]:not(.nav){position:absolute;top:0;height:100%;min-width:0;padding:0;border:0;background:transparent;color:inherit;border-radius:4px;outline-offset:-2px}
+:is(#chStaff,#clStaff) button:focus-visible{outline:2px dotted var(--ink)}
+@media(hover:hover){:is(#chStaff,#clStaff) button:hover{background:#1416150c}}
 .chNav{max-width:27rem;margin:0 auto .45rem;text-align:center}
 .chNav button{font:1.75rem/1 var(--face);padding:.15rem 1rem .42rem;min-width:3rem;border-color:var(--line)}
 .chNav span{color:var(--ink);font-size:.91rem}
@@ -472,6 +472,116 @@ nav{gap:.7rem}
   #chParts small{letter-spacing:-.06em}
   #chChoose{font-size:.875rem}
 }
+/* Classroom · share the same music paper with the chorale desk. */
+#choraleDesk{gap:0}
+#classroom{padding-bottom:1.5rem}
+.clHeading{display:flex;gap:.9rem;align-items:center;justify-content:space-between;margin:1.35rem 0 .4rem}
+.clHeading small,#classroom .chPaper small,#clTitle{color:var(--soft);font:normal .83rem/1.38 var(--mono);letter-spacing:-.018em}
+.clHeading h1{font-size:clamp(2.5rem,6.8vw,4.9rem);letter-spacing:-.065em;line-height:1.05;margin:.33rem 0 0}
+.clHeading button{flex-shrink:0}
+#clSettings{background:var(--pale);padding:.7rem 1rem 1rem;margin-top:1rem}
+#clSettings .settings>button{align-self:end}
+.clTitle{margin-bottom:.24rem}
+#clIntro{font:1.245rem/1.33 var(--face);color:var(--soft);margin-bottom:1rem;text-wrap:pretty}
+.clActions,.clChoices,.clPair{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:.55rem}
+.clChoices{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:1rem}
+.clChoices button{padding:.64rem .2rem;flex-direction:column;gap:.18rem;min-width:0;font-size:.94rem}
+.clChoices strong{font:1.44rem/1.1 var(--face);white-space:nowrap;font-variant-numeric:tabular-nums}
+.clSub{display:flex;align-items:center;gap:1.25rem;margin-top:.6rem}
+.clSub button:last-child{margin-left:auto}
+#clRemark,#clTeachMsg,#clSaved{font-size:.95rem;line-height:1.42;color:var(--soft);margin:.65rem 0 0}
+#clTeachMsg:empty,#clSaved:empty{display:none}
+.clBody{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.5rem,5vw,4.5rem);border-top:1px solid var(--ink);margin-top:1rem;padding:1.35rem 0}
+.clBody h2{font-size:2rem}
+.clBody p,#classroom details p{font-size:1rem;line-height:1.45;margin:.6rem 0 .92rem;max-width:72ch;text-wrap:pretty}
+#classroom .hint{font-size:.92rem}
+.clPair{grid-template-columns:repeat(2,minmax(0,1fr));margin:.55rem 0;max-width:38rem}
+#clCount{white-space:nowrap}
+#clStudy{margin:.5rem 0;display:block;width:100%}
+#clPractice{margin-right:1.1rem}
+:is(#clReport,#clLens) table{width:100%;max-width:38rem;text-align:left;border-collapse:collapse;font-variant-numeric:tabular-nums}
+:is(#clReport,#clLens) :is(td,th){padding:.5rem .35rem .5rem 0;border-bottom:1px solid var(--line);vertical-align:bottom}
+:is(#clReport,#clLens) :is(td,th):not(:first-child){text-align:right}
+:is(#clReport,#clLens) tr:last-child td{border-bottom-color:var(--ink)}
+#chToClass{margin:0}
+@media(max-width:820px){
+ .clBody{grid-template-columns:1fr;gap:1.25rem}
+ .clBody section+section{padding-top:1.35rem;border-top:1px solid var(--line)}
+ .clPair{max-width:none}
+}
+@media(max-width:560px){
+ .clLong{display:none}
+ #scoreBook{justify-content:space-between;gap:.25rem}
+ .clHeading{margin:1.08rem 0 .18rem;gap:.4rem;position:relative}
+ .clHeading small{display:block;font-size:.75rem}
+ .clHeading h1{font-size:clamp(1.85rem,8.2vw,2.65rem);padding-right:5.5rem;margin:.6rem 0 .1rem;line-height:1.1}
+ .clHeading button{position:absolute;top:1.24rem;right:0;min-height:2.7rem;padding:.35rem .54rem;max-width:5.3rem;font-size:.87rem}
+ #clTitle,#classroom .chPaper small{font-size:.76rem;letter-spacing:-.03em}
+ #clTime{text-align:right}
+ .clTitle{margin:.32rem 0 .15rem;gap:.4rem}
+ #clIntro{font-size:1.09rem;line-height:1.34;margin-bottom:.85rem}
+ .clActions,.clChoices,.clPair{gap:.35rem}
+ .clActions button,.clPair button,.clSub button,.clTitle button{font-size:.91rem;padding:.42rem .32rem;min-width:0}
+ .clChoices{margin-top:.65rem}
+ .clChoices button{font-size:.87rem}
+ .clChoices strong{font-size:1.17rem}
+ .clChoices.isPair strong{font-size:clamp(.8rem,3.47vw,1.16rem)}
+ .clSub{justify-content:space-between;gap:.32rem;margin-top:.5rem}
+ .clSub .link{padding-inline:0}
+ .clSub button:last-child{margin-left:0;padding-inline:.65rem}
+ .clBody{padding:1.15rem 0;gap:1rem}
+ .clBody h2{font-size:1.77rem}
+ .clBody p,#classroom details p{font-size:.965rem}
+ #clRemark{font-size:.92rem}
+ :is(#clReport,#clLens) table{font-size:.9rem}
+}
+@media(max-width:365px){
+ .clSub button,.clTitle button{font-size:.82rem}
+ .clActions button,.clChoices button{font-size:.815rem}
+ .clHeading h1{font-size:1.72rem}
+ #clTitle,#classroom .chPaper small{font-size:.715rem}
+}
+#clTrail{margin-top:.1rem;border-color:var(--ink)}
+#clTrail:not([open])+.clBody{border-color:var(--line)}
+#clTraceNote{font:normal .88rem/1.55 var(--mono)!important}
+#clEffects{background:var(--pale);padding:1rem;margin-top:1rem}
+#clEffects h3{margin-top:0}
+#clLater,#clListenEffect{background:var(--paper)}
+#clPrompt{margin-bottom:.5rem}
+:is(#clReport,#clLens) td:first-child{font-family:var(--face);font-size:1.1rem}
+#clUseA,#clUseB{line-height:1.32}
+.clChallenge{margin:1.22rem 0 0;padding:1.15rem 0;gap:.7rem;border-top:1px solid var(--ink)}
+.clChallenge h2{font-size:1.7rem}
+.clChallenge p{font-size:.965rem;margin-top:.35rem}
+#clEar{flex-shrink:0}
+#clHearing{overscroll-behavior:contain}
+#clHearing h2{margin:1.35rem 0 .6rem}
+#clHearing p{margin:.85rem 0}
+#clHearing .hint{font-size:.9rem}
+#clHearTexture{width:100%}
+#clMini{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-top:.9rem}
+#clMini span{text-align:center;font:1.7rem/1.25 var(--face);background:var(--pale);padding:.62rem 0}
+#clMini span.hit{background:var(--ink);color:var(--paper)}
+#clTally{border-top:1px solid var(--line);padding-top:.8rem}
+@media(max-width:500px){
+ .clChallenge h2{font-size:1.46rem}
+ .clChallenge p{font-size:.9rem}
+ #clEar{font-size:.9rem;padding:.55rem}
+ #clHearing h2{font-size:1.65rem}
+ #clHearing .clPair button{padding-inline:.4rem}
+}
+.clCue{border-block:1px solid var(--ink);margin:1.1rem 0 .9rem;padding:.85rem 0;max-width:38rem}
+.clCue b{font:normal clamp(2.9rem,11vw,4.7rem)/1.18 var(--face);font-variant-numeric:lining-nums}
+.clCue .ends{gap:1rem}
+.clCue span,.clCue small{font:normal .91rem/1.45 var(--mono);overflow-wrap:anywhere}
+.clCue span{text-align:right}
+#clRole,#clLine{display:block}
+#clRole{color:var(--soft)}
+#clLine{min-height:2.9em}
+#clRecital .clActions{max-width:38rem;grid-template-columns:1fr 1fr 1.26fr}
+#clRecital .settings{max-width:38rem}
+#clRecital[open]{scroll-margin-top:1.5rem}
+@media(max-width:375px){.clCue span,.clCue small{font-size:.8rem}}
 </style>
 <script id="embeddedTap" type="text/plain">
 /* Zero-output tap. Four short blocks go to the local onset detector.
@@ -628,7 +738,8 @@ registerProcessor('openjam-tap',LocalAttacks);
 </section>
 <div id="scoreBook" hidden role="group" aria-label="Score workspace">
 <button id="freeDesk" class="nav" aria-pressed="true">Free score</button>
-<button id="choraleDesk" class="nav" aria-pressed="false">Chorale harmonization</button>
+<button id="choraleDesk" class="nav" aria-pressed="false">Chorale<span class="clLong">&nbsp;harmonization</span></button>
+<button id="classDesk" class="nav" aria-pressed="false">Classroom</button>
 </div>
 <section id="choir" hidden aria-label="Chorale harmonization">
 <div class="chHeading">
@@ -670,6 +781,7 @@ registerProcessor('openjam-tap',LocalAttacks);
 <div class="row chMake"><button id="chHint">Suggest note</button><button id="chFill" class="primary">Fill open parts</button></div>
 </div>
 <p id="chNotice" role="status"></p>
+<button id="chToClass" class="link">Return to class</button>
 </div>
 <div class="chRead">
 <div class="chSub"><h2>Voice leading</h2><button id="chCheck">Check draft</button></div>
@@ -716,6 +828,164 @@ registerProcessor('openjam-tap',LocalAttacks);
 <p>Music by J. S. Bach, BWV 269 and 347. Public-domain scores prepared by Laurent Ducos for the Mutopia Project, editions 378 and 379. The two figured bass studies are originals by Codex.</p>
 </details>
 </section>
+<section id="classroom" aria-label="Chorale classroom" hidden>
+<div id="clHeading" class="clHeading">
+  <div><small>School of Melopoetics &nbsp; / &nbsp; Class I</small>
+    <h1>The inner <i>voices</i></h1></div>
+  <button id="clChoose" aria-controls="clSettings" aria-expanded="false">Change lesson</button>
+</div>
+<div id="clSettings" hidden>
+  <div class="settings">
+    <div><label for="clTune">Music</label><div class="selectBox"><select id="clTune">
+      <option value="269">Practice · BWV 269</option><option value="347" selected>Transfer · BWV 347</option>
+    </select></div></div>
+    <div><label for="clNumber">Phrase</label><div class="selectBox"><select id="clNumber"></select></div></div>
+    <div><label for="clVoice">Open part</label><div class="selectBox"><select id="clVoice">
+      <option value="A">Alto</option><option value="T">Tenor</option><option value="AT">Alto and tenor together</option>
+    </select></div></div>
+    <button id="clDone" class="primary">Done</button>
+  </div>
+</div>
+<div class="ends clTitle"><span id="clTitle"></span><button class="link" id="clNext">Next phrase</button></div>
+<p id="clIntro"></p>
+<div class="clActions">
+  <button class="primary" id="clBoth" disabled>Hear A then B</button>
+  <button id="clReveal" disabled>Reveal names</button>
+  <button id="clOpen">Write mine</button>
+</div>
+<div class="chPaper">
+  <div class="ends"><small id="clTake"></small><small id="clTime"></small></div>
+  <div id="clStaff" role="group" aria-label="Beat outline of four voices. Choose a beat."></div>
+  <div class="chNav"><button id="clPrevBeat" aria-label="Previous beat">‹</button><span id="clPosition"></span><button id="clNextBeat" aria-label="Next beat">›</button></div>
+</div>
+<div class="clChoices" role="group" aria-label="Audition each answer">
+  <button id="clA" disabled><span>A</span><strong>—</strong></button>
+  <button id="clB" disabled><span>B</span><strong>—</strong></button>
+  <button id="clMine"><span>Mine</span><strong>—</strong></button>
+  <button id="clBach"><span>Bach</span><strong>—</strong></button>
+</div>
+<div class="clSub">
+  <button id="clDiff" class="link" disabled>Next difference</button>
+  <button id="clExcerpt" class="link" disabled>Hear this spot</button>
+  <button id="clSolo" aria-pressed="false">Solo alto</button>
+</div>
+<p id="clRemark" role="status"></p>
+<details id="clLens" hidden>
+  <summary>One chord or the whole line?</summary>
+  <p>Each student ranks 20 pitches for this chord. Fitting the pitches into a singable line can change that first choice. Pick a beat on the staff to see both decisions.</p>
+  <table><thead><tr><th scope="col">Student</th><th scope="col">One chord</th><th scope="col">Whole line</th></tr></thead>
+  <tbody id="clRanks"></tbody></table>
+  <p id="clMemory" class="hint"></p>
+  <div class="clPair"><button id="clLocal">Hear both</button><button id="clRevision">Next revision</button></div>
+</details>
+<div class="ends clChallenge">
+  <div><h2>Find the hidden voice</h2><p>Twelve short listening exercises. No score until you choose.</p></div>
+  <button id="clEar">Train my ear</button>
+</div>
+<details id="clTrail">
+  <summary>Follow one note</summary>
+  <p>In the first phrase of BWV 269 the alto sings B3 above an E in the bass. Try C4 instead. Does a single change here reach the other chorale?</p>
+  <div class="clPair"><button id="clDemo">Hear B3 then C4</button><button id="clApply" disabled>Teach this change</button></div>
+  <p class="hint">The example uses the six original practice phrases with just that note changed. Your written drafts stay as they are.</p>
+  <div id="clEffects" hidden>
+    <h3>What carried over?</h3>
+    <p id="clChanges" role="status"></p>
+    <div id="clFollow">
+      <p id="clTraceNote"></p>
+      <div class="clPair"><button id="clListenEffect">Hear the change</button><button id="clLater">Next change</button></div>
+    </div>
+    <button class="link" id="clUndoExamples">Restore original practice lines</button>
+  </div>
+</details>
+<details id="clRecital">
+  <summary>Sing with the class</summary>
+  <p>All six phrases of <i>Ich dank dir, lieber Herre</i> · BWV 347. Bach supplies the soprano and bass. The two students exchange the inner voices after every phrase. Take one of those parts yourself.</p>
+  <div class="settings">
+    <div><label for="clLane">My part</label><div class="selectBox"><select id="clLane">
+      <option value="A">Alto</option><option value="T">Tenor</option>
+    </select></div></div>
+    <div><label for="clLead">First alto</label><div class="selectBox"><select id="clLead">
+      <option value="net">Network</option><option value="glion">Glion</option>
+    </select></div></div>
+  </div>
+  <div class="clCue">
+    <small id="clRole"></small>
+    <div class="ends"><b id="clPitch"></b><span id="clAhead"></span></div>
+    <small id="clLine"></small>
+  </div>
+  <div class="clActions">
+    <button id="clConcert" disabled>All four</button>
+    <button id="clGuide" disabled>My line</button>
+    <button id="clMinus" class="primary" disabled>Leave space</button>
+  </div>
+  <p class="hint" id="clAccompany">One piano note, two taps, then enter on beat four. Leave space silences your part after the cue. No microphone is needed.</p>
+  <p class="hint" id="clArrival"></p>
+  <div class="clPair"><button id="clBacking" disabled>Backing WAV</button><button id="clEnsemble" disabled>Full MIDI</button></div>
+  <p id="clMusicFile" class="hint" role="status"></p>
+</details>
+<div class="clBody">
+  <section>
+    <h2>A third answer</h2>
+    <p id="clInstructions">Borrow notes from either version. Or sing the missing part while the other voices play.</p>
+    <p id="clPrompt" class="hint"></p>
+    <div class="clPair"><button id="clUseA" disabled>Borrow A</button><button id="clUseB" disabled>Borrow B</button></div>
+    <div class="clPair"><button id="clCopy" disabled>Copy line</button><button id="clGiven">Hear given</button></div>
+    <p id="clMineText" class="hint"></p>
+    <div class="clPair"><button id="clEdit">Edit my draft</button><button id="clTogether">Play together</button></div>
+    <div id="clTeachBox" hidden>
+      <h3>Be the teacher</h3>
+      <p id="clTeachHint"></p>
+      <button id="clTaught" class="link">Hear the teaching example</button>
+      <div class="clPair"><button id="clTeach">Teach my line</button><button id="clRestore">Use Bach again</button></div>
+      <p id="clTeachMsg" role="status"></p>
+    </div>
+  </section>
+  <section>
+    <h2>Does practice help?</h2>
+    <p>Glion recalls intervals from similar passages. A tiny neural network learns how to rank pitches. Both study BWV 269, then try a different tune, BWV 347.</p>
+    <div class="ends"><label for="clStudy">Phrases studied</label><output id="clCount" for="clStudy">6 / 6</output></div>
+    <input type="range" id="clStudy" min="0" max="6" step="1" value="6" aria-label="Number of practice phrases">
+    <div class="clPair"><button id="clBefore" disabled>Before practice</button><button id="clCompare" disabled>Before &amp; after</button></div>
+    <p class="hint" id="clProgress" role="status"></p>
+    <button id="clPractice" class="link">Teach a phrase</button>
+    <button id="clExam" class="link">Try the other tune</button>
+  </section>
+</div>
+<details id="clReport">
+  <summary>Read the class record</summary>
+  <p id="clResults"></p>
+  <table><thead><tr><th scope="col">Reading</th><th scope="col">Pitch matches</th><th scope="col">Rule passes</th></tr></thead>
+  <tbody id="clRows"></tbody></table>
+  <p class="hint">All six BWV 347 phrases, one part at a time. A match means the same pitch as the edition on a quarter beat. One G♯4 exceeds our tenor range and counts as a miss. The rules can flag Bach’s own music when passing notes disappear. Two tunes cannot settle which approach sounds better.</p>
+  <p id="clNote"></p>
+</details>
+<details id="clPass">
+  <summary>Save the class or the performance</summary>
+  <p>The class file carries the practice setting, 840 network parameters, Glion memories and any practice lines you explicitly taught. Other drafts stay out. Save them separately at the chorale desk.</p>
+  <div class="clPair"><button id="clSave" disabled>Save class</button><button id="clLoad">Open class</button>
+    <input id="clFile" type="file" accept=".json,application/json" hidden></div>
+  <div id="clImport" hidden><p id="clPreview"></p>
+    <div class="clPair"><button id="clAccept">Use this class</button><button id="clCancel">Cancel</button></div></div>
+  <p id="clExport"></p>
+  <div class="clPair"><button id="clMidi">Save MIDI</button><button id="clWav">Save WAV</button></div>
+  <p id="clSaved" role="status"></p>
+  <button id="clReset" class="link">Reset class</button>
+</details>
+<details>
+  <summary>Practice &amp; listening notes</summary>
+  <div class="settings">
+    <div><label for="clTone">Sound</label><div class="selectBox"><select id="clTone">
+      <option value="organ">Organ</option><option value="piano">Piano</option><option value="quartet">Keyboard quartet</option>
+    </select></div></div>
+    <div><label for="clTempo">Tempo <output id="clRate" for="clTempo">72 BPM</output></label>
+      <input type="range" id="clTempo" min="54" max="112" value="72"></div>
+  </div>
+  <p>Take A and Take B are shuffled for each new comparison. Tap a reading to play it. Choose a beat, then Hear this spot to compare a shorter passage. Solo the open part to hear just that line. Reveal names when you’re ready. Listening never trains the students.</p>
+  <p>Both have the same starting guidance for chords and motion. In a duet the harmonizer sketches a partner, then the two students revise the inner voices twice, taking one line apiece. The other take switches their roles.</p>
+  <p>Training runs on this device. Glion uses the associative memory code from the project, adapted for musical intervals. The network starts afresh at each step and studies just the selected examples. Close the page to clear this session. Save a file first if you want to return.</p>
+  <p>Music by J. S. Bach. BWV 269 and 347 from Laurent Ducos’s public-domain Mutopia editions. The staff shows beats. The original parts keep their smaller notes in playback.</p>
+</details>
+</section>
 <section id="page" hidden>
 <div class="intro"><h1>The <i>score</i></h1><p>Hear where the second voice comes in.<br>Choose a bar and give it your own answer.</p></div>
 <div class="sectionTitle workTitle">
@@ -753,6 +1023,7 @@ registerProcessor('openjam-tap',LocalAttacks);
 <p><i>A Bar of Your Own.</i> The quartet leaves bar 3 for a guest. Write your own answer or try the harpsichord line.</p>
 <div class="row"><button id="tryInvitation">Quartet invitation</button><button id="hearReply">Hear the answer</button></div>
 <h3>Chorale harmonization</h3><p>Take a missing voice in a Bach setting. Compare by ear, then try figured bass.</p><button id="chLibrary">Open chorales</button>
+<h3>The inner voices</h3><p>Play alongside two students. Take an inner voice or teach them your version.</p><button id="classEntry">Join the class</button>
 <h3>Room to Enter</h3>
 <p>From Conservatory study 4. In A the second voice waits four bars. In B it enters a bar early, leaving the eighth bar for you.</p>
 <div class="row"><button id="later">A · After</button><button id="sooner">B · Together</button><button id="empty">Blank score</button><button id="reopen" class="link" disabled>Saved score</button></div>
@@ -804,6 +1075,23 @@ registerProcessor('openjam-tap',LocalAttacks);
 </main>
 <footer><span>Open Jam <span class="v">·</span> Ensemble study</span><i>Equal in song and ready to answer.</i></footer>
 </div>
+<dialog id="clHearing" aria-labelledby="clEarTitle">
+  <div class="sectionTitle"><small id="clRound"></small><button class="link" id="clClose">Close</button></div>
+  <h2 id="clEarTitle">Which line did you hear?</h2>
+  <p id="clQuestion"></p>
+  <button class="primary" id="clHearTexture">Hear four voices</button>
+  <div class="clPair"><button id="clTestA">Play A</button><button id="clTestB">Play B</button></div>
+  <div class="clPair"><button id="clVoteA">I hear A</button><button id="clVoteB">I hear B</button></div>
+  <p id="clVerdict" role="status"></p>
+  <div id="clSolution" hidden>
+    <div id="clMini" aria-label="The reference passage after answering"></div>
+    <p id="clWhy"></p>
+    <div class="clPair"><button id="clResolved">Hear the line</button><button id="clEarNext" class="primary">Next</button></div>
+    <button class="link" id="clWorkHere">Write this part</button>
+  </div>
+  <p class="hint" id="clTally"></p>
+  <p class="hint">Three columns from a four-part Bach setting, played on the beat. The other choice changes just one pitch. You can hear both again before choosing.</p>
+</dialog>
 <dialog id="guide" aria-labelledby="guideTitle">
 <div class="sectionTitle"><h2 id="guideTitle">Playing together</h2><button id="close">Done</button></div>
 <h3>A one-minute rehearsal</h3>
@@ -817,6 +1105,7 @@ registerProcessor('openjam-tap',LocalAttacks);
 <h3>Keep a phrase</h3><p>Stop the band, then open Keep the accompaniment. Choose complete bars for the Score page. Set a loop, add a line, or pass someone a copy to answer. The Score page also has both entrances from the Conservatory’s fourth study.</p>
 <h3>Write an answer</h3><p>On Score, open Choose a starting point. Try Quartet invitation. Tap the notes D, E, G and A into bar 3. Play the whole score or repeat a smaller passage. Tap Hear the answer to compare a complete version. Save edits you want before replacing them.</p>
 <h3>Make it yours</h3><p>Try a 12-bar blues in Bass, harmony &amp; response. Play the same line with Short pluck and Slow swell in Synthesizer. In Remember my setup, test your beat preference on the same guitar before saving.</p>
+<h3>The classroom</h3><p>Open Score and Classroom. Listen to the two answers without names. Borrow a note or write your own line, then use Return to class. Switch to the practice tune to teach both students. Save the class before leaving to carry the lesson forward.</p>
 <h3>Harmonize a chorale</h3><p>Choose Score, then Chorale harmonization. Listen to the given voices. Tap a pitch, try Suggest note or fill the remaining parts. Check your draft before you hear Bach. Choose Change exercise to try another voice, phrase or bass.</p>
 <h3>Two ways to collaborate</h3><p>Two voices passes words and gestures. Edit music in Score brings over only their notes. Save &amp; collaborate passes musical parts by file. A recipient can preview the invitation before opening it. There is no live connection between phones.</p>
 <h3>Your session</h3><p>Stop or hide this page to release the mic. No audio is uploaded or recorded. The last five minutes of partner notes stay in memory until cleared, replaced or closed. Only an explicit save keeps a setup or score. Clear also leaves your separate saved copies intact. On small screens, open the hosted copy in Safari if an embedded viewer blocks your microphone.</p>
@@ -1408,12 +1697,14 @@ function midi(events,marks,title='Open Jam',bounds=null){
   }
   const tracks=[track(title,tempo)],groups=new Map();
   const duet=events.some(e=>e.lane==='Bass');
+  const choraleChannels={Soprano:3,Alto:4,Tenor:2,Bass:7};
   // A plucked string can keep sounding when struck again. Plain MIDI has
   // just one active key per pitch/channel. End its old note before retriggering.
   // Give the piano and organ in the bass separate channels from the upper desks.
   for(const e of [...events].sort((a,b)=>a.time-b.time)){
     const [base,program]=midiPrograms[e.voice]||[9,0];
-    const channel=e.lane==='Bass'?(e.voice==='organ'?7:6):
+    const channel=e.chorale&&Object.hasOwn(choraleChannels,e.lane)?choraleChannels[e.lane]:
+      e.lane==='Bass'?(e.voice==='organ'?7:6):
       e.lane==='Answer'&&base!==9?base+8:e.lane==='Pencil'?14:e.lane==='Partner'?(duet?base+8:partnerChannels[e.voice]):base;
     const id=e.lane||channel;
     if(!groups.has(id))groups.set(id,{label:e.lane||(channel===9?'Drums':e.voice),lines:[],init:new Set(),ends:new Map()});
@@ -3242,8 +3533,9 @@ function variants(options={}){
 function midi(song){
   if(!song?.marks.length)throw Error('Choose a passage.');
   const {p,beat,meter}=song.marks[0],offset=p*beat;
-  if(!offset)return J.phraseMidi(song);
-  const events=song.events.map(e=>({...e,time:e.time+offset}));
+  // Equal timbres still need independent note-offs at a unison.
+  const events=song.events.map(e=>({...e,time:e.time+offset,chorale:true}));
+  if(!offset)return J.phraseMidi({...song,events});
   const marks=[{p,time:0,beat:0,meter},...song.marks.map(e=>({...e,time:e.time+offset}))];
   return J.phraseMidi({events,marks,length:song.length+offset});
 }
@@ -3507,6 +3799,7 @@ function bindChoir(desk){
     txt('chListenHint','Fermata extends the last beat by 60%. Loop repeats a phrase or a pair of beats.'+
       (bass?'':' Whole chorale plays all six phrases once, with all four voices and no repeat.'));
     txt('chSaveHint','');
+    $('chToClass').hidden=bass||!['A','T','AT'].includes(q.open);
     register();paint();
     say(session?'Draft opened. Suggestions keep their stars.':'Tap an open voice and write a note, or let Open Jam fill the gaps.');
   }
@@ -3892,9 +4185,1051 @@ function bindChoir(desk){
       'Your draft is the partner part. Add a new line or loop it. The chorale desk keeps your original.');
   };
   if(G.ResizeObserver)new G.ResizeObserver(()=>{if(shown&&!$('choir').hidden)draw()}).observe($('chStaff'));
-  return {show,clearPlayback};
+  // A single draft per exercise across the class and the chorale desk.
+  // Borrowing marks only the chosen cells. Every borrow has one undo.
+  function draft(l){
+    const k=token(l);
+    if(!drafts.has(k))drafts.set(k,{work:C.state(l),undo:[]});
+    return drafts.get(k);
+  }
+  function borrow(l,answer,column=null){
+    const n=H.check(l.task,answer);
+    if(column!==null&&(!Number.isInteger(column)||column<0||column>=n))throw Error('Select a beat.');
+    const record=draft(l),cells=[];
+    for(let i=0;i<n;i++)for(const k of l.open){
+      if((column===null||column===i)&&answer[k][i]!==null&&answer[k][i]!==record.work.answer[k][i])cells.push([k,i]);
+    }
+    if(!cells.length)return true;
+    if(cells.some(([k,i])=>record.work.answer[k][i]!==null&&!record.work.assisted[k][i])&&
+      !G.confirm('Replace notes you wrote? Undo is available at the chorale desk.'))return false;
+    record.undo.push({work:copy(record.work),beat:column??0,part:l.open[0]});
+    if(record.undo.length>64)record.undo.shift();
+    for(const [k,i] of cells){
+      record.work.answer[k][i]=answer[k][i];
+      record.work.assisted[k][i]=true;
+    }
+    return true;
+  }
+  function write(l,i){
+    shown=true;settings(false);open(l);select(i);
+    say('Write or revise your line. Use Return to class to compare or teach it.');
+  }
+  $('chToClass').onclick=()=>desk.study(q,beat);
+  return {show,clearPlayback,draft:l=>copy(draft(l).work),borrow,write};
 }
 J.bindChoir=bindChoir;
+})(globalThis);
+
+</script>
+<script>
+/* Open Jam. Numerical port of the cue matching, linked incubation and
+   synthesis in Glion inner_theater/subconscious_lake.py at 69c4485.
+   CC0 source, see THIRD_PARTY.md. Only this task's controlled token
+   vocabulary, fixed parameters and a fresh query per column. */
+(function(G){
+'use strict';
+function choose(records,hits,levels){
+  const total=records[0].cues.length;
+  if(hits.some(m=>m.length>=total*.85))return null;
+  const used=[],covered=new Set();
+  let amount=0;
+  while(used.length<3){
+    let best=-1,gain=0;
+    for(let i=0;i<records.length;i++){
+      if(levels[i]<.22||used.includes(i))continue;
+      const fresh=hits[i].filter(v=>!covered.has(v)).length;
+      if(fresh&&fresh+.5*levels[i]>gain){best=i;gain=fresh+.5*levels[i]}
+    }
+    if(best<0)break;
+    used.push(best);
+    for(const h of hits[best])covered.add(h);
+    amount+=levels[best];
+  }
+  return used.length>=2&&covered.size/total>=.70&&amount>=.72?used.sort((a,b)=>a-b):null;
+}
+function recall(memories,query){
+  if(!memories.length)return [];
+  const cues=new Set(query);
+  const hits=memories.map(m=>m.cues.filter(token=>cues.has(token)));
+  const resonance=hits.map(m=>(.65*(m.length/cues.size)+.35*Math.min(1,m.length/2))*(.7+.3*.90));
+  const seen=new Set(),out=[];
+  let level=memories.map(()=>0);
+  const route=memories.map((_,i)=>i);
+  // A separate lake per part. Consecutive memories in the same phrase
+  // have a bidirectional link. No state crosses examination questions.
+  for(let tick=1;tick<=3;tick++){
+    level=level.map((b,i)=>{
+      let spread=0;
+      if(i&&memories[i-1].phrase===memories[i].phrase)spread+=.35*level[i-1];
+      if(i+1<level.length&&memories[i+1].phrase===memories[i].phrase)spread+=.35*level[i+1];
+      return Math.min(1.5,.85*b+.55*resonance[i]+.28*spread);
+    });
+    const group=choose(memories,hits,level);
+    if(group&&!seen.has(group.join('+'))){
+      seen.add(group.join('+'));
+      for(const id of group)level[id]*=.15;
+      out.push({ids:group,tick});
+    }
+    for(const id of route.slice().sort((i,j)=>level[j]-level[i])){
+      if(level[id]>=.72&&!seen.has(id)){
+        out.push({ids:[id],tick});seen.add(id);level[id]*=.15;
+      }
+      if(out.length>=5)return out;
+    }
+  }
+  return out;
+}
+(G.OpenJam??={}).recall=recall;
+})(globalThis);
+
+</script>
+<script>
+/* Two inner-voice learners with the same fixed musical support. The only
+   score data seen here are the masked task and deliberate examples. */
+(function(G){
+'use strict';
+const {harmony:H,recall}=G.OpenJam;
+const inputs=58,width=14,stride=inputs+2,parameters=width*stride;
+const pc=n=>(n%12+12)%12, range=n=>Array.from({length:n},(_,i)=>i);
+const inner=['A','T'],types=['glion','net'];
+function voice(task,part){
+  H.check(task);
+  if(!inner.includes(part)||H.parts.some(k=>k!==part&&task.voices[k].includes(null)))
+    throw Error('Give the other three voices.');
+}
+function rng(seed){
+  let n=seed>>>0;
+  return ()=>{n=(Math.imul(1664525,n)+1013904223)>>>0;return n/4294967296};
+}
+function init(seed){
+  const next=rng(seed);
+  return Float64Array.from({length:parameters},(_,i)=>i%stride===inputs+1?0:(next()-.5)*.52);
+}
+function readout(w,x,h){
+  let score=0;
+  for(let i=0;i<width;i++){
+    const k=i*stride;
+    let z=w[k+inputs];
+    for(let j=0;j<inputs;j++)z+=w[k+j]*x[j];
+    h[i]=Math.tanh(z);
+    score+=w[k+inputs+1]*h[i];
+  }
+  return score;
+}
+function normalize(logits){
+  const max=Math.max(...logits),shift=logits.map(v=>Math.exp(v-max));
+  const sum=shift.reduce((a,b)=>a+b,0);
+  return shift.map(v=>v/sum);
+}
+// One softmax over 20 possible sung pitches. Differentiate the shared
+// candidate scorer once per column. The base logit is constant.
+function gradient(w,candidates,target,grad){
+  grad.fill(0);
+  const p=normalize(candidates.map(c=>c.base+readout(w,c.x,c.h)));
+  for(let j=0;j<candidates.length;j++){
+    const {x,h,pitch}=candidates[j];
+    const err=p[j]-(pitch===target?1:0);
+    for(let u=0;u<width;u++){
+      const k=u*stride;
+      grad[k+inputs+1]+=err*h[u];
+      const amount=err*w[k+inputs+1]*(1-h[u]*h[u]);
+      grad[k+inputs]+=amount;
+      for(let t=0;t<inputs;t++)grad[k+t]+=amount*x[t];
+    }
+  }
+  return -Math.log(p[candidates.findIndex(c=>c.pitch===target)]);
+}
+function* fit(rows,seed){
+  const w=init(seed),grad=new Float64Array(parameters);
+  const order=range(rows.length),next=rng(seed+17);
+  // Rebuild from the same starting point each time. A revisited example
+  // replaces its predecessor. No update is ever made during listening.
+  for(let epoch=0;epoch<8;epoch++){
+    for(let j=order.length-1;j>0;j--){
+      const k=Math.floor(next()*(j+1));
+      [order[k],order[j]]=[order[j],order[k]];
+    }
+    let count=0;
+    for(const j of order){
+      gradient(w,rows[j].candidates,rows[j].target,grad);
+      for(let i=0;i<parameters;i++)w[i]-=.044/(1+.25*epoch)*(grad[i]+.001*w[i]);
+      if(++count%24===0)yield;
+    }
+  }
+  return w;
+}
+const harmonies=new Map();
+for(const intervals of [[0,4,7],[0,3,7],[0,3,6],[0,4,7,10],[0,3,7,10],[0,4,7,11],[0,3,6,10],[0,3,6,9]]){
+  for(let t=0;t<12;t++)harmonies.set(intervals.reduce((b,i)=>b|1<<pc(i+t),0),{root:t,size:intervals.length});
+}
+function context(task,k,i){
+  const {S,A,T,B}=task.voices;
+  const mid=k==='A'?T:A,top=S[i],other=mid[i],bass=B[i],root=task.key.tonic;
+  const up=k==='A'?top:other,lo=k==='A'?other:bass;
+  const last=i===B.length-1;
+  const cues=['sop_'+pc(top-bass),'inner_'+pc(other-bass),'span_'+pc(top-other),
+    'degree_'+pc(bass-root),'approach_'+(i?Math.sign(B[i]-B[i-1]):'start'),
+    'depart_'+(last?'end':Math.sign(B[i+1]-B[i])),
+    'figure_'+(i<task.pickup?'upbeat':(i-task.pickup)%task.meter===0?'strong':'weak')];
+  return {top,other,bass,root,up,lo,last,cues};
+}
+function choices(task,k,ctx){
+  const {top,other,bass,root,up,lo,last}=ctx;
+  const [min,max]=H.limits[k==='A'?1:2];
+  const scale=task.key.mode==='major'?[0,2,4,5,7,9,11]:[0,2,3,5,7,8,10,11];
+  const bits=1<<pc(top)|1<<pc(other)|1<<pc(bass);
+  return range(max-min+1).map(j=>{
+    const n=min+j,a=up-n,b=n-lo,d=pc(n-root);
+    const chord=harmonies.get(bits|1<<pc(n)),outside=Number(!scale.includes(d));
+    const wide=Math.max(0,a-12)+(k==='A'?Math.max(0,b-12):0);
+    const repeat=Number(a===0||b===0);
+    const centre=(2*j/(max-min)-1);
+    const base=-.32*centre**2-(a<0||b<0?13:0)-1.4*wide-.75*repeat-.72*outside+
+      (chord?(chord.size===3?1.35:.6):0)+(last&&chord?.root===task.cadence.tonic ? .95 : 0);
+    const x=new Float64Array(inputs);
+    x[pc(n-bass)]=x[12+pc(top-n)]=x[24+pc(n-other)]=x[36+d]=1;
+    x.set([k==='A'?1:-1,centre,Math.min(1,Math.abs(a)/12),Math.min(1,Math.abs(b)/12),
+      repeat,outside,Number(chord?.size===3),Number(chord?.size===4),Number(!!(bits&1<<pc(n))),Number(last)],48);
+    return {pitch:n,base,x,h:new Float64Array(width)};
+  });
+}
+function* steps(examples,seed=144){
+  if(!Array.isArray(examples)||examples.length>12||!Number.isInteger(seed)||seed<0||seed>4294967295)
+    throw Error('Check the lesson plan.');
+  const memory={A:[],T:[]},items=[];
+  for(const [phrase,{task,part:k,line}] of examples.entries()){
+    voice(task,k);
+    const [lo,hi]=H.limits[k==='A'?1:2];
+    if(!Array.isArray(line)||line.length!==task.voices.S.length||Array.from(line).some(n=>!Number.isInteger(n)||n<lo||n>hi))
+      throw Error('Teach a complete line inside the singing range.');
+    H.check(task,{...task.voices,[k]:line});
+    for(let i=0;i<line.length;i++){
+      const ctx=context(task,k,i);
+      items.push({candidates:choices(task,k,ctx),target:line[i]});
+      memory[k].push({phrase,cues:ctx.cues,fromBass:line[i]-ctx.bass,fromTop:ctx.top-line[i]});
+    }
+  }
+  const w=yield* fit(items,seed);
+  return {seed,w,memory};
+}
+function teach(examples,seed=144){
+  const iterator=steps(examples,seed);
+  for(;;){const v=iterator.next();if(v.done)return v.value}
+}
+// Each returned Glion memory votes for its interval over the bass and
+// its spacing below the soprano. The cap keeps one memory from repeating
+// its vote via both a direct association and a composite recollection.
+function votes(records,ctx,hits){
+  const ids=[...new Set(hits.flatMap(h=>h.ids))];
+  const vote=ids.map(id=>{
+    const m=records[id],same=m.cues.filter(k=>ctx.cues.includes(k)).length;
+    return {m,weight:(same/ctx.cues.length)**3};
+  });
+  return n=>{
+    let total=0;
+    for(const {m,weight} of vote){
+      const d=(n-ctx.bass)-m.fromBass;
+      total+=weight*((d===0?1.6:pc(d)===0?1:0)+(ctx.top-n===m.fromTop ? .8 : 0));
+    }
+    return 1.3*Math.log1p(total);
+  };
+}
+function distance(a,b,p,q){
+  const change=b-a,leap=Math.abs(change);
+  let cost=.22*leap+.31*Math.max(0,leap-4)+(leap===6 ? .55 : 0);
+  for(const key of ['top','other','bass']){
+    if((q[key]-p[key])*change<=0)continue;
+    const interval=Math.abs(p[key]-a)%12;
+    if((interval===0||interval===7)&&interval===Math.abs(q[key]-b)%12)cost+=3;
+  }
+  return cost;
+}
+// Solve a whole line. 'p' is the local pitch distribution before the
+// shared transition cost. A locked pitch is a hard constraint.
+function write(model,type,task,part){
+  voice(task,part);
+  if(!types.includes(type))throw Error('Choose a learner.');
+  const memory=model.memory[part],tables=[];
+  let prev=null;
+  for(const [i,locked] of task.voices[part].entries()){
+    const ctx=context(task,part,i),options=choices(task,part,ctx);
+    const hits=type==='glion'?recall(memory,ctx.cues):[];
+    const bonus=votes(memory,ctx,hits);
+    const logits=options.map(c=>c.base+(type==='net'?readout(model.w,c.x,c.h):bonus(c.pitch)));
+    const p=normalize(logits);
+    tables.push({first:options[0].pitch,p,hits,cues:ctx.cues});
+    const layer=[];
+    for(let j=0;j<options.length;j++){
+      const pitch=options[j].pitch;
+      if(locked!==null&&locked!==pitch)continue;
+      let best=null,value=prev?-Infinity:0;
+      if(prev)for(const m of prev){
+        const v=m.value-distance(m.pitch,pitch,m.ctx,ctx);
+        if(v>value){value=v;best=m}
+      }
+      layer.push({pitch,value:value+logits[j],back:best,ctx});
+    }
+    if(!layer.length)throw Error('A locked note lies outside the singing range.');
+    prev=layer;
+  }
+  const line=[];
+  for(let m=prev.reduce((a,b)=>a.value>=b.value?a:b);m;m=m.back)line.push(m.pitch);
+  const answer={...task.voices,[part]:line.reverse()};
+  H.check(task,answer);
+  return {answer,tables};
+}
+// For two gaps use the existing rule-based harmonizer to supply a
+// provisional partner. Alternate two passes. All originally given notes
+// stay in place. Only the given parts and the current draft enter each pass.
+function duet(model,task,alto='glion'){
+  H.check(task);
+  if(!types.includes(alto)||task.voices.S.includes(null)||task.voices.B.includes(null))throw Error('Keep both outer parts.');
+  const tenor=types.find(t=>t!==alto);
+  let answer=H.harmonize(task);
+  for(let j=0;j<2;j++)for(const [k,type] of [['A',alto],['T',tenor]]){
+    const q={...task,voices:{...answer,[k]:task.voices[k]}};
+    answer=write(model,type,q,k).answer;
+  }
+  H.check(task,answer);return answer;
+}
+G.OpenJam.apprentice={teach,steps,write,duet,parameters,inputs,width};
+})(globalThis);
+
+</script>
+<script>
+/* The seminar owns the two scores. Learners receive plain masked tasks.
+   Only training lines explicitly chosen in the practice tune replace Bach. */
+(function(G){
+'use strict';
+const {harmony:H,chorale:C,apprentice:L}=G.OpenJam;
+const parts=['A','T'];
+function fresh(){return {step:6,lines:Array(12).fill(null)}}
+function index(q){
+  if(q.work!=='269'||!parts.includes(q.open))throw Error('Teach an inner voice from the practice tune.');
+  return q.phrase*2+parts.indexOf(q.open);
+}
+function readLine(k,line,size){
+  const [lo,hi]=H.limits[k==='A'?1:2];
+  if(!Array.isArray(line)||line.length!==size||Array.from(line).some(n=>!Number.isInteger(n)||n<lo||n>hi))
+    throw Error('Finish the '+(k==='A'?'alto':'tenor')+' line within '+H.note(lo)+'–'+H.note(hi)+' first.');
+  return line.slice();
+}
+function replace(plan,q,line){
+  const id=index(q),lines=plan.lines.slice();
+  lines[id]=line===null?null:readLine(q.open,line,q.size);
+  return {step:Math.max(plan.step,q.phrase+1),lines};
+}
+function practice(plan){
+  const items=[];
+  for(let phrase=0;phrase<plan.step;phrase++)for(const part of parts){
+    const q=C.lesson('269',phrase,part);
+    items.push({task:q.task,part,line:plan.lines[index(q)]?.slice()||q.reference[part].slice()});
+  }
+  return items;
+}
+function train(plan){return L.teach(practice(plan))}
+function write(model,seat,q){
+  if(q.open==='AT')return L.duet(model,q.task,seat);
+  return L.write(model,seat,q.task,q.open).answer;
+}
+function mark(q,answer){
+  const r=H.review(q.task,answer),c=H.compare(q.task,answer,q.reference);
+  return {points:r.score,pass:r.pass,flags:r.issues.filter(x=>!x.fixed).length,
+    same:c.pitch.matches,total:c.pitch.total};
+}
+function song(q,answer,options={}){
+  return C.reading(q,answer,{...options,read:'draft'});
+}
+// All hearings use the same given parts, register, tuning, tempo and
+// instrument. The edition retains its passing notes only on explicit reveal.
+function sequence(q,takes,options={}){
+  const marks=[],events=[],starts=[];
+  let length=0,patch;
+  for(const [n,answer] of takes.entries()){
+    const clip=answer==='source'?C.reading(q,q.reference,{...options,read:'source'}):song(q,answer,options);
+    if(n)length+=.85;
+    starts.push(length);
+    for(const e of clip.events)events.push({...e,time:length+e.time});
+    for(const m of clip.marks)marks.push({...m,time:length+m.time,take:n});
+    patch=clip.patch;length+=clip.length;
+  }
+  return {length,patch,events,marks,starts};
+}
+// Join the six settings on the edition's timeline. Keep the two outer
+// parts with their original durations, including ties across boundaries.
+function recital(model,options={}){
+  const {bpm=72,colour='organ',first='net'}=options;
+  if(!['net','glion'].includes(first))throw Error('Choose the first alto.');
+  const source=C.full('347',{bpm,colour}),takes=[];
+  const events=source.events.filter(e=>e.lane==='Soprano'||e.lane==='Bass');
+  for(let i=0;i<6;i++){
+    const q=C.lesson('347',i,'AT');
+    const alto=i%2?(first==='net'?'glion':'net'):first;
+    const answer=write(model,alto,q);
+    const inner=C.reading(q,answer,{bpm,colour,listen:'open'});
+    const start=source.marks.find(m=>m.phrase===i).time;
+    for(const e of inner.events)events.push({...e,time:e.time+start});
+    takes.push({q,answer,alto});
+  }
+  return {...source,events:events.sort((a,b)=>a.time-b.time),takes};
+}
+// The three prep beats complete the pickup measure. WAV practice copies
+// include the pitch cue. MIDI uses three beats of rest instead.
+function rehearse(concert,part,mode,lead=true){
+  if(!parts.includes(part)||!['all','solo','minus'].includes(mode))throw Error('Choose a rehearsal part.');
+  const lane=H.names[H.parts.indexOf(part)],p=concert.marks[0].p,delay=lead?3*p:0;
+  const events=concert.events.filter(e=>mode==='all'||(e.lane===lane)===(mode==='solo'))
+    .map(e=>({...e,time:e.time+delay}));
+  const marks=concert.marks.map(m=>({...m,time:m.time+delay,n:concert.takes[m.phrase].answer[part][m.column]}));
+  if(lead){
+    const J=G.OpenJam,first=marks[0].n;
+    events.unshift({...J.event('piano',first,0,p*.86,.36),lane:'Guide'},
+      ...[1,2].map(i=>({...J.event('rim',37,i*p,.1,.24),lane:'Guide'})));
+    marks.unshift(...[0,1,2].map(beat=>({time:beat*p,p,meter:4,beat,phrase:-1,n:first})));
+  }
+  return {length:concert.length+delay,patch:concert.patch,events,marks};
+}
+// A single intervention. Keep the same seed, order, examples and number
+// of passes. This is an alternative alto, never a change to the edition.
+function experiment(){
+  const q=C.lesson('269',0,'A');
+  const answer=JSON.parse(JSON.stringify(q.reference));
+  answer.A[6]=60;
+  return {q,answer,plan:replace(fresh(),q,answer.A)};
+}
+// Answer each question independently. The comparison never sends either
+// model its counterpart's output or the transfer reference.
+function trace(initial,changed){
+  const notes=[],counts={glion:0,net:0};
+  for(const seat of ['glion','net'])for(const k of parts)for(let i=0;i<6;i++){
+    const q=C.lesson('347',i,k);
+    const a=write(initial,seat,q),b=write(changed,seat,q);
+    for(let j=0;j<q.size;j++)if(a[k][j]!==b[k][j]){
+      counts[seat]++;
+      notes.push({seat,part:k,phrase:i,column:j,earlier:a[k][j],later:b[k][j]});
+    }
+  }
+  return {notes,counts};
+}
+// Ear training. Each foil is one note proposed by one of the two
+// students at the default setting. Freeze that bank for fair retries.
+const prompts=[
+  [2,66,'The alto dips a whole step from F♯ and returns. Listen for the small valley.'],
+  [2,57,'The tenor repeats C♯ as the bass reaches it an octave lower. Then the tenor drops to A.'],
+  [3,66,'The alto drops a third from G♯ to E. That E stays put while the soprano falls a semitone.'],
+  [4,62,'C♯ stays in the tenor as the bass reaches B. Listen for the repeated pitch before the descent.'],
+  [4,68,'The alto rises by a semitone from G♯ and meets the soprano on A.'],
+  [0,62,'The tenor begins a fifth above C♯ in the bass and rises a semitone to A.'],
+  [1,69,'The alto approaches B from A♯ below. Listen for the semitone into the first downbeat.'],
+  [5,63,'The tenor rises a semitone from C♯ to D. That last third above the B bass gives the close its minor color.'],
+  [4,68,'The alto takes a whole step up from E to F♯, then leaps a third to A.'],
+  [0,57,'Listen for G♯, A, G♯ in the tenor. A small arch crosses the bar line.'],
+  [1,70,'The alto falls a whole step from B. Hear the minor third above F♯ in the bass.'],
+  [1,64,'The tenor holds F♯ across the bar line as the bass reaches F♯ an octave below it.']
+];
+function ear(id,first=true){
+  if(!Number.isInteger(id)||!prompts[id])throw Error('Choose an ear exercise.');
+  const k=parts[id%2],q=C.lesson('347',Math.floor(id/2),k);
+  const [i,n,why]=prompts[id],right=q.reference,wrong={...right,[k]:right[k].slice()};
+  wrong[k][i]=n;
+  const from=Math.max(0,Math.min(q.size-3,i-1)),to=from+3;
+  const choices=first?[right,wrong]:[wrong,right];
+  return {q,i,k,right,wrong,first,why,from,to,choices};
+}
+function earMusic(prompt,which,options={}){
+  const {q,from,to,choices,right}=prompt;
+  const solo=which!=='all',answer=which==='A'?choices[0]:which==='B'?choices[1]:right;
+  return C.reading(q,answer,{...options,read:'outline',breath:false,listen:solo?q.open:'all',from,to});
+}
+function pack(plan,model){
+  return JSON.stringify({format:'open-jam-class-1',practice:'269',step:plan.step,lines:plan.lines,
+    memory:model.memory,weights:Array.from(model.w)})+'\n';
+}
+function unpack(data){
+  const valid=ok=>{if(!ok)throw Error('Choose a complete classroom file saved from this edition.')};
+  valid(typeof data==='string'&&data.length>0&&data.length<=98304);
+  const x=JSON.parse(data);
+  valid(x&&Object.keys(x).length===6&&x.format==='open-jam-class-1'&&x.practice==='269'&&
+    Number.isInteger(x.step)&&x.step>=0&&x.step<=6&&Array.isArray(x.lines)&&x.lines.length===12&&
+    Array.isArray(x.weights)&&x.weights.length===L.parameters&&x.memory);
+  const lines=x.lines.map((line,i)=>line===null?null:readLine(parts[i%2],line,C.lesson('269',Math.floor(i/2)).size));
+  const plan={step:x.step,lines};
+  // Reconstruct before accepting supplied data. Compare every pitch, cue
+  // and parameter. Allow last-bit math library differences across devices.
+  const model=train(plan);
+  valid(x.weights.every((w,i)=>Number.isFinite(w)&&Math.abs(w-model.w[i])<1e-8));
+  valid(JSON.stringify(x.memory)===JSON.stringify(model.memory));
+  return {plan,model};
+}
+G.OpenJam.seminar={fresh,index,replace,practice,train,write,mark,sequence,recital,rehearse,experiment,trace,ear,earMusic,pack,unpack};
+})(globalThis);
+
+</script>
+<script>
+/* Open Jam · The inner voices. A and B are blind to the listener by
+   default. This is a local lesson. It is not a controlled listening trial. */
+(function(G){
+'use strict';
+const J=G.OpenJam,{harmony:H,chorale:C,seminar:U,apprentice:L}=J;
+const $=id=>document.getElementById('cl'+id);
+const text=(id,word)=>{$(id).textContent=word};
+const show=(id,on)=>{$(id).hidden=!on};
+const press=(id,on)=>$(id).setAttribute('aria-pressed',String(on));
+const names={glion:'Glion',net:'Network'},other={A:'B',B:'A'};
+const seats=['A','B'],keys=['A','B','Mine','Bach'];
+const partNames={A:'alto',T:'tenor',AT:'inner voices'};
+function bindClassroom(desk){
+  const cold=L.teach([]);
+  const voice=G.location.hash==='#together'?'AT':'A';
+  let q=C.lesson(G.location.hash==='#teach'?'269':'347',0,voice),beat=0,left=0;
+  let plan=U.fresh(),model=null,order,readings,stats=null,revision=0;
+  let visible=false,revealed=false,solo=false,selected='A',seat='A',frame=null;
+  let fileRequest=0,proposal=null,decisions={};
+  let trail=null,where=0,original=null;
+  const custom=()=>plan.lines.some(Boolean);
+  $('Trail').open=G.location.hash==='#one-note';
+  $('Recital').open=G.location.hash==='#sing';
+  let quiz=null,round=0,score=[],heard=false;
+  let firstEntry=true;
+  const active=()=>desk.active()?.mode==='classroom';
+  const stop=()=>{if(active())desk.finish()};
+  const say=words=>text('Remark',words);
+  const pair=()=>q.open==='AT';
+  const aName=k=>revealed?names[order[k]]:'Take '+k;
+  const title=k=>other[k]?aName(k)+(revealed&&pair()?' · alto':''):
+    ({Mine:'My draft',Bach:'Bach',Before:'Before practice',Given:'Given parts',Taught:'Teaching example',Local:'One chord',Example:'New alto',Edition:'Original alto',Earlier:'Original lesson'})[k];
+  const pitches=(what,i)=>[...q.open].map(k=>readings[what][k][i]===null?'—':J.stave.spelling(q,readings[what][k][i])).join(' / ');
+  const differences=()=>q.task.voices.S.map((_,i)=>i).filter(i=>
+    [...q.open].some(k=>readings.A[k][i]!==readings.B[k][i]));
+  function pick(l,i=0){
+    if(q.work!==l.work||q.phrase!==l.phrase||q.open!==l.open){
+      seat=selected='A';revealed=false;solo=false;order=null;
+    }else selected='Mine';
+    q=l;beat=i;left=0;frame=null;
+  }
+  function prepare(){
+    stop();
+    if(!['A','B','Mine','Bach','Before','Given'].includes(selected))selected=seat;
+    if(!order)order=Math.random()<.5?{A:'net',B:'glion'}:{A:'glion',B:'net'};
+    const initial=U.write(cold,'net',q);
+    readings={Given:q.task.voices,Bach:q.reference,Mine:desk.choir.draft(q).answer,Before:initial};
+    decisions={};
+    for(const k of seats){
+      if(model&&!pair()){
+        const result=L.write(model,order[k],q.task,q.open);
+        decisions[k]=result.tables;
+        readings[k]=result.answer;
+      }else readings[k]=model?U.write(model,order[k],q):initial;
+    }
+    $('Tune').value=q.work;$('Voice').value=q.open;$('Number').value=String(q.phrase);
+    const practice=q.work==='269',part=partNames[q.open];
+    $('A').parentNode.classList.toggle('isPair',pair());
+    text('Title',q.edition+' · '+(practice?'Practice':'Transfer')+' · Phrase '+(q.phrase+1)+' / 6');
+    text('Intro',pair()?'Two students share the inner voices. They exchange parts in the second take.':
+      'Two students write the '+part+'. Listen for where they part ways. Which line would you sing?');
+    text('Solo',pair()?'Both alone':'Solo '+part);press('Solo',solo);
+    text('Together',pair()?'Take the alto':'Play together');
+    text('Open',pair()?'Write both':'Write mine');
+    text('Practice',practice&&q.open!=='AT'?'Next practice phrase':'Teach a phrase');
+    text('Exam',practice?'Test this voice':'Next test phrase');
+    show('TeachBox',practice&&!pair());
+    if(practice&&!pair()){
+      const custom=plan.lines[U.index(q)];
+      readings.Taught={...q.reference,[q.open]:custom||q.reference[q.open]};
+      $('Restore').disabled=!custom||!model;
+      text('TeachHint',(q.phrase>=plan.step?'This example is outside the current practice range. ':
+        custom?'The class uses your saved example here. ':'Bach supplies the current example. ')+
+        'Teaching replaces this practice line, including any borrowed notes. Other drafts stay private.');
+    }
+    text('TeachMsg','');text('Saved','');
+    text('Count',plan.step+' / 6');$('Study').value=String(plan.step);
+    for(const id of ['A','B','Both','Reveal','UseA','UseB','Copy','Before','Compare','Save','Teach','Together'])$(id).disabled=!model;
+    if(!model){
+      text('Progress','Studying the selected phrases on this device…');
+      say('Preparing both takes…');
+    }else{
+      const n=model.memory.A.length+model.memory.T.length;
+      const count=plan.lines.filter(Boolean).length;
+      text('Progress',n+' Glion memories · '+L.parameters+' network parameters · '+count+' custom '+(count===1?'line':'lines')+' in this session');
+      say('Tap a reading below the staff to hear it. Tap a beat to compare its notes.');
+    }
+    $('Apply').disabled=!model;
+    show('Effects',!!model&&custom());
+    if(model&&custom()&&$('Trail').open)describeTrace();
+    showNames();draw();warmup();
+    if($('Report').open)report();
+  }
+  function showNames(){
+    text('Reveal',revealed?'Hide names':'Reveal names');press('Reveal',revealed);
+    for(const k of seats)$(k).querySelector('span').textContent=aName(k);
+    const diff=differences().length;
+    $('Diff').disabled=!diff||!model;$('Excerpt').disabled=!model;
+    text('Diff',!model?'Comparing…':diff?'Next difference · '+diff:'Identical lines');
+    const sums=seats.map(k=>U.mark(q,readings[k]));
+    let message;
+    if(!revealed)message='Borrow a beat from either take. Or sing the missing part while the other voices play.';
+    else message=seats.map((k,i)=>{
+      const m=sums[i],who=title(k)+(pair()? ', '+names[order[other[k]]]+' · tenor':'');
+      return k+' is '+who+'. '+m.same+' of '+m.total+' pitches match the edition. '+(m.pass?'Passes the rules.':'Check the voice leading.');
+    }).join(' ');
+    if(revealed&&q.work==='347'&&q.open==='A'&&q.phrase===0&&sums.every(m=>m.same===7)&&diff===2)message+=' They differ from Bach in two different places. Can you combine their answers?';
+    text('Instructions',message);
+    show('Lens',revealed&&!!model&&!pair());
+    text('Prompt',!pair()?'Choose a beat, then borrow its '+partNames[q.open]+' note.':'Borrow the two middle notes of a chord, then edit each voice separately.');
+  }
+  function describeBeat(i){
+    if($('Lens').hidden||!$('Lens').open||!decisions.A||!decisions.B)return;
+    const table=$('Ranks');table.replaceChildren();
+    const glion=seats.find(k=>order[k]==='glion');
+    const candidates=[];
+    for(const k of [glion,other[glion]]){
+      const t=decisions[k][i],written=readings[k][q.open][i];
+      const best=t.first+t.p.indexOf(Math.max(...t.p)),row=table.insertRow();
+      for(const s of [aName(k),H.note(best),H.note(written)])row.insertCell().textContent=s;
+      if(best!==written)candidates.push({k,best});
+    }
+    const hits=decisions[glion][i].hits,n=new Set(hits.flatMap(h=>h.ids)).size;
+    text('Memory',n?'Glion retrieved '+n+' distinct practice '+(n===1?'memory':'memories')+
+      ' for this beat. A shared rule weighs leaps and parallel motion in both lines.':
+      'Glion retrieved no memories here. The common rules still apply.');
+    const changes=decisions.A.map((_,j)=>j).filter(j=>seats.some(k=>{
+      const {p,first}=decisions[k][j];
+      return first+p.indexOf(Math.max(...p))!==readings[k][q.open][j];
+    }));
+    $('Revision').disabled=!changes.length;
+    text('Revision',changes.length?'Next revision · '+changes.length:'No revisions');
+    $('Revision').onclick=changes.length?()=>jump(changes.find(j=>j>i)??changes[0]):null;
+    const candidate=candidates.find(v=>v.k===seat)||candidates[0];
+    if(lastButton!==$('Local')){
+      $('Local').disabled=!candidate;
+      text('Local',candidate?'Hear '+aName(candidate.k)+' both ways':'Both kept their first choice');
+      $('Local').onclick=candidate?()=>{
+        if(active()&&desk.active().button==='Local'){stop();return}
+        stop();beat=i;
+        const {k,best}=candidate,line=readings[k][q.open].slice();
+        line[i]=best;readings.Local={...readings[k],[q.open]:line};
+        hear('Local',['Local',k],true);
+      }:null;
+    }
+  }
+  $('Lens').ontoggle=()=>describeBeat(frame?.column??beat);
+  function draw(){
+    if(!visible||!readings)return;
+    const key=frame?.key||selected,i=frame?.column??beat,answer=readings[key];
+    left=J.stave.drawStaff($('Staff'),q,answer,{playing:frame?i:-1,selected:beat,left,labels:H.review(q.task,answer).chords},jump).left;
+    describeBeat(i);
+    text('Take',!model&&other[key]?'Starting line':title(key));
+    text('Time',C.atBeat(q,i)+' · '+(i+1)+'/'+q.size);
+    text('Position',pitches(key,i));
+    $('PrevBeat').disabled=i===0;$('NextBeat').disabled=i===q.size-1;
+    for(const k of keys){
+      press(k,key===k);$(k).querySelector('strong').textContent=pitches(k,i);
+    }
+    text('UseA','Borrow A · '+pitches('A',i));text('UseB','Borrow B · '+pitches('B',i));
+    if(lastButton!==$('Compare'))text('Compare',seat+' before & after');
+    text('Copy','Copy '+(other[key]?key:seat)+' to mine');
+    const gaps=H.review(q.task,readings.Mine).missing;
+    text('MineText',gaps?'My draft · '+gaps+(gaps===1?' note':' notes')+' still open. Borrowed notes get a star in the editor.':
+      'My draft is complete. Compare it with the others or revise it at the chorale desk.');
+    text('Export',title(selected)+' · '+q.edition+' · phrase '+(q.phrase+1)+'. Exports include all sounding parts.');
+  }
+  function jump(i){
+    if(i<0||i>=q.size)return;
+    if(frame)selected=frame.key;
+    if(other[selected])seat=selected;
+    stop();beat=i;draw();
+    say('A · '+pitches('A',i)+'     B · '+pitches('B',i)+'     Mine · '+pitches('Mine',i));
+  }
+  function borrow(k,all){
+    beat=frame?.column??beat;stop();
+    if(!model||!desk.choir.borrow(q,readings[k],all?null:beat))return;
+    seat=k;selected='Mine';readings.Mine=desk.choir.draft(q).answer;
+    say((all?'Copied '+k:'Borrowed '+k+' at '+C.atBeat(q,beat))+'. Undo is available under Edit my draft.');
+    draw();
+  }
+  // Pause between small batches to leave room for paint and navigation.
+  // Jobs are private to one revision. Never resume a superseded job.
+  function study(next,notice='',verified=null){
+    stop();cancelFile();
+    const job=++revision;
+    arrangement=null;text('MusicFile','');
+    plan=next;stats=null;trail=null;where=0;order=null;model=verified;selected=seat='A';revealed=false;
+    prepare();
+    if(model){say(notice);return}
+    const work=L.steps(U.practice(plan));
+    function run(){
+      if(!visible||job!==revision)return;
+      if(active()){G.setTimeout(run,80);return}
+      const start=performance.now();
+      do{
+        const v=work.next();
+        if(v.done){
+          model=v.value;if(!custom())original={step:plan.step,model};prepare();
+          if(notice){say(notice);text('TeachMsg',notice)}
+          return;
+        }
+      }while(performance.now()-start<8);
+      G.setTimeout(run,0);
+    }
+    G.setTimeout(run,0);
+  }
+  function report(){
+    if(!model){$('Rows').replaceChildren();text('Results','Studying…');text('Note','');return}
+    if(!stats){
+      stats=[];
+      for(const [label,m,s] of [['Before',cold,'net'],['Glion',model,'glion'],['Network',model,'net']]){
+        let hits=0,total=0,ok=0;
+        for(let i=0;i<6;i++)for(const part of ['A','T']){
+          const l=C.lesson('347',i,part),a=U.mark(l,U.write(m,s,l));
+          hits+=a.same;total+=a.total;ok+=Number(a.pass);
+        }
+        stats.push([label,hits+' / '+total,ok+' / 12']);
+      }
+    }
+    text('Results','BWV 347 after '+plan.step+' practice phrases from BWV 269. Exact notes and part-writing checks measure different things.');
+    const tbody=$('Rows');tbody.replaceChildren();
+    for(const record of stats){
+      const row=tbody.insertRow();
+      for(const word of record)row.insertCell().textContent=word;
+    }
+    text('Note',q.work==='269'?'The current tune is for practice. Test drafts never enter these examples.':
+      'The students never train on this tune. The app checks their answers after the parts have been written.');
+  }
+  // Full-length accompaniment uses the same task and learners as the desk.
+  // Build the arrangement once per practice plan, instrumentation and tempo.
+  let arrangement=null,liveConcert=false;
+  const concertKeys=['Concert','Guide','Minus','Backing','Ensemble'];
+  const performanceMode={Concert:'all',Guide:'solo',Minus:'minus'};
+  function concert(){
+    if(!arrangement&&model)arrangement=U.recital(model,{bpm:+$('Tempo').value,colour:$('Tone').value,first:$('Lead').value});
+    return arrangement;
+  }
+  function cue(clip,idx){
+    const m=clip.marks[idx],next=clip.marks[idx+1],k=$('Lane').value;
+    const entry=m.phrase===-1;
+    const t=concert().takes[entry?0:m.phrase];
+    const author=k==='A'?t.alto:t.alto==='net'?'glion':'net';
+    text('Role',entry?'Count in · '+(m.beat+1)+' of 3':'Phrase '+(m.phrase+1)+' / 6 · beat '+(m.beat+1)+' · '+names[author]+' '+partNames[k]);
+    text('Pitch',H.note(m.n));
+    text('Ahead',entry?(m.beat<2?'Enter on 4':'Enter next'):next?
+      (next.column===m.column&&next.phrase===m.phrase?'Hold':(next.phrase!==m.phrase?'Next phrase · ':'Next · ')+H.note(next.n)):'End');
+    text('Line',t.answer[k].map((n,i)=>!entry&&i===m.column?'['+H.note(n)+']':H.note(n)).join(' '));
+  }
+  function warmup(){
+    if(!$('Recital').open)return;
+    for(const id of concertKeys)$(id).disabled=!model;
+    if(!model){text('Role','Preparing…');for(const id of ['Pitch','Ahead','Line','Arrival'])text(id,'');return}
+    const t=concert(),k=$('Lane').value;
+    const c=U.rehearse(t,k,'solo',false);
+    cue(c,0);
+    text('Role','Start on · '+partNames[k]+' · '+$('Tempo').value+' BPM');
+    text('Ahead','Enter on 4');
+    const fourth=t.takes[3].answer;
+    text('Arrival','Listen to the end of phrase four. The alto lands on '+H.note(fourth.A.at(-1))+
+      ' and the tenor on '+H.note(fourth.T.at(-1))+' above B. Switch the first alto and compare.');
+  }
+  $('Recital').ontoggle=()=>{if($('Recital').open)warmup();else if(liveConcert)stop()};
+  function adjust(){
+    stop();arrangement=null;text('MusicFile','');warmup();
+  }
+  $('Lane').onchange=$('Lead').onchange=adjust;
+  for(const id of Object.keys(performanceMode))$(id).onclick=()=>hear(id,[],false,null,performanceMode[id]);
+  $('Backing').onclick=$('Ensemble').onclick=event=>{
+    if(!model)return;
+    stop();
+    const full=event.currentTarget.id==='clEnsemble',k=$('Lane').value,lead=$('Lead').value;
+    const base='Open-Jam-BWV-347-'+lead+'-first';
+    if(full)desk.save(C.midi(concert()),'audio/midi',base+'.mid');
+    else desk.save(J.phraseWav(U.rehearse(concert(),k,'minus')),'audio/wav',base+'-without-'+partNames[k]+'.wav');
+    text('MusicFile',full?'Prepared all four parts with the pickup.':'Prepared the backing track without '+partNames[k]+', including the count in.');
+  };
+  function clearPlayback(reason){
+    frame=null;
+    if(liveConcert){liveConcert=false;warmup()}
+    if(lastButton){lastButton.textContent=lastText;lastButton=null}
+    text('Both','Hear A then B');
+    $('Both').disabled=!model;
+    draw();
+    if(reason)say(reason);
+  }
+  let lastButton=null,lastText='';
+  function song(keys,short=false,exportAll=false){
+    const from=short?Math.max(0,beat-1):0,to=short?Math.min(q.size,beat+2):q.size;
+    const listen=solo&&!exportAll&&!keys.includes('Given')?'open':'all';
+    return U.sequence(q,keys.map(k=>k==='Bach'?'source':readings[k]),
+      {from,to,listen,bpm:+$('Tempo').value,colour:$('Tone').value,breath:!short});
+  }
+  async function hear(id,orderKeys,short=false,ear=null,performance=null){
+    if(active()&&desk.active().button===id){stop();return}
+    stop();
+    const set=k=>{selected=k;if(other[k])seat=k};
+    if(!ear&&!performance)set(orderKeys[0]);
+    const clip=performance?U.rehearse(concert(),$('Lane').value,performance):ear?U.earMusic(quiz,ear,{bpm:+$('Tempo').value,colour:$('Tone').value}):song(orderKeys,short);
+    if(!clip.events.length){draw();say('That part is empty. Add a note or turn off solo.');return}
+    let s;
+    try{
+      s=desk.create('classroom');s.button=id;
+      lastButton=keys.includes(id)?$(id).querySelector('span'):$(id);
+      lastText=lastButton.textContent;
+      lastButton.textContent='Stop';
+      $('Both').disabled=false;
+      if(id!=='Both'&&!ear)text('Both','Stop');
+      s.order=orderKeys;
+      if(performance){liveConcert=true;text('MusicFile','')}
+      else if(!ear){
+        say(orderKeys.map(title).join(' → ')+(solo&&id!=='Given'?' · open parts only.':'.'));
+        draw();
+      }
+      await s.resume;if(desk.active()!==s)return;
+      s.ready=true;
+      const start=s.ctx.currentTime+.08;
+      let j=0,mark;
+      function tick(){
+        if(desk.active()!==s)return;
+        const now=s.ctx.currentTime,dt=now-start;
+        if(dt>=clip.length){
+          if(ear==='all'&&!heard){
+            heard=true;
+            if(score[round]===undefined){
+              $('VoteA').disabled=$('VoteB').disabled=false;
+              text('Verdict','Listen to A and B. Which one was inside the phrase?');
+            }
+          }
+          desk.finish();return;
+        }
+        while(j<clip.events.length&&clip.events[j].time<=dt+.15){
+          const e=clip.events[j++];
+          if(start+e.time>=now-.03)desk.sound(s,e,start);
+        }
+        if(ear)return;
+        const m=clip.marks.findLast(v=>v.time<=dt);
+        if(!m||mark===m)return;
+        mark=m;
+        if(performance){cue(clip,clip.marks.indexOf(m));return}
+        const key=orderKeys[m.take];
+        set(key);frame={key,column:m.column};
+        draw();
+      }
+      tick();
+      s.timer=G.setInterval(()=>{try{tick()}catch{desk.finish('Playback paused. Try playing again.')}},24);
+    }catch{
+      if(s&&desk.active()===s)desk.finish();
+      if(performance)text('MusicFile','Audio unavailable. Try the full browser.');
+      else if(ear)text('Verdict','Open the full browser to use audio.');
+      else say('Audio unavailable. Try the full browser.');
+    }
+  }
+  function settings(on){
+    show('Settings',on);$('Choose').setAttribute('aria-expanded',String(on));
+    text('Choose',on?'Close':'Change lesson');
+  }
+  function change(work,i,part){
+    stop();cancelFile();pick(C.lesson(work,i,part));selected=seat;prepare();
+  }
+  const top=()=>$('Heading').scrollIntoView({block:'start'});
+  for(let i=1;i<=6;i++)$('Number').add(new Option(i+' of 6',String(i-1)));
+  $('Choose').onclick=()=>settings($('Settings').hidden);
+  $('Done').onclick=()=>settings(false);
+  $('Tune').onchange=$('Voice').onchange=$('Number').onchange=()=>change($('Tune').value,+$('Number').value,$('Voice').value);
+  $('Next').onclick=()=>change(q.work,(q.phrase+1)%6,q.open);
+  $('Practice').onclick=()=>{
+    change('269',q.work==='269'&&!pair()?(q.phrase+1)%6:q.phrase,pair()?'A':q.open);
+    top();
+    say('Write your line, then choose Teach my line to use it as an example.');
+  };
+  $('Exam').onclick=()=>{change('347',q.work==='347'?(q.phrase+1)%6:q.phrase,q.open);top()};
+  $('Together').onclick=()=>{
+    change(q.work,q.phrase,pair()?'A':'AT');top();hear('Both',seats);
+  };
+  $('Open').onclick=$('Edit').onclick=()=>desk.write(q,frame?.column??beat);
+  $('PrevBeat').onclick=()=>jump((frame?.column??beat)-1);
+  $('NextBeat').onclick=()=>jump((frame?.column??beat)+1);
+  $('Diff').onclick=()=>{
+    const ix=differences();
+    if(ix.length)jump(ix.find(i=>i>(frame?.column??beat))??ix[0]);
+  };
+  $('Reveal').onclick=()=>{stop();revealed=!revealed;showNames();draw();say(revealed?(pair()?'Each button names the alto. The other student sings tenor.':'A · '+aName('A')+'     B · '+aName('B')+'. Compare the pitches below.'):'Names hidden. Listen again.')};
+  $('Solo').onclick=()=>{stop();solo=!solo;press('Solo',solo);say(solo?'Hear only the open parts on the next play.':'Hear the whole texture.')};
+  $('UseA').onclick=()=>borrow('A',false);$('UseB').onclick=()=>borrow('B',false);
+  $('Copy').onclick=()=>borrow(seat,true);
+  for(const id of [...keys,'Before','Given','Taught'])$(id).onclick=()=>hear(id,[id]);
+  $('Both').onclick=()=>active()?stop():hear('Both',seats);
+  $('Compare').onclick=()=>hear('Compare',['Before',seat]);
+  $('Excerpt').onclick=()=>hear('Excerpt',seats,true);
+  $('Tempo').oninput=()=>{stop();text('Rate',$('Tempo').value+' BPM')};
+  $('Tempo').onchange=$('Tone').onchange=adjust;
+  $('Study').oninput=()=>text('Count',$('Study').value+' / 6');
+  $('Study').onchange=()=>study({...plan,step:+$('Study').value});
+  $('Teach').onclick=()=>{
+    stop();
+    try{
+      const next=U.replace(plan,q,readings.Mine[q.open]);
+      if(plan.lines[U.index(q)]&&!G.confirm('Replace your previous teaching example with this line?'))return;
+      $('Trail').open=true;
+      study(next,'Both students studied your line. Open Follow one note to hear what carried over.');
+    }catch(e){text('TeachMsg',e.message)}
+  };
+  $('Restore').onclick=()=>{if(G.confirm('Remove this teaching example and restore Bach’s line?'))study(U.replace(plan,q,null),'Bach’s practice line restored.')};
+  $('Report').ontoggle=()=>{if($('Report').open)report()};
+  function describeTrace(){
+    if(!custom()||!model)return;
+    if(!trail){
+      // Freeze the curriculum length when isolating an editorial change.
+      if(!original||original.step!==plan.step)original={step:plan.step,model:U.train({...U.fresh(),step:plan.step})};
+      trail=U.trace(original.model,model);
+    }
+    const {notes,counts}=trail;
+    text('Changes','Against the same '+plan.step+' practice phrases with the original notes, Glion changed '+
+      counts.glion+' of 96 pitches and the network changed '+counts.net+' of 96.'+
+      (notes.length?' Listen to the original result first, then the new one.':' A memory or weight can change even if no selected pitches change.'));
+    show('Follow',notes.length>0);
+    if(!notes.length)return;
+    const t=notes[where],l=C.lesson('347',t.phrase,t.part);
+    text('TraceNote',(where+1)+' / '+notes.length+' · '+names[t.seat]+' · '+partNames[t.part]+
+      ' · BWV 347, phrase '+(t.phrase+1)+' · '+C.atBeat(l,t.column)+' · '+H.note(t.earlier)+' → '+H.note(t.later));
+  }
+  $('Trail').ontoggle=()=>{if($('Trail').open)describeTrace()};
+  $('Demo').onclick=()=>{
+    if(active()&&desk.active().button==='Demo'){stop();return}
+    const demo=U.experiment();
+    change('269',0,'A');beat=6;
+    readings.Edition=demo.q.reference;readings.Example=demo.answer;
+    top();hear('Demo',['Edition','Example'],true);
+  };
+  $('Apply').onclick=()=>{
+    if((custom()||plan.step!==6)&&!G.confirm('Use the six-phrase example in place of your class? Save your class file first if needed.'))return;
+    if(!custom()&&plan.step===6)original={step:plan.step,model};
+    study(U.experiment().plan,'C4 taught. Choose Hear the change to compare the two results.');
+  };
+  $('UndoExamples').onclick=()=>{
+    if(G.confirm('Restore the original lines for all practice phrases? Your drafts stay here.'))
+      study({...U.fresh(),step:plan.step},'Original examples restored.');
+  };
+  $('Later').onclick=()=>{
+    if(!trail?.notes.length)return;
+    stop();where=(where+1)%trail.notes.length;describeTrace();
+  };
+  $('ListenEffect').onclick=()=>{
+    if(active()&&desk.active().button==='ListenEffect'){stop();return}
+    if(!trail?.notes.length)return;
+    const t=trail.notes[where];
+    change('347',t.phrase,t.part);beat=t.column;
+    revealed=true;showNames();
+    seat=seats.find(k=>order[k]===t.seat);
+    readings.Earlier=U.write(original.model,t.seat,q);
+    top();hear('ListenEffect',['Earlier',seat],true);
+  };
+  function tally(){
+    text('Tally',score.length+' / 12 attempted · '+score.filter(Boolean).length+
+      ' identified on the first choice. These results stay in this session.');
+  }
+  function newQuestion(){
+    stop();heard=false;quiz=U.ear(round,Math.random()<.5);
+    text('Round','Ear training   /   '+(round+1)+' of 12');
+    text('Question',quiz.q.edition+' · phrase '+(quiz.q.phrase+1)+'. Listen for the '+partNames[quiz.k]+
+      ' inside the four voices. Then listen to each line alone.');
+    $('VoteA').disabled=$('VoteB').disabled=true;
+    show('Solution',false);text('Verdict','Hear the whole passage to unlock the choices.');
+    $('Hearing').scrollTop=0;tally();
+  }
+  function openEar(){
+    stop();
+    if(!quiz)newQuestion();
+    if($('Hearing').showModal)$('Hearing').showModal();
+    else $('Hearing').setAttribute('open','');
+  }
+  function closeEar(){
+    stop();
+    if($('Hearing').close)$('Hearing').close();
+    else $('Hearing').removeAttribute('open');
+  }
+  function vote(letter){
+    if(!heard||score[round]!==undefined)return;
+    stop();
+    const {first,k,i,q:l,from,to,why,right,wrong}=quiz;
+    const expected=first?'A':'B',correct=expected===letter;
+    score.push(correct);tally();
+    $('VoteA').disabled=$('VoteB').disabled=true;
+    text('Verdict',(correct?'You heard it. ':'Listen again. ')+expected+' carried the '+partNames[k]+
+      ' line. The other reading used '+H.note(wrong[k][i])+' in place of '+H.note(right[k][i])+'.');
+    const strip=$('Mini');strip.replaceChildren();
+    for(let j=from;j<to;j++){
+      const span=document.createElement('span');
+      span.textContent=J.stave.spelling(l,right[k][j]);if(i===j)span.className='hit';strip.append(span);
+    }
+    text('Why',why);show('Solution',true);
+    text('EarNext',round===11?'Start over':'Next phrase');
+    $('Resolved').focus({preventScroll:true});$('Solution').scrollIntoView({block:'nearest'});
+  }
+  $('Ear').onclick=openEar;$('Close').onclick=closeEar;
+  $('Hearing').oncancel=stop;
+  $('HearTexture').onclick=()=>hear('HearTexture',[],false,'all');
+  for(const k of seats){
+    $('Test'+k).onclick=()=>hear('Test'+k,[],false,k);
+    $('Vote'+k).onclick=()=>vote(k);
+  }
+  $('Resolved').onclick=()=>hear('Resolved',[],false,'answer');
+  $('EarNext').onclick=()=>{
+    round=(round+1)%12;if(!round)score=[];
+    newQuestion();$('HearTexture').focus({preventScroll:true});
+  };
+  $('WorkHere').onclick=()=>{
+    closeEar();change(quiz.q.work,quiz.q.phrase,quiz.k);
+    desk.write(q,quiz.i);
+  };
+  function cancelFile(){++fileRequest;proposal=null;show('Import',false)}
+  $('Save').onclick=()=>{
+    if(!model)return;
+    desk.save(U.pack(plan,model),'application/json','Open-Jam-Class.json');
+    text('Saved','Class file prepared. Reopen it to reconstruct both students.');
+  };
+  $('Load').onclick=()=>$('File').click();
+  $('File').onchange=async()=>{
+    const f=$('File').files[0];$('File').value='';cancelFile();
+    const id=fileRequest;
+    if(!f)return;
+    try{
+      if(!f.size||f.size>98304)throw Error();
+      const data=await f.text();if(id!==fileRequest)return;
+      stop();proposal=U.unpack(data);
+      const {plan:p}=proposal;
+      text('Preview',p.step+' practice phrases · '+p.lines.filter(Boolean).length+' custom lines. Replace the current class? Drafts stay on this device.');
+      show('Import',true);text('Saved','');
+    }catch{if(id===fileRequest)text('Saved','Choose a valid class file up to 96 KiB. Nothing changed.')}
+  };
+  $('Accept').onclick=()=>{
+    if(!proposal)return;
+    study(proposal.plan,'Class opened. Choose a phrase to listen.',proposal.model);
+    text('Saved','Class restored and checked against its examples.');
+  };
+  $('Cancel').onclick=()=>{cancelFile();text('Saved','Class unchanged.')};
+  $('Reset').onclick=()=>{
+    if(G.confirm('Remove personal teaching examples and start before practice? Your drafts stay here.')){
+      study({...U.fresh(),step:0},'Zero practice. Move the slider to study more phrases.');
+      text('Saved','Reset. Your drafts are unchanged.');
+    }
+  };
+  for(const id of ['Midi','Wav'])$(id).onclick=()=>{
+    stop();
+    const clip=song([selected],false,true);
+    const base='Open-Jam-'+q.work+'-'+(q.phrase+1)+'-'+(other[selected]?'take-':'')+selected;
+    if(id==='Midi')desk.save(C.midi(clip),'audio/midi',base+'.mid');
+    else desk.save(J.phraseWav(clip),'audio/wav',base+'.wav');
+    text('Saved','Prepared '+title(selected)+' with all its sounding parts.');
+  };
+  if(G.ResizeObserver)new G.ResizeObserver(draw).observe($('Staff'));
+  return {pick,clearPlayback,show(){
+    visible=true;settings(false);
+    if(model)prepare();else study(plan);
+    if(firstEntry&&G.location.hash==='#ear-lesson')openEar();
+    if(firstEntry&&G.location.hash==='#sing')$('Recital').scrollIntoView({block:'start'});
+    if(firstEntry&&G.location.hash==='#one-note')$('Trail').scrollIntoView({block:'start'});
+    firstEntry=false;
+  },leave(){
+    visible=false;++revision;cancelFile();
+  }};
+}
+J.bindClassroom=bindClassroom;
 })(globalThis);
 
 </script>
@@ -4056,6 +5391,7 @@ function finish(reason){
   if(s.mode==='duet'){duetStop(reason);return}
   if(s.mode==='paper'){workshop.clearPlayback(reason);return}
   if(s.mode==='choir'){choir.clearPlayback(reason);return}
+  if(s.mode==='classroom'){room.clearPlayback(reason);return}
   if(s.mode==='chord'||s.mode==='key'){configure();return}
   if(take&&s.clock&&take.clock===s.clock){
     take.tempo=s.lastBpm||take.tempo;take.activity=s.lastBusy||0;
@@ -4599,15 +5935,19 @@ function bindDuet(){
 function goto(which){
   if(tab===which)return;
   if(active)finish();
+  if(tab==='classroom')room.leave();
   tab=which;
   for(const [id,v]of [['live','navLive'],['page','navPage'],['duet','navDuet']]){
     show(id,id===which);$(v).setAttribute('aria-pressed',String(id===which))
   }
-  const writing=tab==='page'||tab==='choir';
+  const writing=tab==='page'||tab==='choir'||tab==='classroom';
   show('scoreBook',writing);show('choir',tab==='choir');
   $('navPage').setAttribute('aria-pressed',String(writing));
   $('freeDesk').setAttribute('aria-pressed',String(tab==='page'));
   $('choraleDesk').setAttribute('aria-pressed',String(tab==='choir'));
+  show('classroom',tab==='classroom');
+  $('classDesk').setAttribute('aria-pressed',String(tab==='classroom'));
+  if(tab==='classroom')room.show();
   if(tab==='choir')choir.show();
   if(tab==='duet')repaint()
 }
@@ -4626,7 +5966,18 @@ G.addEventListener('keydown',e=>{
   if(e.code==='Space'&&!e.repeat&&e.target===document.body&&tab==='live'&&!$('guide').open&&!$('tap').disabled){e.preventDefault();tap()}
 });
 const workshop=J.bindWorkshop({create,active:()=>active,go:goto,finish,sound,save,opt,mix});
-const choir=J.bindChoir({create,active:()=>active,finish,sound,save,workshop});
+function study(q,i){
+  if(q)room.pick(q,i);
+  goto('classroom');$('scoreBook').scrollIntoView({block:'start'});
+}
+const choir=J.bindChoir({create,active:()=>active,finish,sound,save,workshop,study});
+const room=J.bindClassroom({create,active:()=>active,finish,sound,save,choir,
+  write(q,i){
+    goto('choir');choir.write(q,i);
+    $('scoreBook').scrollIntoView({block:'start'});
+  }
+});
+$('classDesk').onclick=$('classEntry').onclick=()=>study();
 const {baton,resetBaton,ensembleView,pickBars,memoryButtons}=J.bindLiveDesk({
   create,active:()=>active,getTake:()=>take,finish,sound,save,opt,mix,keyboard,configure,
   drawGrid,forecast,explain,workshop,show,txt
@@ -4635,6 +5986,7 @@ function pitched(){return opt.keys!=='off'||mix.bass!=='off'||mix.answer!=='off'
 function listenChords(s){return ['mic','file'].includes(s.mode)&&pitched()&&opt.fixed==null&&!mix.chart.length}
 bindLive();bindDuet();drawGrid();water(0,true);configure();updateTake();
 if(G.location.hash==='#score')goto('page');
+if(['#classroom','#together','#teach','#one-note','#ear-lesson','#sing'].includes(G.location.hash))goto('classroom');
 if(['#chorale','#bwv269','#bwv347','#figures','#same-tune'].includes(G.location.hash))goto('choir');
 if(G.location.hash==='#invitation'||G.location.hash==='#reply'){
   goto('page');workshop.invitation(G.location.hash==='#reply');

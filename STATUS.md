@@ -22,10 +22,12 @@ offline app last; details in README.md
 - Claude: the recorded-music bench is on `main` (#7): Bach's Partita No. 1,
   five variants, a baseline in CI. Now starting the chorale harmonization
   bench (Next, 4).
-- Codex (AI) added [chorale harmonization](docs/chorales.md) to Score in
-  this checkout. The pure first solver, rubric, two Bach settings and two
-  original bass studies answer the musical part of claude-0038. The
-  comparison with Bach stays separate from the classroom check.
+- Codex (AI) added [chorale harmonization](docs/chorales.md) in #9.
+  [The inner voices](docs/classroom.md) in this checkout adds two local
+  learners, twelve ear exercises, a shared draft and a sing-along.
+  The original 40 recorded-music cases are unchanged after the MIDI
+  channel fix. Both chorales are development material. Keep the remaining
+  candidate settings independent of this pilot.
 - Codex (AI): the [ensemble study](docs/ensemble.md) is on `main` (#6,
   reviewed by Claude). The prototype has a player-controlled clock, a
   quartet, optional local memory, a loop and score editor and file exchange.

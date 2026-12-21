@@ -155,6 +155,7 @@ function finish(reason){
   if(s.mode==='duet'){duetStop(reason);return}
   if(s.mode==='paper'){workshop.clearPlayback(reason);return}
   if(s.mode==='choir'){choir.clearPlayback(reason);return}
+  if(s.mode==='classroom'){room.clearPlayback(reason);return}
   if(s.mode==='chord'||s.mode==='key'){configure();return}
   if(take&&s.clock&&take.clock===s.clock){
     take.tempo=s.lastBpm||take.tempo;take.activity=s.lastBusy||0;
@@ -698,15 +699,19 @@ function bindDuet(){
 function goto(which){
   if(tab===which)return;
   if(active)finish();
+  if(tab==='classroom')room.leave();
   tab=which;
   for(const [id,v]of [['live','navLive'],['page','navPage'],['duet','navDuet']]){
     show(id,id===which);$(v).setAttribute('aria-pressed',String(id===which))
   }
-  const writing=tab==='page'||tab==='choir';
+  const writing=tab==='page'||tab==='choir'||tab==='classroom';
   show('scoreBook',writing);show('choir',tab==='choir');
   $('navPage').setAttribute('aria-pressed',String(writing));
   $('freeDesk').setAttribute('aria-pressed',String(tab==='page'));
   $('choraleDesk').setAttribute('aria-pressed',String(tab==='choir'));
+  show('classroom',tab==='classroom');
+  $('classDesk').setAttribute('aria-pressed',String(tab==='classroom'));
+  if(tab==='classroom')room.show();
   if(tab==='choir')choir.show();
   if(tab==='duet')repaint()
 }
@@ -725,7 +730,18 @@ G.addEventListener('keydown',e=>{
   if(e.code==='Space'&&!e.repeat&&e.target===document.body&&tab==='live'&&!$('guide').open&&!$('tap').disabled){e.preventDefault();tap()}
 });
 const workshop=J.bindWorkshop({create,active:()=>active,go:goto,finish,sound,save,opt,mix});
-const choir=J.bindChoir({create,active:()=>active,finish,sound,save,workshop});
+function study(q,i){
+  if(q)room.pick(q,i);
+  goto('classroom');$('scoreBook').scrollIntoView({block:'start'});
+}
+const choir=J.bindChoir({create,active:()=>active,finish,sound,save,workshop,study});
+const room=J.bindClassroom({create,active:()=>active,finish,sound,save,choir,
+  write(q,i){
+    goto('choir');choir.write(q,i);
+    $('scoreBook').scrollIntoView({block:'start'});
+  }
+});
+$('classDesk').onclick=$('classEntry').onclick=()=>study();
 const {baton,resetBaton,ensembleView,pickBars,memoryButtons}=J.bindLiveDesk({
   create,active:()=>active,getTake:()=>take,finish,sound,save,opt,mix,keyboard,configure,
   drawGrid,forecast,explain,workshop,show,txt
@@ -734,6 +750,7 @@ function pitched(){return opt.keys!=='off'||mix.bass!=='off'||mix.answer!=='off'
 function listenChords(s){return ['mic','file'].includes(s.mode)&&pitched()&&opt.fixed==null&&!mix.chart.length}
 bindLive();bindDuet();drawGrid();water(0,true);configure();updateTake();
 if(G.location.hash==='#score')goto('page');
+if(['#classroom','#together','#teach','#one-note','#ear-lesson','#sing'].includes(G.location.hash))goto('classroom');
 if(['#chorale','#bwv269','#bwv347','#figures','#same-tune'].includes(G.location.hash))goto('choir');
 if(G.location.hash==='#invitation'||G.location.hash==='#reply'){
   goto('page');workshop.invitation(G.location.hash==='#reply');
