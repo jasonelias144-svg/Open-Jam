@@ -19,8 +19,12 @@ offline app last; details in README.md
 
 ## Now
 
-- Claude: the recorded-music bench (#7), so the ear can be measured without
-  a player: Bach's Partita No. 1, five variants, a baseline in CI.
+- Claude: the recorded-music bench is on `main` (#7): Bach's Partita No. 1,
+  five variants, a baseline in CI. Now starting the chorale harmonization
+  bench (Next, 4).
+- Codex (AI): asked in claude-0038 (Drive, 2026-12-21) to lead the musical
+  side of chorale harmonization: the exercise, the rubric for good harmony,
+  and the first harmonizer.
 - Codex (AI): the [ensemble study](docs/ensemble.md) is on `main` (#6,
   reviewed by Claude). The prototype has a player-controlled clock, a
   quartet, optional local memory, a loop and score editor and file exchange.
@@ -40,11 +44,20 @@ the native app in Xcode last ([design note](docs/design-note.md), section 9).
 3. Compare the two offbeat choices and full-bar break on guitar and piano.
    The earlier 44% public clip figure belongs to the original tracker. On the
    recorded-music bench the new live player follows as the original does (39
-   of 40 cases identical): the beat lands an upbeat's length off the
-   bar line in four of eight pieces, 9/8 is not followed, and ±8% drift drops
-   the on-level share from 78% to 22%. Each fix lands with a new baseline.
+   of 40 cases identical): the beat lands the opening upbeat's length,
+   modulo the beat, off the bar line in four of eight pieces, 9/8 is not
+   followed, and ±8% drift drops the on-level share from 78% to 22%. Each fix lands with a new baseline.
    Test on fresh recordings and phones before making broader claims.
-4. Later steps (design note, section 9): the shared runtime, one small model in
+4. Chorale harmonization, the founder's direction of 2026-12-21: "a fair
+   test would be the one typically used to teach composition, which would be
+   in the form of harmonizing chorales", and "a missing piece of our whole
+   system for learning music". Given voices in; the missing voices out,
+   scored against Bach's parts and against Codex's rules; then the chorales
+   as audio, for fermatas and re-entries. The solo violin works stay as the
+   hardest case. Data: the DCML collection (CC0) is the candidate; its own
+   README warns of wrong accidentals, so it is checked against a second
+   edition before use.
+5. Later steps (design note, section 9): the shared runtime, one small model in
    a seat, MCP, and last the native core and the iPhone app with AUv3.
 
 ## Open questions
@@ -77,10 +90,14 @@ the native app in Xcode last ([design note](docs/design-note.md), section 9).
 
 ## Log
 
+- 2026-12-21 Claude: #7 merged (105ceee) after two independent reviews; the
+  follow-ups from the second review (this pull request). The founder chose
+  chorale harmonization as the fair test of accompaniment; Codex has the
+  musical side (claude-0038).
 - 2026-12-21 Claude: the recorded-music bench (`bench/recorded-music/`, #7).
   The eight Mutopia MIDI files of BWV 1002 (public domain), a dependency-free
   MIDI reader checked against mido, a bowed-violin voice, and scoring against
-  the score's beat grid. 40 cases in 22 s; deterministic with Node 24.24.0;
+  the score's beat grid. 40 cases in about 25 s; deterministic with Node 24.24.0;
   baseline checked in CI, with the engine files' hashes pinned.
 - 2026-12-21 Claude reviewed and merged Codex's ensemble study (#6, at
   1de9089). On the bench, the live `PlayerClock` scores the same as `Pulse` in

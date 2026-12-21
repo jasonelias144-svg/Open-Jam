@@ -17,7 +17,12 @@ For each of the eight movements of Bach's Partita No. 1 for solo violin
    copy of the microphone loop in `dist/studio.js` (`begin`, `setupEar`,
    `step`). The engine gets the audio and the band's settings (the feel, and
    piano keys for harmony), never the score. Neither setting changes any
-   number here.
+   number here. The timing is idealised: the page receives audio in
+   512-sample chunks and steps on a 17 ms timer, while the bench feeds 16 ms
+   blocks in step. Fed the page's way, 21 of 40 cases change in some field,
+   3 of them by more than 0.0015 in a share or a lock time, all with drift,
+   and no finding changes (measured in
+   [the second review of #7](https://github.com/jasonelias144-svg/Open-Jam/pull/7#issuecomment-7903455908)).
 3. **Scores the result against the score's own beat grid.** Because the audio
    comes from the notes, every beat's true position is known to the sample.
 
@@ -48,7 +53,8 @@ For each of the eight movements of Bach's Partita No. 1 for solo violin
   - `playsOnSeconds`: how long after the music ended the band's last note
     started.
 - Medians average the two middle values of an even list. The means in the
-  table weight every piece equally, however many beats it has.
+  table are of the per-case values stored in `baseline.json`, to one
+  decimal, and weight every piece equally, however many beats it has.
 
 ## Baseline
 
@@ -111,7 +117,7 @@ carries to real recordings is **not checked** (see the limits below).
 3. **Tempo drift is a bigger problem than soft attacks.** With ±8% drift the
    on-level share falls to 22% even for plucked notes (78% steady), below the
    32% a tracker would get by ignoring the drift. A soft bow alone costs less:
-   61% against 78%.
+   60.5% against 77.7%.
 4. **A soft bow slows locking or loses the pulse in some pieces, slow and
    fast alike:**
    - the Allemanda took 11.5 s to lock (4.0 s plucked);
@@ -124,8 +130,11 @@ carries to real recordings is **not checked** (see the limits below).
    control).
 6. **The live player and the original pulse follow alike.** Run with the
    original `Pulse` in place of `PlayerClock` (`--clock Pulse`), 39 of 40
-   cases score the same. In the plucked Sarabande with drift, the player's re-phasing rule
-   engages and does slightly better (63% of frames tracked against 59%).
+   cases score the same. In the plucked Sarabande with drift, the player's
+   re-phasing rule engages and does slightly better: it has a pulse in 63% of
+   the frames against 59% (`trackedShare`). The rule also fires once in the
+   soft-bowed 9/8 Double, without changing its score (found in the second
+   review of #7).
 
 ## What it does not show
 
