@@ -49,18 +49,20 @@ function lessons() {
 /* Run a solver in a separate process on the masked tasks only. Node's
    permission model lets it read nothing but its own file and harmony.js, so
    it cannot open the lessons, the chorale data or the baseline. */
-function solverArgs(name) {
-  const file = path.join(__dirname, 'solvers', name + '.cjs');
+function solverFile(name) { return path.join(__dirname, 'solvers', name + '.cjs'); }
+function solverArgs(name, file = solverFile(name)) {
   return ['--permission', '--allow-fs-read=' + file, '--allow-fs-read=' + path.join(DIST, 'harmony.js'), file];
 }
-function solve(name, items) {
+function solve(name, items, file = solverFile(name)) {
   const tasks = items.map(x => JSON.parse(JSON.stringify(x.task)));
-  const r = spawnSync(process.execPath, solverArgs(name), {
+  const r = spawnSync(process.execPath, solverArgs(name, file), {
     input: JSON.stringify(tasks), maxBuffer: 64 * 1024 * 1024, cwd: __dirname, env: {},
   });
   if (r.status !== 0) throw new Error(name + ' failed: ' + r.stderr);
   const answers = JSON.parse(r.stdout);
-  if (!Array.isArray(answers) || answers.length !== tasks.length) throw new Error(name + ' returned ' + (answers.length ?? 'no') + ' answers for ' + tasks.length + ' tasks');
+  if (!Array.isArray(answers) || answers.length !== tasks.length) {
+    throw new Error(name + ' returned ' + (Array.isArray(answers) ? answers.length : 'no') + ' answers for ' + tasks.length + ' tasks');
+  }
   return answers;
 }
 
@@ -182,4 +184,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { runBench, lessons, mutate, differences, solverArgs };
+module.exports = { runBench, lessons, mutate, differences, solverArgs, solve };

@@ -19,7 +19,7 @@ offline app last; details in README.md
 
 ## Now
 
-- Claude: the chorale bench (`bench/chorales/`, this pull request): its own
+- Claude: the chorale bench (`bench/chorales/`, on `main` from #11): its own
   checks score Open Jam's harmonizations beside Bach, mutated Bach, a naive
   harmonizer and a held-note control, on the two development chorales. The
   recorded-music bench is on `main` (#7).

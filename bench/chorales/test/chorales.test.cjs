@@ -6,7 +6,9 @@ const assert = require('node:assert/strict');
 const path = require('node:path');
 const { spawnSync } = require('node:child_process');
 const C = require('../lib/checks.cjs');
-const { lessons, mutate, solverArgs } = require('../harness.cjs');
+const fs = require('node:fs');
+const os = require('node:os');
+const { lessons, mutate, solverArgs, solve } = require('../harness.cjs');
 
 const key = { tonic: 0, mode: 'major' };
 const task = voices => ({ key, meter: 4, pickup: 0, hold: 1, cadence: { ...key, approach: 'dominant' }, figures: null, voices });
@@ -127,9 +129,9 @@ test('solvers run under the permission model and cannot read the lessons', () =>
   assert.equal(allowed.length, 2);
   assert.ok(allowed.every(a => a.startsWith('--allow-fs-read=')));
   assert.ok(!allowed.some(a => /lessons\.js|chorales\.js|baseline/.test(a)));
-  // With the same flags, an attempt to read the lesson builder is refused.
+  // With the same flags, all of them, an attempt to read the lesson builder is refused.
   const lessonsFile = path.join(__dirname, '..', '..', '..', 'prototype', 'web', 'dist', 'lessons.js');
-  const r = spawnSync(process.execPath, ['--permission', ...allowed.slice(1),
+  const r = spawnSync(process.execPath, ['--permission', ...allowed,
     '-e', 'require("fs").readFileSync(' + JSON.stringify(lessonsFile) + ')'], { env: {} });
   assert.notEqual(r.status, 0);
   assert.match(r.stderr.toString(), /ERR_ACCESS_DENIED/);
@@ -154,4 +156,32 @@ test('oblique motion is not parallel; direct fifths, leaps and non-chords are co
   assert.equal(solver(t, leaps, 'augmented or large leap'), 1);
   // A column of C, D and E is no chord in the table.
   assert.equal(solver(open([76], [48]), { S: [76], A: [62], T: [60], B: [48] }, 'non-tertian'), 1);
+});
+
+test('a doubled leading tone the given notes force is the task\'s', () => {
+  // B4 and B3 are given in C major, so the leading tone is doubled whatever the alto and bass do.
+  const t = task({ S: [71], A: [null], T: [59], B: [null] });
+  const ev = C.events(t, { S: [71], A: [67], T: [59], B: [43] }, key)['doubled leading tone'];
+  assert.deepEqual([ev.solver, ev.task, ev.opportunities], [0, 1, 0]);
+});
+
+test('chordPossible counts free voices exactly', () => {
+  assert.equal(C.chordPossible([60], 0), false);     // one note is no chord
+  assert.equal(C.chordPossible([60, 62], 0), false); // C and D alone are no chord…
+  assert.equal(C.chordPossible([60, 62], 1), true);  // …but D, F sharp and C is a dominant seventh without its fifth
+  assert.equal(C.chordPossible([60, 64], 0), true);
+});
+
+test('the harness rejects a solver that returns the wrong number of answers, or none', () => {
+  const items = lessons().slice(0, 2);
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'chorale-solver-'));
+  try {
+    for (const [body, pattern] of [['[1,2,3]', /returned 3 answers for 2 tasks/], ['null', /returned no answers for 2 tasks/]]) {
+      const file = path.join(dir, 'bad.cjs');
+      fs.writeFileSync(file, "process.stdin.resume(); process.stdin.on('end', () => process.stdout.write('" + body + "'));");
+      assert.throws(() => solve('bad', items, file), pattern);
+    }
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
 });
