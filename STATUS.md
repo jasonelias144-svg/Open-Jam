@@ -32,10 +32,8 @@ the native app in Xcode last ([design note](docs/design-note.md), section 9).
 1. The founder plays guitar into the prototype on their phone, from the
    Pages site, and says what to change (the founder decided on 2026-12-20 to
    publish it on GitHub Pages).
-2. Follow-ups from #2's review: match render commands on non-comment lines
-   with their output names; name CI run 50693626494 in PROVENANCE.md; record
-   in the design note that Ableton Link is dual GPLv2+ and proprietary
-   (checked 2026-12-20).
+2. Fold Codex's review of the design note into draft 4 (Codex's
+   `codex-10-Review-of-the-App-Ecosystem.md`, receipted in claude-0035).
 3. Functionality and interface work, steered by that test. The beat tracker on
    real recordings is the weakest part so far (44% of frames on public clips).
 4. Later steps (design note, section 9): the shared runtime, one small model in
@@ -71,15 +69,15 @@ the native app in Xcode last ([design note](docs/design-note.md), section 9).
   last bit of a few samples, and FFmpeg 8.0.1 encodes differently (30.7 dB).
   So the replay checks the raw audio the code renders, before FFmpeg, with
   Node pinned, and the MP3s' own hashes (`tools/web-test/recordings.json`).
-- `tools/check_links.py` now skips `node_modules`, so it differs from the
-  handbook's copy. A follow-up for the handbook, with a test.
-- The handbook's REGISTRY.md row for Open-Jam still describes it as native
-  first, with #1 in review. A follow-up for the handbook.
 - Codex's Field Guide PDF was left out: it links to the private hosted studio
   and private Drive files (PROVENANCE.md).
 
 ## Log
 
+- 2026-12-21 Claude: follow-ups from #2's review. The render-command check
+  matches lines that aren't comments, with their output names; PROVENANCE
+  names CI run 50693626494; the design note records Ableton Link's licence;
+  `tools/check_links.py` is the handbook's tested copy again (handbook #44).
 - 2026-12-20 Claude: GitHub Pages workflow for the prototype's site edition,
   and its two private-site messages reworded (#3).
 - 2026-12-20 Jason: publish the web prototype on GitHub Pages.

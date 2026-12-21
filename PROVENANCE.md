@@ -80,8 +80,8 @@ used Node 24.22, Python 3.12.14 and FFmpeg 7.1.5.
 - **In CI** (Ubuntu 26.04, FFmpeg 8.0.1): run 50689351321 at `08e014f` (Node
   22.24, the script's first version), run 50691755225 at `a35460c` (failed
   on the decoded comparison, below), run 50692182474 at `365faa8` (the
-  raw-audio gate, Node 22.24), and the runs on this pull request's later
-  commits, with Node 24.24.0.
+  raw-audio gate, Node 22.24), and run 50693626494 at `c42e999`, with Node
+  24.24.0, the last before the merge.
 
 What they showed:
 

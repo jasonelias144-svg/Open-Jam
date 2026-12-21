@@ -1,4 +1,6 @@
 """Reader links must distinguish math, named destinations and PDF pages."""
+import os
+import tempfile
 from unittest import TestCase, main
 from unittest.mock import patch
 
@@ -24,6 +26,21 @@ class Links(TestCase):
             for value in ("0", "3", "-1", "x", "1&other"):
                 self.assertFalse(check.has_anchor("a.pdf", "page=" + value, {}))
             self.assertFalse(check.has_anchor("a.md", "page=1", {}))
+
+
+class Files(TestCase):
+    def test_installed_packages_are_skipped(self):
+        here = os.getcwd()
+        with tempfile.TemporaryDirectory() as root:
+            for path in ("README.md", "docs/a.md", "tools/web-test/node_modules/pkg/README.md", ".github/x.md"):
+                os.makedirs(os.path.join(root, os.path.dirname(path)), exist_ok=True)
+                open(os.path.join(root, path), "w").close()
+            os.chdir(root)
+            try:
+                files = check.markdown_files()
+            finally:
+                os.chdir(here)
+        self.assertEqual(files, [".github/x.md", "README.md", os.path.join("docs", "a.md")])
 
 
 if __name__ == "__main__":
