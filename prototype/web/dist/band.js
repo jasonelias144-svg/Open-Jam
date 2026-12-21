@@ -67,7 +67,7 @@ class Band {
       const tail=c.manual?1:clip((2.35-elapsed)/.69,0,1);
       const busy=c.manual?.3:c.busy;
       const scale=tail*strength*(1-.34*busy);
-      const chord=harmony(at);
+      const chord=harmony(at,bar);
       const notes=[];
       if(o.drums&&scale>0){
         for(const [v,n,vv,d,pan,dt] of rhythm(beat,off,bar,c.bpm,quiet,busy,this.meter===3?'waltz':o.feel,o.amount)){
@@ -92,7 +92,7 @@ class Band {
       }else if(chord==null||o.keys==='off')this.prev=null;
       this.cue=tail===0?'Resting':quiet?'Answering':busy>.51?'Leaving space':c.manual?'Keeping time':'Following';
       if(at>=now-.022){
-        emit({time:at,p,bar,beat,off,chord,cue:this.cue,notes,busy,meter:this.meter,step:this.step});
+        emit({time:at,p,bar,beat,off,chord,cue:this.cue,notes,scale,busy,meter:this.meter,step:this.step});
         this.lastScheduled=at;
       }
       const swing=o.feel==='swing'?.647:.5;
@@ -128,22 +128,23 @@ function lesson(opt,bpm,activity){
     cue:{scope,tempo:clip(Math.round(bpm),64,128),style:opt.feel==='hush'?'light':opt.feel==='swing'?'swell':opt.feel==='waltz'?'sing':'pulse',
       level:Math.round(27+57*opt.amount),attack:opt.feel==='hush'?128:87,release:opt.feel==='swing'?117:92,tone:Math.round(18*opt.amount-11),cents:0}};
 }
-const midiPrograms={guitar:[1,24],piano:[2,0],organ:[3,19],harpsichord:[4,6],synth:[5,89]};
+const midiPrograms={guitar:[1,24],piano:[2,0],organ:[3,19],harpsichord:[4,6],synth:[5,89],bass:[8,32]};
+const partnerChannels={piano:0,organ:1,harpsichord:6,synth:7};
 // Format 1. Timestamp ticks use a fixed physical scale and a tempo map so rests,
 // swings and expressive pace changes all survive as score time.
-function midi(events,marks,title='Open Jam'){
-  if(!events.length)return null;
+function midi(events,marks,title='Open Jam',bounds=null){
+  if(!events.length&&!bounds)return null;
   const be=(n,l)=>Array.from({length:l},(_,i)=>(n>>(8*(l-i-1)))&255);
   const str=s=>Array.from(s,x=>x.charCodeAt(0)&127);
   const varlen=x=>{let a=[x&127];while(x>>=7)a.unshift(128|(x&127));return a};
   const chunk=(label,a)=>[...str(label),...be(a.length,4),...a];
-  const basis=events.reduce((n,e)=>Math.min(n,e.time),Infinity);
+  const basis=bounds?.start??events.reduce((n,e)=>Math.min(n,e.time),Infinity);
   const m=marks.filter(a=>a.p>0&&Number.isFinite(a.time)).sort((a,b)=>a.time-b.time);
   const first=m.filter(a=>a.time<=basis+.001).at(-1)||m[0]||{p:60/90,meter:4};
   const map=[{time:basis,tick:0,p:first.p,meter:first.meter||4}];
   for(const a of m){
     const last=map.at(-1);
-    if(a.time<=basis+.001||Math.abs(a.p-last.p)<.0005&&a.meter===last.meter)continue;
+    if(a.time<=basis+.001||Math.abs(a.p-last.p)<(bounds?.0000001:.0005)&&a.meter===last.meter)continue;
     map.push({time:a.time,p:a.p,meter:a.meter||4,tick:last.tick+(a.time-last.time)*480/last.p})
   }
   function wall(t){
@@ -156,7 +157,8 @@ function midi(events,marks,title='Open Jam'){
     for(const [t,data] of a.sort((x,y)=>x[0]-y[0])){
       b.push(...varlen(t-last),...data);last=t;
     }
-    b.push(0,255,47,0);return chunk('MTrk',b)
+    const tail=bounds?Math.max(0,wall(bounds.end)-last):0;
+    b.push(...varlen(tail),255,47,0);return chunk('MTrk',b)
   }
   let meter=0,tempo=[];
   for(const m of map){
@@ -165,16 +167,20 @@ function midi(events,marks,title='Open Jam'){
     tempo.push([t,[255,81,3,...be(Math.round(1e6*m.p),3)]]);
   }
   const tracks=[track(title,tempo)],groups=new Map();
+  const duet=events.some(e=>e.lane==='Bass');
   // A plucked string can keep sounding when struck again. Plain MIDI has
   // just one active key per pitch/channel. End its old note before retriggering.
   // Give the piano and organ in the bass separate channels from the upper desks.
   for(const e of [...events].sort((a,b)=>a.time-b.time)){
     const [base,program]=midiPrograms[e.voice]||[9,0];
-    const channel=e.lane==='Bass'?(e.voice==='organ'?7:6):base;
+    const channel=e.lane==='Bass'?(e.voice==='organ'?7:6):
+      e.lane==='Answer'&&base!==9?base+8:e.lane==='Pencil'?14:e.lane==='Partner'?(duet?base+8:partnerChannels[e.voice]):base;
     const id=e.lane||channel;
     if(!groups.has(id))groups.set(id,{label:e.lane||(channel===9?'Drums':e.voice),lines:[],init:new Set(),ends:new Map()});
     const g=groups.get(id);
-    if(channel!==9&&!g.init.has(channel)){
+    if(e.lane==='Pencil'&&g.instrument!==program){
+      g.instrument=program;g.lines.push([wall(e.time),[192+channel,program]]);
+    }else if(channel!==9&&e.lane!=='Pencil'&&!g.init.has(channel)){
       g.init.add(channel);g.lines.push([0,[192+channel,program]])
     }
     const tick=wall(e.time),until=Math.max(tick+1,wall(e.time+e.dur)),key=channel*128+e.n;
