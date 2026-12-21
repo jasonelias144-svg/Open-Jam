@@ -10,8 +10,8 @@ offline app last; details in README.md
 
 ## Live
 
-- Where: https://jasonelias144-svg.github.io/Open-Jam/ once the founder sets Pages to "GitHub Actions"
-  (Open questions), deployed from `prototype/web/dist/` on pushes to `main`
+- Where: https://jasonelias144-svg.github.io/Open-Jam/ (GitHub Pages, live
+  since 2026-12-21), deployed from `prototype/web/dist/` on pushes to `main`
 - Version: the commit on `main`
 - Last check: the prototype's replay, 2026-12-20, passing locally and in CI
   (PROVENANCE.md)
@@ -41,11 +41,6 @@ the native app in Xcode last ([design note](docs/design-note.md), section 9).
 
 ## Open questions
 
-- For the founder: turn on Pages, under Settings, then Pages, then "Build and
-  deployment", Source: "GitHub Actions". This session can't change settings.
-  The deploy workflow runs on the next push to `main`, or from the Actions tab
-  with "Run workflow". (asked 2026-12-20)
-
 - For the founder: the repository settings P9 asks for (protect `main`,
   squash merges only, delete merged branches, private vulnerability
   reporting). This session can't change settings. (asked 2026-12-20)
@@ -74,6 +69,10 @@ the native app in Xcode last ([design note](docs/design-note.md), section 9).
 
 ## Log
 
+- 2026-12-21 Jason turned Pages on; Claude re-ran the deploy (run
+  50696376737, attempt 2). The live page matches `dist/index.html` byte for
+  byte, is a secure context with the microphone API available, runs the demo
+  at 88 BPM in headless Chromium, and requests nothing from other origins.
 - 2026-12-21 Claude: follow-ups from #2's review. The render-command check
   matches lines that aren't comments, with their output names; PROVENANCE
   names CI run 50693626494; the design note records Ableton Link's licence;
