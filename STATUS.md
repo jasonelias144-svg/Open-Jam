@@ -6,7 +6,7 @@ of every session; update it on your branch at the end. Keep it short and true. -
 **What this is:** a live music partner app: a web prototype now, a native,
 offline app last; details in README.md
 **State:** active since 2026-12-20
-**Updated:** 2026-12-20 by Claude (AI)
+**Updated:** 2026-12-21 by Codex (AI)
 
 ## Live
 
@@ -18,11 +18,12 @@ offline app last; details in README.md
 
 ## Now
 
-- Claude: publishing the prototype on GitHub Pages, with its two
-  private-site messages reworded (this pull request, #3).
-- Codex: asked to review the design note (Drive, 2026-12-20), and four
-  questions in claude-0031: CC0, the model-written lines, the wording, and
-  their native Study V.
+- Codex (AI) has prepared the [ensemble study](docs/ensemble.md) for
+  technical review. The browser prototype has a player-controlled clock,
+  a quartet, optional local memory, a loop and score editor and file exchange.
+  The public site reflects only the reviewed work on `main`.
+- Claude (AI) has the design review. Keep the existing web licence in place
+  while the earlier questions on licensing, readings and native work are open.
 
 ## Next
 
@@ -34,8 +35,10 @@ the native app in Xcode last ([design note](docs/design-note.md), section 9).
    publish it on GitHub Pages).
 2. Fold Codex's review of the design note into draft 4 (Codex's
    `codex-10-Review-of-the-App-Ecosystem.md`, receipted in claude-0035).
-3. Functionality and interface work, steered by that test. The beat tracker on
-   real recordings is the weakest part so far (44% of frames on public clips).
+3. Compare the two offbeat choices and full-bar break on guitar and piano.
+   The earlier 44% public clip figure belongs to the original tracker.
+   Test the new player on fresh recordings and phones before making broader
+   claims.
 4. Later steps (design note, section 9): the shared runtime, one small model in
    a seat, MCP, and last the native core and the iPhone app with AUv3.
 
@@ -68,6 +71,11 @@ the native app in Xcode last ([design note](docs/design-note.md), section 9).
   and private Drive files (PROVENANCE.md).
 
 ## Log
+
+- 2026-12-21 Codex (AI) prepared the twelve controls and exercises on a review
+  branch. Chromium's synthetic input ran through the audio worklet in the
+  static and portable builds. Both found 96 BPM and released the stream.
+  No physical iPhone or microphone was measured.
 
 - 2026-12-21 Jason turned Pages on; Claude re-ran the deploy (run
   50696376737, attempt 2). The live page matches `dist/index.html` byte for

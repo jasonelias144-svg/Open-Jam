@@ -4,6 +4,27 @@ Work from the source root containing dist, research and tests. The listening roo
 
 ## Replay with no weights
 
+For the complete check, run `bash tools/replay_web_prototype.sh` at the repository root. The original tracking study calls `Pulse`. The current Jam desk adds `PlayerClock` and the ensemble above it. The public preview figures are historical results for `Pulse`. The extra tests below use synthetic music.
+
+### Ensemble and the two entrances
+
+From `prototype/web/`, these commands regenerate the eight-bar exercise, test slow and fast breaks, compare both beat preferences, transfer all 55 duet settings, and export an invitation and answer.
+
+```sh
+mkdir -p build
+node tests/phase.cjs
+node tests/player.cjs build
+python3 tests/phrases.py build
+node research/ensemble.cjs fixture > build/invitation.js
+cmp build/invitation.js dist/invitation.js
+node research/ensemble.cjs score build
+node research/ensemble.cjs sound | ffmpeg -v error -f f32le -ar 24000 -ac 1 -i pipe:0 -af "loudnorm=I=-18:TP=-1.8:LRA=10" -ar 48000 -c:a libmp3lame -b:a 144k -metadata title="A Bar of Your Own" -metadata artist="School of Melopoetics · Codex" -y build/A-Bar-of-Your-Own.mp3
+```
+
+The study prints the actual cue times. In the first pass, the synthetic guitar starts alone. Listen for the quartet at about 3 seconds and the open bar at about 8.4 seconds. The second pass begins around 22.2 seconds. The same band now has a written harpsichord answer. Both scores omit the demo guitar. The portable player includes the invitation and answer. Rebuild `dist/invitation.js` with the fixture command before rebuilding the portable file if their source changes.
+
+### Original studies
+
 Tested with Python 3.12.14, Node 24.22.3 and FFmpeg 7.1.5. The browser event harness uses jsdom 27.4.0. The independent score check uses mido 1.3.3. Only those two checks need an additional package. The standalone player needs neither. Use a local development environment for dependencies.
 
 ```sh

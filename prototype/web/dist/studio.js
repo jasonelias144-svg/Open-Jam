@@ -2,7 +2,7 @@
 (function(G){
 'use strict';
 const J=G.OpenJam,$=id=>document.getElementById(id),txt=(id,t)=>{$(id).textContent=t};
-const opt=J.defaults(),A=G.AudioContext||G.webkitAudioContext;
+const opt=J.defaults(),mix=J.setup(),A=G.AudioContext||G.webkitAudioContext;
 let active=null,tab='live',take=null,graphic=null,listenTimeout=null;
 const playhead=new J.Tap(),kinds={kick:2,snare:1,rim:1,tom:1,hat:0,open:0};
 const labels={pocket:'Pocket',hush:'Hush',swing:'Swing',waltz:'Waltz'};
@@ -73,26 +73,55 @@ function group(s){
   const guard=c.createDynamicsCompressor();guard.threshold.value=-9;guard.knee.value=8;
   guard.ratio.value=4;guard.attack.value=.004;guard.release.value=.135;
   s.out.connect(guard);guard.connect(c.destination);
+  // Separate the band from the player's file or demo. Only the band takes
+  // a break. The input is never connected to either bus.
+  s.partner=c.createGain();s.partner.gain.value=1;s.partner.connect(s.out);
+  s.playing=[];
   s.sources=new Map();
 }
 function sound(s,e,delta=0){
   if(active!==s||!e.vol)return;
-  const c=s.ctx,key=e.voice+'-'+e.n;
+  const c=s.ctx,patch=s.patch||mix.patch,custom=s.mode!=='duet'&&e.voice==='synth';
+  const key=e.voice+'-'+e.n+(custom?'-'+patch.shape+'-'+patch.cut:'');
   if(!s.sources.has(key)){
-    const pcm=J.source(e.voice,e.n);
+    const pcm=custom?J.tone(e.n,patch.shape,patch.cut):e.voice==='bass'?J.tone(e.n,'bass',1200):J.source(e.voice,e.n);
     const b=c.createBuffer(1,pcm.length,J.rate);b.getChannelData(0).set(pcm);
     if(s.sources.size>=56)s.sources.delete(s.sources.keys().next().value);
     s.sources.set(key,b)
   }
   const time=Math.max(e.time+delta,c.currentTime+.002),source=c.createBufferSource(),g=c.createGain();
   source.buffer=s.sources.get(key);
-  const d=Math.min(e.dur,source.buffer.duration),end=time+d;
-  g.gain.setValueAtTime(e.vol,time);
-  g.gain.setValueAtTime(e.vol,Math.max(time,end-J.fade(e)));g.gain.linearRampToValueAtTime(0,end);
+  if(e.dur>source.buffer.duration&&(custom||e.voice==='organ')){
+    const f=J.freq(e.n);
+    source.loop=true;source.loopStart=.56;source.loopEnd=.56+Math.floor(1.75*f)/f;
+  }
+  const d=source.loop?e.dur:Math.min(e.dur,source.buffer.duration),end=time+d;
+  if(custom){
+    g.gain.setValueAtTime(0,time);
+    for(const [dt,a] of J.envelope(d,patch).slice(1))g.gain.linearRampToValueAtTime(a*e.vol,time+dt);
+  }else{
+    g.gain.setValueAtTime(e.vol,time);
+    g.gain.setValueAtTime(e.vol,Math.max(time,end-J.fade(e)));g.gain.linearRampToValueAtTime(0,end);
+  }
   source.connect(g);
-  if(c.createStereoPanner){const pan=c.createStereoPanner();pan.pan.value=e.pan;g.connect(pan);pan.connect(s.out)}
-  else g.connect(s.out);
+  if(c.createStereoPanner){const pan=c.createStereoPanner();pan.pan.value=e.pan;g.connect(pan);pan.connect(s.partner)}
+  else g.connect(s.partner);
   source.start(time);source.stop(end+.004);
+  if(s.clock){
+    s.playing=s.playing.filter(x=>x.end>c.currentTime);
+    s.playing.push({source,end});
+  }
+}
+function cutAt(s,time){
+  const t=Math.max(time,s.ctx.currentTime+.002);
+  const gain=s.partner.gain;
+  gain.setValueAtTime(1,Math.max(t-.009,s.ctx.currentTime));gain.linearRampToValueAtTime(0,t);
+  for(const p of s.playing)if(p.end>t)p.source.stop(t);
+  s.playing.length=0;
+  // Stop held notes in the exported part at the very same bar line.
+  for(let i=take.notes.length-1;i>=0&&take.notes[i].time>time-4;i--){
+    const e=take.notes[i];e.dur=Math.min(e.dur,Math.max(0,time-e.time));
+  }
 }
 function explain(m){txt('message',m)}
 function create(mode){
@@ -110,6 +139,7 @@ function create(mode){
 }
 function finish(reason){
   const s=active;if(!s)return;
+  const stoppedAt=s.ctx.currentTime;
   active=null;
   G.clearInterval(s.timer);G.clearTimeout(s.end);G.cancelAnimationFrame(s.frame);
   trackEnd(s.stream);s.stream=null;
@@ -123,9 +153,14 @@ function finish(reason){
   s.ctx.onstatechange=null;
   try{s.out.disconnect();s.ctx.close().catch(()=>{})}catch{}
   if(s.mode==='duet'){duetStop(reason);return}
-  if(s.mode==='chord'){configure();return}
+  if(s.mode==='paper'){workshop.clearPlayback(reason);return}
+  if(s.mode==='chord'||s.mode==='key'){configure();return}
   if(take&&s.clock&&take.clock===s.clock){
     take.tempo=s.lastBpm||take.tempo;take.activity=s.lastBusy||0;
+    take.end=stoppedAt;take.patch={...mix.patch};
+    take.notes=take.notes.filter(e=>e.time<take.end&&e.dur>0);
+    for(const e of take.notes)e.dur=Math.min(e.dur,take.end-e.time);
+    take.marks=take.marks.filter(m=>m.time<take.end);
     take.opt={...opt};delete take.clock
   }
   G.clearTimeout(listenTimeout);playhead.times=[];txt('taps','4 taps');
@@ -137,10 +172,15 @@ function finish(reason){
 function setRun(s){
   const running=!!s;
   show('listen',!running);show('demo',!running);show('stopLive',running);
-  if(running)$('stopLive').querySelector('span').textContent=s.mode==='mic'?'Stop listening':s.mode==='demo'?'Stop demo':s.mode==='file'?'Stop recording playback':'Stop';
+  if(running)$('stopLive').querySelector('span').textContent=s.study?'Stop beat study':s.mode==='mic'?'Stop listening':s.mode==='demo'?'Stop demo':s.mode==='file'?'Stop recording playback':'Stop';
+  $('offbeatStudy').disabled=running;
   show('progress',s?.mode==='demo'||s?.mode==='file');show('chooseFile',!running);
   $('tap').disabled=s?.mode==='demo'||(s?.mode==='file'&&!s.ready);$('runFixed').disabled=$('tap').disabled;
   $('sample').disabled=running;
+  show('baton',running);memoryButtons(running);
+  if(running)show('jumpTake',false);
+  for(const b of $('manual').children)b.disabled=running;
+  if(!running||!s.clock)baton(null);
 }
 function updateTake(){
   const count=take?.notes.length||0,live=!!take?.clock;
@@ -148,10 +188,15 @@ function updateTake(){
   $('erase').disabled=live||!count;
   const info=!count?'After a session, save up to five minutes of the partner’s notes. Your microphone audio is never included.':
    live?'Stop to save the partner’s part.':count+' notes from the '+(take.mode==='demo'?'demo accompaniment':'partner')+' · '+Math.round(take.tempo)+' BPM at last pulse.'+(take.trimmed?' Latest five minutes only.':'')+' No microphone audio.';
-  txt('takeInfo',info)
+  txt('takeInfo',info);
+  pickBars();
+}
+function canReplace(){
+  return !take?.notes.length||G.confirm('Replace the last take? Cancel to keep it in Score or save the MIDI first.');
 }
 function begin(s){
-  s.ready=true;s.clock=new J.Pulse();s.band=new J.Band(s.clock,opt);
+  s.ready=true;s.clock=new J.PlayerClock();s.clock.steady=mix.steady;
+  s.band=new J.Band(s.clock,opt);s.ensemble=new J.Ensemble();s.batch=0;
   s.lastBpm=0;s.lastBusy=0;s.visual=-1;s.lastUi=-1;
   take={mode:s.mode,clock:s.clock,notes:[],marks:[],trimmed:false};
   updateTake();
@@ -159,15 +204,15 @@ function begin(s){
   setRun(s);configure();
 }
 function setupEar(s,rate){
-  s.ear=new J.Ear(rate,{harmonic:['mic','file'].includes(s.mode)&&opt.keys!=='off'&&opt.fixed==null,
+  s.ear=new J.Ear(rate,{harmonic:listenChords(s),
     sensitivity:s.mode!=='demo'?+$('sens').value/100:1,
-    onHit:(t,w)=>{if(active!==s)return;if(s.clock.hit(t,w))s.ring=1},
+    onHit:(t,w)=>{if(active!==s)return;if(s.clock.hit(t,w)){s.ring=1;s.ensemble.hear(t,w)}},
     onHarmony:(c)=>{if(active===s)s.lastChord=c}
   });
 }
 async function listen(){
-  if(active?.mode==='chord')finish();
-  if(active)return;
+  if(['chord','key'].includes(active?.mode))finish();
+  if(active||!canReplace())return;
   if(!navigator.mediaDevices?.getUserMedia){
     explain('Mic access needs a secure (https) page. Open the hosted copy in Safari, or start with four taps.');return
   }
@@ -222,9 +267,9 @@ async function listen(){
     if(s)finish(reason);else explain(reason);
   }
 }
-async function demo(){
-  if(active?.mode==='chord')finish();
-  if(active)return;
+async function demo(restart=false){
+  if(['chord','key'].includes(active?.mode))finish();
+  if(active||!restart&&!canReplace())return;
   let s;
   try{
     s=create('demo');setRun(s);$('progress').firstElementChild.style.width='0%';
@@ -237,15 +282,22 @@ async function demo(){
   }catch(e){if(s&&active===s)finish('Could not start audio here. Try a full browser.');else if(!s)explain(e.message)}
 }
 async function fromFile(file){
-  if(active?.mode==='chord')finish();
+  if(['chord','key'].includes(active?.mode))finish();
   if(active)return;
-  if(!file.size||file.size>12000000){explain('Choose a nonempty audio file up to 12 MB. A short guitar or piano recording is best.');return}
+  if(file&&(!file.size||file.size>12000000)){explain('Choose a nonempty audio file up to 12 MB. A short guitar or piano recording is best.');return}
+  if(!canReplace())return;
   let s;
   try{
-    s=create('file');setRun(s);txt('state','Opening');txt('inputLabel','Local file');
+    s=create('file');s.study=!file;setRun(s);txt('state','Opening');txt('inputLabel',s.study?'Beat study':'Local file');
     $('progress').firstElementChild.style.width='0%';explain('Opening the recording in this browser. The mic is off.');
     const c=s.ctx;
-    const decoded=await c.decodeAudioData(await file.arrayBuffer());await s.resume;
+    let decoded;
+    if(s.study){
+      $('live').scrollIntoView({block:'start'});
+      const samples=J.offbeatStudy();
+      decoded=c.createBuffer(1,samples.length,J.rate);decoded.getChannelData(0).set(samples);
+    }else decoded=await c.decodeAudioData(await file.arrayBuffer());
+    await s.resume;
     if(active!==s)return;
     if(!decoded.numberOfChannels||decoded.duration>90.001||decoded.duration<2){
       finish('Choose a recording between 2 and 90 seconds long.');return
@@ -267,7 +319,8 @@ async function fromFile(file){
     s.t0=c.currentTime+.11;src.start(s.t0);begin(s);
   }catch(e){if(active===s)finish('This file could not be played. Try a short MP3 or WAV file.');else if(!s)explain(e.message)}
 }
-function chordAt(s,t){
+function chordAt(s,t,bar=s.visibleBar||0){
+  if(mix.chart.length)return mix.chart[bar%mix.chart.length];
   if(opt.fixed!=null)return opt.fixed;
   if(s.mode==='demo')return s.lead.bars.filter(q=>q.time<=t-s.t0+.058).at(-1)?.c??null;
   return s.ear?.note??null;
@@ -282,18 +335,29 @@ function step(s){
       s.ear.push(s.lead.wave.subarray(s.cursor,last),s.t0+s.cursor/J.rate);s.cursor=last;
     }
     $('progress').firstElementChild.style.width=100*last/s.lead.wave.length+'%';
-    if(elapsed>=s.lead.length){finish(s.mode==='file'?'Playback finished. Only the accompaniment can be saved.':'The Empty Chair · complete. Save the accompaniment below or try it with a different feel.');return}
+    if(elapsed>=s.lead.length){finish(s.study?'Between Two Beats · try the other preference in Remember my setup.':s.mode==='file'?'Playback finished. Only the accompaniment can be saved.':'The Empty Chair · complete. Save the accompaniment below or try it with a different feel.');return}
   }
   if(s.mode==='mic'&&now-s.heard>2.1){finish('The mic stopped delivering sound. Start again, or play with four taps.');return}
   const c=s.clock,adjust=s.mode==='mic'?opt.shift*.001:0;
   const playing=c.tick(now);
   if(playing){
     s.lastBpm=c.bpm;s.lastBusy=c.busy;
-    s.band.advance(now,now+.092-Math.min(0,adjust),t=>chordAt(s,t),m=>{
+    const until=now+.092-Math.min(0,adjust);
+    if(c.transfer(s.band,now,until)){
+      show('follow',false);txt('taps','4 taps');explain('Following your new pulse.');
+    }
+    s.band.advance(now,until,(t,bar)=>chordAt(s,t,bar),m=>{
+      s.ensemble.play(m,c,opt,mix,s.mode==='fixed');
+      if(m.boundary==='open')cutAt(s,m.time+adjust);
+      if(m.boundary==='return')s.partner.gain.setValueAtTime(1,m.time+adjust);
       for(const e of m.notes){
         sound(s,e,adjust);take.notes.push({...e,time:e.time+adjust});
       }
-      if(!m.off)take.marks.push({time:m.time+adjust,p:m.p,meter:m.meter});
+      if(!m.off){
+        if(s.revision!==c.revision){s.batch++;s.revision=c.revision}
+        take.marks.push({time:m.time+adjust,p:m.p,meter:m.meter,bar:m.bar,beat:m.beat,
+          batch:s.batch,chord:m.chord,feel:m.meter===3?'waltz':opt.feel==='waltz'?'pocket':opt.feel});
+      }
       s.queue.push({...m,time:m.time+adjust});
     });
   }
@@ -302,11 +366,17 @@ function step(s){
   while(s.queue.length&&s.queue[0].time<=now){
     const m=s.queue.shift();
     if(graphic.n!==m.meter)drawGrid(m.meter);
-    if(m.step===0)forecast();paintNotes(m.step,m.notes.map(n=>n.voice));pointer(m.step);
-    txt('state',m.cue);s.visual=m.time;
+    if(m.step===0){
+      if(m.silent)for(let i=0;i<2*m.meter;i++)paintNotes(i,[]);
+      else forecast();
+    }
+    paintNotes(m.step,m.notes.map(n=>n.voice));pointer(m.step);
+    txt('state',m.silent?'Solo · '+(m.beat+1)+' / '+m.meter:m.reply?'Answering':m.cue);
+    s.visual=m.time;s.visibleBar=m.bar;s.inRoom=m.silent;
   }
   if(now-s.lastUi<.044)return;
   s.lastUi=now;
+  baton(s);
   const level=s.ear?.level||0,sensed=J.clip((Math.log10(level+.00001)+3.65)/3,0,1);
   meter(sensed);water(s.mode==='fixed'?(now-s.visual<.115?.9:.18):.52*sensed+.48*(s.ring||0));
   s.ring=(s.ring||0)*.36;
@@ -316,13 +386,14 @@ function step(s){
     if(c.h.length>0&&c.h.length<4)pointer((c.h.length-1)*2);else pointer(-1)
   }
   const chord=chordAt(s,now);
-  txt('harmony',opt.keys==='off'?'Drums':J.chordName(chord)||(opt.drums?'Drums only':'Waiting'));
+  txt('harmony',s.inRoom?'Your bar':pitched()?J.chordName(chord)||(opt.drums?'Drums only':'Waiting'):'Drums');
   if(s.phase==null||s.phase!==playing){
     s.phase=playing;
     if(!c.manual){
       if(s.mode==='demo')explain(playing?'The Empty Chair · the guitar sets the pace. The keys follow its written harmony.':
         c.total?'The guitar has made room. Listen for the return.':'The Empty Chair · the drummer is listening to the guitar alone.');
       if(s.mode==='file')explain(playing?'Playing with your recording. The keys listen for clear triads.':'Listening to your recording. Tap four beats if the rhythm is hard to hear.');
+      if(s.study)explain('Between Two Beats · the guitar shifts after eight strokes. '+(mix.steady?'Keep the old beat.':'Move with me.'));
       if(s.mode==='mic')explain(playing?'Keep playing. More notes make the partner quieter. Rest for a few beats and it will wait.':
         c.total?'Listening for a new pulse. Give four steady beats, or set it with four taps.':'Play four steady strokes, one per beat. Keep going when the drums enter.');
     }
@@ -335,22 +406,22 @@ function step(s){
 function fixed(p,anchor){
   if(active?.mode==='demo')return;
   try{
-    if(active?.mode==='chord')finish();
+    if(['chord','key'].includes(active?.mode))finish();
     let s=active;
-    if(!s){s=create('fixed');begin(s);txt('inputLabel','Mic off')}
+    if(!s){if(!canReplace())return;s=create('fixed');begin(s);txt('inputLabel','Mic off')}
     if(!s.ready)return;
     const t=s.ctx.currentTime;
-    s.queue.length=0;s.clock.set(anchor??t,p,true);s.visual=-1;s.phase=true;
+    resetBaton(s);s.clock.set(anchor??t,p,true);s.visual=-1;s.phase=true;
     pointer(-1);txt('state','Count in');txt('bpm',Math.round(s.clock.bpm));
     show('follow',s.mode==='mic'||s.mode==='file');txt('taps',Math.round(s.clock.bpm)+' BPM');
-    explain(s.mode==='file'?'Tempo pinned for this recording. Choose Follow again to match it.':s.mode==='mic'?'Tempo pinned. The microphone stays on for chords. Choose Follow again to match your pulse.':'Keeping a steady beat. The microphone is off. Choose a chord for a keyboard part.');
-    if(s.mode==='fixed'&&opt.keys!=='off'&&opt.fixed==null)chooseChord(14);
+    explain(s.mode==='file'?'Tempo pinned for this recording. Choose Follow to match it.':s.mode==='mic'?'Tempo pinned. The microphone stays on for chords. Choose Follow to match your pulse.':'Keeping a steady beat with the microphone off.');
+    if(s.mode==='fixed'&&pitched()&&opt.fixed==null&&!mix.chart.length)chooseChord(14);
     step(s)
   }catch(e){if(active)finish(e.message);else explain(e.message)}
 }
 function tap(){
   if(active?.mode==='demo'||active?.mode==='mic'&&!active.ready)return;
-  if(active?.mode==='chord')finish();
+  if(['chord','key'].includes(active?.mode))finish();
   const p=playhead.push(performance.now()/1000);
   $('tap').classList.add('struck');G.setTimeout(()=>$('tap').classList.remove('struck'),100);
   txt('taps',playhead.times.length+' / 4');
@@ -362,12 +433,15 @@ function tap(){
 }
 function changeFeel(feel){
   if(opt.feel===feel)return;
-  const old=J.beats(opt);opt.feel=feel;
+  const old=J.beats(opt),restart=active?.mode==='demo'&&old!==J.beats({feel});
+  if(restart&&!canReplace())return;
+  opt.feel=feel;
   configure();
-  if(active?.mode==='demo'&&old!==J.beats(opt)){finish();demo();return}
+  if(restart){finish();demo(true);return}
   if(!active||!active.clock?.p)drawGrid();else if(graphic.n===J.beats(opt))forecast();
 }
 function chooseChord(c){
+  mix.chart=[];
   opt.fixed=c;$('chord').value=c===null?'auto':String(c);
   configure()
 }
@@ -385,7 +459,8 @@ function configure(){
   txt('bass',['Root in bass','Third in bass','Fifth in bass'][opt.figure]);
   txt('sample',active?.mode==='chord'?'Stop chord':'Hear '+J.chordName(opt.fixed??14));
   if(!active||active.mode==='chord')txt('harmony',key?(opt.fixed==null?'Keys ready':J.chordName(opt.fixed)):'Drums');
-  if(active&&['mic','file'].includes(active.mode)&&active.ear&&active.ear.harmonic!==(key&&auto))active.ear.setHarmony(key&&auto);
+  if(active?.ear&&active.ear.harmonic!==listenChords(active))active.ear.setHarmony(listenChords(active));
+  ensembleView();
 }
 function keyboard(name){
   if(active?.mode==='chord')finish();
@@ -410,13 +485,14 @@ async function sample(){
   }catch(e){if(active===s)finish();explain('Try opening in your browser to preview a chord.')}
 }
 function bindLive(){
+  $('offbeatStudy').onclick=()=>fromFile(null);
   $('chooseFile').onclick=()=>$('audioFile').click();
   $('audioFile').onchange=()=>{const f=$('audioFile').files[0];$('audioFile').value='';if(f)fromFile(f)};
-  $('listen').onclick=listen;$('demo').onclick=demo;$('stopLive').onclick=()=>finish();
+  $('listen').onclick=listen;$('demo').onclick=()=>demo();$('stopLive').onclick=()=>finish();
   $('tap').onclick=tap;$('runFixed').onclick=()=>fixed(60/Number($('startTempo').value));
   $('follow').onclick=()=>{
     if(!active||!['mic','file'].includes(active.mode)||!active.clock)return;
-    active.clock.reset();active.queue=[];active.band=new J.Band(active.clock,opt);
+    active.clock.reset();resetBaton(active);active.band=new J.Band(active.clock,opt);
     show('follow',false);txt('taps','4 taps');playhead.times=[];active.phase=null;active.stamp=active.ctx.currentTime;
     explain('Following again. Play four steady strokes.');
   };
@@ -443,7 +519,12 @@ function bindLive(){
   $('volume').oninput=()=>{txt('volumeOut',$('volume').value+'%');if(active)active.out.gain.setTargetAtTime(+$('volume').value*.012,active.ctx.currentTime,.025)};
   $('offset').oninput=()=>{opt.shift=+$('offset').value;txt('offsetOut',opt.shift+' ms')};
   $('startTempo').oninput=()=>txt('fixedOut',$('startTempo').value+' BPM');
-  $('saveMidi').onclick=()=>{if(take?.notes.length&&!take.clock)save(J.midi(take.notes,take.marks),'audio/midi','Open-Jam-partner.mid')};
+  $('saveMidi').onclick=()=>{
+    if(!take?.notes.length||take.clock)return;
+    const start=Math.max(take.end-300,Math.min(take.notes[0].time,take.marks[0]?.time??Infinity));
+    const bytes=J.midi(take.notes,take.marks,'Open Jam',{start,end:take.end});
+    save(bytes,'audio/midi','Open-Jam-partner.mid')
+  };
   $('saveLesson').onclick=()=>{
     if(!take||take.clock)return;
     const doc=J.lesson(take.opt,take.tempo,take.activity);if(doc)save(JSON.stringify(doc,null,2)+'\n','application/json','Open-Jam-Maestro.json')
@@ -599,6 +680,7 @@ function bindDuet(){
     reveal=!reveal;show('authors',reveal);txt('who',reveal?'Hide voices':'Reveal voices');$('who').setAttribute('aria-pressed',String(reveal))
   };
   $('duetMidi').onclick=()=>save(J.midi(duetSong.events,duetSong.marks,'Open Jam / '+openScene().key),'audio/midi','Two-voices-'+openScene().key+'.mid');
+  $('duetPage').onclick=()=>workshop.receive(J.fromDuet(duetSong),'Two voices','Eight bars from the poets. Only the music crossed over. Add your own line.');
   $('place').onclick=()=>{
     const lines=[$('first').value.trim(),$('second').value.trim()];
     const role=$('ownRole').value,limit=role==='upper'?10:20;
@@ -616,12 +698,13 @@ function goto(which){
   if(tab===which)return;
   if(active)finish();
   tab=which;
-  for(const [id,v]of [['live','navLive'],['duet','navDuet']]){
+  for(const [id,v]of [['live','navLive'],['page','navPage'],['duet','navDuet']]){
     show(id,id===which);$(v).setAttribute('aria-pressed',String(id===which))
   }
   if(tab==='duet')repaint()
 }
 $('navLive').onclick=()=>goto('live');$('navDuet').onclick=()=>goto('duet');
+$('navPage').onclick=()=>goto('page');
 $('help').onclick=()=>{if($('guide').showModal)$('guide').showModal();else $('guide').setAttribute('open','')};
 $('close').onclick=()=>{if($('guide').close)$('guide').close();else $('guide').removeAttribute('open')};
 function hide(){if(active)finish('Paused because the page was hidden. Start again when you are ready.')}
@@ -631,7 +714,18 @@ G.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&!$('guide').open&&active)finish();
   if(e.code==='Space'&&!e.repeat&&e.target===document.body&&tab==='live'&&!$('guide').open&&!$('tap').disabled){e.preventDefault();tap()}
 });
+const workshop=J.bindWorkshop({create,active:()=>active,go:goto,finish,sound,save,opt,mix});
+const {baton,resetBaton,ensembleView,pickBars,memoryButtons}=J.bindLiveDesk({
+  create,active:()=>active,getTake:()=>take,finish,sound,save,opt,mix,keyboard,configure,
+  drawGrid,forecast,explain,workshop,show,txt
+});
+function pitched(){return opt.keys!=='off'||mix.bass!=='off'||mix.answer!=='off'}
+function listenChords(s){return ['mic','file'].includes(s.mode)&&pitched()&&opt.fixed==null&&!mix.chart.length}
 bindLive();bindDuet();drawGrid();water(0,true);configure();updateTake();
+if(G.location.hash==='#score')goto('page');
+if(G.location.hash==='#invitation'||G.location.hash==='#reply'){
+  goto('page');workshop.invitation(G.location.hash==='#reply');
+}
 if(['#voices','#glass','#chair'].includes(G.location.hash))goto('duet');
 if(G.location.hash==='#chair')$('audition').click();
 if(G.location.hash==='#glass'){scene=2;$('matched').click()}

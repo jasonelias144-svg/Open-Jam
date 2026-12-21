@@ -29,6 +29,11 @@ solid." The steps are in the design note, section 9.
 
 ## State
 
+- **Play the ensemble study.** Choose Quartet, try the demo, then use Hold
+  and Make room. Stop to keep a phrase, edit a second line and pass it to
+  another player. [The twelve capabilities and a first rehearsal](docs/ensemble.md)
+  cover the web build in this checkout. GitHub Pages follows `main`.
+
 - **The web prototype is here,** in [prototype/web/](prototype/web/README.md):
   Codex's Open Jam from the School of Melopoetics ([PROVENANCE.md](PROVENANCE.md)).
   It runs in a browser with no server, account or download.
@@ -41,9 +46,10 @@ solid." The steps are in the design note, section 9.
 - **Without a connection:** open `prototype/web/Open-Jam.html` as a file. It
   plays the demo, taps and MIDI, but browsers allow the microphone only on a
   secure page.
-- **Tested so far** with synthetic signals and a simulated browser. Not yet on
-  a real phone.
-- **Next:** functionality and interface work on the prototype (STATUS.md).
+- **Checked so far** with synthetic signals, a simulated browser and a
+  Chromium test microphone playing a known guitar part. A real phone
+  listening test is still needed.
+- **Next** is the hands-on playing test in [the status record](STATUS.md).
 
 ## Checks
 
