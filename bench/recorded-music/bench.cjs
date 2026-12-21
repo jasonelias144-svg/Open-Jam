@@ -3,11 +3,13 @@
    not play along with from the start, such as solo Bach coming from a stereo?
 
    For each piece and variant it renders the first minute of the score as
-   audio, feeds that audio to the prototype's own Ear, Pulse and Band exactly as
+   audio, feeds that audio to the prototype's own Ear, PlayerClock and Band as
    the "Listen & play" mode does, and scores the result against the beat grid
-   the score defines. The engine only ever receives the audio.
+   the score defines. The engine receives the audio and the band's settings,
+   never the score.
 
      node bench/recorded-music/bench.cjs                  print the results
+     node bench/recorded-music/bench.cjs --clock Pulse    the same, with the original pulse
      node bench/recorded-music/bench.cjs --write FILE     save them as a baseline
      node bench/recorded-music/bench.cjs --check FILE     fail if they differ */
 
@@ -16,10 +18,10 @@ const path = require('node:path');
 const crypto = require('node:crypto');
 const { parseMidi } = require('./lib/midi.cjs');
 const { render } = require('./lib/synth.cjs');
-const { makeWarp, scoreRun } = require('./lib/score.cjs');
+const { makeWarp, scoreRun, medianOf } = require('./lib/score.cjs');
 
 const HERE = __dirname;
-const ENGINE = ['ear.js', 'sound.js', 'band.js'].map(f => path.join(HERE, '..', '..', 'prototype', 'web', 'dist', f));
+const ENGINE = ['ear.js', 'sound.js', 'band.js', 'player.js'].map(f => path.join(HERE, '..', '..', 'prototype', 'web', 'dist', f));
 const sha256 = data => crypto.createHash('sha256').update(data).digest('hex');
 
 function loadEngine() {
@@ -27,11 +29,18 @@ function loadEngine() {
   return globalThis.OpenJam;
 }
 
-/* Mirrors run() in prototype/web/research/studio.cjs with input = 1 (the
-   microphone path): 16 ms blocks, a 92 ms look-ahead, harmony from the ear.
-   The one addition is a time stamp on every frame, for scoring. */
-function listen(J, wave, rate, options) {
-  const pulse = new J.Pulse(), band = new J.Band(pulse, options);
+/* Mirrors the microphone path in prototype/web/dist/studio.js: begin(),
+   setupEar() and step() build a PlayerClock with the default setup (not
+   steady), feed it the ear's hits, and on every tick hand over a returning
+   pulse and schedule the band 92 ms ahead, with harmony from the ear. Blocks
+   are 16 ms, as in research/studio.cjs. This is a copy of that loop, not a
+   call into it: a change to the loop in studio.js must be copied here by
+   hand. The one addition is a time stamp on every frame, for scoring. */
+function listen(J, wave, rate, options, clock = 'PlayerClock') {
+  if (clock !== 'PlayerClock' && clock !== 'Pulse') throw new Error('unknown clock ' + clock);
+  const pulse = new J[clock]();
+  if (clock === 'PlayerClock') pulse.steady = J.setup().steady;
+  const band = new J.Band(pulse, options);
   const frames = [], steps = [], locks = [];
   const ear = new J.Ear(rate, {
     harmonic: true,
@@ -44,8 +53,10 @@ function listen(J, wave, rate, options) {
   for (let i = 0; i < wave.length; i += block) {
     const now = (i + block) / rate;
     ear.push(wave.subarray(i, i + block), i / rate);
-    pulse.tick(now);
+    const playing = pulse.tick(now);
     frames.push({ t: now, p: pulse.p || 0 });
+    if (!playing) continue;
+    if (pulse.transfer) pulse.transfer(band, now, now + 0.092);
     band.advance(now, now + 0.092, () => ear.note, m => steps.push({ time: m.time, p: m.p, off: m.off, sounding: m.notes.length > 0 }));
   }
   return { frames, steps, locks };
@@ -62,7 +73,7 @@ function perform(midi, warp, lead, musicSeconds) {
   return notes;
 }
 
-function runBench({ only } = {}) {
+function runBench({ only, clock } = {}) {
   const cases = JSON.parse(fs.readFileSync(path.join(HERE, 'cases.json'), 'utf8'));
   const J = loadEngine();
   const { rate, leadSeconds: lead, musicSeconds, tailSeconds } = cases;
@@ -80,7 +91,7 @@ function runBench({ only } = {}) {
       const options = J.defaults();
       options.feel = piece.feel;
       options.keys = 'piano';
-      const run = listen(J, wave, rate, options);
+      const run = listen(J, wave, rate, options, clock);
       const truth = { piece, warp, start: lead, end, levels: piece.levels };
       results.push({ piece: piece.id, variant: variant.id, notes: notes.length, ...scoreRun(run, truth) });
     }
@@ -97,6 +108,7 @@ function runBench({ only } = {}) {
 function summarize(results, variants) {
   const out = {};
   const mean = xs => (xs.length ? Math.round(xs.reduce((a, b) => a + b, 0) / xs.length * 1000) / 1000 : null);
+  const median = xs => (xs.length ? Math.round(medianOf(xs) * 1000) / 1000 : null);
   for (const v of variants) {
     const rows = results.filter(r => r.variant === v.id);
     if (!rows.length) continue;
@@ -104,7 +116,7 @@ function summarize(results, variants) {
     out[v.id] = {
       pieces: rows.length,
       locked: locks.length,
-      medianLockSeconds: locks.length ? locks[Math.floor((locks.length - 1) / 2)] : null,
+      medianLockSeconds: median(locks),
       meanOnLevelShare: mean(rows.map(r => r.onLevelShare)),
       meanWithin70Share: mean(rows.map(r => r.within70Share ?? 0)),
       soundsBeforeMusic: rows.reduce((a, r) => a + r.soundsBeforeMusic, 0),
@@ -122,8 +134,12 @@ function differences(a, b, where = '') {
 }
 
 if (require.main === module) {
-  const [mode, file] = process.argv.slice(2);
-  const result = runBench();
+  const args = process.argv.slice(2);
+  const at = args.indexOf('--clock');
+  const clock = at >= 0 ? args.splice(at, 2)[1] : undefined;
+  const [mode, file] = args;
+  if (clock && mode) throw new Error('--clock is for exploring; the baseline uses the live PlayerClock');
+  const result = runBench({ clock });
   if (mode === '--write') {
     fs.writeFileSync(file, JSON.stringify(result, null, 1) + '\n');
     console.log('wrote ' + file);

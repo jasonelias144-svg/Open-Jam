@@ -9,7 +9,7 @@ const path = require('node:path');
 const crypto = require('node:crypto');
 const { parseMidi } = require('../lib/midi.cjs');
 const { render } = require('../lib/synth.cjs');
-const { makeWarp, grid, scoreRun } = require('../lib/score.cjs');
+const { makeWarp, grid, scoreRun, medianOf } = require('../lib/score.cjs');
 const { differences } = require('../bench.cjs');
 
 const HERE = path.join(__dirname, '..');
@@ -32,8 +32,18 @@ test('reads a hand-built MIDI file, running status included', () => {
   assert.deepEqual(m.notes.map(n => [n.key, n.vel, n.start, n.end]), [[60, 100, 0, 0.6], [64, 80, 0, 0.6]]);
 });
 
-test('rejects data that is not a MIDI file', () => {
+test('rejects data that is not a MIDI file, or is cut off', () => {
   assert.throws(() => parseMidi(Uint8Array.from([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14])), /MThd/);
+  const head = [0x4d, 0x54, 0x68, 0x64, 0, 0, 0, 6, 0, 0, 0, 1, 0, 96];
+  const file = track => Uint8Array.from([...head, 0x4d, 0x54, 0x72, 0x6b, 0, 0, 0, track.length, ...track]);
+  assert.throws(() => parseMidi(file([0x00, 0x90, 0x3c])), /cut off/); // a note-on missing its velocity
+  assert.throws(() => parseMidi(file([0x00, 0xff, 0x01, 0x05, 0x41])), /meta event/); // text longer than the track
+  assert.throws(() => parseMidi(file([0x00, 0x3c, 0x40])), /no status/);
+});
+
+test('the median of an even list is the mean of its two middle values', () => {
+  assert.equal(medianOf([1, 2, 3]), 2);
+  assert.equal(medianOf([1.282, 1.794, 1.847, 1.927, 2.252, 2.37, 3.98, 4.908]), (1.927 + 2.252) / 2);
 });
 
 test('the score files match their pinned SHA-256 and an independent reader', () => {

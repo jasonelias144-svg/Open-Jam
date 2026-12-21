@@ -63,6 +63,11 @@ function levelOf(period, t, truth) {
 }
 
 const round = x => (x === null || !Number.isFinite(x) ? null : Math.round(x * 1000) / 1000);
+/* The middle value of a sorted list, or the mean of the two middle values. */
+const medianOf = sorted => {
+  const n = sorted.length, k = n >> 1;
+  return n % 2 ? sorted[k] : (sorted[k - 1] + sorted[k]) / 2;
+};
 const quantile = (sorted, q) => (sorted.length ? sorted[Math.min(sorted.length - 1, Math.floor(q * sorted.length))] : null);
 
 /* Score one run. `run` holds the tracker's frames ({t, p}, every 16 ms),
@@ -98,10 +103,10 @@ function scoreRun(run, truth) {
     trackedShare: round(tracked.length / inMusic.length),
     onLevelShare: round(matched / inMusic.length),
     level: top ? top[0] : null,
-    medianBpm: round(quantile(bpms, 0.5)),
+    medianBpm: round(bpms.length ? medianOf(bpms) : null),
     beats: beats.length,
     offTempoBeats: offTempo,
-    medianMs: round(distances.length ? quantile(distances, 0.5) * 1000 : null),
+    medianMs: round(distances.length ? medianOf(distances) * 1000 : null),
     p90Ms: round(distances.length ? quantile(distances, 0.9) * 1000 : null),
     within70Share: round(beats.length ? distances.filter(d => d <= PHASE_WINDOW).length / beats.length : null),
     soundsBeforeMusic: sounding.filter(m => m.time < start).length,
@@ -109,4 +114,4 @@ function scoreRun(run, truth) {
   };
 }
 
-module.exports = { makeWarp, grid, nearest, levelOf, scoreRun, TEMPO_TOLERANCE, PHASE_WINDOW };
+module.exports = { makeWarp, grid, nearest, levelOf, scoreRun, medianOf, TEMPO_TOLERANCE, PHASE_WINDOW };

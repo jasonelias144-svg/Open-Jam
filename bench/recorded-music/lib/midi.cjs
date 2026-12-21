@@ -43,6 +43,7 @@ function parseMidi(input) {
         const type = b[i++];
         let n;
         [n, i] = readVar(b, i);
+        if (i + n > end) throw new Error('MIDI: a meta event runs past the end of track ' + t);
         const d = b.subarray(i, i + n);
         i += n;
         if (type === 0x51 && n === 3) tempos.push({ tick, usPerQuarter: (d[0] << 16) | (d[1] << 8) | d[2] });
@@ -54,12 +55,14 @@ function parseMidi(input) {
         status = 0;
         let n;
         [n, i] = readVar(b, i);
+        if (i + n > end) throw new Error('MIDI: a system-exclusive event runs past the end of track ' + t);
         i += n;
         continue;
       }
       if (s > 0xf0) throw new Error('MIDI: system message 0x' + s.toString(16) + ' in a file');
       status = s;
       const kind = s & 0xf0, ch = s & 15;
+      if (i + (kind === 0xc0 || kind === 0xd0 ? 1 : 2) > end) throw new Error('MIDI: a message is cut off at the end of track ' + t);
       if (kind === 0xc0 || kind === 0xd0) { i += 1; continue; }
       const key = b[i], vel = b[i + 1];
       i += 2;
