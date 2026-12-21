@@ -137,6 +137,7 @@ if (require.main === module) {
   const args = process.argv.slice(2);
   const at = args.indexOf('--clock');
   const clock = at >= 0 ? args.splice(at, 2)[1] : undefined;
+  if (at >= 0 && !clock) throw new Error('--clock needs a value: PlayerClock or Pulse');
   const [mode, file] = args;
   if (clock && mode) throw new Error('--clock is for exploring; the baseline uses the live PlayerClock');
   const result = runBench({ clock });
