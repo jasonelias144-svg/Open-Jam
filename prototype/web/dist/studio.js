@@ -107,6 +107,15 @@ function sound(s,e,delta=0){
   if(c.createStereoPanner){const pan=c.createStereoPanner();pan.pan.value=e.pan;g.connect(pan);pan.connect(s.partner)}
   else g.connect(s.partner);
   source.start(time);source.stop(end+.004);
+  if(s.mode==='breath'&&s.b?.down){
+    // Touch can release a sounding note, with the same envelope as export.
+    return ()=>{
+      if(e.dur>=d)return;
+      const off=time+e.dur,at=Math.max(c.currentTime,off-J.fade(e));
+      g.gain.cancelScheduledValues(at);g.gain.setValueAtTime(e.vol,at);
+      g.gain.linearRampToValueAtTime(0,Math.max(at+.004,off));source.stop(Math.max(at+.008,off+.004));
+    };
+  }
   if(s.clock){
     s.playing=s.playing.filter(x=>x.end>c.currentTime);
     s.playing.push({source,end});
@@ -137,18 +146,21 @@ function create(mode){
   };
   return s;
 }
+function dropMic(s){
+  trackEnd(s.stream);s.stream=null;
+}
 function finish(reason){
   const s=active;if(!s)return;
   const stoppedAt=s.ctx.currentTime;
   active=null;
   G.clearInterval(s.timer);G.clearTimeout(s.end);G.cancelAnimationFrame(s.frame);
-  trackEnd(s.stream);s.stream=null;
+  dropMic(s);
   if(s.node){
     if(s.node.port){s.node.port.onmessage=null;s.node.port.close?.()}
     else s.node.onaudioprocess=null;
     s.node.disconnect();
   }
-  s.input?.disconnect();if(s.mode==='file'&&s.lead)s.lead.wave.fill(0);
+  s.input?.disconnect();if((s.mode==='file'||s.method==='file')&&s.lead)s.lead.wave.fill(0);
   if(s.ear){s.ear.a.fill(0);s.ear.b?.fill(0);s.ear=null}
   s.ctx.onstatechange=null;
   try{s.out.disconnect();s.ctx.close().catch(()=>{})}catch{}
@@ -156,6 +168,7 @@ function finish(reason){
   if(s.mode==='paper'){workshop.clearPlayback(reason);return}
   if(s.mode==='choir'){choir.clearPlayback(reason);return}
   if(s.mode==='classroom'){room.clearPlayback(reason);return}
+  if(s.mode==='breath'){breathing.clearPlayback(reason);return}
   if(s.mode==='listening'){listening.clearPlayback(reason);return}
   if(s.mode==='chord'||s.mode==='key'){configure();return}
   if(take&&s.clock&&take.clock===s.clock){
@@ -213,6 +226,47 @@ function setupEar(s,rate){
     onHarmony:(c)=>{if(active===s)s.lastChord=c}
   });
 }
+// Both live desks share the muted input, permission race and fallback.
+async function connectMic(s,setup){
+  const stream=await navigator.mediaDevices.getUserMedia({video:false,audio:{
+     channelCount:1,echoCancellation:false,autoGainControl:false,noiseSuppression:false}});
+  if(active!==s){trackEnd(stream);return}
+  s.stream=stream;
+  for(const t of stream.getTracks())t.onended=()=>{if(active===s)finish('Mic disconnected. Start again when you’re ready.')};
+  await s.resume;if(active!==s)return false;
+  const c=s.ctx;setup(s,c.sampleRate);
+  s.input=c.createMediaStreamSource(stream);
+  function chunk(v,t){
+    if(active===s&&s.ready&&v.length&&Number.isFinite(t)&&Math.abs(t-c.currentTime)<.55){
+      s.heard=c.currentTime;s.ear.push(v,t);
+    }
+  }
+  if(c.audioWorklet&&G.AudioWorkletNode){
+    let url;
+    try{
+      const text=$('embeddedTap')?.textContent;
+      url=text?URL.createObjectURL(new Blob([text],{type:'text/javascript'})):null;
+      await c.audioWorklet.addModule(url||'capture.js');
+      if(active!==s)return false;
+      s.node=new G.AudioWorkletNode(c,'openjam-tap',{numberOfInputs:1,numberOfOutputs:1,outputChannelCount:[1]});
+      s.node.port.onmessage=q=>chunk(q.data.v,q.data.t);
+    }catch{if(active!==s)return false}
+    finally{if(url)URL.revokeObjectURL(url)}
+  }
+  if(!s.node&&c.createScriptProcessor){
+    s.node=c.createScriptProcessor(1024,1,1);
+    s.node.onaudioprocess=q=>{
+      q.outputBuffer.getChannelData(0).fill(0);
+      chunk(q.inputBuffer.getChannelData(0),c.currentTime-q.inputBuffer.duration);
+    };
+  }
+  if(!s.node)throw Error('This browser cannot analyze the mic. Try tap tempo.');
+  if(active!==s)return false;
+  // Redundant mute at the destination, even if the processor emitted samples.
+  s.silent=c.createGain();s.silent.gain.value=0;
+  s.input.connect(s.node);s.node.connect(s.silent);s.silent.connect(c.destination);
+  return true;
+}
 async function listen(){
   if(['chord','key'].includes(active?.mode))finish();
   if(active||!canReplace())return;
@@ -223,43 +277,8 @@ async function listen(){
   try{
     s=create('mic');setRun(s);txt('state','Permission');txt('inputLabel','Mic request');
     explain('Allow this page to use your mic. You can stop at any time.');
-    const stream=await navigator.mediaDevices.getUserMedia({video:false,audio:{
-       channelCount:1,echoCancellation:false,autoGainControl:false,noiseSuppression:false}});
-    if(active!==s){trackEnd(stream);return}
-    s.stream=stream;
-    for(const t of stream.getTracks())t.onended=()=>{if(active===s)finish('Mic disconnected. Choose Listen & play to try again.')};
-    await s.resume;if(active!==s)return;
-    const c=s.ctx;setupEar(s,c.sampleRate);
-    s.input=c.createMediaStreamSource(stream);
-    function chunk(v,t){
-      if(active===s&&s.ready&&v.length&&Number.isFinite(t)&&Math.abs(t-c.currentTime)<.55){
-        s.heard=c.currentTime;s.ear.push(v,t);
-      }
-    }
-    if(c.audioWorklet&&G.AudioWorkletNode){
-      let url;
-      try{
-        const text=$('embeddedTap')?.textContent;
-        url=text?URL.createObjectURL(new Blob([text],{type:'text/javascript'})):null;
-        await c.audioWorklet.addModule(url||'capture.js');
-        if(active!==s)return;
-        s.node=new G.AudioWorkletNode(c,'openjam-tap',{numberOfInputs:1,numberOfOutputs:1,outputChannelCount:[1]});
-        s.node.port.onmessage=q=>chunk(q.data.v,q.data.t);
-      }catch{if(active!==s)return}
-      finally{if(url)URL.revokeObjectURL(url)}
-    }
-    if(!s.node&&c.createScriptProcessor){
-      s.node=c.createScriptProcessor(1024,1,1);
-      s.node.onaudioprocess=q=>{
-        q.outputBuffer.getChannelData(0).fill(0);
-        chunk(q.inputBuffer.getChannelData(0),c.currentTime-q.inputBuffer.duration);
-      };
-    }
-    if(!s.node)throw Error('This browser cannot analyze the mic. Try tap tempo.');
-    if(active!==s)return;
-    // Redundant mute at the destination, even if the processor emitted samples.
-    s.silent=c.createGain();s.silent.gain.value=0;
-    s.input.connect(s.node);s.node.connect(s.silent);s.silent.connect(c.destination);
+    if(!await connectMic(s,setupEar)||active!==s)return;
+    const c=s.ctx;
     begin(s);s.heard=c.currentTime;txt('inputLabel','Mic on');txt('state','Listening');
     explain('Play four steady strokes, one per beat, then keep going. The drummer waits for a pulse.');
   }catch(e){
@@ -284,6 +303,24 @@ async function demo(restart=false){
     src.start(s.t0);begin(s);
   }catch(e){if(s&&active===s)finish('Could not start audio here. Try a full browser.');else if(!s)explain(e.message)}
 }
+function playFile(s,decoded,setup){
+  const c=s.ctx;
+  const length=decoded.duration,n=Math.floor(J.rate*length);
+  // Convert only a short private analysis copy. Play the original channels.
+  const wave=new Float32Array(n),channels=Math.min(2,decoded.numberOfChannels);
+  for(let j=0;j<channels;j++){
+    const pcm=decoded.getChannelData(j),step=decoded.sampleRate/J.rate;
+    for(let i=0;i<n;i++){
+      const a=Math.floor(i*step),b=Math.max(a+1,Math.min(pcm.length,Math.floor((i+1)*step)));
+      let q=0;for(let z=a;z<b;z++)q+=pcm[z];
+      wave[i]+=q/((b-a)*channels);
+    }
+  }
+  s.lead={length,wave};s.cursor=0;setup(s,J.rate);
+  const src=c.createBufferSource();src.buffer=decoded;
+  const trim=c.createGain();trim.gain.value=.6;src.connect(trim);trim.connect(s.out);
+  s.t0=c.currentTime+.11;src.start(s.t0);
+}
 async function fromFile(file){
   if(['chord','key'].includes(active?.mode))finish();
   if(active)return;
@@ -305,21 +342,7 @@ async function fromFile(file){
     if(!decoded.numberOfChannels||decoded.duration>90.001||decoded.duration<2){
       finish('Choose a recording between 2 and 90 seconds long.');return
     }
-    const length=decoded.duration,n=Math.floor(J.rate*length);
-    // Convert only a short private analysis copy. Play the original channels.
-    const wave=new Float32Array(n),channels=Math.min(2,decoded.numberOfChannels);
-    for(let j=0;j<channels;j++){
-      const pcm=decoded.getChannelData(j),step=decoded.sampleRate/J.rate;
-      for(let i=0;i<n;i++){
-        const a=Math.floor(i*step),b=Math.max(a+1,Math.min(pcm.length,Math.floor((i+1)*step)));
-        let q=0;for(let z=a;z<b;z++)q+=pcm[z];
-        wave[i]+=q/((b-a)*channels);
-      }
-    }
-    s.lead={length,wave};s.cursor=0;setupEar(s,J.rate);
-    const src=c.createBufferSource();src.buffer=decoded;
-    const trim=c.createGain();trim.gain.value=.6;src.connect(trim);trim.connect(s.out);
-    s.t0=c.currentTime+.11;src.start(s.t0);begin(s);
+    playFile(s,decoded,setupEar);begin(s);
   }catch(e){if(active===s)finish('This file could not be played. Try a short MP3 or WAV file.');else if(!s)explain(e.message)}
 }
 function chordAt(s,t,bar=s.visibleBar||0){
@@ -705,7 +728,7 @@ function goto(which){
   for(const [id,v]of [['live','navLive'],['page','navPage'],['duet','navDuet']]){
     show(id,id===which);$(v).setAttribute('aria-pressed',String(id===which))
   }
-  const writing=tab==='page'||tab==='choir'||tab==='classroom'||tab==='listening';
+  const writing=tab==='page'||tab==='choir'||tab==='classroom'||tab==='listening'||tab==='breath';
   show('scoreBook',writing);show('choir',tab==='choir');
   $('navPage').setAttribute('aria-pressed',String(writing));
   $('freeDesk').setAttribute('aria-pressed',String(tab==='page'));
@@ -713,7 +736,8 @@ function goto(which){
   show('classroom',tab==='classroom');
   $('classDesk').setAttribute('aria-pressed',String(tab==='classroom'));
   show('asIf',tab==='listening');
-  $('listenDesk').setAttribute('aria-pressed',String(tab==='listening'));
+  show('breath',tab==='breath');
+  $('listenDesk').setAttribute('aria-pressed',String(tab==='listening'||tab==='breath'));
   if(tab==='classroom')room.show();
   if(tab==='choir')choir.show();
   if(tab==='duet')repaint()
@@ -746,7 +770,13 @@ const room=J.bindClassroom({create,active:()=>active,finish,sound,save,choir,
 });
 $('classDesk').onclick=$('classEntry').onclick=()=>study();
 const listening=J.bindListening({create,active:()=>active,finish,sound,save,study});
-$('listenDesk').onclick=()=>goto('listening');
+const breathing=J.bindBreath({create,active:()=>active,finish,sound,save,connectMic,dropMic,playFile,
+  share(taps){if(listening.receive(taps)){goto('listening');$('scoreBook').scrollIntoView({block:'start'})}}
+});
+$('listenDesk').onclick=$('brBack').onclick=()=>goto('listening');
+$('brLaunch').onclick=$('brLive').onclick=()=>{
+  goto('breath');$('scoreBook').scrollIntoView({block:'start'});
+};
 const {baton,resetBaton,ensembleView,pickBars,memoryButtons}=J.bindLiveDesk({
   create,active:()=>active,getTake:()=>take,finish,sound,save,opt,mix,keyboard,configure,
   drawGrid,forecast,explain,workshop,show,txt
@@ -754,7 +784,10 @@ const {baton,resetBaton,ensembleView,pickBars,memoryButtons}=J.bindLiveDesk({
 function pitched(){return opt.keys!=='off'||mix.bass!=='off'||mix.answer!=='off'}
 function listenChords(s){return ['mic','file'].includes(s.mode)&&pitched()&&opt.fixed==null&&!mix.chart.length}
 bindLive();bindDuet();drawGrid();water(0,true);configure();updateTake();
-const listeningLink=()=>{if(['#listen','#as-if','#eva'].includes(G.location.hash))goto('listening')};
+const listeningLink=()=>{
+  if(['#listen','#as-if','#eva'].includes(G.location.hash))goto('listening');
+  if(G.location.hash==='#phrasing')goto('breath');
+};
 listeningLink();G.addEventListener('hashchange',listeningLink);
 if(G.location.hash==='#score')goto('page');
 if(['#classroom','#together','#teach','#one-note','#ear-lesson','#sing'].includes(G.location.hash))goto('classroom');

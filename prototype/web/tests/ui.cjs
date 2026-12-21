@@ -24,7 +24,7 @@ async function run(portable,ensemble=false){
  W.URL.revokeObjectURL=()=>{};
  W.HTMLAnchorElement.prototype.click=function(){files.push(this.download)};
  W.HTMLElement.prototype.scrollIntoView=function(){};
- function param(){return {value:0,setValueAtTime(v){this.value=v},setTargetAtTime(v){this.value=v},linearRampToValueAtTime(){}}}
+ function param(){return {value:0,cancelScheduledValues(){},setValueAtTime(v){this.value=v},setTargetAtTime(v){this.value=v},linearRampToValueAtTime(){}}}
  class NodeMock{
    constructor(){this.gain=param();this.pan=param()}
    connect(to){this.to=to;return to}disconnect(){this.to=null}
@@ -79,7 +79,10 @@ async function run(portable,ensemble=false){
    await require('./choir.cjs')({W,D,$,click,change,advance,flush,contexts,files,events,intervals,portable});
    await require('./classroom.cjs')({W,D,$,click,change,advance,flush,contexts,files,events,intervals,portable});
    await require('./listen.cjs')({W,D,$,click,change,advance,flush,contexts,files,events,intervals,frames,portable});
-   assert.equal(request,0);assert.deepEqual(failures,[]);
+   assert.equal(request,0);
+   await require('./breath.cjs')({W,D,$,click,change,advance,flush,contexts,files,events,intervals,portable,
+     mic:k=>{type=k},streams,workers,pending,getStream});
+   assert.deepEqual(failures,[]);
    assert.equal(intervals.size+frames.size,0);
    assert(contexts.every(c=>c.state==='closed'));
    console.log('Ensemble '+(portable?'portable':'site')+' passed, including callbacks, memory, rests and invitations.');

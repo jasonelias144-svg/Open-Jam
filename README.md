@@ -29,6 +29,11 @@ solid." The steps are in the design note, section 9.
 
 ## State
 
+- **Leave space for a player.** Open [Breathing room](docs/phrasing.md)
+  from Jam or Score → Listen. Choose **Two ways to wait** to hear two
+  very different fourth A's in BWV 347. Try the fifth entrance yourself,
+  play eight cues, or use free drums with a guitar or a local recording.
+  The live partner can hear your first four cues before you decide the fifth.
 - **Listen to a player.** Open **Score → Listen** for [As if](docs/listening.md).
   Mark a moment, imagine a scene, and try the same eight melody notes with
   two partners. Sing the line yourself or tap its timing. You can teach separate

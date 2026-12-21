@@ -673,6 +673,103 @@ nav{gap:.7rem}
  .lfSelect select{max-width:8.8rem}
  #lfQualities>div{grid-template-columns:5rem repeat(5,1fr)}
 }
+
+/* Breathing room · the live partner shares the listening desk and staff. */
+#brLaunch{margin-bottom:.62rem}
+#brLive{margin:.16rem 0;text-wrap:balance}
+.brTitle,.brBar,.brAside,#brPad,#brBoth{display:flex;align-items:center;justify-content:space-between;gap:.6rem}
+.brTitle{margin:1.18rem 0 .74rem}
+#breath h1{font-size:clamp(2.45rem,7.25vw,5.15rem);line-height:1.06}
+#brInvite{font:1.38rem/1.34 var(--face);letter-spacing:-.018em;max-width:56ch;margin:.65rem 0 1.45rem;text-wrap:pretty}
+.brGrid{display:grid;grid-template-columns:1.19fr 1fr;border-top:1px solid var(--ink);padding:1.4rem 0 1.58rem;gap:2.2rem}
+.brInstrument,.brListen{min-width:0}
+.brListen{padding-left:2rem;border-left:1px solid var(--line)}
+.brBar{min-height:2.9rem}
+#brFourth{font:italic 1.36rem var(--face);text-underline-offset:.2em;letter-spacing:-.025em}
+#brFourth svg{width:.77em;height:.77em}
+#brState{font:italic 1.64rem var(--face);letter-spacing:-.032em}
+#brCount,#brNext{white-space:nowrap}
+#brStaff svg{width:100%;font:normal 1rem var(--face)}
+#brStaff text{font-size:17px}
+#brStaff,#brBeats{margin:0 auto .86rem;max-width:33rem}
+#brBeats{display:grid;grid-template-columns:repeat(8,1fr);gap:.37rem;aspect-ratio:474/122;align-items:center;padding:.5rem 0}
+#brBeats span{font:1rem var(--mono);text-align:center;border-top:1px solid var(--line);padding:.52rem .07rem;border-bottom:1px solid var(--line)}
+#brBeats .brActive{color:var(--paper);background:var(--ink)}
+#brPad{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
+ width:100%;min-height:5.2rem;padding:.96rem 1.22rem;text-align:left;border-radius:.72rem}
+#brPad:active:not(:disabled){background:#3a3a39}
+#brPad:disabled{opacity:1;background:#e7e7e2;border-color:var(--line);color:var(--soft)}
+#brTap{font:1.72rem/1.12 var(--face);letter-spacing:-.032em}
+#brNext{font-size:.93rem;color:inherit}
+#brKeyLabel{justify-content:flex-start;gap:.52rem;min-height:2.75rem;font-size:.955rem;margin:.18rem 0 -.36rem;cursor:pointer}
+#brKey{width:1.14rem;height:1.14rem;margin:0;accent-color:var(--ink)}
+#brPad.brDown{background:var(--paper);color:var(--ink);box-shadow:inset 0 0 0 1px}
+.brActions,.brSaves{margin:.56rem 0 0}
+.brActions button,.brSaves button{padding-inline:.32rem}
+#brStop{grid-column:1/-1}
+#brStatus,#brAbout,#brResult,#breath details p{font-size:.993rem;line-height:1.48;text-wrap:pretty;margin:.81rem 0}
+#brStatus{min-height:3.1em;margin-bottom:.42rem}
+.brAside{justify-content:flex-start;color:var(--soft);font-size:.88rem}
+.brAside svg{width:1.35rem;height:1.35rem}
+.brListen h2{font-size:1.82rem}
+.brPlot{--pad:4rem;position:relative;margin:1.22rem .28rem 1.25rem 0}
+.brPlot>div{align-items:center;display:grid;grid-template-columns:var(--pad) 1fr;font:normal .82rem var(--mono);padding:.48rem 0}
+.brPlot>div>div{border-top:1px solid #959792;position:relative}
+.brPlot b{width:2px;height:1.04rem;position:absolute;transform:translate(-50%,-50%);background:var(--ink)}
+.brPlot b.entry{width:8px;height:8px;transform:translate(-50%,-50%) rotate(45deg)}
+.brPlot b.lit{box-shadow:0 0 0 3px var(--paper),0 0 0 4px var(--ink)}
+#brNeedle{pointer-events:none;position:absolute;top:0;bottom:0;left:var(--pad);width:calc(100% - var(--pad));border-right:1px dashed #777}
+#brBoth{width:100%;justify-content:center;min-height:3.2rem}
+#brBoth small{font-size:.8rem}
+#brResult{font-family:var(--face);font-size:1.14rem;line-height:1.38}
+#breath details{border-top:1px solid var(--line);padding:0}
+#breath details[open]{padding-bottom:1rem}
+#breath summary{font:1.35rem var(--face);letter-spacing:-.025em;cursor:pointer;padding:1rem 0}
+#breath details p{max-width:75ch}
+#breath table{font:normal .9rem var(--mono);font-variant-numeric:tabular-nums;width:100%;max-width:44rem;border-collapse:collapse}
+#breath th,#breath td{padding:.54rem .35rem;text-align:right;border-bottom:1px solid var(--line)}
+#breath th:first-child,#breath td:first-child{text-align:left;padding-left:0}
+#breath td:last-child,#breath th:last-child{text-align:left;padding-left:1.1rem;font-family:var(--ui)}
+#breath tr.breathCue{background:var(--pale)}
+.brSaves{display:grid;max-width:44rem;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem}
+#brFileMsg:empty{margin:0}
+@media(max-width:61rem){
+ .brListen{padding-left:1.18rem}
+ .brGrid{gap:1.18rem}
+ .brListen h2{font-size:1.58rem}
+}
+@media(max-width:49rem){
+ .brTitle{margin:.5rem 0}
+ #brWork{max-width:none}
+ .brGrid{display:block;padding:0 0 .9rem}
+ #brInvite{margin:.45rem 0 1rem;font-size:1.13rem}
+ .brListen{padding:.9rem 0 0;margin-top:1rem;border:0;border-top:1px solid var(--ink)}
+ #brStaff,#brBeats{margin-bottom:.6rem}
+ #brPad{min-height:4.3rem;padding:.7rem 1rem}
+ #brTap{font-size:1.52rem}
+ #brNext,.brAside{font-size:.81rem}
+ #brStatus,#brResult,#brAbout{margin:.64rem 0}
+ #brStatus{font-size:.94rem}
+ .brSaves{grid-template-columns:1fr 1fr}
+ .brBar{gap:.42rem}
+ #brState{font-size:1.39rem}
+ .brPlot{margin:.7rem .2rem .82rem 0}
+}
+@media(max-width:29rem){
+ #breath table{font-size:.8rem}
+ #breath td:last-child,#breath th:last-child{padding-left:.55rem;padding-right:0}
+ #breath th,#breath td{padding-inline:.14rem}
+ .brListen h2{font-size:1.33rem}
+ #brChoice{max-width:9.65rem}
+ .brActions button,.brSaves button{font-size:.932rem}
+}
+@media(max-width:22rem){
+ #breath h1{font-size:2.17rem}
+ #breath table{font-size:.71rem}
+ #brTap{font-size:1.29rem}
+ #brPad{padding-inline:.7rem}
+ .brListen h2{font-size:1.26rem;max-width:6rem}
+}
 </style>
 <script id="embeddedTap" type="text/plain">
 /* Zero-output tap. Four short blocks go to the local onset detector.
@@ -737,6 +834,7 @@ registerProcessor('openjam-tap',LocalAttacks);
 </div>
 <div class="tapRow"><button id="tap"><svg aria-hidden="true"><use href="#metronome"/></svg><span>Tap tempo</span></button><span id="taps">4 taps</span><button id="follow" hidden>Reset pulse</button></div>
 <p id="message" role="status" aria-live="polite">The demo plays an original guitar part. No microphone needed.</p>
+<button class="link" id="brLive">Play in your own time · Breathing room →</button>
 <button class="keepJump" id="jumpTake" hidden>Keep the last few bars</button>
 <input type="file" id="audioFile" hidden accept="audio/*,.wav,.m4a,.mp3,.aac,.aif,.aiff,.flac,.ogg"><button id="chooseFile" class="link">Play along with a recording</button>
 <div class="privacy"><svg aria-hidden="true"><use href="#headset"/></svg><span>Use headphones with the mic. Audio stays on this device.</span></div>
@@ -833,6 +931,93 @@ registerProcessor('openjam-tap',LocalAttacks);
 <button id="classDesk" class="nav" aria-pressed="false">Classroom</button>
 <button id="listenDesk" class="nav" aria-pressed="false">Listen</button>
 </div>
+<section id="breath" aria-label="Breathing room, live accompaniment" hidden>
+  <div class="brTitle">
+    <button id="brBack" class="link">← As if</button>
+    <label class="lfSelect"><span class="lfScreen">Music</span><select id="brWork">
+      <option value="347">Bach · BWV 347</option><option value="269">Bach · BWV 269</option><option value="drums">Free drums</option>
+    </select></label>
+  </div>
+  <h1>Breathing <i>room</i></h1>
+  <p id="brInvite"></p>
+  <div class="brGrid">
+    <div class="brInstrument">
+      <div class="brBar"><button id="brFourth" class="link"><svg aria-hidden="true"><use href="#play"/></svg>Two ways to wait</button><span id="brState"></span><small id="brCount"></small></div>
+      <div id="brStaff" role="img"></div>
+      <div id="brBeats" role="img" hidden></div>
+      <button class="primary" id="brPad"><span id="brTap"></span><small id="brNext"></small></button>
+      <div class="lfPair brActions">
+        <button id="brReturn">Lead the return</button>
+        <button id="brMic"><svg aria-hidden="true"><use href="#mic"/></svg>Use mic</button>
+        <button id="brStop" hidden><svg aria-hidden="true"><use href="#stop"/></svg><span id="brStopLabel">Stop</span></button>
+      </div>
+      <label id="brKeyLabel"><input type="checkbox" id="brKey">Shape notes with touch</label>
+      <p id="brStatus" role="status"></p>
+      <button class="link" id="brRecording">Play with a recording</button>
+      <input type="file" id="brAudio" accept="audio/*,.wav,.m4a,.mp3,.aac,.aif,.aiff,.flac,.ogg" hidden>
+      <div class="brAside"><svg aria-hidden="true"><use href="#headset"/></svg><span>Wear headphones. The mic hears attacks only. Audio stays on this device.</span></div>
+    </div>
+    <div class="brListen">
+      <div class="brBar"><h2>Same line, twice</h2>
+        <label class="lfSelect"><span class="lfScreen">Take to hear</span><select id="brChoice">
+          <option value="breath">Long pause</option><option value="hold">Hold note 4</option><option value="forward">Press ahead</option>
+          <option value="widen">Broaden</option><option value="even">Even time</option>
+          <option value="mine" disabled>My take</option>
+        </select></label>
+      </div>
+      <p id="brAbout"></p>
+      <div class="brPlot" id="brPlot" role="img">
+        <div><span>Pulse</span><div id="brRowA"></div></div>
+        <div><span>Follow</span><div id="brRowB"></div></div>
+        <i aria-hidden="true" id="brNeedle" hidden></i>
+      </div>
+      <button id="brBoth"><svg aria-hidden="true"><use href="#play"/></svg><span>Hear both</span><small id="brDuration"></small></button>
+      <div class="lfPair brActions"><button id="brSteady">Pulse only</button><button id="brFollow">Follow only</button></div>
+      <p id="brResult"></p>
+    </div>
+  </div>
+  <details id="brTrace">
+    <summary>What the partner heard</summary>
+    <p id="brTiming"></p>
+    <table><caption class="lfScreen">Cues in the selected take</caption>
+      <thead><tr><th>Cue</th><th>Gap</th><th>From pulse</th><th>Reading</th></tr></thead>
+      <tbody id="brRows"></tbody>
+    </table>
+    <p id="brExplanation"></p>
+    <button id="brShare">Try this timing in As if</button>
+    <p id="brTransfer"></p>
+  </details>
+  <details id="brFiles">
+    <summary>Keep or open a take</summary>
+    <p id="brSaveText"></p>
+    <div class="brSaves">
+      <button id="brWav">WAV · both</button>
+      <button id="brMidi">MIDI · follow</button>
+      <button id="brSave">Save timing</button>
+      <button id="brLoad">Open timing</button>
+      <input id="brFile" type="file" accept=".json,application/json" hidden>
+    </div>
+    <p id="brFileMsg" role="status"></p>
+    <button id="brClear" class="link" disabled>Forget my take</button>
+  </details>
+  <details id="brHelp">
+    <summary>How to play together</summary>
+    <h3>One entrance</h3>
+    <p>Choose Lead the return. The first four notes will sound. Take as long as you like within ten seconds, then touch the dark pad once. The last three notes follow. Try again with a shorter pause.</p>
+    <h3>Conduct the whole line</h3>
+    <p>Tap the pad or press Space for every melody note. The lower voices wait for your cues. Try a few even notes before you change pace. A new complete take replaces My take for that part. Switching parts keeps each one in this tab.</p>
+    <h3>Shape notes with touch</h3>
+    <p>With this on, hold the pad or Space for each written note. Lift early to end the chord and skip any unplayed passing notes. A note can ring for up to three seconds. Try Long pause and Hold note 4. All eight entrances match. Only the fourth release changes the cue for the next chord.</p>
+    <h3>With an instrument</h3>
+    <p>Use headphones and a quiet room. Choose Use mic and stay quiet until “Mic on”. A short check of the room adjusts sensitivity for this take. Play the written line with a clear attack on every note. Open Jam follows timing and assumes the written pitches. A chord, echo, slur or other sound can move the cursor too far or leave it behind. Stop and start again to reset.</p>
+    <h3>Play with a recording</h3>
+    <p>Choose a solo recording of the written melody, or use Free drums for any tune. Try a short WAV or MP3 with one clear attack per beat. The file plays locally. The first eight notes or 32 beats lead the partner. A full mix can give misleading cues. Allow 2 to 70 seconds and up to 12 MB. Only timing passes to My take.</p>
+    <h3>Free drums</h3>
+    <p>Play any pitches, one attack per beat. The drummer counts four and leaves the next beat to you. Stop after two or more strokes to keep a shorter take. Replays give your rhythm to a wood tap.</p>
+    <h3>Where the limits are</h3>
+    <p>Allow at least 220 ms between attacks. Try 50–130 beats per minute. A take ends at eight written notes or 32 drum cues, after ten seconds without a new cue, or at 70 seconds. Use Stop at any time. Timing files contain cues and timer readings. They never contain microphone sound.</p>
+  </details>
+</section>
 <section id="asIf" aria-label="As if, a listening study" hidden>
   <div class="clHeading">
     <div><small id="lfCaption"></small><h1>As <i>if</i></h1></div>
@@ -896,6 +1081,7 @@ registerProcessor('openjam-tap',LocalAttacks);
       </div>
     </div>
   </div>
+  <button id="brLaunch" class="link">Play with a live partner · Breathing room →</button>
   <details id="lfPianist">
     <summary>Play it in your own time</summary>
     <p>Give the first phrase your timing. Tap once for each of the eight notes, leaving a quarter of a second to two seconds between taps. Try letting the fourth A linger.</p>
@@ -1281,6 +1467,7 @@ registerProcessor('openjam-tap',LocalAttacks);
 <div class="sectionTitle"><h2 id="guideTitle">Playing together</h2><button id="close">Done</button></div>
 <h3>A one-minute rehearsal</h3>
 <p>Choose Quartet and Try the demo. Once you hear the bass, tap Hold, then Make room. The guitar has a bar alone. Choose Follow, let the band play a few more bars, then stop and keep a phrase.</p>
+<h3>Breathing room</h3><p>Choose Play in your own time. Try a Bach line or free drums. Lead the return lets you decide when to break the silence.</p>
 <h3>Try the demo</h3><p><i>The Empty Chair</i> opens on a synthesized guitar. The drummer hears its sound. Add a keyboard and it follows the written chords. Change the feel while the player keeps going.</p>
 <h3>Bring a riff</h3><p>Choose an audio file from your device. Use a short recording, up to 90 seconds and 12 MB. It plays locally while the same detector listens. Only the accompaniment can be exported. A browser that cannot decode that format will tell you. Try a WAV or MP3.</p>
 <h3>Invite the drummer</h3><p>Wear headphones so the microphone hears your instrument. Open the page in your browser, tap Listen &amp; play, and allow microphone access. Play at least four clear strokes, one per beat. Keep playing. Try 60–135 BPM. After a rest, give another steady pickup.</p>
@@ -5723,7 +5910,7 @@ function bindListening(desk){
     text('Caption',['LISTENING STUDY  /  01','ANOTHER TUNE  /  02','YOUR TIMING  /  03'][n]);
     text('Invite',['Listen once. If this were the music for a scene, what would be happening?',
       'A different line. Would you still choose the same partner?',
-      'Your eight taps set the melody. Where does the pianist leave you room?'][n]);
+      'Your eight cues set the melody. Where does the pianist leave you room?'][n]);
     text('Time',seconds(p.end));text('Now','Ready');
     light=J.stave.melody($('Staff'),p.q);position=-1;
     $('Scene').value=sheet.note;
@@ -5931,9 +6118,764 @@ function bindListening(desk){
     text('FileMsg','MIDI prepared for '+title(role+k)+'.');
   };
   openPage(0);
-  return {clearPlayback};
+  function receive(taps){
+    if(!L.validTaps(taps))return false;
+    if(book.pages[2]&&!G.confirm('Replace My timing and its impressions? Save the listening book first to keep them.'))return false;
+    book.pages[2]=L.page(taps.slice());revision++;
+    heard=new Set(Array.from(heard).filter(k=>k[0]!=='2'));
+    role='hear';openPage(2);$('Pianist').open=false;
+    text('TapCount','Eight cues copied from Breathing room.');
+    return true;
+  }
+  return {clearPlayback,receive};
 }
 J.bindListening=bindListening;
+})(globalThis);
+
+</script>
+<script>
+/* Breathing room. A score may be known in advance. The next attack isn't.
+   Input times are elapsed integer ms. Events use the studio's seconds. */
+(function(G){
+'use strict';
+const J=G.OpenJam;
+const scores=['347','269','drums'];
+const gestures={
+  breath:[720,720,720,1650,700,710,820],
+  forward:[720,720,720,578,524,560,594],
+  widen:[620,620,620,753,883,996,1150],
+  even:[720,720,720,720,720,720,720]
+};
+const names={
+  start:'First cue',find:'Finding time',pulse:'In time',early:'Early',late:'Later',
+  quick:'Moving faster',broad:'Broadening',return:'After a pause',link:'After a hold'
+};
+function score(work){
+  if(!scores.includes(work))throw Error('Choose a part.');
+  return work==='drums'?null:J.chorale.lesson(work,work==='347'?0:2,'A');
+}
+function lineOf(q){
+  return q?q.original[0]:Array.from({length:32},(_,at)=>({at,len:1,n:0}));
+}
+const pace=x=>J.clip(Math.round(x),300,1500);
+// The regular Jam detector runs unchanged. In this desk the first 360 ms
+// are for the room, including the tail of the tap on Use mic. Reserve a
+// lower threshold for low background levels. Never feed audio to the UI.
+class CueEar extends J.Ear{
+  constructor(rate,ready,attack){
+    super(rate,{onHit:(t,w,flux)=>{
+      if(t<this.arm)return;
+      // By the time Ear confirms a candidate, we have energy readings
+      // on both sides of it. Avoid counting the end of a pluck, a block
+      // discontinuity or very short room noise as another score cue.
+      const before=this.mean(17,24),after=this.mean(3,9);
+      if(after<this.minimum||(after<1.15*before&&(flux>30||t-this.previous<.4)))return;
+      this.previous=t;
+      // A bright pluck can create a second apparent attack as it decays.
+      // Keep the default threshold after a sharp transient, even in quiet.
+      this.sensitivity=this.quiet&&flux<80?1.7:1;
+      attack(t,w);
+    }});
+    this.previous=-Infinity;this.at=0;this.levels=new Float32Array(32);
+    this.arm=Infinity;this.remaining=Math.ceil(.36*rate);
+    this.n=this.remaining;this.energy=0;this.ready=ready;
+  }
+  measure(t){
+    super.measure(t);
+    this.levels[this.at++%32]=this.pr;
+  }
+  mean(a,z){
+    let sum=0;
+    for(let i=a;i<=z;i++)sum+=this.levels[(this.at-i)&31];
+    return sum/(z-a+1);
+  }
+  push(data,t){
+    if(this.remaining){
+      const n=Math.min(this.remaining,data.length);
+      for(let i=0;i<n;i++)this.energy+=data[i]*data[i];
+      super.push(data.subarray(0,n),t);
+      this.remaining-=n;
+      if(this.remaining)return;
+      this.arm=t+n/this.rate;
+      const ambient=Math.sqrt(this.energy/this.n),quiet=ambient<.0006;
+      this.minimum=Math.min(.006,1.6*ambient);
+      this.quiet=quiet;this.sensitivity=quiet?1.7:1;
+      this.ready(quiet);
+      data=data.subarray(n);t=this.arm;
+    }
+    super.push(data,t);
+  }
+}
+const median=a=>[...a].sort((x,y)=>x-y)[Math.floor(a.length/2)];
+// No new harmony is forecast. The only attacks eligible for a timer are
+// within the current span, e.g. the bass passing note after the first A.
+class Partner{
+  constructor(work){
+    this.work=work;this.q=score(work);this.line=lineOf(this.q);
+    this.cues=[];this.events=[];this.pending=[];this.omitted=0;this.fired=[];
+    this.p=720;this.direction=0;this.now=-1;
+  }
+  get full(){return this.cues.length===this.line.length}
+  get last(){return this.cues.at(-1)}
+  get waiting(){return !this.full&&!!this.last&&this.now>=this.last.wait}
+  advance(ms){
+    if(!Number.isSafeInteger(ms)||ms<this.now)return;
+    this.now=ms;
+    if(this.pending.length&&this.pending[0].due<=ms)this.fired.push([this.last.i,ms]);
+    while(this.pending.length&&this.pending[0].due<=ms){
+      const {due,event}=this.pending.shift();
+      // On a stalled main thread, never dump stale figures into a rest.
+      if(ms-due>65||this.waiting){this.omitted++;continue}
+      this.events.push({...event,time:ms/1000});
+    }
+  }
+  // t is the estimated input onset. heard is when it became available.
+  // No partner event can start before heard, including on the microphone.
+  hit(t,heard=t,key=false){
+    const last=this.last,i=this.cues.length;
+    if(this.full||this.down||key&&(!this.q||t!==heard)||![t,heard].every(Number.isSafeInteger)||heard<this.now||
+       t<0||heard>70000||t>heard||heard-t>350||(!last&&t!==0))return false;
+    const gap=last?t-last.t:0;
+    if(last&&(gap<220||gap>10000||heard-last.heard<110))return false;
+    this.now=heard;
+    this.omitted+=this.pending.length;this.pending=[];
+    const lead=this.line[i],prev=this.line[i-1];
+    const beats=prev?lead.at-prev.at:0,expected=Math.round(beats*this.p);
+    const error=i>=2?gap-expected:null;
+    let action=i?'find':'start',direction=0;
+    if(last){
+      const period=pace(gap/beats);
+      // Only one interval so far. Don't call a new player's pace a mistake.
+      if(i===1){
+        if(t<last.wait)this.p=period;
+        else action='return';
+      }else if(t>=last.wait){
+        action='return'; // keep the last pulse through a breath
+      }else{
+        const apart=Math.abs(error)>Math.max(54,.10*expected);
+        direction=apart?Math.sign(error):0;
+        const sustained=direction!==0&&direction===this.direction;
+        action=!apart?'pulse':direction<0?(sustained?'quick':'early'):(sustained?'broad':'late');
+        // A single displacement affects touch immediately. It takes a second
+        // one in the same direction to move the inner beat appreciably.
+        const weight=sustained?.58:apart?.09:.28;
+        this.p=pace(this.p+(period-this.p)*weight);
+      }
+    }
+    // A long interval may have been filled with sound. Only an actual key
+    // release can support the distinction. Never infer it from mic onsets.
+    if(action==='return'&&last.lift!=null&&t-last.lift<=120)action='link';
+    this.direction=direction;
+    this.down=key;
+    const span=this.p*lead.len;
+    const wait=t+(i?Math.round(span*1.48+60):1550);
+    const cue={i,t,heard,gap,expected:i>=2?expected:null,error,action,p:this.p,wait};
+    this.cues.push(cue);
+    this.play(cue,lead,span);
+    this.pending.sort((a,b)=>a.due-b.due);
+    return true;
+  }
+  release(ms){
+    if(!this.down||!Number.isSafeInteger(ms)||ms<this.now)return false;
+    this.down=false;this.now=ms;
+    const cue=this.last;
+    cue.lift=Math.min(ms,cue.t+3000);
+    this.omitted+=this.pending.length;this.pending=[];
+    // Only release the notes that really started. Never back-date a change.
+    for(let k=this.events.length-1;k>=0&&this.events[k].cue===cue.i;k--){
+      const e=this.events[k];
+      const remaining=Math.max(0,cue.lift/1000-e.time);
+      e.dur=Math.min(e.dur,Math.max(.065,remaining)+.124);
+    }
+    return true;
+  }
+  play(cue,lead,span){
+    const {i,t,heard,action,p}=cue;
+    const back=action==='return',push=action==='early'||action==='quick';
+    const wide=action==='late'||action==='broad';
+    const level=action==='link'?.72:back?.78:push?.88:wide?.94:1;
+    const add=(voice,n,offset,duration,vol,pan,lane)=>{
+      const due=heard+Math.round(offset);
+      const event={...J.event(voice,n,due/1000,duration/1000,vol*level,pan),
+        lane,chorale:!!this.q,cue:i};
+      if(!offset)this.events.push(event);
+      else this.pending.push({due,event});
+    };
+    if(!this.q){
+      // A dry wood tap stands in for the player's timing on replay.
+      this.events.push({...J.event('rim',37,t/1000,.106,.4,.28,'guest'),lane:'Guide',cue:i});
+      if(back||i%2===0)add('kick',36,0,290,back?.52:.68,0,'Kit');
+      else add('snare',38,0,180,.38,-.14,'Kit');
+      if(!back){
+        add('hat',42,0,110,.2,.18,'Kit');
+        if(!push)add('hat',42,.5*p,wide?150:96,.15,.18,'Kit');
+      }
+      return;
+    }
+    const ending=this.full;
+    const length=ending?Math.max(1.86*p,span):span*.91;
+    this.events.push({...J.event('piano',lead.n,t/1000,this.down?3:Math.min(3,length/1000),
+      [.27,.245,.275,.31,.29,.266,.252,.21][i],.24,'guest'),lane:'Soprano',chorale:true,cue:i});
+    for(let v=1;v<=3;v++){
+      if(back&&v!==3)continue;
+      for(const note of this.q.original[v]){
+        const d=note.at-lead.at;
+        if(d<0||d>=lead.len)continue;
+        if(d&&push)continue;
+        const touch=push?.72:wide?.99:.93;
+        const length=ending?Math.max(1.93*p,span):
+          Math.min(note.len*p*touch,span*1.13-d*p);
+        add('piano',note.n,d*p,Math.min(3000,length),[0,.144,.131,.195][v],
+          [0,.055,-.115,-.245][v],J.harmony.names[v]);
+      }
+    }
+  }
+}
+
+// A rehearsal clock used for examples, tests and the even reference.
+// The player provides only the next attack. The partner never reads dates
+// to come. An attack wins a tie with an unplayed passing note.
+function conduct(work,times,lifts=[]){
+  const b=new Partner(work);
+  for(const [i,t] of times.entries()){
+    while(b.pending.length&&b.pending[0].due<t)b.advance(b.pending[0].due);
+    if(!b.hit(t,t,lifts[i]!=null))throw Error('Check the cue spacing.');
+    if(b.down){
+      while(b.pending.length&&b.pending[0].due<lifts[i])b.advance(b.pending[0].due);
+      if(!b.release(lifts[i]))throw Error('Check the release.');
+    }
+  }
+  while(b.pending.length)b.advance(b.pending[0].due);
+  return b;
+}
+function example(work,shape){
+  const held=shape==='hold'&&work!=='drums';
+  if(held)shape='breath';
+  if(!Object.hasOwn(gestures,shape))throw Error('Choose an example.');
+  const line=lineOf(score(work)),times=[0];
+  gestures[shape].forEach((d,i)=>times.push(times[i]+Math.round(d*line[i].len)));
+  const lifts=[];if(held)lifts[3]=times[4]-65;
+  return conduct(work,times,lifts);
+}
+function clip(events,p,meter){
+  const length=Math.max(...events.map(e=>e.time+e.dur))+.12;
+  return {events:[...events].sort((a,b)=>a.time-b.time),length,marks:[{time:0,p:p/1000,meter,beat:0}],patch:{}};
+}
+function compare(b){
+  if(!b.last)throw Error('Play a cue first.');
+  const cues=b.cues,work=b.work;
+  const periods=cues.slice(1,4).map(c=>c.gap/b.line[c.i-1].len);
+  const p=Math.max(work==='269'?440:300,periods.length?pace(median(periods)):720);
+  // This is an after-the-fact control. Only it can examine the opening
+  // intervals in advance. Preserve every sample of the modeled lead.
+  const grid=conduct(work,cues.map(c=>Math.round(b.line[c.i].at*p)));
+  const top=b.events.filter(e=>e.source==='guest');
+  const meter=b.q?.task.meter||4;
+  const steady=clip([...top,...grid.events.filter(e=>e.source==='partner')],p,meter);
+  const live=clip(b.events,p,meter);
+  return {steady,live,p,...together(steady,live)};
+}
+function together(first,second){
+  const split=first.length+.88;
+  const {p,meter}=first.marks[0];
+  const pair=clip(first.events.concat(second.events.map(e=>({...e,time:split+e.time}))),p*1000,meter);
+  return {pair,split};
+}
+function fourth(work){
+  const pause=example(work,'breath'),hold=example(work,'hold');
+  const first=compare(pause).live,second=compare(hold).live;
+  return {first,cues:pause.cues,...together(first,second)};
+}
+function midi(song){
+  return J.midi(song.events,song.marks,'Open Jam / Breathing room',{start:0,end:song.length});
+}
+// A timing score can be reopened, including which subdivisions actually
+// fired. It carries no audio and cannot supply arbitrary notes or code.
+const format='open-jam-breath-1';
+function record(b,source){
+  return {format,work:b.work,source,attacks:b.cues.map(c=>[c.t,c.heard,c.lift??null]),ticks:b.fired.map(x=>[...x])};
+}
+function read(text){
+  const check=ok=>{if(!ok)throw Error('Choose a Breathing room timing file.')};
+  check(typeof text==='string'&&text.length<=8192);
+  const data=JSON.parse(text);
+  check(data&&Object.keys(data).sort().join(',')==='attacks,format,source,ticks,work'&&data.format===format);
+  const {work,source,attacks,ticks}=data;
+  const tuples=a=>Array.isArray(a)&&a.length<=64&&a.every(x=>Array.isArray(x)&&x.length===2&&x.every(Number.isSafeInteger));
+  check(['example','taps','mic','file','return'].includes(source)&&tuples(ticks)&&Array.isArray(attacks));
+  check(attacks.every(a=>Array.isArray(a)&&a.length===3));
+  const b=new Partner(work);
+  check(b.q?attacks.length===8:attacks.length>=2&&attacks.length<=32);
+  let k=0;
+  for(const [i,[t,heard,lift]] of attacks.entries()){
+    check(['mic','file'].includes(source)?lift===null:t===heard);
+    check(b.hit(t,heard,lift!==null));
+    while(k<ticks.length&&ticks[k][0]===i){
+      const now=ticks[k++][1];
+      check(now>=b.now&&now<=72000&&b.pending.length&&now>=b.pending[0].due);
+      b.advance(now);
+    }
+    if(lift!==null)check(lift<=t+3000&&b.release(lift));
+  }
+  check(k===ticks.length);
+  return {b,source};
+}
+J.phrasing={CueEar,Partner,conduct,example,score,compare,fourth,midi,record,read,gestures,names};
+})(globalThis);
+
+</script>
+<script>
+/* A cue-led rehearsal. One shared transport, with no storage, network,
+   recorded input or permission request until Use mic is selected. */
+(function(G){
+'use strict';
+const J=G.OpenJam,B=J.phrasing,$=id=>document.getElementById('br'+id);
+const text=(id,t)=>{$(id).textContent=t};
+const show=(id,on)=>{$(id).hidden=!on};
+const say=msg=>text('Status',msg);
+const elapsed=(s,time=s.ctx.currentTime)=>Math.round(1000*(time-s.base));
+const label=(q,i)=>q?J.stave.spelling(q,q.original[0][i].n):'Beat '+(i%4+1);
+const playNames={steady:'Pulse',live:'Follow',pair:'Both'};
+const origin={taps:'Your taps',mic:'Mic timing',file:'Recording timing',return:'Your entrance',example:'Example'};
+
+function bindBreath(desk){
+  const acoustic=s=>s.method==='mic'||s.method==='file';
+  const live=()=>desk.active()?.mode==='breath'?desk.active():null;
+  const mine=new Map();
+  let work='347',q,light,chosen,songs,source,position=-1,fileId=0;
+  const playing=()=>!document.getElementById('breath').hidden;
+  function paint(i){
+    if(position===i)return;
+    position=i;
+    if(q)light(i);
+    else Array.from($('Beats').children).forEach((v,k)=>v.classList.toggle('brActive',i%8===k));
+  }
+  const shaping=()=>!!q&&$('Key').checked;
+  function home(){
+    paint(-1);
+    show('Fourth',!!q);show('State',!q);
+    text('State',q?'Your entrance':'Your pulse');
+    text('Count',q?'8 notes':'Up to 32 beats');
+    text('Tap',q?(shaping()?'Press the first ':'Tap the first ')+label(q,0).slice(0,-1):'Tap the beat');
+    text('Next',q?'1 / 8':'4 / 4');
+  }
+  function lock(s){
+    const busy=!!s,perform=busy&&!s.listen;
+    const locked=busy&&s.method!=='taps';
+    show('Fourth',!busy&&!!q);show('State',busy||!q);
+    for(const k of ['Work','Choice','Wav','Midi','Save','Load','Share'])$(k).disabled=busy;
+    $('Clear').disabled=busy||!mine.has(work);
+    $('Pad').disabled=locked||!!s?.closing;
+    $('Key').disabled=busy;show('Recording',!busy);
+    show('KeyLabel',!!q&&(!busy||s.method==='taps'));
+    for(const k of ['Steady','Follow'])$(k).disabled=perform;
+    $('Both').disabled=perform;
+    $('Both').querySelector('span').textContent=busy&&s.listen?'Stop playback':'Hear both';
+    $('Both').querySelector('use').setAttribute('href',busy&&s.listen?'#stop':'#play');
+    for(const k of ['Return','Mic'])show(k,!busy);
+    show('Stop',busy);
+    text('StopLabel',perform&&!q&&s.method!=='return'?'Stop & keep rhythm':'Stop');
+  }
+  function clearPlayback(reason){
+    $('Pad').classList.remove('brDown');lock(null);home();show('Needle',false);
+    for(const m of $('Plot').querySelectorAll('.lit'))m.classList.remove('lit');
+    say(reason||'Stopped. Tap to start a new take.');
+  }
+  function plot(){
+    const max=Math.max(songs.steady.length,songs.live.length);
+    for(const key of ['A','B']){
+      const row=$('Row'+key);row.replaceChildren();
+      for(const c of chosen.cues){
+        const mark=document.createElement('b');
+        const ms=key==='A'?chosen.line[c.i].at*songs.p:c.heard;
+        mark.style.left=(.1*ms/max)+'%';
+        if(key==='B'&&c.action==='return')mark.className='entry';
+        row.append(mark);
+      }
+    }
+    $('Plot').setAttribute('aria-label','Expected partner entrances at '+songs.p+
+      ' milliseconds per beat. Follow cues at '+chosen.cues.map(c=>c.heard).join(', ')+' milliseconds.');
+  }
+  function insight(){
+    const linked=chosen.cues.find(c=>c.action==='link');
+    if(linked)return 'The previous note lasted almost to cue '+(linked.i+1)+'. Hear the lower voices come back together, softly.';
+    const breath=chosen.cues.find(c=>c.action==='return');
+    if(breath){
+      const v=breath.i;
+      const answer=q?'only the bass joins '+label(q,v):'only the kick returns';
+      return 'After '+(breath.gap/1000).toFixed(2)+' seconds, '+answer+
+        ' on cue '+(v+1)+'.'+(v<chosen.cues.length-1?' Listen for the rest of the ensemble on the next cue.':'');
+    }
+    const m=chosen.cues.find(c=>['quick','broad'].includes(c.action))||
+      chosen.cues.find(c=>['early','late'].includes(c.action));
+    if(!m)return chosen.cues.length<3?'One interval gives a first pulse. Try a longer line.':
+      'The gaps stay close to the pulse. Try changing the fifth entrance.';
+    const fast=m.error<0;
+    return 'Cue '+(m.i+1)+' arrives '+Math.abs(m.error)+' ms '+(fast?'earlier':'later')+
+      ' than the previous pulse predicts. '+(fast?'The partner pares back the offbeats.':
+        q?'The lower voices let the notes ring longer.':'The cymbal rings longer.');
+  }
+  function trace(){
+    const taps=chosen.cues.map(c=>c.t),share=work==='347'&&J.listening.validTaps(taps);
+    show('Share',share);
+    text('Transfer',share?'Copy just these eight onsets into the listening book. Its two pianists can look ahead.':
+      'As if accepts BWV 347 with gaps of 250 to 2,000 ms. Longer breaths stay here.');
+    text('Timing',origin[source]+' · Gaps in milliseconds. Each prediction uses the previous cues and the written note lengths. A minus sign means earlier.');
+    const rows=$('Rows');rows.replaceChildren();
+    for(const c of chosen.cues){
+      const r=rows.insertRow();
+      if(c.action==='return')r.className='breathCue';
+      const word=q?label(q,c.i):String(c.i+1);
+      for(const value of [q?(c.i+1)+' · '+word:word,c.i?c.gap:'—',
+        c.error===null?'—':(c.error>0?'+':'')+c.error,B.names[c.action]])r.insertCell().textContent=value;
+    }
+    const fingers=chosen.cues.filter(c=>c.lift!=null);
+    const articulation=fingers.length?' Key lengths in ms · '+fingers.map(c=>(c.i+1)+' ('+(c.lift-c.t)+')').join(', ')+'.':'';
+    const lag=['mic','file'].includes(source)?' The onset detector needs a little time. Replay preserves the delay between each estimated onset and decision.':'';
+    text('Explanation','One change affects touch. Two in the same direction pull the pulse with you. A long gap keeps the old pulse for the return. Timing alone cannot say why a player paused.'+lag+articulation);
+  }
+  function select(choice){
+    $('Choice').querySelector('[value="mine"]').disabled=!mine.has(work);
+    $('Choice').value=choice;
+    const take=choice==='mine'?mine.get(work):{b:B.example(work,choice),source:'example'};
+    chosen=take.b;source=take.source;songs=B.compare(chosen);
+    text('Duration',Math.ceil(songs.pair.length)+' s');
+    text('About','First, a partner keeps time. Then one waits for each cue. '+(q?'The melody is identical.':'The wood tap plays the same rhythm twice.'));
+    text('Result',insight());plot();trace();
+    const both=songs.pair.length<=90;
+    text('Wav',both?'WAV · both':'WAV · follow');
+    text('SaveText',origin[source]+' · '+(q?'BWV '+work:'Drums')+
+      '. '+(both?'The WAV plays Pulse then Follow.':'Over 90 seconds together. The WAV keeps Follow.')+
+      ' MIDI keeps the responsive arrangement. Save timing to reopen this take. All replay sounds are synthesized.');
+    $('Clear').disabled=!mine.has(work);text('FileMsg','');
+  }
+  function setWork(key,choice){
+    work=key;$('Work').value=work;q=B.score(work);position=-1;
+    const held=$('Choice').querySelector('[value="hold"]');held.hidden=held.disabled=!q;
+    show('KeyLabel',!!q);
+    show('Staff',!!q);show('Beats',!q);
+    if(q)light=J.stave.melody($('Staff'),q);
+    else{
+      $('Beats').replaceChildren();
+      for(let i=0;i<8;i++){
+        const el=document.createElement('span');el.textContent=i%4+1;$('Beats').append(el);
+      }
+      $('Beats').setAttribute('aria-label','Two bars of four beats. Play one attack per beat.');
+    }
+    text('Invite',work==='347'?'Try four steady A’s. Wait before B. Hear who comes back with you.':
+      work==='269'?'Let the first D linger. Then fit the short C between the second D and B.':
+      'Play one clear stroke per beat. Leave a gap. The drummer waits for you.');
+    select(choice||(mine.has(work)?'mine':'breath'));
+    home();say('Tap every note yourself, or choose Lead the return and take just the fifth entrance.');
+  }
+  $('Work').onchange=()=>{if(!live()){fileId++;setWork($('Work').value)}};
+  $('Choice').onchange=()=>{if(!live()){fileId++;select($('Choice').value);say('Ready. Choose Hear both or tap to play.')}};
+  $('Share').onclick=()=>{if(!live()&&work==='347')desk.share(chosen.cues.map(c=>c.t))};
+
+  // Only playback can see a finished take. Capture below never reads songs.
+  function listen(key){
+    if(live()){
+      if(!live().listen)return;
+      const same=live().listen===key;desk.finish();
+      if(key==='pair'||same)return;
+    }
+    try{
+      const demo=key==='fourth'?B.fourth(work):null;
+      const s=desk.create('breath'),song=demo?demo.pair:songs[key];
+      const twice=demo||key==='pair',split=demo?.split??songs.split;
+      const cues=demo?.cues??chosen.cues;
+      fileId++;s.listen=key;s.base=s.ctx.currentTime+.065;s.ready=true;lock(s);
+      let next=0,part='';
+      show('Needle',!demo);text('Next',demo?'Study':'Replay');
+      const play=()=>{
+        if(s!==live())return;
+        const t=s.ctx.currentTime-s.base;
+        if(t>=song.length){desk.finish('Listen again, or try the entrance in your own time.');return}
+        while(next<song.events.length&&song.events[next].time<=t+.12){
+          const e=song.events[next++];
+          if(e.time>=t-.045)desk.sound(s,e,s.base);
+        }
+        const side=!twice?key:t<split?'steady':'live';
+        const time=Math.max(0,t-(twice&&side==='live'?split:0));
+        if(twice&&side==='steady'&&time>=(demo?.first??songs.steady).length){
+          text('State','A breath');paint(-1);show('Needle',false);return;
+        }
+        const index=cues.findLastIndex(c=>c.t<=1000*time);
+        paint(index);text('Count',Math.max(0,index+1)+' / '+cues.length);
+        if(demo){
+          if(side!==part){
+            part=side;const first=part==='steady';
+            text('State',first?'I · The pause':'II · The hold');
+            text('Tap',first?'Released early':'Held across');
+            say(first?'The fourth note dies away. Listen for the bass under the fifth.':
+              'Same eight entrances. Hold the fourth note longer and the voices return together.');
+          }
+          return;
+        }
+        if(side!==part){
+          part=side;show('Needle',true);text('State',playNames[part]);
+          text('Tap',part==='steady'?'Keeping time':'Following you');
+          say(part==='steady'?'Pulse · the partner keeps the opening pace.':'Follow · the partner takes each cue as it comes.');
+        }
+        const ratio=time/Math.max(songs.steady.length,songs.live.length);
+        $('Needle').style.width='calc((100% - var(--pad)) * '+ratio+')';
+        const k=part==='steady'?'A':'B';
+        const beat=chosen.cues.findLastIndex(c=>(k==='A'?chosen.line[c.i].at*songs.p:c.heard)<=1000*time);
+        for(const id of ['A','B'])Array.from($('Row'+id).children).forEach((m,i)=>m.classList.toggle('lit',k===id&&i===beat));
+      };
+      s.timer=G.setInterval(play,21);play();
+    }catch{if(live())desk.finish();say('Playback unavailable. Try a browser with Web Audio.')}
+  }
+  $('Fourth').onclick=()=>listen('fourth');
+  $('Both').onclick=()=>listen('pair');$('Steady').onclick=()=>listen('steady');$('Follow').onclick=()=>listen('live');
+  function emit(s){
+    const b=s.b;
+    while(s.sent<b.events.length){
+      const e=b.events[s.sent++];
+      // On the mic and on a recording the musician supplies the upper voice.
+      if(e.source==='guest'&&acoustic(s))continue;
+      const release=desk.sound(s,e,s.base);
+      if(release)s.damp.push(release);
+    }
+  }
+  function lift(s){
+    if(!s?.b?.down||s!==live())return;
+    if(!s.b.release(Math.min(elapsed(s),s.b.last.t+3000)))return;
+    for(const damp of s.damp)damp();
+    s.damp=[];s.key=null;
+    $('Pad').classList.remove('brDown');
+    if(s.closing){
+      s.done=Math.max(s.done,s.ctx.currentTime+.145);
+      $('Pad').disabled=true;keep(s);
+    }
+    else if(s.b.waiting){text('State','Leaving space');say('Lifted. The next entrance is yours.')}
+  }
+  function keep(s){
+    const b=s.b;
+    if(s.kept||!b||b.down||(q?!b.full:b.cues.length<2))return false;
+    mine.set(work,{b,source:s.method});s.kept=true;fileId++;
+    select('mine');lock(s);return true;
+  }
+  function complete(s){
+    lift(s);keep(s);
+    desk.finish('My take is ready. Hear both partners with the same '+(q?'melody.':'rhythm.'));
+  }
+  function end(s){
+    if(s.method==='mic')desk.dropMic(s);
+    $('Pad').disabled=!s.b.down;text('Tap','Let it ring');text('Next','');
+    say('Last cue. Let the phrase finish.');
+    s.closing=true;s.auto=null;
+    if(!s.b.pending.length)keep(s);
+    s.done=s.ctx.currentTime+(q?Math.max(1.93*s.b.p, s.b.line[7].len*s.b.p)/1000+.16:1.05);
+  }
+  function cue(s,onset,key=null){
+    if(live()!==s||s.closing||onset<(s.base-.05))return;
+    const b=s.b;
+    if(!b.last)s.base=onset;
+    const t=elapsed(s,onset),heard=acoustic(s)?Math.max(t,elapsed(s)):t;
+    const down=key!==null&&s.method==='taps'&&shaping();
+    if(!b.hit(t,heard,down)){
+      if(s.method==='taps')say('Try again with a little more space between taps.');
+      return;
+    }
+    if(down){s.key=key;$('Pad').classList.add('brDown')}
+    emit(s);s.rest=false;
+    const c=b.last,n=c.i+1;
+    const guided=s.method==='return';
+    paint(c.i);text('Count',n+' / '+(guided?8:b.line.length));
+    text('State',B.names[c.action]);
+    if(b.full||guided&&n===8){end(s);return}
+    s.auto=guided&&n!==4?heard+Math.round(720*b.line[c.i].len):null;
+    $('Pad').disabled=guided&&n!==4||acoustic(s);
+    text('Next',q||guided?(n+1)+' / 8':(n+1)+' / 32');
+    const next=label(q,n);
+    text('Tap',s.auto!==null?'Listen…':s.method==='file'?'Next · '+next:s.method==='mic'?'Play '+next:guided?'Bring them back':q?(shaping()?'Press ':'Tap ')+next:'Tap the beat');
+    if(guided){
+      say(n<4?'Listen to the first four. You choose when the fifth enters.':
+        n===4?'Your entrance. Touch the pad whenever you’re ready.':'That was your cue. Listen to the finish.');
+    }else{
+      const extra=c.action==='link'?'All voices together.':c.action==='return'?(q?'Bass alone under the melody.':'Just the kick.'):
+        c.action==='quick'||c.action==='early'?'A lighter touch.':
+        c.action==='late'||c.action==='broad'?'Letting the sound ring.':n===4?'Try leaving space here.':'';
+      say((s.method==='mic'?'Mic on · ':'')+label(q,c.i)+' · '+(c.gap?c.gap+' ms since the last cue. ':'First cue. ')+extra);
+    }
+  }
+  function tick(s){
+    if(live()!==s)return;
+    if(s.method==='file'&&!s.closing){
+      const elapsed=s.ctx.currentTime-s.t0;
+      const last=J.clip(Math.floor(elapsed*J.rate),0,s.lead.wave.length);
+      if(last-s.cursor>.35*J.rate){
+        desk.finish('Playback fell behind. Try a shorter solo recording.');return;
+      }
+      if(last>s.cursor){
+        s.ear.push(s.lead.wave.subarray(s.cursor,last),s.t0+s.cursor/J.rate);
+        s.cursor=last;
+      }
+      if(!s.closing&&elapsed>=s.lead.length+.11){
+        // Allow the detector to confirm a final attack at the file edge.
+        s.ear.push(new Float32Array(Math.floor(.1*J.rate)),s.t0+s.lead.length);
+        if(s.closing)return;
+        if(!q&&s.b.cues.length>=2)complete(s);
+        else desk.finish('Heard '+s.b.cues.length+' cues. Try a clearer solo line. The previous take is unchanged.');
+        return;
+      }
+    }
+    const b=s.b,now=elapsed(s);
+    if(!s.closing&&s.method==='mic'&&s.ctx.currentTime-s.heard>2.1){
+      desk.finish('Mic signal stopped. Try again or use the pad.');return;
+    }
+    if(!s.closing&&(now>70000||now-(b.last?.t||0)>10000)){
+      if(!q&&b.cues.length>=2)complete(s);
+      else desk.finish('Take ended while waiting. Start a new one when ready.');
+      return;
+    }
+    if(!b.last)return;
+    if(s.auto!==null&&now>=s.auto){cue(s,s.ctx.currentTime);return}
+    if(b.down&&now>=b.last.t+3000)lift(s);
+    b.advance(now);emit(s);
+    if(s.closing){
+      if(!b.pending.length)keep(s);
+      if(!b.down&&s.ctx.currentTime>=s.done)complete(s);
+    }else if(b.waiting&&!s.rest){
+      s.rest=true;
+      if(b.down){text('State','Holding');say('Lift when you’re ready.');return}
+      text('State','Leaving space');
+      say((s.method==='mic'?'Mic on. ':'')+'The next entrance is yours. No new chord or beat until you play.');
+    }
+  }
+  function start(input){
+    const s=desk.create('breath');
+    fileId++;s.b=new B.Partner(work);s.method=input;s.damp=[];s.sent=0;s.auto=null;s.base=s.ctx.currentTime;
+    lock(s);paint(-1);text('Count','0 / '+s.b.line.length);
+    if(!acoustic(s)){s.ready=true;s.timer=G.setInterval(()=>tick(s),12)}
+    return s;
+  }
+  function tap(input='taps',key=null){
+    try{
+      const s=live()||start(input);
+      if(!s.b||acoustic(s)||s.closing||s.auto!==null)return;
+      cue(s,s.ctx.currentTime,key);
+    }catch{if(live())desk.finish();say('Could not start the pad. Try a browser with Web Audio.')}
+  }
+  $('Key').onchange=()=>{
+    home();say(shaping()?'Hold each note with your finger or Space. Lift early to make room.':'Tap once per note. The piano shapes each release.');
+  };
+  $('Pad').onpointerdown=e=>{
+    if(!e.isPrimary||e.button!==0||$('Pad').disabled)return;
+    if(shaping()&&$('Pad').hasPointerCapture?.(e.pointerId)===false){
+      try{$('Pad').setPointerCapture(e.pointerId)}catch{}
+    }
+    tap('taps',e.pointerId);
+  };
+  for(const kind of ['pointerup','pointercancel','lostpointercapture']){
+    $('Pad').addEventListener(kind,e=>{if(live()?.key===e.pointerId)lift(live())});
+  }
+  $('Pad').oncontextmenu=e=>{if(shaping())e.preventDefault()};
+  $('Pad').onclick=e=>{if(e.detail===0||!G.PointerEvent)tap()};
+  $('Return').onclick=()=>{if(!live())tap('return')};
+  G.addEventListener('keydown',e=>{
+    if(!playing()||document.getElementById('guide').open||$('Pad').disabled)return;
+    if((e.target===document.body||e.target===$('Pad'))&&e.code==='Space'){
+      e.preventDefault();if(!e.repeat)tap('taps','space');
+    }else if(e.repeat&&e.target===$('Pad')&&e.key==='Enter')e.preventDefault();
+  });
+  G.addEventListener('keyup',e=>{if(e.code==='Space'&&live()?.key==='space')lift(live())});
+  G.addEventListener('blur',()=>lift(live()));
+  $('Stop').onclick=()=>{
+    const s=live();if(!s)return;
+    if(s.b&&(!q||s.b.full)&&s.b.cues.length>=2)complete(s);
+    else desk.finish(s.b?'Stopped. The previous take is unchanged.':'Playback stopped.');
+  };
+  $('Mic').onclick=async()=>{
+    if(live())return;
+    if(!navigator.mediaDevices?.getUserMedia){say('Open the secure page in Safari for mic access, or try the pad.');return}
+    let s;
+    try{
+      s=start('mic');text('State','Permission');text('Tap','Mic request');text('Next','');
+      say('Put on headphones, allow mic access and wait for Mic on.');
+      const ok=await desk.connectMic(s,(v,rate)=>{
+        v.ear=new B.CueEar(rate,quiet=>{
+          if(v!==live())return;
+          text('State','Mic on');text('Tap',q?'Play '+label(q,0):'Play a beat');
+          say('Mic on. '+(quiet?'Quiet room. Listening for softer attacks. ':'')+
+            'Play a clear attack for each '+(q?'written note.':'beat.'));
+        },t=>cue(v,t));
+      });
+      if(!ok||live()!==s)return;
+      s.base=s.heard=s.ctx.currentTime;s.ready=true;
+      text('State','Room check');text('Tap','One moment…');
+      say('Keep quiet for a moment while the mic checks the room.');
+      s.timer=G.setInterval(()=>tick(s),12);
+    }catch{
+      if(s&&live()!==s)return;
+      if(s)desk.finish();say('Mic unavailable. Check access, or tap instead.');
+    }
+  };
+
+  $('Recording').onclick=()=>{$('Audio').value='';$('Audio').click()};
+  $('Audio').onchange=async()=>{
+    const file=$('Audio').files[0];$('Audio').value='';
+    if(!file||live()||!playing())return;
+    if(!file.size||file.size>12000000){say('Choose a recording up to 12 MB.');return}
+    let s;
+    try{
+      s=start('file');text('State','Recording');text('Tap','Opening…');text('Next','');
+      say('Opening the recording locally. The microphone is off.');
+      const bytes=await file.arrayBuffer();if(live()!==s)return;
+      const decoded=await s.ctx.decodeAudioData(bytes);
+      await s.resume;if(live()!==s)return;
+      if(!decoded.numberOfChannels||decoded.duration<2||decoded.duration>70){
+        desk.finish('Choose a recording between 2 and 70 seconds.');return;
+      }
+      desk.playFile(s,decoded,(v,rate)=>{v.ear=new B.CueEar(rate,()=>{},t=>cue(v,t))});
+      // A recording may start on its first note. Prime with silence only.
+      // Never hand even one frame of the recording to the ear before its time.
+      s.ear.push(new Float32Array(Math.ceil(.44*J.rate)),s.t0-.44);
+      s.base=s.t0;s.ready=true;text('Tap','Listening…');
+      say('Playing the file. The partner hears one cue at a time.');
+      s.timer=G.setInterval(()=>tick(s),12);
+    }catch{
+      if(s&&s!==live())return;
+      if(s)desk.finish();say('Could not play this file. Try a short WAV or MP3.');
+    }
+  };
+
+  const name=()=>'Open-Jam-'+work+'-'+$('Choice').value;
+  $('Wav').onclick=()=>{
+    const both=songs.pair.length<=90;
+    desk.save(J.phraseWav(both?songs.pair:songs.live),'audio/wav',name()+(both?'-both':'-follow')+'.wav');
+    text('FileMsg',both?'Pulse and Follow prepared as one WAV.':'Follow prepared as one WAV.');
+  };
+  $('Midi').onclick=()=>{
+    desk.save(B.midi(songs.live),'audio/midi',name()+'-follow.mid');
+    text('FileMsg','MIDI prepared with the guide and accompaniment on separate tracks.');
+  };
+  $('Save').onclick=()=>{
+    desk.save(JSON.stringify(B.record(chosen,source),null,2),'application/json',name()+'.json');
+    text('FileMsg','Timing file prepared. Reopen it here to play both versions.');
+  };
+  $('Clear').onclick=()=>{
+    if(live()||!mine.has(work)||!G.confirm('Forget this part’s take? Files you saved stay on your device.'))return;
+    fileId++;mine.delete(work);select('breath');text('FileMsg','Take forgotten.');say('Ready for a new take.');
+  };
+  $('Load').onclick=()=>{$('File').value='';$('File').click()};
+  $('File').onchange=async()=>{
+    const f=$('File').files[0];if(!f||live())return;
+    const id=++fileId;
+    try{
+      if(f.size>8192)throw Error();
+      const take=B.read(await f.text());
+      if(id!==fileId||live()||!playing())return;
+      if(mine.has(take.b.work)&&!G.confirm('Replace the previous take for this part in this tab?'))return;
+      mine.set(take.b.work,take);setWork(take.b.work,'mine');
+      text('FileMsg','Take opened. Listen with Hear both.');
+    }catch{if(id===fileId)text('FileMsg','Choose a Breathing room timing file (.json, up to 8 KB). Your take is unchanged.')}
+  };
+  setWork(work);lock(null);
+  return {clearPlayback};
+}
+J.bindBreath=bindBreath;
 })(globalThis);
 
 </script>
@@ -6047,6 +6989,15 @@ function sound(s,e,delta=0){
   if(c.createStereoPanner){const pan=c.createStereoPanner();pan.pan.value=e.pan;g.connect(pan);pan.connect(s.partner)}
   else g.connect(s.partner);
   source.start(time);source.stop(end+.004);
+  if(s.mode==='breath'&&s.b?.down){
+    // Touch can release a sounding note, with the same envelope as export.
+    return ()=>{
+      if(e.dur>=d)return;
+      const off=time+e.dur,at=Math.max(c.currentTime,off-J.fade(e));
+      g.gain.cancelScheduledValues(at);g.gain.setValueAtTime(e.vol,at);
+      g.gain.linearRampToValueAtTime(0,Math.max(at+.004,off));source.stop(Math.max(at+.008,off+.004));
+    };
+  }
   if(s.clock){
     s.playing=s.playing.filter(x=>x.end>c.currentTime);
     s.playing.push({source,end});
@@ -6077,18 +7028,21 @@ function create(mode){
   };
   return s;
 }
+function dropMic(s){
+  trackEnd(s.stream);s.stream=null;
+}
 function finish(reason){
   const s=active;if(!s)return;
   const stoppedAt=s.ctx.currentTime;
   active=null;
   G.clearInterval(s.timer);G.clearTimeout(s.end);G.cancelAnimationFrame(s.frame);
-  trackEnd(s.stream);s.stream=null;
+  dropMic(s);
   if(s.node){
     if(s.node.port){s.node.port.onmessage=null;s.node.port.close?.()}
     else s.node.onaudioprocess=null;
     s.node.disconnect();
   }
-  s.input?.disconnect();if(s.mode==='file'&&s.lead)s.lead.wave.fill(0);
+  s.input?.disconnect();if((s.mode==='file'||s.method==='file')&&s.lead)s.lead.wave.fill(0);
   if(s.ear){s.ear.a.fill(0);s.ear.b?.fill(0);s.ear=null}
   s.ctx.onstatechange=null;
   try{s.out.disconnect();s.ctx.close().catch(()=>{})}catch{}
@@ -6096,6 +7050,7 @@ function finish(reason){
   if(s.mode==='paper'){workshop.clearPlayback(reason);return}
   if(s.mode==='choir'){choir.clearPlayback(reason);return}
   if(s.mode==='classroom'){room.clearPlayback(reason);return}
+  if(s.mode==='breath'){breathing.clearPlayback(reason);return}
   if(s.mode==='listening'){listening.clearPlayback(reason);return}
   if(s.mode==='chord'||s.mode==='key'){configure();return}
   if(take&&s.clock&&take.clock===s.clock){
@@ -6153,6 +7108,47 @@ function setupEar(s,rate){
     onHarmony:(c)=>{if(active===s)s.lastChord=c}
   });
 }
+// Both live desks share the muted input, permission race and fallback.
+async function connectMic(s,setup){
+  const stream=await navigator.mediaDevices.getUserMedia({video:false,audio:{
+     channelCount:1,echoCancellation:false,autoGainControl:false,noiseSuppression:false}});
+  if(active!==s){trackEnd(stream);return}
+  s.stream=stream;
+  for(const t of stream.getTracks())t.onended=()=>{if(active===s)finish('Mic disconnected. Start again when you’re ready.')};
+  await s.resume;if(active!==s)return false;
+  const c=s.ctx;setup(s,c.sampleRate);
+  s.input=c.createMediaStreamSource(stream);
+  function chunk(v,t){
+    if(active===s&&s.ready&&v.length&&Number.isFinite(t)&&Math.abs(t-c.currentTime)<.55){
+      s.heard=c.currentTime;s.ear.push(v,t);
+    }
+  }
+  if(c.audioWorklet&&G.AudioWorkletNode){
+    let url;
+    try{
+      const text=$('embeddedTap')?.textContent;
+      url=text?URL.createObjectURL(new Blob([text],{type:'text/javascript'})):null;
+      await c.audioWorklet.addModule(url||'capture.js');
+      if(active!==s)return false;
+      s.node=new G.AudioWorkletNode(c,'openjam-tap',{numberOfInputs:1,numberOfOutputs:1,outputChannelCount:[1]});
+      s.node.port.onmessage=q=>chunk(q.data.v,q.data.t);
+    }catch{if(active!==s)return false}
+    finally{if(url)URL.revokeObjectURL(url)}
+  }
+  if(!s.node&&c.createScriptProcessor){
+    s.node=c.createScriptProcessor(1024,1,1);
+    s.node.onaudioprocess=q=>{
+      q.outputBuffer.getChannelData(0).fill(0);
+      chunk(q.inputBuffer.getChannelData(0),c.currentTime-q.inputBuffer.duration);
+    };
+  }
+  if(!s.node)throw Error('This browser cannot analyze the mic. Try tap tempo.');
+  if(active!==s)return false;
+  // Redundant mute at the destination, even if the processor emitted samples.
+  s.silent=c.createGain();s.silent.gain.value=0;
+  s.input.connect(s.node);s.node.connect(s.silent);s.silent.connect(c.destination);
+  return true;
+}
 async function listen(){
   if(['chord','key'].includes(active?.mode))finish();
   if(active||!canReplace())return;
@@ -6163,43 +7159,8 @@ async function listen(){
   try{
     s=create('mic');setRun(s);txt('state','Permission');txt('inputLabel','Mic request');
     explain('Allow this page to use your mic. You can stop at any time.');
-    const stream=await navigator.mediaDevices.getUserMedia({video:false,audio:{
-       channelCount:1,echoCancellation:false,autoGainControl:false,noiseSuppression:false}});
-    if(active!==s){trackEnd(stream);return}
-    s.stream=stream;
-    for(const t of stream.getTracks())t.onended=()=>{if(active===s)finish('Mic disconnected. Choose Listen & play to try again.')};
-    await s.resume;if(active!==s)return;
-    const c=s.ctx;setupEar(s,c.sampleRate);
-    s.input=c.createMediaStreamSource(stream);
-    function chunk(v,t){
-      if(active===s&&s.ready&&v.length&&Number.isFinite(t)&&Math.abs(t-c.currentTime)<.55){
-        s.heard=c.currentTime;s.ear.push(v,t);
-      }
-    }
-    if(c.audioWorklet&&G.AudioWorkletNode){
-      let url;
-      try{
-        const text=$('embeddedTap')?.textContent;
-        url=text?URL.createObjectURL(new Blob([text],{type:'text/javascript'})):null;
-        await c.audioWorklet.addModule(url||'capture.js');
-        if(active!==s)return;
-        s.node=new G.AudioWorkletNode(c,'openjam-tap',{numberOfInputs:1,numberOfOutputs:1,outputChannelCount:[1]});
-        s.node.port.onmessage=q=>chunk(q.data.v,q.data.t);
-      }catch{if(active!==s)return}
-      finally{if(url)URL.revokeObjectURL(url)}
-    }
-    if(!s.node&&c.createScriptProcessor){
-      s.node=c.createScriptProcessor(1024,1,1);
-      s.node.onaudioprocess=q=>{
-        q.outputBuffer.getChannelData(0).fill(0);
-        chunk(q.inputBuffer.getChannelData(0),c.currentTime-q.inputBuffer.duration);
-      };
-    }
-    if(!s.node)throw Error('This browser cannot analyze the mic. Try tap tempo.');
-    if(active!==s)return;
-    // Redundant mute at the destination, even if the processor emitted samples.
-    s.silent=c.createGain();s.silent.gain.value=0;
-    s.input.connect(s.node);s.node.connect(s.silent);s.silent.connect(c.destination);
+    if(!await connectMic(s,setupEar)||active!==s)return;
+    const c=s.ctx;
     begin(s);s.heard=c.currentTime;txt('inputLabel','Mic on');txt('state','Listening');
     explain('Play four steady strokes, one per beat, then keep going. The drummer waits for a pulse.');
   }catch(e){
@@ -6224,6 +7185,24 @@ async function demo(restart=false){
     src.start(s.t0);begin(s);
   }catch(e){if(s&&active===s)finish('Could not start audio here. Try a full browser.');else if(!s)explain(e.message)}
 }
+function playFile(s,decoded,setup){
+  const c=s.ctx;
+  const length=decoded.duration,n=Math.floor(J.rate*length);
+  // Convert only a short private analysis copy. Play the original channels.
+  const wave=new Float32Array(n),channels=Math.min(2,decoded.numberOfChannels);
+  for(let j=0;j<channels;j++){
+    const pcm=decoded.getChannelData(j),step=decoded.sampleRate/J.rate;
+    for(let i=0;i<n;i++){
+      const a=Math.floor(i*step),b=Math.max(a+1,Math.min(pcm.length,Math.floor((i+1)*step)));
+      let q=0;for(let z=a;z<b;z++)q+=pcm[z];
+      wave[i]+=q/((b-a)*channels);
+    }
+  }
+  s.lead={length,wave};s.cursor=0;setup(s,J.rate);
+  const src=c.createBufferSource();src.buffer=decoded;
+  const trim=c.createGain();trim.gain.value=.6;src.connect(trim);trim.connect(s.out);
+  s.t0=c.currentTime+.11;src.start(s.t0);
+}
 async function fromFile(file){
   if(['chord','key'].includes(active?.mode))finish();
   if(active)return;
@@ -6245,21 +7224,7 @@ async function fromFile(file){
     if(!decoded.numberOfChannels||decoded.duration>90.001||decoded.duration<2){
       finish('Choose a recording between 2 and 90 seconds long.');return
     }
-    const length=decoded.duration,n=Math.floor(J.rate*length);
-    // Convert only a short private analysis copy. Play the original channels.
-    const wave=new Float32Array(n),channels=Math.min(2,decoded.numberOfChannels);
-    for(let j=0;j<channels;j++){
-      const pcm=decoded.getChannelData(j),step=decoded.sampleRate/J.rate;
-      for(let i=0;i<n;i++){
-        const a=Math.floor(i*step),b=Math.max(a+1,Math.min(pcm.length,Math.floor((i+1)*step)));
-        let q=0;for(let z=a;z<b;z++)q+=pcm[z];
-        wave[i]+=q/((b-a)*channels);
-      }
-    }
-    s.lead={length,wave};s.cursor=0;setupEar(s,J.rate);
-    const src=c.createBufferSource();src.buffer=decoded;
-    const trim=c.createGain();trim.gain.value=.6;src.connect(trim);trim.connect(s.out);
-    s.t0=c.currentTime+.11;src.start(s.t0);begin(s);
+    playFile(s,decoded,setupEar);begin(s);
   }catch(e){if(active===s)finish('This file could not be played. Try a short MP3 or WAV file.');else if(!s)explain(e.message)}
 }
 function chordAt(s,t,bar=s.visibleBar||0){
@@ -6645,7 +7610,7 @@ function goto(which){
   for(const [id,v]of [['live','navLive'],['page','navPage'],['duet','navDuet']]){
     show(id,id===which);$(v).setAttribute('aria-pressed',String(id===which))
   }
-  const writing=tab==='page'||tab==='choir'||tab==='classroom'||tab==='listening';
+  const writing=tab==='page'||tab==='choir'||tab==='classroom'||tab==='listening'||tab==='breath';
   show('scoreBook',writing);show('choir',tab==='choir');
   $('navPage').setAttribute('aria-pressed',String(writing));
   $('freeDesk').setAttribute('aria-pressed',String(tab==='page'));
@@ -6653,7 +7618,8 @@ function goto(which){
   show('classroom',tab==='classroom');
   $('classDesk').setAttribute('aria-pressed',String(tab==='classroom'));
   show('asIf',tab==='listening');
-  $('listenDesk').setAttribute('aria-pressed',String(tab==='listening'));
+  show('breath',tab==='breath');
+  $('listenDesk').setAttribute('aria-pressed',String(tab==='listening'||tab==='breath'));
   if(tab==='classroom')room.show();
   if(tab==='choir')choir.show();
   if(tab==='duet')repaint()
@@ -6686,7 +7652,13 @@ const room=J.bindClassroom({create,active:()=>active,finish,sound,save,choir,
 });
 $('classDesk').onclick=$('classEntry').onclick=()=>study();
 const listening=J.bindListening({create,active:()=>active,finish,sound,save,study});
-$('listenDesk').onclick=()=>goto('listening');
+const breathing=J.bindBreath({create,active:()=>active,finish,sound,save,connectMic,dropMic,playFile,
+  share(taps){if(listening.receive(taps)){goto('listening');$('scoreBook').scrollIntoView({block:'start'})}}
+});
+$('listenDesk').onclick=$('brBack').onclick=()=>goto('listening');
+$('brLaunch').onclick=$('brLive').onclick=()=>{
+  goto('breath');$('scoreBook').scrollIntoView({block:'start'});
+};
 const {baton,resetBaton,ensembleView,pickBars,memoryButtons}=J.bindLiveDesk({
   create,active:()=>active,getTake:()=>take,finish,sound,save,opt,mix,keyboard,configure,
   drawGrid,forecast,explain,workshop,show,txt
@@ -6694,7 +7666,10 @@ const {baton,resetBaton,ensembleView,pickBars,memoryButtons}=J.bindLiveDesk({
 function pitched(){return opt.keys!=='off'||mix.bass!=='off'||mix.answer!=='off'}
 function listenChords(s){return ['mic','file'].includes(s.mode)&&pitched()&&opt.fixed==null&&!mix.chart.length}
 bindLive();bindDuet();drawGrid();water(0,true);configure();updateTake();
-const listeningLink=()=>{if(['#listen','#as-if','#eva'].includes(G.location.hash))goto('listening')};
+const listeningLink=()=>{
+  if(['#listen','#as-if','#eva'].includes(G.location.hash))goto('listening');
+  if(G.location.hash==='#phrasing')goto('breath');
+};
 listeningLink();G.addEventListener('hashchange',listeningLink);
 if(G.location.hash==='#score')goto('page');
 if(['#classroom','#together','#teach','#one-note','#ear-lesson','#sing'].includes(G.location.hash))goto('classroom');
