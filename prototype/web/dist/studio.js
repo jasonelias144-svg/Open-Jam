@@ -154,6 +154,7 @@ function finish(reason){
   try{s.out.disconnect();s.ctx.close().catch(()=>{})}catch{}
   if(s.mode==='duet'){duetStop(reason);return}
   if(s.mode==='paper'){workshop.clearPlayback(reason);return}
+  if(s.mode==='choir'){choir.clearPlayback(reason);return}
   if(s.mode==='chord'||s.mode==='key'){configure();return}
   if(take&&s.clock&&take.clock===s.clock){
     take.tempo=s.lastBpm||take.tempo;take.activity=s.lastBusy||0;
@@ -701,10 +702,19 @@ function goto(which){
   for(const [id,v]of [['live','navLive'],['page','navPage'],['duet','navDuet']]){
     show(id,id===which);$(v).setAttribute('aria-pressed',String(id===which))
   }
+  const writing=tab==='page'||tab==='choir';
+  show('scoreBook',writing);show('choir',tab==='choir');
+  $('navPage').setAttribute('aria-pressed',String(writing));
+  $('freeDesk').setAttribute('aria-pressed',String(tab==='page'));
+  $('choraleDesk').setAttribute('aria-pressed',String(tab==='choir'));
+  if(tab==='choir')choir.show();
   if(tab==='duet')repaint()
 }
 $('navLive').onclick=()=>goto('live');$('navDuet').onclick=()=>goto('duet');
-$('navPage').onclick=()=>goto('page');
+$('navPage').onclick=$('freeDesk').onclick=()=>goto('page');
+$('choraleDesk').onclick=$('chLibrary').onclick=()=>{
+  goto('choir');$('scoreBook').scrollIntoView({block:'start'});
+};
 $('help').onclick=()=>{if($('guide').showModal)$('guide').showModal();else $('guide').setAttribute('open','')};
 $('close').onclick=()=>{if($('guide').close)$('guide').close();else $('guide').removeAttribute('open')};
 function hide(){if(active)finish('Paused because the page was hidden. Start again when you are ready.')}
@@ -715,6 +725,7 @@ G.addEventListener('keydown',e=>{
   if(e.code==='Space'&&!e.repeat&&e.target===document.body&&tab==='live'&&!$('guide').open&&!$('tap').disabled){e.preventDefault();tap()}
 });
 const workshop=J.bindWorkshop({create,active:()=>active,go:goto,finish,sound,save,opt,mix});
+const choir=J.bindChoir({create,active:()=>active,finish,sound,save,workshop});
 const {baton,resetBaton,ensembleView,pickBars,memoryButtons}=J.bindLiveDesk({
   create,active:()=>active,getTake:()=>take,finish,sound,save,opt,mix,keyboard,configure,
   drawGrid,forecast,explain,workshop,show,txt
@@ -723,6 +734,7 @@ function pitched(){return opt.keys!=='off'||mix.bass!=='off'||mix.answer!=='off'
 function listenChords(s){return ['mic','file'].includes(s.mode)&&pitched()&&opt.fixed==null&&!mix.chart.length}
 bindLive();bindDuet();drawGrid();water(0,true);configure();updateTake();
 if(G.location.hash==='#score')goto('page');
+if(['#chorale','#bwv269','#bwv347','#figures','#same-tune'].includes(G.location.hash))goto('choir');
 if(G.location.hash==='#invitation'||G.location.hash==='#reply'){
   goto('page');workshop.invitation(G.location.hash==='#reply');
 }

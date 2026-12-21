@@ -49,6 +49,11 @@ python3 tests/phrases.py build
 node research/ensemble.cjs fixture > build/invitation.js
 cmp build/invitation.js dist/invitation.js
 
+step "Chorale exercises, reference controls and independent file readback"
+node tests/harmony.cjs build
+python3 tests/chorales.py build
+node research/chorale.cjs check
+
 step "Maestro lesson round trips"
 node tests/lesson.mjs build/demo-lesson.json | tee -a "$log"
 cmp build/demo-lesson.json Recordings/Open-Jam-Maestro.json

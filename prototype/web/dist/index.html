@@ -141,6 +141,96 @@
 <p class="hint">The cue carries only tempo, touch and section settings into a new Maestro rehearsal. Its tempo fits the conducting desk’s 64–128 BPM range.</p>
 </details>
 </section>
+<div id="scoreBook" hidden role="group" aria-label="Score workspace">
+<button id="freeDesk" class="nav" aria-pressed="true">Free score</button>
+<button id="choraleDesk" class="nav" aria-pressed="false">Chorale harmonization</button>
+</div>
+<section id="choir" hidden aria-label="Chorale harmonization">
+<div class="chHeading">
+<div><small id="chCaption"></small><h1 id="chTitle"></h1></div>
+<button id="chChoose" aria-controls="chSettings" aria-expanded="false">Change exercise</button></div>
+<div id="chSettings" hidden>
+<div class="settings">
+<div><label for="chWork">Music</label><div class="selectBox"><select id="chWork"><option value="269">BWV 269 · G major</option><option value="347">BWV 347 · A major</option><option value="bass">Figured bass · two studies</option></select></div></div>
+<div><label for="chPhrase" id="chNumber">Phrase</label><div class="selectBox"><select id="chPhrase"></select></div></div>
+<div id="chTasks"><label for="chOpen">Write the missing parts</label><div class="selectBox"><select id="chOpen">
+<option value="A">Alto</option><option value="T">Tenor</option><option value="AT" selected>Alto &amp; tenor</option><option value="B">Bass</option><option value="ATB">All below the soprano</option>
+</select></div></div>
+<div class="row"><button id="chDone" class="primary">Done</button><small>Drafts stay here until you close or reload.</small></div></div>
+</div>
+<div id="chLead"><p id="chBrief"></p><button id="chNextPhrase" class="link">Next phrase</button></div>
+<div class="chTransport">
+<button id="chPlay" class="primary"><svg aria-hidden="true"><use href="#play"/></svg><span>Play draft</span></button>
+<button id="chGiven">Hear given</button><button id="chBach">Hear Bach</button>
+</div>
+<div id="chPaper" class="chPaper">
+<div class="ends"><span id="chReading"></span><small id="chTime"></small></div>
+<div id="chStaff" role="group" aria-label="Quarter-note reduction. Choose a column to edit."></div>
+<div class="chNav"><button id="chPrev" aria-label="Previous beat">‹</button><span id="chPlace"></span><button id="chNext" aria-label="Next beat">›</button></div>
+</div>
+<div id="chCompare" hidden>
+<div class="row"><button id="chReturn" class="primary">Back to my draft</button><button id="chPair">Hear both here</button><button id="chFind" class="link">Next difference</button></div>
+<p id="chMatch"></p></div>
+<div class="chWorktop">
+<div class="chWrite">
+<div class="chSub"><h2 id="chWriteTitle">Your voices</h2><button id="chHear">Hear chord</button></div>
+<div id="chParts" role="group" aria-label="Choose a part to write"></div>
+<div id="chPencil">
+<div class="ends"><label for="chOctave">Register</label>
+<div class="selectBox"><select id="chOctave"><option value="36">C2 – B2</option><option value="48">C3 – B3</option><option value="60" selected>C4 – B4</option><option value="72">C5 – B5</option></select></div>
+<button id="chFlat" aria-label="Lower the selected pitch one semitone">♭</button><button id="chSharp" aria-label="Raise the selected pitch one semitone">♯</button></div>
+<div id="chKeys" class="seg" role="group" aria-label="Write a pitch in this key"></div>
+<label class="chAdvance"><input type="checkbox" id="chAdvance" checked> Advance after each note</label>
+<div class="row chEdit"><button class="link" id="chErase">Erase note</button><button class="link" id="chUndo">Undo</button><button class="link" id="chClear">Start over</button></div>
+<div class="row chMake"><button id="chHint">Suggest note</button><button id="chFill" class="primary">Fill open parts</button></div>
+</div>
+<p id="chNotice" role="status"></p>
+</div>
+<div class="chRead">
+<div class="chSub"><h2>Voice leading</h2><button id="chCheck">Check draft</button></div>
+<p class="hint" id="chLesson"></p>
+<div id="chFeedback" hidden><p id="chGrade"></p><div id="chPoints"></div><div id="chFlags"></div></div>
+<div id="chCompareNotes"></div>
+</div>
+</div>
+<div id="chTwins">
+<div><small>BWV 269 · Phrases 2 and 6</small>
+<h2>One melody, two settings</h2>
+<p>The same soprano returns, note for note. Can you hear the difference in the bass? Try your own setting for each appearance.</p></div>
+<div><button id="chDouble" class="primary">Hear 2 and 6</button>
+<div class="row"><button id="chFirst" class="link">Write 2</button><button id="chLast" class="link">Write 6</button></div></div>
+</div>
+<details id="chListen"><summary>Practice &amp; listen</summary>
+<div class="settings">
+<div><label for="chSolo">Listen to</label><div class="selectBox"><select id="chSolo"><option value="all">All four parts</option><option value="S">Soprano alone</option><option value="A">Alto alone</option><option value="T">Tenor alone</option><option value="B">Bass alone</option><option value="open">The missing voices</option></select></div></div>
+<div><label for="chTone">Sound</label><div class="selectBox"><select id="chTone"><option value="organ">Organ</option><option value="piano">Piano</option><option value="quartet">Keyboard quartet</option></select></div></div>
+<div><label for="chTempo">Tempo <output id="chRate">72 BPM</output></label><input id="chTempo" type="range" min="54" max="112" step="1" value="72"></div>
+<div class="row"><button id="chBreath" aria-pressed="true">Fermata</button><button id="chLoop" aria-pressed="false">Loop</button></div></div>
+<div class="row"><button id="chLink">Hear two beats</button><button id="chFull">Whole chorale</button></div>
+<p class="hint" id="chListenHint"></p>
+<h3>What the beat misses</h3>
+<p>In BWV 347, phrase 6, the soprano and tenor land an octave apart on C♯, then on B. The check flags parallel octaves. Listen first to just the beats, then to Bach’s moving tenor. Can you hear the F♯ between the two octaves?</p>
+<div class="row"><button id="chDetail">Hear the missing F♯</button></div>
+<h3>Two editions, one note</h3>
+<p>In BWV 269, phrase 4, listen to the tenor on the second beat of the first full bar. Mutopia has A3. The DCML transcription and Luke Dahn’s score have B3. What changes in the chord when that single note moves?</p>
+<div class="row"><button id="chVariant">Hear A3, then B3</button></div></details>
+<details id="chSave"><summary>Save &amp; pass the parts</summary>
+<p>Save your work, even with empty places. A draft carries just the lesson, your notes and marks for suggestions. Anyone with a copy can continue writing.</p>
+<div class="row"><button id="chSaveFile">Save draft</button><button id="chLoadFile">Open draft</button><input type="file" id="chFile" accept=".json,application/json" hidden></div>
+<div id="chImport" hidden><p id="chPreview"></p><div class="row"><button id="chAccept">Use copy</button><button id="chIgnore">Cancel</button></div></div>
+<h3>Your draft in other instruments</h3>
+<p>MIDI and Score use separate keyboard parts and add rests before an upbeat. Score uses an even pulse. MIDI keeps your fermata. WAV starts on the first note and follows your sound, tempo and fermata. All three include every filled part of your draft.</p>
+<div class="row"><button id="chMidi">Save MIDI</button><button id="chWav">Save WAV</button><button id="chSend">Open in Score</button></div>
+<p class="hint" id="chSaveHint" role="status"></p>
+</details>
+<details id="chAbout"><summary>About this lesson</summary>
+<p>Tap a beat, choose a missing voice and write a pitch. Open dots mark work to do. A small star marks an app suggestion. Uncheck Advance to stay on the same beat. Use the flat and sharp controls on the selected note to move a semitone. Suggestions use the given voices, the stated ending and your notes. They never read Bach’s missing parts.</p>
+<p>The staff shows one pitch per quarter beat and a single held last chord. The given voices and the reference keep their smaller notes and ties in playback. A passing note may make a perfectly singable passage look strange on the staff. Listen across the bar line.</p>
+<p>After hearing the reference, choose Hear both here. You’ll hear a short passage from your draft, then the same passage from the reference. Next difference takes you to a beat where the two versions part ways.</p>
+<p>The check sets aside observations caused entirely by the supplied parts. A complete draft meets the classroom test at 80 points with no parallel perfect fifths, octaves or unisons, crossings, missed figures or wrong final chord. The reference comparison measures resemblance separately. Your ear has the last word.</p>
+<p>Music by J. S. Bach, BWV 269 and 347. Public-domain scores prepared by Laurent Ducos for the Mutopia Project, editions 378 and 379. The two figured bass studies are originals by Codex.</p>
+</details>
+</section>
 <section id="page" hidden>
 <div class="intro"><h1>The <i>score</i></h1><p>Hear where the second voice comes in.<br>Choose a bar and give it your own answer.</p></div>
 <div class="sectionTitle workTitle">
@@ -177,6 +267,7 @@
 <details id="library" open><summary>Choose a starting point</summary>
 <p><i>A Bar of Your Own.</i> The quartet leaves bar 3 for a guest. Write your own answer or try the harpsichord line.</p>
 <div class="row"><button id="tryInvitation">Quartet invitation</button><button id="hearReply">Hear the answer</button></div>
+<h3>Chorale harmonization</h3><p>Take a missing voice in a Bach setting. Compare by ear, then try figured bass.</p><button id="chLibrary">Open chorales</button>
 <h3>Room to Enter</h3>
 <p>From Conservatory study 4. In A the second voice waits four bars. In B it enters a bar early, leaving the eighth bar for you.</p>
 <div class="row"><button id="later">A · After</button><button id="sooner">B · Together</button><button id="empty">Blank score</button><button id="reopen" class="link" disabled>Saved score</button></div>
@@ -241,6 +332,7 @@
 <h3>Keep a phrase</h3><p>Stop the band, then open Keep the accompaniment. Choose complete bars for the Score page. Set a loop, add a line, or pass someone a copy to answer. The Score page also has both entrances from the Conservatory’s fourth study.</p>
 <h3>Write an answer</h3><p>On Score, open Choose a starting point. Try Quartet invitation. Tap the notes D, E, G and A into bar 3. Play the whole score or repeat a smaller passage. Tap Hear the answer to compare a complete version. Save edits you want before replacing them.</p>
 <h3>Make it yours</h3><p>Try a 12-bar blues in Bass, harmony &amp; response. Play the same line with Short pluck and Slow swell in Synthesizer. In Remember my setup, test your beat preference on the same guitar before saving.</p>
+<h3>Harmonize a chorale</h3><p>Choose Score, then Chorale harmonization. Listen to the given voices. Tap a pitch, try Suggest note or fill the remaining parts. Check your draft before you hear Bach. Choose Change exercise to try another voice, phrase or bass.</p>
 <h3>Two ways to collaborate</h3><p>Two voices passes words and gestures. Edit music in Score brings over only their notes. Save &amp; collaborate passes musical parts by file. A recipient can preview the invitation before opening it. There is no live connection between phones.</p>
 <h3>Your session</h3><p>Stop or hide this page to release the mic. No audio is uploaded or recorded. The last five minutes of partner notes stay in memory until cleared, replaced or closed. Only an explicit save keeps a setup or score. Clear also leaves your separate saved copies intact. On small screens, open the hosted copy in Safari if an embedded viewer blocks your microphone.</p>
 </dialog>
@@ -258,6 +350,11 @@
 <script src="readings.js"></script>
 <script src="score.js"></script>
 <script src="duet.js"></script>
+<script src="harmony.js"></script>
+<script src="chorales.js"></script>
+<script src="lessons.js"></script>
+<script src="stave.js"></script>
+<script src="choir.js"></script>
 <script src="studio.js"></script>
 </body>
 </html>

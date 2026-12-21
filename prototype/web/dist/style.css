@@ -316,3 +316,148 @@ nav{gap:.7rem}
   .notation .settings{grid-template-columns:1fr}
   #presets button{font-size:.89rem}
 }
+/* The chorale folio. Keep the score, cursor and editor on one sheet. */
+#scoreBook,.chHeading,#chLead,.chSub,.chNav,#chCompare{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+#scoreBook{justify-content:flex-start;gap:1.6rem;border-bottom:1px solid var(--line);padding-block:.25rem}
+.chHeading{margin:1.55rem 0 .25rem}
+#chCaption,#chTime,.chNav span,#chReading,#chRate,#chPoints b{font:normal .84rem/1.4 var(--mono);color:var(--soft)}
+#chTitle{margin:.45rem 0 .15rem;font-size:clamp(2.2rem,5.5vw,3.65rem);letter-spacing:-.05em;line-height:1.02;text-wrap:balance}
+#chChoose,#chNextPhrase{flex-shrink:0}
+#chSettings{padding:.85rem 1rem;background:var(--pale);margin-top:1rem}
+#chSettings .row{align-self:end;flex-wrap:wrap}
+#chSettings small{max-width:16em}
+#chLead{font:1.22rem/1.3 var(--face);color:var(--soft);margin-bottom:.9rem}
+.chTransport{display:grid;grid-template-columns:1.08fr 1fr 1fr;gap:.5rem}
+.chTransport button{min-width:0}
+.chPaper{margin-top:1.05rem;padding:.82rem 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line)}
+#chStaff{position:relative;width:100%;height:222px;margin:.12rem 0 0}
+#chStaff svg{position:absolute;inset:0;width:100%;height:222px;font-family:var(--face)}
+#chStaff .chCount{font-family:var(--mono)}
+#chStaff button,#chStaff button[aria-pressed=true]:not(.nav){position:absolute;top:0;height:100%;min-width:0;padding:0;border:0;background:transparent;color:inherit;border-radius:4px;outline-offset:-2px}
+#chStaff button:focus-visible{outline:2px dotted var(--ink)}
+@media(hover:hover){#chStaff button:hover{background:#1416150c}}
+.chNav{max-width:27rem;margin:0 auto .45rem;text-align:center}
+.chNav button{font:1.75rem/1 var(--face);padding:.15rem 1rem .42rem;min-width:3rem;border-color:var(--line)}
+.chNav span{color:var(--ink);font-size:.91rem}
+.chWorktop{display:grid;grid-template-columns:minmax(0,1.13fr) minmax(0,1fr);gap:clamp(1.5rem,4vw,3rem);margin:1.1rem 0 1.45rem}
+.chSub{margin-bottom:.8rem}
+.chSub h2{font-size:1.88rem}
+.chSub button{padding:.62rem .8rem}
+#chParts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.36rem}
+#chParts button{display:flex;flex-direction:column;gap:.32rem;min-width:0;padding:.67rem 0 .6rem;font-size:.95rem}
+#chParts button:disabled{opacity:1;color:var(--soft);background:var(--pale);border-color:var(--pale)}
+#chParts b{font:1.55rem/1.08 var(--face);font-variant-numeric:tabular-nums}
+#chParts small{font-size:.745rem;color:inherit}
+#chPencil .ends{margin:.85rem 0 .6rem;gap:.45rem}
+#chPencil label{margin:0}
+#chPencil .selectBox{flex:1}
+#chPencil select{padding-left:.75rem;padding-right:1.8rem}
+#chPencil .selectBox:after{right:.85rem}
+#chFlat,#chSharp{font:1.45rem/1 var(--face);padding:.25rem;min-width:2.85rem}
+#chKeys{grid-template-columns:repeat(7,minmax(0,1fr));gap:.25rem}
+#chKeys button{min-height:3.55rem;font-family:var(--face);font-size:1.14rem;padding-inline:0}
+.chEdit{justify-content:space-between;margin:.15rem 0 .35rem}
+.chMake{display:grid;grid-template-columns:1fr 1fr;gap:.45rem}
+.chMake button{padding-inline:.25rem}
+#chNotice,#chLesson,#chFlags,#chMatch,#chCompareNotes{font-size:.955rem;line-height:1.47;color:var(--soft)}
+#chNotice{margin-top:.72rem;min-height:2.9em}
+#chCompare{margin:1rem 0 1.3rem}
+#chReturn{flex-shrink:0}
+#chCompareNotes p{margin:.37rem 0}
+#chGrade{font:1.32rem/1.25 var(--face)}
+#chPoints{display:grid;grid-template-columns:1fr 1fr;gap:.25rem .95rem;margin:.75rem 0}
+#chPoints div{display:flex;gap:.28rem;align-items:center;justify-content:space-between;font-size:.88rem;border-bottom:1px solid var(--line);padding:.27rem 0}
+#chPoints b{font-size:.78rem;white-space:nowrap}
+#chFlags .link{text-align:left}
+#chFlags>p{margin-top:.73rem}
+#chFlags>p:last-child{font:italic 1.06rem/1.4 var(--face)}
+#chListen .settings .row{align-self:end;margin:0}
+#chSave .row,#chListen>.row{margin-top:.8rem}
+#chSave p,#chAbout p,#chListen p{max-width:63ch}
+#chImport{border-left:2px solid var(--ink);padding-left:1rem;margin-top:1rem}
+@media(max-width:815px){
+  .chWorktop{grid-template-columns:minmax(0,1fr);gap:.9rem}
+  .chRead{border-top:1px solid var(--line);padding-top:1rem}
+  #chCompare{flex-wrap:wrap;gap:.65rem}
+  #chNotice{min-height:0}
+  #chSettings small{max-width:none;flex:1}
+}
+@media(max-width:560px){
+  #scoreBook{gap:1.25rem}
+  .chHeading{align-items:flex-start;gap:.7rem;margin:1.05rem 0 .42rem;position:relative}
+  #chCaption{display:block;font-size:.71rem}
+  #chTitle{font-size:1.95rem;margin-top:.55rem;max-width:calc(100% - 5.55rem)}
+  .chHeading>div{width:100%}
+  #chChoose{font-size:.85rem;width:5.7rem;min-height:2.9rem;padding:.35rem .4rem;position:absolute;right:0;top:1.25rem}
+  #chLead{gap:.4rem;margin:.55rem 0 .8rem;font-size:1.04rem;align-items:center}
+  #chNextPhrase{font-size:.85rem}
+  .chTransport{gap:.32rem}
+  .chTransport button{font-size:.92rem;padding:.5rem .1rem;gap:.33rem}
+  .chPaper{margin-top:.77rem;padding-top:.55rem}
+  #chReading,#chTime{font-size:.7rem;letter-spacing:-.025em}
+  #chTime{text-align:right}
+  .chNav span{font-size:.81rem}
+  .chNav{gap:.3rem}
+  .chWorktop{margin-top:.8rem}
+  .chSub{margin-bottom:.55rem;gap:.4rem}
+  .chSub h2{font-size:1.7rem}
+  .chSub button{font-size:.94rem}
+  #chParts button{font-size:.84rem}
+  #chParts small{font-size:.7rem}
+  #chPencil label{font-size:.87rem}
+  #chKeys button{font-size:1.05rem}
+  #chPoints{gap:.18rem .65rem}
+}
+@media(max-width:390px){
+  #scoreBook{gap:.94rem}
+  #scoreBook button{font-size:.885rem}
+  #chTitle{font-size:1.75rem;max-width:calc(100% - 5.5rem)}
+  .chTransport button,.chMake button{font-size:.87rem}
+  #chKeys{gap:.12rem}
+  #chKeys button{font-size:.94rem}
+  #chParts small{font-size:.65rem}
+  #chPoints{grid-template-columns:1fr}
+}
+@media(max-width:345px){
+  #chPlay svg{display:none}
+  #chLead{display:block}
+  #chLead .link{margin-bottom:-.6rem}
+  #chReading,#chTime{font-size:.65rem}
+  .chEdit button{font-size:.865rem}
+}
+#chCompare{display:block}
+#chCompare .row{margin-bottom:.72rem}
+#chTwins{padding:1.1rem 0 1.4rem;border-top:1px solid var(--ink);display:flex;justify-content:space-between;gap:1rem;align-items:center}
+#chTwins small{font:.8rem var(--mono);color:var(--soft)}
+#chTwins h2{font-size:1.86rem;margin:.45rem 0}
+#chTwins p{max-width:54ch;color:var(--soft)}
+#chTwins>div:last-child{flex:none}
+#chTwins .row{justify-content:space-between}
+#chDouble{width:100%}
+#chDouble[aria-pressed=true]{background:var(--ink)}
+#chPaper{scroll-margin-top:2rem}
+#chFlags>div{border-top:1px solid var(--line);margin-top:.75rem}
+#chListen .settings>div,#chSettings .settings>div{min-width:0}
+@media(max-width:640px){
+  #chTwins{display:block}
+  #chTwins>div:last-child{display:flex;align-items:center;gap:1rem;margin-top:.85rem}
+  #chTwins .row{flex:1;gap:.25rem}
+  #chDouble{width:auto}
+  #chCompare .row{gap:.45rem}
+  #chCompare button{font-size:.9rem;padding-inline:.5rem}
+}
+@media(max-width:360px){#chTwins>div:last-child{gap:.7rem}#chDouble{padding-inline:.6rem}}
+#chPencil .chAdvance{justify-content:flex-start;margin:.35rem 0 0;min-height:2.75rem;font-size:.925rem;color:var(--soft)}
+.chAdvance input{accent-color:var(--ink);margin:0;width:1.16rem;height:1.16rem}
+.chEdit{margin-top:0}
+#chNotice,#chLesson,#chFlags,#chMatch,#chCompareNotes{font-size:1rem}
+#chParts small,.chPaper #chTime,#chReading,#chCaption{font-size:max(.75rem,12px)}
+#chCaption{letter-spacing:-.035em}
+#chParts small{letter-spacing:-.035em}
+@media(min-width:560px){.chPaper #chTime,#chReading,#chCaption{font-size:.86rem;letter-spacing:normal}}
+@media(max-width:345px){
+  #chPencil label[for=chOctave]{position:absolute;height:1px;width:1px;overflow:hidden;clip-path:inset(50%)}
+  #chParts button{font-size:.815rem}
+  #chParts small{letter-spacing:-.06em}
+  #chChoose{font-size:.875rem}
+}

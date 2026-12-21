@@ -76,6 +76,7 @@ async function run(portable,ensemble=false){
  assert.equal(request,0);assert.equal(contexts.length,0);
  if(ensemble){
    await require('./desk.cjs')({W,D,$,click,change,advance,flush,contexts,files,events,intervals,frames,portable});
+   await require('./choir.cjs')({W,D,$,click,change,advance,flush,contexts,files,events,intervals,portable});
    assert.equal(request,0);assert.deepEqual(failures,[]);
    assert.equal(intervals.size+frames.size,0);
    assert(contexts.every(c=>c.state==='closed'));

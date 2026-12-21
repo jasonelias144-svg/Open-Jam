@@ -2,6 +2,15 @@
 
 Work from the source root containing dist, research and tests. The listening room runs without dependencies. The scripts below are for people who want to study or reproduce the evidence. Use a fresh folder for each trial.
 
+## Chorale harmonization
+
+[One melody, two settings](../../../docs/chorales.md) includes the solver
+contract, sources, optional edition checks, listening study and the
+provisional test list. For the everyday offline checks use
+`node tests/harmony.cjs build`, `python3 tests/chorales.py build` and
+`node research/chorale.cjs check` from the web directory after creating
+`build`. The standard repository replay runs all three.
+
 ## Replay with no weights
 
 For the complete check, run `bash tools/replay_web_prototype.sh` at the repository root. The original tracking study calls `Pulse`. The current Jam desk adds `PlayerClock` and the ensemble above it. The public preview figures are historical results for `Pulse`. The extra tests below use synthetic music.

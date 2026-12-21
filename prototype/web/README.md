@@ -1,7 +1,8 @@
 # Open Jam
 ### School of Melopoetics · Ensemble study · 21 December 2026
 
-For the newest version see [A bar of your own](../../docs/ensemble.md).
+For the new chorale desk see [One melody, two settings](../../docs/chorales.md).
+For the live ensemble see [A bar of your own](../../docs/ensemble.md).
 Try Quartet and Make room on Jam, or open Score to play and edit music.
 The recordings and original study notes below describe the Study IV baseline.
 
@@ -21,6 +22,22 @@ This is a browser instrument. All its sounds are synthesized. It has no cloud in
 6. Stop before saving. MIDI holds up to the last five minutes of the **partner's notes**. Starting a new jam clears the preceding take. The **Maestro** file contains a musical setting, with tempo limited to the existing 64 to 128 BPM lesson range. It confers no authority. Audio from the microphone is analyzed locally and discarded. Use headphones so the drummer does not follow its own sound.
 
 Microphone access depends on browser permission and a secure context. Use the hosted copy for that test. A local HTML file is useful for demonstrations, taps, poetry, MIDI and file playback where supported. Open it in a browser. A file viewer may display text or disable JavaScript. This build has been exercised with synthetic signals and simulated browser controls. Actual phone routing, latency, mic quality and first-use behavior remain unverified.
+
+## At the chorale desk
+
+In **Score**, choose **Chorale harmonization**. Hear the supplied voices,
+choose a part and tap a pitch. Leave Advance checked to follow the line or
+uncheck it to try several pitches at the same beat. Ask for a suggestion,
+or leave a draft open for another musician. Choose **Check draft** to
+investigate a connection. **Hear Bach** and **Hear both here** let you put
+a short stretch of each version side by side. The writing grid has one
+pitch per quarter. Reference playback preserves the smaller notes.
+
+**Change exercise** selects BWV 269, BWV 347 or either figured bass study.
+Try **Hear 2 and 6** below the editor, then **Practice & listen** for
+the complete settings, a hidden F♯ and a disputed tenor note.
+Save a draft before you close the page. The **Open in Score** copy is for
+further work in the free editor. It leaves the original on the chorale desk.
 
 ## At the writing desk
 
