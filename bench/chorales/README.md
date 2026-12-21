@@ -14,9 +14,13 @@ independently, as Codex's handoff asks.
 - **Separate process.** Each solver runs as its own process and reads only
   the masked tasks on stdin: no lesson, no reference, no file name, and an
   empty environment ([harness.cjs](harness.cjs)).
-  - Node's permission model enforces it: the solver may read only its own
-    file and `harmony.js`. A test confirms that, with the same flags, reading
-    the lesson builder is refused.
+  - Node's permission model enforces it for files: the solver may read only
+    its own file and `harmony.js`, and may not write, start processes or
+    workers. A test confirms that, with the same flags, reading the lesson
+    builder is refused.
+  - It doesn't restrict the network. A solver could fetch the chorales from
+    the web; these three don't, and a new solver's code needs reading for
+    that.
   - A test checks that the tasks carry only the seven task fields.
   - The harness rejects a solver that returns more or fewer answers than
     there are tasks.
@@ -55,18 +59,27 @@ tenor, alto and tenor, bass, or the three lower voices.
   - direct fifths or octaves in the outer voices;
   - a doubled leading tone;
   - a tritone leap, or one wider than a major sixth (wider than an octave in
-    the bass). Other augmented intervals, such as an augmented second, are
-    3 or more semitones and depend on spelling, so they are not detected;
+    the bass). Intervals are judged by size, not spelling: an augmented
+    sixth in an upper voice is caught as wider than a major sixth, but an
+    augmented second or unison looks like a minor third or a semitone, and
+    is not detected;
   - non-tertian sonorities: columns that are no triad or seventh chord. The
-    table accepts complete triads and sevenths, triads without the fifth,
-    and sevenths without the fifth (dominant, minor or half-diminished,
-    major), plus diminished sevenths and augmented triads. A column whose
-    given notes make every chord impossible is counted as the task's.
+    table accepts major, minor, diminished and augmented triads; dominant,
+    minor, major, half-diminished and diminished sevenths; major and minor
+    triads without the fifth; and dominant, minor (or half-diminished) and
+    major sevenths without the fifth. It has no minor-major or
+    augmented-major seventh; none of Bach's columns here needs one. A
+    column whose given notes make every chord impossible is counted as the
+    task's.
 - **Resemblance to Bach,** on the open cells only. It shows how close an
   answer is to one good setting; it is not a grade.
   - same note;
-  - same chord: root and quality, where both columns are chords. A chord
-    missing its fifth is the same chord as the complete one;
+  - same chord: root and quality, where both columns are chords. A major or
+    minor triad, or a dominant, minor or major seventh, missing its fifth is
+    the same chord as the complete one. A diminished, half-diminished or
+    augmented chord without its fifth reads as another chord (B–D as B
+    minor), though no such pair occurs here. A triad and its own seventh
+    chord count as different chords;
   - same bass pitch class.
 
 ## Baseline
@@ -99,7 +112,9 @@ changed.
   task's in every answer set, and are not in the table above.
 - **Bach matches his own chords in 93.3% of open columns.** The other 35
   of 525 are not chords these checks recognize: the 8 forced columns and
-  27 passing sonorities on the quarter grid.
+  27 passing sonorities on the quarter grid. The 27 are 6 places in the
+  music, each counted once for every assignment that leaves it open; the
+  count is the same for every answer set.
 
 | Assignment | open-jam: note / chord | naive: note / chord |
 |---|---:|---:|
@@ -211,4 +226,6 @@ hand-built examples they catch:
   its fifth scored as a different chord.
 
 They also confirm that the solver sees only masked tasks and runs under
-the permission model.
+the permission model, that a forced doubled leading tone is the task's,
+that `chordPossible` counts free voices exactly, and that a solver
+returning the wrong number of answers, or none, stops the run.
