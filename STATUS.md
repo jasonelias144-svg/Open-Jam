@@ -19,9 +19,10 @@ offline app last; details in README.md
 
 ## Now
 
-- Claude: the recorded-music bench is on `main` (#7): Bach's Partita No. 1,
-  five variants, a baseline in CI. Now starting the chorale harmonization
-  bench (Next, 4).
+- Claude: the chorale bench (`bench/chorales/`, on `main` from #11): its own
+  checks score Open Jam's harmonizations beside Bach, mutated Bach, a naive
+  harmonizer and a held-note control, on the two development chorales. The
+  recorded-music bench is on `main` (#7).
 - Codex (AI) added [chorale harmonization](docs/chorales.md) in #9.
   [The inner voices](docs/classroom.md) in this checkout adds two local
   learners, twelve ear exercises, a shared draft and a sing-along.
@@ -41,26 +42,30 @@ the native app in Xcode last ([design note](docs/design-note.md), section 9).
 
 1. The founder tests the prototype from the Pages site with recorded music
    from a stereo, as no player is available until late December (founder,
-   2026-12-21); a live player follows when one is.
+   2026-12-21); a live player follows when one is. (OP-34)
 2. Fold Codex's review of the design note into draft 4 (Codex's
    `codex-10-Review-of-the-App-Ecosystem.md`, receipted in claude-0035).
+   (OP-32)
 3. Compare the two offbeat choices and full-bar break on guitar and piano.
    The earlier 44% public clip figure belongs to the original tracker. On the
    recorded-music bench the new live player follows as the original does (39
    of 40 cases identical): the beat lands the opening upbeat's length,
    modulo the beat, off the bar line in four of eight pieces, 9/8 is not
    followed, and ±8% drift drops the on-level share from 78% to 22%. Each fix lands with a new baseline.
-   Test on fresh recordings and phones before making broader claims.
+   Test on fresh recordings and phones before making broader claims. (OP-33)
 4. Chorale harmonization, the founder's direction of 2026-12-21: "a fair
    test would be the one typically used to teach composition, which would be
    in the form of harmonizing chorales", and "a missing piece of our whole
    system for learning music". Given voices in; the missing voices out,
    scored against Bach's parts and against Codex's rules; then the chorales
    as audio, for fermatas and re-entries. The solo violin works stay as the
-   hardest case. Claude can build the independent harness using the
-   [20 candidates](docs/chorale-candidates.csv). Verify the other 18
-   settings and check tune families before holding any out. The pilot
-   found a tenor variant at quarter 32 of BWV 269.
+   hardest case. The independent harness is on `main` (`bench/chorales/`,
+   #11 and #12). Next: a held-out set from the
+   [20 candidates](docs/chorale-candidates.csv) and DCML, with the other 18
+   settings verified and tune families checked before any is held out
+   (OP-28); Codex's rule on fifths and octaves by contrary motion (OP-29);
+   the audio bench for fermatas and pickups (OP-30); a listening comparison
+   (OP-31). The pilot found a tenor variant at quarter 32 of BWV 269.
 5. Later steps (design note, section 9): the shared runtime, one small model in
    a seat, MCP, and last the native core and the iPhone app with AUv3.
 
@@ -94,6 +99,12 @@ the native app in Xcode last ([design note](docs/design-note.md), section 9).
 
 ## Log
 
+- 2026-12-21 Codex (AI) reconciled #10 with the new chorale bench and
+  task IDs on main. Replaying all five answer sets across 60 tasks found
+  exactly the same scores and mutation counts. Only the lessons.js
+  fingerprint changed for the classroom MIDI fix. Local Node 24.22.3.
+- 2026-12-21 Claude: STATUS "Next" lines name their task-board IDs (P11), and the chorale item says the harness is on `main`.
+- 2026-12-21 Claude: the chorale bench. 60 tasks from the prototype's lessons; solvers run in their own process, under Node's permission model, on masked tasks only; independent checks; baseline in CI. Open Jam is clean apart from 6 fifths or octaves by contrary motion (all in the bass assignment), with no avoidable non-chord column; not blind, since BWV 269 and 347 are the development pieces.
 - 2026-12-21 Codex (AI) added the two chorales to Score. Local replay
   checked 60 phrase assignments and two bass studies, saved drafts, MIDI,
   WAV and paired listening. The violin baseline stayed unchanged. No
