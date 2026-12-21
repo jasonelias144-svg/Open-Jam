@@ -4,7 +4,7 @@ const fs=require('node:fs'),assert=require('node:assert/strict'),path=require('n
 const {JSDOM,VirtualConsole}=require(process.env.JSDOM_PATH||'jsdom');
 const dist=path.resolve(__dirname,'../dist'),read=f=>fs.readFileSync(path.join(dist,f),'utf8');
 const flush=async()=>{for(let i=0;i<20;i++)await Promise.resolve()};
-async function run(portable){
+async function run(portable,ensemble=false){
  const files=[],contexts=[],streams=[],urls=[],failures=[],events=[],pending=[],workers=[];
  const html=portable?fs.readFileSync(process.argv[2],'utf8'):read('index.html');
  const consolePipe=new VirtualConsole();consolePipe.on('jsdomError',e=>failures.push(e.message));
@@ -19,6 +19,7 @@ async function run(portable){
  W.setTimeout=(f,d)=>{timers.set(++serial,{f,t:time+d/1000});return serial};
  W.clearTimeout=q=>timers.delete(q);
  W.performance.now=()=>time*1000;
+ W.confirm=()=>true;
  W.URL.createObjectURL=v=>{urls.push(v);return 'blob:local'};
  W.URL.revokeObjectURL=()=>{};
  W.HTMLAnchorElement.prototype.click=function(){files.push(this.download)};
@@ -43,7 +44,7 @@ async function run(portable){
   createStereoPanner(){return new NodeMock()}
   createDynamicsCompressor(){return Object.assign(new NodeMock(),{threshold:param(),knee:param(),ratio:param(),attack:param(),release:param()})}
   createBufferSource(){const n=new NodeMock();n.start=t=>{assert(Number.isFinite(t));events.push({t,n})};n.stop=t=>assert(t>0);return n}
-  createBuffer(k,size,r){const q=new Float32Array(size);return {duration:size/r,getChannelData:()=>q}}
+  createBuffer(k,size,r){const q=new Float32Array(size);return {duration:size/r,numberOfChannels:k,sampleRate:r,getChannelData:()=>q}}
   createMediaStreamSource(){return this.input=new NodeMock()}
   createScriptProcessor(){return this.script=new NodeMock()}
  }
@@ -73,6 +74,15 @@ async function run(portable){
  for(let e of D.scripts)if(!e.type)W.eval(e.src?read(e.getAttribute('src')):e.textContent);
  assert.equal(new Set([...D.querySelectorAll('[id]')].map(x=>x.id)).size,D.querySelectorAll('[id]').length);
  assert.equal(request,0);assert.equal(contexts.length,0);
+ if(ensemble){
+   await require('./desk.cjs')({W,D,$,click,change,advance,flush,contexts,files,events,intervals,frames,portable});
+   assert.equal(request,0);assert.deepEqual(failures,[]);
+   assert.equal(intervals.size+frames.size,0);
+   assert(contexts.every(c=>c.state==='closed'));
+   console.log('Ensemble '+(portable?'portable':'site')+' passed, including callbacks, memory, rests and invitations.');
+   dom.window.close();
+   return;
+ }
  assert.equal(D.querySelectorAll('.cell').length,24);
  const J=W.OpenJam;
  click('demo');await flush();await advance(4);
@@ -166,4 +176,6 @@ async function run(portable){
  console.log(JSON.stringify({edition:portable?'portable':'site',contexts:contexts.length,streamsStopped:streams.length,
      scheduled:events.length,downloads:files.length,errors:failures.length}));dom.window.close()
 }
-(async()=>{await run(false);if(process.argv[2])await run(true)})().catch(e=>{console.error(e.stack);process.exitCode=1})
+(async()=>{for(const ensemble of [false,true]){
+ await run(false,ensemble);if(process.argv[2])await run(true,ensemble)
+}})().catch(e=>{console.error(e.stack);process.exitCode=1})
