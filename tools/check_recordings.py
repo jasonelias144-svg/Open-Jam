@@ -11,7 +11,8 @@ updated, and FFmpeg's version never matters: it runs only after this point.
 Node's version does matter: another version can render a few samples
 differently in their last bit. The hashes were recorded with the version named
 in recordings.json, which CI pins. Each render command must also be the one
-research/render.sh pipes into FFmpeg, so the two can't drift apart.
+research/render.sh pipes into FFmpeg for that piece's file (on a line that
+isn't a comment), so the two can't drift apart.
 """
 import hashlib
 import json
@@ -39,8 +40,10 @@ def check(record=RECORD, prototype=PROTOTYPE, node="node"):
     for piece in data["pieces"]:
         name = os.path.basename(piece["mp3"])
         command = "node " + " ".join(piece["render"]) + " |"
-        if command not in render_sh:
-            problems.append(f"{name}: research/render.sh no longer runs '{command[:-2]}'; "
+        output = "'" + os.path.splitext(name)[0] + "'"
+        lines = [line.strip() for line in render_sh.splitlines()]
+        if not any(line.startswith(command) and output in line for line in lines if not line.startswith("#")):
+            problems.append(f"{name}: research/render.sh no longer runs '{command[:-2]}' into {output}; "
                             "update the render command in recordings.json")
             continue
         raw = subprocess.run([node, *piece["render"]], cwd=prototype, check=True,

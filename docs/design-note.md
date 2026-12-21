@@ -186,9 +186,11 @@ such as Moog's. In practice that means:
 - **MIDI in and out:** a keyboard or drum pad over USB or Bluetooth, and
   Open Jam's parts sent out to other instruments.
 - **Tempo shared with other apps.** Ableton Link is the common way to share a
-  tempo between music apps. *Not checked:* its licence. If it requires a
-  copyleft or commercial licence, it conflicts with our CC0 releases and needs
-  a decision.
+  tempo between music apps. *Checked (its README, 2026-12-20; Gemini and
+  Codex found the same):* it is "dual licensed under GPLv2+ and a proprietary
+  license". The GPL conflicts with our CC0 releases, and the proprietary
+  licence means asking Ableton. So Link stays out of the first core, and using
+  it later is the director's decision.
 - **Low CPU and battery use**, so a long jam doesn't overheat the phone.
 
 **How it's built:**

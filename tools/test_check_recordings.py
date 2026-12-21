@@ -60,6 +60,14 @@ class CheckRecordingsTest(unittest.TestCase):
         self.write("Recordings/piece.mp3", b"ID3 other bytes")
         self.assertEqual(self.run_check(), ["piece.mp3: the committed MP3 is not the recorded one"])
 
+    def test_commented_out_command_does_not_count(self):
+        self.write("research/render.sh", b"# " + RENDER_SH + RENDER_SH.replace(b"render.cjs", b"render.cjs 3"))
+        self.assertIn("no longer runs", self.run_check()[0])
+
+    def test_command_for_another_file_fails(self):
+        self.write("research/render.sh", RENDER_SH.replace(b"'piece'", b"'other'"))
+        self.assertIn("into 'piece'", self.run_check()[0])
+
     def test_render_command_drift_fails(self):
         self.write("research/render.sh", RENDER_SH.replace(b"render.cjs", b"render.cjs 3"))
         problems = self.run_check()
