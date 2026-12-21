@@ -46,14 +46,22 @@ function lessons() {
   return out;
 }
 
-/* Run a solver in a separate process on the masked tasks only. */
+/* Run a solver in a separate process on the masked tasks only. Node's
+   permission model lets it read nothing but its own file and harmony.js, so
+   it cannot open the lessons, the chorale data or the baseline. */
+function solverArgs(name) {
+  const file = path.join(__dirname, 'solvers', name + '.cjs');
+  return ['--permission', '--allow-fs-read=' + file, '--allow-fs-read=' + path.join(DIST, 'harmony.js'), file];
+}
 function solve(name, items) {
   const tasks = items.map(x => JSON.parse(JSON.stringify(x.task)));
-  const r = spawnSync(process.execPath, [path.join(__dirname, 'solvers', name + '.cjs')], {
+  const r = spawnSync(process.execPath, solverArgs(name), {
     input: JSON.stringify(tasks), maxBuffer: 64 * 1024 * 1024, cwd: __dirname, env: {},
   });
   if (r.status !== 0) throw new Error(name + ' failed: ' + r.stderr);
-  return JSON.parse(r.stdout);
+  const answers = JSON.parse(r.stdout);
+  if (!Array.isArray(answers) || answers.length !== tasks.length) throw new Error(name + ' returned ' + (answers.length ?? 'no') + ' answers for ' + tasks.length + ' tasks');
+  return answers;
 }
 
 /* A wrong-pitch mutation of Bach's answer: one open cell moved a semitone,
@@ -120,11 +128,13 @@ function runBench() {
   for (const name of SOLVERS) answers[name] = solve(name, items);
   for (const [name, a] of Object.entries(answers)) {
     const s = score(items, a);
-    results[name] = { summary: summarize(s), byAssignment: {} };
-    for (const open of ASSIGNMENTS) {
-      const idx = items.map((x, i) => (x.open === open ? i : -1)).filter(i => i >= 0);
-      results[name].byAssignment[open] = summarize(score(idx.map(i => items[i]), idx.map(i => a[i])));
-    }
+    results[name] = { summary: summarize(s), byAssignment: {}, byWork: {} };
+    const part = test => {
+      const idx = items.map((x, i) => (test(x) ? i : -1)).filter(i => i >= 0);
+      return summarize(score(idx.map(i => items[i]), idx.map(i => a[i])));
+    };
+    for (const open of ASSIGNMENTS) results[name].byAssignment[open] = part(x => x.open === open);
+    for (const work of WORKS) results[name].byWork[work] = part(x => x.work === work);
     results[name].perTask = s.perTask;
   }
   // How often a one-semitone change to Bach raises the count of flagged events.
@@ -172,4 +182,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { runBench, lessons, mutate, differences };
+module.exports = { runBench, lessons, mutate, differences, solverArgs };

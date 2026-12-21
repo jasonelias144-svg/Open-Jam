@@ -19,26 +19,39 @@ for (let i = 0; i < 4; i++) for (let j = i + 1; j < 4; j++) PAIRS.push([VOICES[i
 const pc = n => ((n % 12) + 12) % 12;
 
 /* Tertian sonorities, by pitch-class set relative to a root: triads (complete,
-   or root and third only) and seventh chords (complete, or without the fifth). */
+   or root and third only) and seventh chords (complete, or without the
+   fifth). `name` is the chord's quality; `complete` says whether the fifth is
+   there. Two columns are the same chord when root and quality agree. */
+const SHAPE_LIST = [
+  // Order matters: a set that fits several shapes keeps the first.
+  ['major', [0, 4, 7]], ['minor', [0, 3, 7]], ['diminished', [0, 3, 6]],
+  ['dominant 7', [0, 4, 7, 10]], ['minor 7', [0, 3, 7, 10]], ['major 7', [0, 4, 7, 11]],
+  ['half-diminished 7', [0, 3, 6, 10]], ['diminished 7', [0, 3, 6, 9]],
+  ['dominant 7', [0, 4, 10], false], ['minor 7', [0, 3, 10], false], ['major 7', [0, 4, 11], false],
+  ['major', [0, 4], false], ['minor', [0, 3], false],
+  ['augmented', [0, 4, 8]],
+];
 const SHAPES = (() => {
   const out = new Map();
-  const add = (name, ivs) => {
+  for (const [name, ivs, complete = true] of SHAPE_LIST) {
     for (let root = 0; root < 12; root++) {
       const mask = ivs.reduce((m, i) => m | (1 << pc(root + i)), 0);
-      if (!out.has(mask)) out.set(mask, { root, name });
+      if (!out.has(mask)) out.set(mask, { root, name, complete });
     }
-  };
-  // Order matters: a set that fits several shapes keeps the first.
-  [['major', [0, 4, 7]], ['minor', [0, 3, 7]], ['diminished', [0, 3, 6]],
-   ['dominant 7', [0, 4, 7, 10]], ['minor 7', [0, 3, 7, 10]], ['major 7', [0, 4, 7, 11]],
-   ['half-diminished 7', [0, 3, 6, 10]], ['diminished 7', [0, 3, 6, 9]],
-   ['dominant 7, no fifth', [0, 4, 10]], ['major, no fifth', [0, 4]], ['minor, no fifth', [0, 3]],
-   ['augmented', [0, 4, 8]]].forEach(([n, i]) => add(n, i));
+  }
   return out;
 })();
+const MASKS = [...SHAPES.keys()];
+const bits = m => { let c = 0; for (; m; m &= m - 1) c++; return c; };
+const maskOf = notes => notes.reduce((m, n) => m | (1 << pc(n)), 0);
 function sonority(column) {
-  const mask = column.reduce((m, n) => m | (1 << pc(n)), 0);
-  return SHAPES.get(mask) || null;
+  return SHAPES.get(maskOf(column)) || null;
+}
+/* Could `free` more notes, added to the given ones, make a chord this table
+   accepts? If not, a non-tertian column is forced by the task. */
+function chordPossible(given, free) {
+  const g = maskOf(given);
+  return MASKS.some(m => (m & g) === g && bits(m & ~g) <= free);
 }
 
 function columns(grid) {
@@ -99,8 +112,13 @@ function events(task, answer, key) {
     }
     const anyOpen = VOICES.some(v => isOpen(v, i));
     if (anyOpen) {
-      count('non-tertian', sonority(col) === null ? true : null);
-      count('doubled leading tone', col.filter(x => pc(x) === leading).length > 1 ? true : null);
+      const given = VOICES.map((v, k) => (isOpen(v, i) ? null : col[k])).filter(x => x !== null);
+      const free = 4 - given.length;
+      // A fault the given notes force is the task's, not the solver's.
+      const forcedChord = !chordPossible(given, free);
+      const forcedDouble = given.filter(x => pc(x) === leading).length > 1;
+      count('non-tertian', sonority(col) === null ? !forcedChord : null, forcedChord ? 0 : 1);
+      count('doubled leading tone', col.filter(x => pc(x) === leading).length > 1 ? !forcedDouble : null, forcedDouble ? 0 : 1);
     }
     if (i === 0) continue;
     const prev = cols[i - 1];
@@ -152,4 +170,4 @@ function resemblance(task, answer, reference) {
   return { cells, same, columnsOpen, sameChord, bassCells, sameBass };
 }
 
-module.exports = { VOICES, RANGE, pc, sonority, validity, events, resemblance };
+module.exports = { VOICES, RANGE, pc, sonority, chordPossible, validity, events, resemblance };

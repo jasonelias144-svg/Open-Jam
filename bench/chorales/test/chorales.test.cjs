@@ -6,7 +6,7 @@ const assert = require('node:assert/strict');
 const path = require('node:path');
 const { spawnSync } = require('node:child_process');
 const C = require('../lib/checks.cjs');
-const { lessons, mutate } = require('../harness.cjs');
+const { lessons, mutate, solverArgs } = require('../harness.cjs');
 
 const key = { tonic: 0, mode: 'major' };
 const task = voices => ({ key, meter: 4, pickup: 0, hold: 1, cadence: { ...key, approach: 'dominant' }, figures: null, voices });
@@ -60,7 +60,7 @@ test('validity catches changed given notes and empty cells', () => {
 });
 
 test('chords are recognized whatever their spacing, and the leading tone is the raised seventh', () => {
-  assert.deepEqual(C.sonority([79, 64, 60, 36]), { root: 0, name: 'major' });
+  assert.deepEqual(C.sonority([79, 64, 60, 36]), { root: 0, name: 'major', complete: true });
   assert.equal(C.sonority([60, 61, 62, 63]), null);
   const t = open([71], [43]);
   assert.equal(solver(t, { S: [71], A: [71 - 12], T: [62], B: [43] }, 'doubled leading tone'), 1);
@@ -80,7 +80,7 @@ test('the solver process sees only masked tasks, and answers deterministically',
     assert.deepEqual(Object.keys(x.task).sort(), ['cadence', 'figures', 'hold', 'key', 'meter', 'pickup', 'voices']);
     assert.ok(Object.values(x.task.voices).some(v => v.includes(null)));
   }
-  const run = () => spawnSync(process.execPath, [path.join(__dirname, '..', 'solvers', 'open-jam.cjs')],
+  const run = () => spawnSync(process.execPath, solverArgs('open-jam'),
     { input: JSON.stringify(items.map(x => x.task)), env: {} }).stdout.toString();
   assert.equal(run(), run());
   assert.equal(JSON.parse(run()).length, 3);
@@ -98,4 +98,60 @@ test('a mutation moves exactly one open cell by a semitone', () => {
     }
   });
   assert.equal(moved, 1);
+});
+
+test('a chord missing its fifth is the same chord as the complete one', () => {
+  const t = open([67], [43]);
+  const ref = { S: [67], A: [62], T: [59], B: [43] };     // G major, complete
+  const noFifth = { S: [67], A: [59], T: [55], B: [43] }; // G major, no D
+  assert.equal(C.sonority(noFifth.S.concat(noFifth.A, noFifth.T, noFifth.B)).complete, false);
+  assert.equal(C.resemblance(t, noFifth, ref).sameChord, 1);
+  // A seventh chord without its fifth is still recognized.
+  assert.deepEqual(C.sonority([65, 59, 55, 43]), { root: 7, name: 'dominant 7', complete: false });
+});
+
+test('a non-tertian column the given notes force is the task\'s', () => {
+  // C, C sharp and D given with one free voice: no chord in the table holds all three.
+  assert.equal(C.chordPossible([60, 61, 62], 1), false);
+  assert.equal(C.chordPossible([60, 64], 2), true);
+  const t = task({ S: [74], A: [61], T: [60], B: [null] });
+  const ev = C.events(t, { S: [74], A: [61], T: [60], B: [48] }, key)['non-tertian'];
+  assert.equal(ev.solver, 0);
+  assert.equal(ev.opportunities, 0);
+});
+
+test('solvers run under the permission model and cannot read the lessons', () => {
+  const args = solverArgs('open-jam');
+  assert.equal(args[0], '--permission');
+  const allowed = args.filter(a => a.startsWith('--allow-'));
+  assert.equal(allowed.length, 2);
+  assert.ok(allowed.every(a => a.startsWith('--allow-fs-read=')));
+  assert.ok(!allowed.some(a => /lessons\.js|chorales\.js|baseline/.test(a)));
+  // With the same flags, an attempt to read the lesson builder is refused.
+  const lessonsFile = path.join(__dirname, '..', '..', '..', 'prototype', 'web', 'dist', 'lessons.js');
+  const r = spawnSync(process.execPath, ['--permission', ...allowed.slice(1),
+    '-e', 'require("fs").readFileSync(' + JSON.stringify(lessonsFile) + ')'], { env: {} });
+  assert.notEqual(r.status, 0);
+  assert.match(r.stderr.toString(), /ERR_ACCESS_DENIED/);
+});
+
+test('oblique motion is not parallel; direct fifths, leaps and non-chords are counted', () => {
+  // The soprano holds G4 while the bass drops an octave: the fifth is kept,
+  // but by oblique motion, so it is not a parallel fifth.
+  const t2 = task({ S: [67, 67], A: [null, null], T: [null, null], B: [null, null] });
+  const oblique = { S: [67, 67], A: [64, 64], T: [60, 60], B: [48, 36] };
+  assert.equal(solver(t2, oblique, 'parallel fifths'), 0);
+  // Outer voices in similar motion into a fifth, the soprano leaping a fifth.
+  // The bass is open, so the fault is the solver's.
+  const t3 = task({ S: [72, 79], A: [null, null], T: [null, null], B: [null, null] });
+  const direct = { S: [72, 79], A: [67, 71], T: [64, 62], B: [48, 60] };
+  assert.equal(solver(t3, direct, 'direct fifths or octaves (outer voices)'), 1);
+  // With soprano and bass both given, the same fault is the task's.
+  assert.equal(C.events(open([72, 79], [48, 60]), direct, key)['direct fifths or octaves (outer voices)'].task, 1);
+  const t = open([72, 74], [48, 50]);
+  // An alto leap of a minor seventh is flagged; a tenor leap of a sixth is not.
+  const leaps = { S: [72, 74], A: [60, 70], T: [55, 64], B: [48, 50] };
+  assert.equal(solver(t, leaps, 'augmented or large leap'), 1);
+  // A column of C, D and E is no chord in the table.
+  assert.equal(solver(open([76], [48]), { S: [76], A: [62], T: [60], B: [48] }, 'non-tertian'), 1);
 });
