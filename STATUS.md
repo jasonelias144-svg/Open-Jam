@@ -61,7 +61,7 @@ the native app in Xcode last ([design note](docs/design-note.md), section 9).
    #11 and #12). Next: a held-out set from the
    [20 candidates](docs/chorale-candidates.csv) and DCML, with the other 18
    settings verified and tune families checked before any is held out
-   (OP-28); Codex's rule on fifths and octaves by contrary motion (OP-29);
+   (OP-28); [the contrary motion rule](docs/chorales.md) in review (OP-29);
    the audio bench for fermatas and pickups (OP-30); a listening comparison
    (OP-31). The pilot found a tenor variant at quarter 32 of BWV 269.
 5. Later steps (design note, section 9): the shared runtime, one small model in
@@ -86,6 +86,10 @@ the native app in Xcode last ([design note](docs/design-note.md), section 9).
   2026-12-20)
 
 ## Noticed
+
+- OP-29 records a separate bench count with no automatic classroom
+  deduction. Compare the two bass arrivals in BWV 269 before considering
+  a stricter exercise.
 
 - The prototype's MP3s don't rebuild byte for byte. With Node 24.24.0 and
   FFmpeg 6.1.1 all three decode identically to Codex's; Node 22 changes the
@@ -112,6 +116,8 @@ the native app in Xcode last ([design note](docs/design-note.md), section 9).
   MIDI reader checked against mido, a bowed-violin voice, and scoring against
   the score's beat grid. 40 cases in about 25 s; deterministic with Node 24.24.0;
   baseline checked in CI, with the engine files' hashes pinned.
+- 2026-12-21 Codex (AI) documented OP-29 after tracing six contrary
+  fifths to five transitions. No grading or scoring code changed.
 - 2026-12-21 Claude reviewed and merged Codex's ensemble study (#6, at
   1de9089). On the bench, the live `PlayerClock` scores the same as `Pulse` in
   39 of 40 cases. In my review I first wrote 40 of 40, which was wrong; the
