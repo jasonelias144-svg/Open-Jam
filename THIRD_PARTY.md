@@ -42,6 +42,21 @@ lockfile for npm (installed with `npm ci --ignore-scripts`) and hashes for pip.
 | FFmpeg | Ubuntu's package: 6.1.1 locally, 8.0.1 in CI | GPL, version 2 or later, for the local build (configured with `--enable-gpl`) | locally, with `ffmpeg -L`, 2026-12-20; *not checked* for CI's build. It runs as a separate program to encode and decode the MP3s, and nothing is linked |
 | Node.js, Python | 24.24.0 (pinned exactly: the recordings' raw audio depends on it), 3.11 in CI | their own licences | *not checked* in detail |
 
+## Research tools, run by hand
+
+The [held-out chorale check](bench/chorales/heldout/README.md) is run by
+hand, not in CI, and nothing from it is shipped. Its exact environment is
+pinned in `bench/chorales/heldout/requirements.txt`.
+
+- **music21** 9.1.0, BSD-3-Clause (its wheel's metadata, 2026-12-25), with
+  the packages it needs at the versions listed there. Its corpus supplies a
+  second encoding of each chorale for comparison; only counts and the
+  pitches at each disagreement are kept here. *Not checked:* the licences
+  of the packages it needs, and of the corpus files themselves.
+- **A public-domain print** for reading against: Richter's *389
+  Choralgesänge* (Breitkopf & Härtel, Leipzig, [1912?]), in a scan at the
+  Internet Archive. Nothing from it is copied here.
+
 ## Model outputs in the prototype
 
 `prototype/web/research/takes/` and `prototype/web/dist/readings.js` hold short

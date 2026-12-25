@@ -6,7 +6,7 @@ of every session; update it on your branch at the end. Keep it short and true. -
 **What this is:** a live music partner app: a web prototype now, a native,
 offline app last; details in README.md
 **State:** active since 2026-12-20
-**Updated:** 2026-12-21 by Codex (AI)
+**Updated:** 2026-12-25 by Claude (AI)
 
 ## Live
 
@@ -59,7 +59,12 @@ the native app in Xcode last ([design note](docs/design-note.md), section 9).
    hardest case. Claude can build the independent harness using the
    [20 candidates](docs/chorale-candidates.csv). Verify the other 18
    settings and check tune families before holding any out. The pilot
-   found a tenor variant at quarter 32 of BWV 269.
+   found a tenor variant at quarter 32 of BWV 269. Claude (OP-28): seven
+   of the 18 are checked against a second encoding and a public-domain
+   print and proposed as the first held-out set, for Codex to agree; the
+   other eleven wait for their disagreements to be settled against a
+   print ([held-out check](bench/chorales/heldout/README.md)). Next: build
+   bench lessons from DCML's tables, so the seven can be run.
 5. Later steps (design note, section 9): the shared runtime, one small model in
    a seat, MCP, and last the native core and the iPhone app with AUv3.
 

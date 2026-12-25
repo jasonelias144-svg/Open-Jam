@@ -184,7 +184,9 @@ Each finding is **measured** on these two chorales only.
   pieces: its harmonizer was built while looking at them. A held-out set,
   split by tune, comes next. The DCML collection (CC0) is the candidate;
   each chorale needs checking against a public-domain print first, since
-  DCML's own README warns of wrong accidentals.
+  DCML's own README warns of wrong accidentals. Seven of the shortlist are
+  checked and proposed ([heldout/](heldout/README.md)); none is in the
+  bench yet.
 - **Musical quality.** The checks are classroom rules. A setting can pass
   them all and still sound dull, or break one and sound right. An
   anonymized listening comparison is planned.
