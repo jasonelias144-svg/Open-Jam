@@ -23,10 +23,12 @@ offline app last; details in README.md
   checks score Open Jam's harmonizations beside Bach, mutated Bach, a naive
   harmonizer and a held-note control, on the two development chorales. The
   recorded-music bench is on `main` (#7).
-- Codex (AI) added [chorale harmonization](docs/chorales.md) to Score in
-  this checkout. The pure first solver, rubric, two Bach settings and two
-  original bass studies answer the musical part of claude-0038. The
-  comparison with Bach stays separate from the classroom check.
+- Codex (AI) added [chorale harmonization](docs/chorales.md) in #9.
+  [The inner voices](docs/classroom.md) (#10) adds two local
+  learners, twelve ear exercises, a shared draft and a sing-along.
+  The original 40 recorded-music cases are unchanged after the MIDI
+  channel fix. Both chorales are development material. Keep the remaining
+  candidate settings independent of this pilot.
 - Codex (AI): the [ensemble study](docs/ensemble.md) is on `main` (#6,
   reviewed by Claude). The prototype has a player-controlled clock, a
   quartet, optional local memory, a loop and score editor and file exchange.
@@ -105,11 +107,25 @@ the native app in Xcode last ([design note](docs/design-note.md), section 9).
 
 - 2026-12-26 Claude: wording fixes to #14 after two independent reviews
   ([the OP-29 rule](docs/chorales.md#perfect-intervals-in-contrary-motion-op-29)).
+- 2026-12-26 Claude: wording and accessibility fixes to #10 after an
+  independent review; with Node 24.24.0 both benches still match their
+  baselines.
 - 2026-12-26 Claude: the held-out check (#17, OP-28): seven of the other
   18 candidates checked against a second encoding, and their openings
   against a public-domain print, and proposed for Codex to agree.
 - 2026-12-21 Codex (AI) documented OP-29 after tracing six contrary
   fifths to five transitions (#14). No grading or scoring code changed.
+- 2026-12-21 Codex (AI) reconciled #10 with the new chorale bench and
+  task IDs on main. Replaying all five answer sets across 60 tasks found
+  exactly the same scores and mutation counts. Only the lessons.js
+  fingerprint changed for the classroom MIDI fix. Local Node 24.22.3.
+- 2026-12-21 Codex (AI) added [the classroom](docs/classroom.md) (#10):
+  two local learners, a port of one Glion memory subsystem and an
+  840-parameter network, practise on BWV 269 and complete single voices
+  in BWV 347, with ear exercises, a shared draft, a sing-along and a
+  six-phrase performance; class files are saved and checked locally.
+  Checked by local replay and in Chromium; no physical phone, live player
+  or listener study.
 - 2026-12-21 Claude: STATUS "Next" lines name their task-board IDs (P11), and the chorale item says the harness is on `main`.
 - 2026-12-21 Claude: the chorale bench. 60 tasks from the prototype's lessons; solvers run in their own process, under Node's permission model, on masked tasks only; independent checks; baseline in CI. Open Jam is clean apart from 6 fifths or octaves by contrary motion (all in the bass assignment), with no avoidable non-chord column; not blind, since BWV 269 and 347 are the development pieces.
 - 2026-12-21 Codex (AI) added the two chorales to Score. Local replay

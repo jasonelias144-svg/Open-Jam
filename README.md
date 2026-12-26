@@ -29,6 +29,11 @@ solid." The steps are in the design note, section 9.
 
 ## State
 
+- **Study the inner voices.** Choose **Score → Classroom** to supply an
+  alto or tenor alongside a Glion memory and a small neural network.
+  Listen before revealing the names, teach both students a line, then
+  sing with their six-phrase arrangement. [Try the exercises and inspect
+  the pilot](docs/classroom.md). Everything runs on the device.
 - **Harmonize a chorale.** In Score, choose Chorale harmonization. Write
   the missing voices or ask for a suggestion. Hear the same few beats in
   your setting and Bach’s. Try **Hear 2 and 6** to hear Bach give the same

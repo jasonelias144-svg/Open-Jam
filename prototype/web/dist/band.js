@@ -168,12 +168,14 @@ function midi(events,marks,title='Open Jam',bounds=null){
   }
   const tracks=[track(title,tempo)],groups=new Map();
   const duet=events.some(e=>e.lane==='Bass');
+  const choraleChannels={Soprano:3,Alto:4,Tenor:2,Bass:7};
   // A plucked string can keep sounding when struck again. Plain MIDI has
   // just one active key per pitch/channel. End its old note before retriggering.
   // Give the piano and organ in the bass separate channels from the upper desks.
   for(const e of [...events].sort((a,b)=>a.time-b.time)){
     const [base,program]=midiPrograms[e.voice]||[9,0];
-    const channel=e.lane==='Bass'?(e.voice==='organ'?7:6):
+    const channel=e.chorale&&Object.hasOwn(choraleChannels,e.lane)?choraleChannels[e.lane]:
+      e.lane==='Bass'?(e.voice==='organ'?7:6):
       e.lane==='Answer'&&base!==9?base+8:e.lane==='Pencil'?14:e.lane==='Partner'?(duet?base+8:partnerChannels[e.voice]):base;
     const id=e.lane||channel;
     if(!groups.has(id))groups.set(id,{label:e.lane||(channel===9?'Drums':e.voice),lines:[],init:new Set(),ends:new Map()});

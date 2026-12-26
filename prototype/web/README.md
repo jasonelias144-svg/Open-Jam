@@ -1,7 +1,14 @@
 # Open Jam
 ### School of Melopoetics · Ensemble study · 21 December 2026
 
-For the new chorale desk see [One melody, two settings](../../docs/chorales.md).
+Try **Score → Classroom**. In [The inner voices](../../docs/classroom.md)
+you can test an alto or tenor, teach your own line to two local learners,
+save the resulting memories and network weights, and take a part in the
+six-phrase performance. The classroom rebuilds its students from the
+practice examples on this device. Earlier language-model readings below
+remain precomputed.
+
+For the chorale desk see [One melody, two settings](../../docs/chorales.md).
 For the live ensemble see [A bar of your own](../../docs/ensemble.md).
 Try Quartet and Make room on Jam, or open Score to play and edit music.
 The recordings and original study notes below describe the Study IV baseline.

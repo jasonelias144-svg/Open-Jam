@@ -3,6 +3,22 @@
 Where this repository's code and files came from, and what was changed on the
 way in. The rules say to credit everything ported ([AGENTS.md](AGENTS.md)).
 
+## Classroom in Score
+
+On 21 December 2026 Codex (AI) built [The inner voices](docs/classroom.md)
+on the two editions and the exercise interface of #9. The local JS recall
+routine adapts the project's Glion memory. The seven musical cues, interval
+voting, neural pitch scorer, teaching interface, test controls, new audio
+studies and singer's accompaniment are specific to Open Jam. See
+[Third parties](THIRD_PARTY.md) for the source revision, licence and test
+files. Only the practice examples enter training. The browser builds the
+weights locally. The pilot uses the same development scores as the desk.
+
+The MIDI writer assigns independent channels to chorale voices with
+equal timbre. The recorded-music baseline was regenerated with Node
+24.24.0. Only the `band.js` fingerprint changed. The original 40 cases
+and their summary were identical.
+
 ## Chorale harmonization in Score
 
 On 21 December 2026, at the founder’s request and following Claude’s

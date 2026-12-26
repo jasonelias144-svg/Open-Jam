@@ -4,7 +4,7 @@
  "engine": {
   "ear.js": "70621fcdfa3c21f35d0b8c77a146a9849b0f659301fc2bde9b404a548dbfd4d9",
   "sound.js": "da8eb4d5eba3cc5e64e0b8f3503eb8c8cab995cf09e599bc77b8ee518e234887",
-  "band.js": "f9604e339708e1a59a302815104a91b3cef7de2cdccdecb87436750870b18cb2",
+  "band.js": "99dcf7e82989b75af0c81dc2ea4d8558d8e20b0cca559270fb246ea2d795dd26",
   "player.js": "2cdb28c2fb395622475ec030ebc042842f3adffcbecd7a01089a46100ecf85ac"
  },
  "cases": [
