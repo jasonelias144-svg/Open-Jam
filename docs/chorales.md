@@ -110,28 +110,37 @@ drawing conclusions.
 ### Perfect intervals in contrary motion (OP-29)
 
 **Count these separately in the independent bench. Give them no automatic
-deduction or veto in the classroom.** Two voices can retain the same
-perfect interval class while separating by an extra octave. The bench
-measures how often that happens. The classroom's parallel test asks
+deduction or veto in the classroom.** Two voices can keep the same
+perfect interval class while their distance changes by an octave. The
+bench measures how often that happens. The classroom's parallel test asks
 whether both lines moved in the same direction. Charging both events
 alike would hide that distinction.
 
 For each moving pair, reduce the absolute separation in semitones modulo
 12 at both ends. Count a contrary event if both values are 7, or both
 are 0, and one line rises while the other falls. A stationary part, a
-fifth moving to an octave, or two parts moving together do not qualify.
-A pair of given voices stays outside the student's total.
+fifth moving to an octave, or two parts moving in the same direction do
+not qualify. A pair of given voices stays outside the student's total.
 
-Try BWV 269, phrase 1. Open the bass and request a suggestion. From
-columns 7 to 8, the alto rises from B3 to E4 while the proposed bass falls
-from E3 to A2. A fifth becomes a twelfth. Listen to the bass again with
-the alto in mind. Then hear Bach's bass arrive on C3. Which ending makes
-the alto easier to follow?
+In this section phrases and columns are counted from one, as the app
+shows them. The section above and the
+[bench README](../bench/chorales/README.md) count from zero.
+
+Try BWV 269, phrase 1. Open **Score → Chorale harmonization** and choose
+**Change exercise**. Set **Music** to BWV 269, **Phrase** to the first,
+and **Write the missing parts** to Bass, then press **Done** and
+**Fill open parts**. (**Suggest note** fills only the selected beat,
+which starts at the pickup.) From column 7 to column 8, shown as
+Bar 2 · 3 and Bar 3 · 1, the alto rises from B3 to E4 while the proposed
+bass falls from E3 to A2. A fifth becomes a twelfth. Listen to the bass
+again with the alto in mind. Then hear Bach's bass arrive on C3. Which
+ending makes the alto easier to follow?
 
 In the [independent check](../bench/chorales/README.md) all six events in
-Open Jam's 60 answers were fifths in the bass-only assignment. These are
-one-based phrase and column numbers. Two pairs change at the same spot
-in the last row.
+Open Jam's 60 answers were fifths in the bass-only assignment. BWV 269
+and 347 are the two development pieces, so these counts describe them
+only; they are not a blind test. In the last row two pairs change at the
+same spot, the passage in "What the beat misses" above.
 
 | BWV | Phrase | Columns | Other voice with bass | Semitone span |
 | --- | ---: | --- | --- | --- |
@@ -141,13 +150,20 @@ in the last row.
 | 347 | 6 | 5–6 | Soprano | 31 to 19 |
 | 347 | 6 | 8–9 | Soprano and tenor | 31 to 19 and 19 to 7 |
 
-Run `node bench/chorales/harness.cjs --check bench/chorales/baseline.json`
-from the repository root for the counts. This decision leaves the solver,
-marks and baseline intact. A stricter exercise could ask a student to
-resolve each example another way and compare the two by ear. For a future
-local leading-tone check, first annotate where the temporary key begins
-and ends independently of the submitted bass. Keep that experiment
-separate from the present checks.
+Run `node bench/chorales/harness.cjs` from the repository root for the
+total: in Open Jam's results, `contrary fifths or octaves` shows 6 in
+1,752 opportunities. `bench/chorales/baseline.json` holds the bass-only split,
+6 in 269, under `results.open-jam.byAssignment.B`. The harness prints no
+positions; those in the table come from a trace of its own events. This
+decision leaves the solver, marks and baseline intact. A stricter
+exercise could ask a student to resolve each example another way and
+compare the two by ear.
+
+A separate note on another limit, the bench README's
+[local keys](../bench/chorales/README.md#what-it-does-not-show): for a
+future local leading-tone check, first annotate where the temporary key
+begins and ends independently of the submitted bass. Keep that
+experiment separate from the present checks.
 
 ### Measurements on the pilot
 
