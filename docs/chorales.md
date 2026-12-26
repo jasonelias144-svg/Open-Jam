@@ -123,8 +123,8 @@ fifth moving to an octave, or two parts moving in the same direction do
 not qualify. A pair of given voices stays outside the student's total.
 
 In this section phrases and columns are counted from one, as the app
-shows them. The section above counts its columns from zero (its phrase 6
-is the sixth phrase). The [bench README](../bench/chorales/README.md)
+shows them. "What the beat misses" above counts its columns from zero
+(its phrase 6 is the sixth phrase). The [bench README](../bench/chorales/README.md)
 counts phrases and columns from zero.
 
 Try BWV 269, phrase 1. Open **Score → Chorale harmonization** and choose
