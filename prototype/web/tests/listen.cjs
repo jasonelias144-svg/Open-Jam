@@ -82,7 +82,7 @@ module.exports=async({W,D,$,click,change,advance,flush,contexts,files,events,fra
   }
   const b=W.OpenJam.listening.fresh();
   b.pages[0].note='Return';b.memory.hear='steady';b.pages[0].mark={key:'solo',ms:1800};
-  b.pages[0].answer.hear='A';b.pages[1].a='follow';
+  b.pages[0].answer.hear='A';b.pages[0].a='steady';b.pages[1].a='follow';
   // Declining the confirm, or editing while the file loads, leaves the book.
   const confirm=W.confirm;
   W.confirm=()=>false;await upload(JSON.stringify(b));W.confirm=confirm;
@@ -112,6 +112,12 @@ module.exports=async({W,D,$,click,change,advance,flush,contexts,files,events,fra
   const same=(x,y)=>x.length===y.length&&x.every((v,i)=>v===y[i]);
   assert(same(used,events.at(-1).n.buffer.getChannelData(0))&&!same(used,other));
   change('lfPhrase','0');
+  // On phrase I the taught timing is on A, so a fixed letter fails one case.
+  tap('Use');await flush();await advance(8);closed();
+  const used0=events.at(-1).n.buffer.getChannelData(0);
+  await play('A',8);closed();const a0=events.at(-1).n.buffer.getChannelData(0);
+  await play('B',8);closed();
+  assert(same(used0,a0)&&!same(used0,events.at(-1).n.buffer.getChannelData(0)));
   await play('Both');tap('Reset');closed();assert.equal(f('Scene').value,'');
   assert(f('Key').hidden&&f('Moment').hidden&&f('Recall').hidden&&f('Mark').disabled);
   // An audio permission/resume race must not bring back a departed desk.
