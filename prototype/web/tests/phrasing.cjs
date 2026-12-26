@@ -39,6 +39,7 @@ assert.equal(parts(section,5).length,3);
 
 // Freeze every fact available to the accompanist before note five.
 // Different fifths, including a 9.9 s pause, leave the same prefix.
+let probes=0;
 for(const part of ['347','269','drums']){
   const prefix=[0,640,1280,1920];
   const prior=B.conduct(part,prefix);
@@ -48,6 +49,7 @@ for(const part of ['347','269','drums']){
     assert.deepEqual(probe.cues.slice(0,4),prior.cues);
     assert.deepEqual(prior.events.filter(before),probe.events.filter(before));
     assert(probe.events.every(e=>e.time*1000+.00001>=probe.cues[e.cue].heard));
+    probes++;
   }
 }
 const online=new B.Partner('347');
@@ -96,7 +98,10 @@ for(const part of ['347','269','drums']){
     assert(live.events.every(e=>e.dur>0&&e.vol>0&&e.time>=0&&e.time+e.dur<=live.length));
     // Match the guide waveforms independently of partner timing and volume.
     const length=Math.max(live.length,steady.length);
-    assert.deepEqual(J.render(top(live),length,true),J.render(top(steady),length,true));
+    // Compared sample by sample: assert.deepEqual on these long arrays runs
+    // out of memory instead of reporting a difference.
+    const guide=J.render(top(live),length,true),other=J.render(top(steady),length,true);
+    assert(guide.length===other.length&&guide.every((v,i)=>Object.is(v,other[i])),'guide render differs: '+part+' '+shape);
     if(shape==='even')assert.deepEqual(live.events,steady.events);
     const name=part+'-'+shape;
     rows[name]={split,length:pair.length,events:live.events.map(e=>[e.lane,e.n,e.time])};
@@ -107,4 +112,4 @@ for(const part of ['347','269','drums']){
   }
 }
 if(dir)fs.writeFileSync(path.join(dir,'expected.json'),JSON.stringify(rows));
-console.log('Breathing room · 27 matching prefixes, 14 matched leads, holds, rests, early cuts and replay checks passed.');
+console.log('Breathing room · '+probes+' matching prefixes, 14 matched leads, holds, rests, early cuts and replay checks passed.');

@@ -96,7 +96,9 @@ module.exports=async({W,D,$,click,change,advance,flush,contexts,files,events,int
   assert.equal(streams.length,0);
   mic('denied');tap('Mic');await flush();closed();
   assert.match(label('Status'),/unavailable/);
-  mic('pending');tap('Mic');await flush();tap('Stop');closed();
+  // Use mic and Stop hide themselves; focus moves to the visible control.
+  f('Mic').focus();mic('pending');tap('Mic');await flush();assert.equal(D.activeElement,f('Stop'));
+  tap('Stop');closed();assert.equal(D.activeElement,f('Mic'));
   pending.pop()(getStream());await flush();assert.equal(streams.at(-1).calls,1);
   mic('stream');tap('Mic');await flush();
   assert.equal(label('State'),'Room check');

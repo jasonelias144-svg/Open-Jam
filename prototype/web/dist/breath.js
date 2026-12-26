@@ -32,8 +32,10 @@ function bindBreath(desk){
     text('Tap',q?(shaping()?'Press the first ':'Tap the first ')+label(q,0).slice(0,-1):'Tap the beat');
     text('Next',q?'1 / 8':'4 / 4');
   }
+  let taking=false,starter=null;
   function lock(s){
     const busy=!!s,perform=busy&&!s.listen;
+    const focus=document.activeElement,before=taking;taking=busy;
     const locked=busy&&s.method!=='taps';
     show('Fourth',!busy&&!!q);show('State',busy||!q);
     for(const k of ['Work','Choice','Wav','Midi','Save','Load','Share'])$(k).disabled=busy;
@@ -48,6 +50,14 @@ function bindBreath(desk){
     for(const k of ['Return','Mic'])show(k,!busy);
     show('Stop',busy);
     text('StopLabel',perform&&!q&&s.method!=='return'?'Stop & keep rhythm':'Stop');
+    // A take hides the button that started it, and its end hides Stop.
+    // Keep keyboard and screen-reader focus on a control that stays visible.
+    if(busy&&!before&&['Return','Mic','Recording'].some(k=>$(k)===focus)){
+      starter=focus;$('Stop').focus({preventScroll:true});
+    }else if(!busy&&before){
+      const back=starter;starter=null;
+      if(focus===$('Stop'))(back&&!back.hidden&&!back.disabled?back:$('Pad')).focus({preventScroll:true});
+    }
   }
   function clearPlayback(reason){
     $('Pad').classList.remove('brDown');lock(null);home();show('Needle',false);

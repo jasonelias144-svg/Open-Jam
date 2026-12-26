@@ -113,7 +113,9 @@ the first interval, leads to a sparse return. An explicit release within
 120 ms of the new cue gives the softer connected return. These are
 adjustable design choices. No neural model trains on your playing.
 
-From `prototype/web/` with the repository's test dependencies installed, run
+From `prototype/web/` with the repository's test dependencies installed
+(and `JSDOM_PATH` set to `tools/web-test/node_modules/jsdom`, as the
+replay script does), run
 
 ```sh
 mkdir -p build/phrasing
@@ -127,7 +129,7 @@ The [full replay](../tools/replay_web_prototype.sh) includes these checks.
 
 | Check on generated examples | Observed here |
 | --- | --- |
-| Four identical cues followed by nine different fifths in each part | 27 matching histories up to the new cue |
+| Four identical cues followed by ten different fifth cues in each part | 30 matching histories up to the new cue |
 | Unchanged synthesized guide in the two partner readings | 14 pairs, including unequal note lengths |
 | Independent file readback | 14 MIDI files within half a tick, three WAV pairs with a verified quiet interval |
 | Clean signals | 384 of 384 lines matched, largest onset timestamp error 28.29 ms |
@@ -139,7 +141,8 @@ instruments, two starting offsets, three levels and two octaves.
 The noisy cases use the first line of BWV 347, at one level, in one octave.
 Each match requires eight detections, all within 55 ms of the input
 attacks. The noisy test missed an organ entrance. These development
-checks informed the detector settings. They measure timestamp estimates
+checks guided the detector's settings, so they are not an independent
+test of it. They measure timestamp estimates
 on generated input. The analyzer must wait for confirmation before
 acting. End-to-end delay on a physical device, reliable behavior on real
 recordings and a performer's preference remain unmeasured.

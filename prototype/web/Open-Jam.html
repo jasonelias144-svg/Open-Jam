@@ -1013,7 +1013,7 @@ registerProcessor('openjam-tap',LocalAttacks);
     <h3>Play with a recording</h3>
     <p>Choose a solo recording of the written melody, or use Free drums for any tune. Try a short WAV or MP3 with one clear attack per beat. The file plays locally. The first eight notes or 32 beats lead the partner. A full mix can give misleading cues. Allow 2 to 70 seconds and up to 12 MB. Only timing passes to My take.</p>
     <h3>Free drums</h3>
-    <p>Play any pitches, one attack per beat. The drummer counts four and leaves the next beat to you. Stop after two or more strokes to keep a shorter take. Replays give your rhythm to a wood tap.</p>
+    <p>Play any pitches, one attack per beat. With Lead the return, the drummer counts four and leaves the next beat to you; with taps, the mic or a file, the drummer answers each attack. Stop after two or more strokes to keep a shorter take. Replays give your rhythm to a wood tap.</p>
     <h3>Where the limits are</h3>
     <p>Allow at least 220 ms between attacks. Try 50–130 beats per minute. A take ends at eight written notes or 32 drum cues, after ten seconds without a new cue, or at 70 seconds. Use Stop at any time. Timing files contain cues and timer readings. They never contain microphone sound.</p>
   </details>
@@ -6469,8 +6469,10 @@ function bindBreath(desk){
     text('Tap',q?(shaping()?'Press the first ':'Tap the first ')+label(q,0).slice(0,-1):'Tap the beat');
     text('Next',q?'1 / 8':'4 / 4');
   }
+  let taking=false,starter=null;
   function lock(s){
     const busy=!!s,perform=busy&&!s.listen;
+    const focus=document.activeElement,before=taking;taking=busy;
     const locked=busy&&s.method!=='taps';
     show('Fourth',!busy&&!!q);show('State',busy||!q);
     for(const k of ['Work','Choice','Wav','Midi','Save','Load','Share'])$(k).disabled=busy;
@@ -6485,6 +6487,14 @@ function bindBreath(desk){
     for(const k of ['Return','Mic'])show(k,!busy);
     show('Stop',busy);
     text('StopLabel',perform&&!q&&s.method!=='return'?'Stop & keep rhythm':'Stop');
+    // A take hides the button that started it, and its end hides Stop.
+    // Keep keyboard and screen-reader focus on a control that stays visible.
+    if(busy&&!before&&['Return','Mic','Recording'].some(k=>$(k)===focus)){
+      starter=focus;$('Stop').focus({preventScroll:true});
+    }else if(!busy&&before){
+      const back=starter;starter=null;
+      if(focus===$('Stop'))(back&&!back.hidden&&!back.disabled?back:$('Pad')).focus({preventScroll:true});
+    }
   }
   function clearPlayback(reason){
     $('Pad').classList.remove('brDown');lock(null);home();show('Needle',false);

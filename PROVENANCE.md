@@ -13,6 +13,8 @@ again are new. All tones are synthesized by Open Jam. The live input
 shares the existing muted capture and analysis code. No new model,
 dependency, sample library or recording is required. The development tests
 create signals in memory and use the existing MIDI reader.
+Like the rest of the web prototype, this code is under its MIT licence
+(`prototype/web/LICENSE`).
 
 ## As if in Score
 

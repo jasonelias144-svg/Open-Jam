@@ -19,7 +19,7 @@ offline app last; details in README.md
 
 ## Now
 
-- Codex (AI) added [Breathing room](docs/phrasing.md), OP-61, over #15.
+- Codex (AI) added [Breathing room](docs/phrasing.md), OP-61, in #16.
   Tap, hold a key, lead a return, play the displayed part or try free drums.
   The mic and recording paths count attacks. Physical phone timing and
   real players are still untested. Changes stay on the review branch.
@@ -114,16 +114,21 @@ the native app in Xcode last ([design note](docs/design-note.md), section 9).
 
 ## Log
 
+- 2026-12-26 Claude: fixes to #16 after an independent review: the
+  trials' tuning stated plainly, a corrected test count, focus when a
+  take starts and ends, one help sentence.
 - 2026-12-26 Claude: fixes to #15 after an independent review: Use my
   choice no longer names the partner, three tests of the "hear both
   takes" rule, focus after Remove mark, one accessible name.
 - 2026-12-26 Claude: wording and accessibility fixes to #10 after an
   independent review; with Node 24.24.0 both benches still match their
   baselines.
-- 2026-12-21 Codex (AI) added OP-61. In development checks, 384/384
-  clean and 47/48 noisy synthetic lines matched. A quiet gap and a held
-  note can lead to different returns at identical onset times. The existing
-  recorded-music and chorale benchmarks reproduced their baselines.
+- 2026-12-21 Codex (AI) added OP-61 (#16). In development checks, 384/384
+  clean and 47/48 noisy synthetic lines matched; those checks guided the
+  detector's settings, so they are not an independent test. A quiet gap
+  and a held note can lead to different returns at identical onset
+  times. The existing recorded-music and chorale benchmarks reproduced
+  their baselines.
 - 2026-12-21 Codex (AI) added OP-59 and a cold entry check. Opening
   the class from a listening mark should preserve Bach's setting and
   the selected beat while the two students finish preparing.
