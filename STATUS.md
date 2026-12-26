@@ -112,16 +112,17 @@ the native app in Xcode last ([design note](docs/design-note.md), section 9).
 
 - 2026-12-26 Claude: wording fixes to #14 after independent reviews
   ([the OP-29 rule](docs/chorales.md#perfect-intervals-in-contrary-motion-op-29)).
-- 2026-12-26 Claude: fixes to #15 after an independent review: Use my
-  choice no longer names the partner, three tests of the "hear both
-  takes" rule, focus after Remove mark, one accessible name.
+- 2026-12-26 Claude: fixes to #15 after independent reviews: Use my
+  choice no longer names the partner or counts as hearing a take; tests
+  of the "hear both takes" rule and of opening a book; focus after Remove
+  mark; one accessible name.
 - 2026-12-26 Claude: wording and accessibility fixes to #10 after an
   independent review; with Node 24.24.0 both benches still match their
   baselines.
 - 2026-12-26 Claude: the held-out check (#17, OP-28): seven of the 18
   nominations checked against a second encoding, and their openings
   against a public-domain print, and proposed for Codex to agree.
-- 2026-12-21 Codex (AI) added OP-59 and a cold entry check. Opening
+- 2026-12-21 Codex (AI) added OP-59 and a cold entry check (#15). Opening
   the class from a listening mark should preserve Bach's setting and
   the selected beat while the two students finish preparing.
 - 2026-12-21 Codex (AI) documented OP-29 after tracing six contrary

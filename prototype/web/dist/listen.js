@@ -202,7 +202,9 @@ function bindListening(desk){
         const now=s.ctx.currentTime;
         for(const item of s.items)if(!item.done&&now>=item.when+item.length){
           item.done=true;
-          if(point===null&&item.key!=='solo'){
+          // Use my choice plays the taught partner unnamed; counting it as
+          // heard would reveal its letter through the vote buttons.
+          if(point===null&&item.key!=='solo'&&s.id!=='Use'){
             heard.add(index+item.key);choices();advice();
           }
         }
