@@ -114,8 +114,8 @@ the native app in Xcode last ([design note](docs/design-note.md), section 9).
   ([the OP-29 rule](docs/chorales.md#perfect-intervals-in-contrary-motion-op-29)).
 - 2026-12-26 Claude: fixes to #15 after independent reviews: Use my
   choice no longer names the partner or counts as hearing a take; tests
-  of the "hear both takes" rule and of opening a book; focus after Remove
-  mark; one accessible name.
+  that it plays the taught timing, of the "hear both takes" rule and of
+  opening a book; focus after Remove mark; one accessible name.
 - 2026-12-26 Claude: wording and accessibility fixes to #10 after an
   independent review; with Node 24.24.0 both benches still match their
   baselines.

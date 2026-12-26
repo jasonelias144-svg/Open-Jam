@@ -56,8 +56,9 @@ module.exports=async({W,D,$,click,change,advance,flush,contexts,files,events,fra
   tap('MidiB');assert.equal(files.at(-1),'Open-Jam-347-sing-B.mid');
   change('lfPhrase','1');
   assert(!f('Recall').hidden&&f('Key').hidden&&f('Moment').hidden&&!f('Scene').value);
-  tap('Use');await flush();await advance(2);
-  assert.match(label('Now'),/^Your choice/);assert(!/Partner/.test(label('Now'))&&f('Mark').disabled);
+  tap('Use');await flush();await advance(.5);assert.match(label('Now'),/^Your choice · cue/);
+  await advance(1.5);
+  assert.match(label('Now'),/^Your choice/);assert(!/Partner|Sing with/.test(label('Now'))&&f('Mark').disabled);
   await advance(8.2);closed();
   tap('Forget');assert(f('Recall').hidden);
   tap('Hear');assert(!f('Recall').hidden);tap('Forget');assert(f('Recall').hidden);
@@ -81,7 +82,7 @@ module.exports=async({W,D,$,click,change,advance,flush,contexts,files,events,fra
   }
   const b=W.OpenJam.listening.fresh();
   b.pages[0].note='Return';b.memory.hear='steady';b.pages[0].mark={key:'solo',ms:1800};
-  b.pages[0].answer.hear='A';b.pages[1].a='steady';
+  b.pages[0].answer.hear='A';b.pages[1].a='follow';
   // Declining the confirm, or editing while the file loads, leaves the book.
   const confirm=W.confirm;
   W.confirm=()=>false;await upload(JSON.stringify(b));W.confirm=confirm;
@@ -101,8 +102,15 @@ module.exports=async({W,D,$,click,change,advance,flush,contexts,files,events,fra
   // a take, or the votes would reveal its letter.
   change('lfPhrase','1');
   tap('Use');await flush();await advance(2);assert.match(label('Now'),/^Your choice/);
-  await advance(6);closed();await play('B',8);closed();
+  const used=events.at(-1).n.buffer.getChannelData(0);
+  await advance(6);closed();await play('A',8);closed();
   assert(f('Votes').children[0].disabled);
+  // It plays the taught timing, which this book puts on B. Compared sample
+  // by sample: assert.deepEqual on these arrays can run out of memory.
+  const other=events.at(-1).n.buffer.getChannelData(0);
+  await play('B',8);closed();
+  const same=(x,y)=>x.length===y.length&&x.every((v,i)=>v===y[i]);
+  assert(same(used,events.at(-1).n.buffer.getChannelData(0))&&!same(used,other));
   change('lfPhrase','0');
   await play('Both');tap('Reset');closed();assert.equal(f('Scene').value,'');
   assert(f('Key').hidden&&f('Moment').hidden&&f('Recall').hidden&&f('Mark').disabled);
