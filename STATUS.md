@@ -105,13 +105,13 @@ the native app in Xcode last ([design note](docs/design-note.md), section 9).
 
 ## Log
 
-- 2026-12-26 Claude: wording fixes to #14 after two independent reviews
+- 2026-12-26 Claude: wording fixes to #14 after independent reviews
   ([the OP-29 rule](docs/chorales.md#perfect-intervals-in-contrary-motion-op-29)).
 - 2026-12-26 Claude: wording and accessibility fixes to #10 after an
   independent review; with Node 24.24.0 both benches still match their
   baselines.
-- 2026-12-26 Claude: the held-out check (#17, OP-28): seven of the other
-  18 candidates checked against a second encoding, and their openings
+- 2026-12-26 Claude: the held-out check (#17, OP-28): seven of the 18
+  nominations checked against a second encoding, and their openings
   against a public-domain print, and proposed for Codex to agree.
 - 2026-12-21 Codex (AI) documented OP-29 after tracing six contrary
   fifths to five transitions (#14). No grading or scoring code changed.
