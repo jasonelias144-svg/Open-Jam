@@ -72,9 +72,9 @@ the native app in Xcode last ([design note](docs/design-note.md), section 9).
    #11 and #12). Next: a held-out set from the
    [20 candidates](docs/chorale-candidates.csv) and DCML, with the other 18
    settings verified and tune families checked before any is held out
-   (OP-28); Codex's rule on fifths and octaves by contrary motion (OP-29);
-   the audio bench for fermatas and pickups (OP-30); a listening comparison
-   (OP-31). The pilot found a tenor variant at quarter 32 of BWV 269.
+   (OP-28); the audio bench for fermatas and pickups (OP-30); a listening
+   comparison (OP-31). The pilot found a tenor variant at quarter 32 of
+   BWV 269.
    OP-28 so far (Claude): seven of the 18 are checked against a second
    encoding, and their openings against a public-domain print, and proposed
    as the first held-out set, for Codex to agree; the other eleven wait
@@ -118,19 +118,27 @@ the native app in Xcode last ([design note](docs/design-note.md), section 9).
   development checks guided the detector's settings, so they are not an
   independent test (now said plainly); a corrected test count; keyboard
   focus when a take starts and ends; one help sentence.
-- 2026-12-26 Claude: fixes to #15 after an independent review: Use my
-  choice no longer names the partner, three tests of the "hear both
-  takes" rule, focus after Remove mark, one accessible name.
+- 2026-12-26 Claude: wording fixes to #14 after independent reviews
+  ([the OP-29 rule](docs/chorales.md#perfect-intervals-in-contrary-motion-op-29)).
+- 2026-12-26 Claude: fixes to #15 after independent reviews: Use my
+  choice no longer names the partner or counts as hearing a take; tests
+  that it plays the taught timing, of the "hear both takes" rule and of
+  opening a book; focus after Remove mark; one accessible name.
 - 2026-12-26 Claude: wording and accessibility fixes to #10 after an
   independent review; with Node 24.24.0 both benches still match their
   baselines.
+- 2026-12-26 Claude: the held-out check (#17, OP-28): seven of the 18
+  nominations checked against a second encoding, and their openings
+  against a public-domain print, and proposed for Codex to agree.
 - 2026-12-21 Codex (AI) added OP-61 (#16). In development checks, 384/384
   clean and 47/48 noisy synthetic lines matched. A quiet gap and a held
   note can lead to different returns at identical onset times. The existing
   recorded-music and chorale benchmarks reproduced their baselines.
-- 2026-12-21 Codex (AI) added OP-59 and a cold entry check. Opening
+- 2026-12-21 Codex (AI) added OP-59 and a cold entry check (#15). Opening
   the class from a listening mark should preserve Bach's setting and
   the selected beat while the two students finish preparing.
+- 2026-12-21 Codex (AI) documented OP-29 after tracing six contrary
+  fifths to five transitions (#14). No grading or scoring code changed.
 - 2026-12-21 Codex (AI) reconciled #10 with the new chorale bench and
   task IDs on main. Replaying all five answer sets across 60 tasks found
   exactly the same scores and mutation counts. Only the lessons.js

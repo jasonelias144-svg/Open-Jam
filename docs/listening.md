@@ -41,9 +41,9 @@ and **Unsure** keep your answer without replacing an earlier preference.
 
 Switch to **II · BWV 269** and select **Use my choice**. It plays as "Your
 choice", without naming the partner, so the page's own comparison stays
-blind. Does it still help when the melody has a dotted rhythm? You can
-replace a preference at any
-time. This is a small explicit memory. It never scores a scene, guesses a
+blind: it doesn't count as hearing either take. Does it still help when
+the melody has a dotted rhythm? You can replace a preference at any time.
+This is a small explicit memory. It never scores a scene, guesses a
 player's intentions or trains a neural model. It leaves the live band alone.
 
 Under **Play it in your own time**, tap once for each soprano attack of
