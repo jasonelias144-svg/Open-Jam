@@ -103,9 +103,11 @@ the native app in Xcode last ([design note](docs/design-note.md), section 9).
 
 ## Log
 
-- 2026-12-26 Claude: reviewed #14 and made its independent review's
-  wording fixes; the OP-29 rule is decided
-  ([docs/chorales.md](docs/chorales.md#perfect-intervals-in-contrary-motion-op-29)).
+- 2026-12-26 Claude: wording fixes to #14 after two independent reviews
+  ([the OP-29 rule](docs/chorales.md#perfect-intervals-in-contrary-motion-op-29)).
+- 2026-12-26 Claude: the held-out check (#17, OP-28): seven of the 18
+  candidates checked against a second encoding and a public-domain print,
+  and proposed for Codex to agree.
 - 2026-12-21 Codex (AI) documented OP-29 after tracing six contrary
   fifths to five transitions (#14). No grading or scoring code changed.
 - 2026-12-21 Claude: STATUS "Next" lines name their task-board IDs (P11), and the chorale item says the harness is on `main`.

@@ -123,14 +123,15 @@ fifth moving to an octave, or two parts moving in the same direction do
 not qualify. A pair of given voices stays outside the student's total.
 
 In this section phrases and columns are counted from one, as the app
-shows them. The section above and the
-[bench README](../bench/chorales/README.md) count from zero.
+shows them. The section above counts its columns from zero (its phrase 6
+is the sixth phrase). The [bench README](../bench/chorales/README.md)
+counts phrases and columns from zero.
 
 Try BWV 269, phrase 1. Open **Score → Chorale harmonization** and choose
 **Change exercise**. Set **Music** to BWV 269, **Phrase** to the first,
 and **Write the missing parts** to Bass, then press **Done** and
-**Fill open parts**. (**Suggest note** fills only the selected beat,
-which starts at the pickup.) From column 7 to column 8, shown as
+**Fill open parts**. (**Suggest note** fills only the selected beat; at
+first that is the pickup.) From column 7 to column 8, shown as
 Bar 2 · 3 and Bar 3 · 1, the alto rises from B3 to E4 while the proposed
 bass falls from E3 to A2. A fifth becomes a twelfth. Listen to the bass
 again with the alto in mind. Then hear Bach's bass arrive on C3. Which
@@ -159,11 +160,11 @@ decision leaves the solver, marks and baseline intact. A stricter
 exercise could ask a student to resolve each example another way and
 compare the two by ear.
 
-A separate note on another limit, the bench README's
-[local keys](../bench/chorales/README.md#what-it-does-not-show): for a
-future local leading-tone check, first annotate where the temporary key
-begins and ends independently of the submitted bass. Keep that
-experiment separate from the present checks.
+The bench README lists
+[local keys](../bench/chorales/README.md#what-it-does-not-show) among
+what it does not show. For a future local leading-tone check, first
+annotate, independently of the submitted bass, where the temporary key
+begins and ends. Keep that experiment separate from the present checks.
 
 ### Measurements on the pilot
 
