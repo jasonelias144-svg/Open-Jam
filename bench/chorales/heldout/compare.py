@@ -161,15 +161,20 @@ def widest(g):
     return max((len(ms) for v in g for ms in g[v].values()), default=0)
 
 
-def attacks(dcml, m21, t):
-    """Compare where each voice strikes a note, with its pitch, after transposing music21 by t."""
+def attacks(dcml, m21, t, dwhere):
+    """Compare where each voice strikes a note, with its pitch, after transposing music21 by t.
+
+    Each difference gives DCML's bar number (from dwhere, the bar of each
+    sixteenth in DCML's written order); one struck only in music21 also
+    gives music21's own."""
     a = {(v, on, m): mn for v, on, dur, m, mn, att in dcml if v in VOICES and att}
     b = {(v, on, m - t): mn for v, on, dur, m, mn, att in m21 if v in VOICES and att}
     per = {v: [sum(1 for k in a if k[0] == v and k in b),
                sum(1 for k in a if k[0] == v), sum(1 for k in b if k[0] == v)] for v in VOICES}
     only = [{"voice": k[0], "quarter": str(k[1]), "midi": k[2], "measure": mn, "struck_only_in": "dcml"}
             for k, mn in a.items() if k not in b]
-    only += [{"voice": k[0], "quarter": str(k[1]), "midi": k[2], "music21_measure": mn, "struck_only_in": "music21"}
+    only += [{"voice": k[0], "quarter": str(k[1]), "midi": k[2], "measure": dwhere.get(int(k[1] / STEP)),
+              "music21_measure": mn, "struck_only_in": "music21"}
              for k, mn in b.items() if k not in a]
     only.sort(key=lambda d: (Fraction(d["quarter"]), VOICES.index(d["voice"])))
     return per, only
@@ -195,7 +200,7 @@ def main():
         mg, _ = grid(me)
         t = transposition(dg, mg)
         agree, spots = compare(dg, shift(mg, t), dwhere)
-        att, att_only = attacks(de, me, t)
+        att, att_only = attacks(de, me, t, dwhere)
         row.update({"attacks": att, "attacks_differ": att_only,
                     "hidden_by_sampling": {"dcml_no_length_notes": no_length(de), "music21_no_length_notes": no_length(me),
                                            "dcml_off_grid_notes": off_grid(de), "music21_off_grid_notes": off_grid(me),

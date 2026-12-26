@@ -53,17 +53,20 @@ pinned in `bench/chorales/heldout/requirements.txt`.
   disagreement are kept here. *Not checked:* the licences of the corpus
   files themselves.
 - **The packages music21 needs,** at the versions in requirements.txt, all
-  permissive: certifi (MPL-2.0); chardet (0BSD); charset-normalizer,
+  permissive except certifi (MPL-2.0, a weak copyleft that covers only its
+  own files; nothing here is shipped): chardet (0BSD); charset-normalizer,
   fonttools, more-itertools, pyparsing and urllib3 (MIT); cloudpickle,
   contourpy, cycler, idna, joblib, jsonpickle, kiwisolver, python-dateutil
   and webcolors (BSD); numpy (BSD-3-Clause, with 0BSD, MIT, Zlib and
   CC0-1.0 parts); matplotlib (its own PSF-style licence); packaging
-  (Apache-2.0 or BSD-2-Clause); requests and tzdata (Apache-2.0). Read from
-  each wheel's metadata, 2026-12-26.
-- **A public-domain print** for reading against: Richter's *389
-  Choralgesänge* (his preface dated Leipzig, [1912?]), in a later Wiesbaden
-  printing (Edition Breitkopf Nr. 3765) scanned at the Internet Archive.
-  Nothing from it is copied here.
+  (Apache-2.0 or BSD-2-Clause); Pillow, which matplotlib needs (HPND);
+  requests and tzdata (Apache-2.0). Read from each wheel's metadata,
+  2026-12-26.
+- **A print of a public-domain edition** for reading against: Richter's
+  *389 Choralgesänge* (his preface dated Leipzig, [1912?]), in a later
+  Wiesbaden printing (Edition Breitkopf Nr. 3765) scanned at the Internet
+  Archive, whose added English preface may not be public domain. Nothing
+  from it is copied here.
 
 ## Model outputs in the prototype
 

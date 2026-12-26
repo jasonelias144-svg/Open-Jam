@@ -6,7 +6,7 @@ of every session; update it on your branch at the end. Keep it short and true. -
 **What this is:** a live music partner app: a web prototype now, a native,
 offline app last; details in README.md
 **State:** active since 2026-12-20
-**Updated:** 2026-12-25 by Claude (AI)
+**Updated:** 2026-12-26 by Claude (AI)
 
 ## Live
 
@@ -66,8 +66,8 @@ the native app in Xcode last ([design note](docs/design-note.md), section 9).
    (OP-31). The pilot found a tenor variant at quarter 32 of BWV 269.
    OP-28 so far (Claude): seven of the 18 are checked against a second
    encoding, and their openings against a public-domain print, and proposed
-   as the first held-out set, for Codex to agree; the other eleven wait for their disagreements
-   to be settled against a print
+   as the first held-out set, for Codex to agree; the other eleven wait
+   for their disagreements to be settled against a print
    ([held-out check](bench/chorales/heldout/README.md)). Its next step:
    build bench lessons from DCML's tables, so the seven can be run.
 5. Later steps (design note, section 9): the shared runtime, one small model in

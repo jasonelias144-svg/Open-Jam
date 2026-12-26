@@ -57,9 +57,10 @@ none is in the bench yet: that is the next step.
      shortlist's 17.7 and 281 are right for DCML's numbering. Look up a DCML
      number in that table only after checking the title.
    - The same table gives each setting's number in the Kalmus edition. For
-     the seven proposed below these are 86, 16, 95, 115, 74, 160 and 264,
-     the same numbers the print uses, and BWV 303 is 75: a check on the
-     print identifications in step 4 that doesn't depend on reading it.
+     the seven proposed below these are 86, 16, 95, 115, 74, 160 and 264
+     (the table lists BWV 36.8 as `36.8-2`), the same numbers the print
+     uses, and BWV 303 is 75: a check on the print identifications in step
+     4 that doesn't depend on reading it.
 3. **The two encodings against each other,** in two ways:
    - **Sounding pitch:** the pitches each voice sounds at every sixteenth,
      in written order, as the pilot compared Mutopia with DCML. This can't
@@ -86,10 +87,17 @@ none is in the bench yet: that is the next step.
      (F♯4, then F♯4 G♯4, A4, then A4 B4), where both encodings hold them
      (F♯4 dotted, G♯4, A4 dotted, B4). The two encodings agree with each
      other and not with the print.
+   - **BWV 318, the tenor across DCML's bars 10–11** (quarters 39–40): both
+     encodings tie the C4; the print strikes it again on "Sün-", under a
+     slur over that bar's three notes (scan page 85). The second review
+     read bars 10–13 in all four voices, and every pitch agrees with DCML.
 
-   Neither changes the pitch a voice sounds on any beat, so neither changes
-   a bench task, which samples quarter beats. But the second shows that two
-   encodings agreeing is not the same as agreeing with the print.
+   None of these changes the pitch a voice sounds on any beat, so none
+   changes a bench task, which samples quarter beats. But in all three
+   places read past an opening, the ties or repeats differ, and in two of
+   them both encodings differ from the print. Two encodings agreeing is not
+   the same as agreeing with the print, so work that relies on attacks,
+   such as the audio bench (OP-30), should read rhythm against the print.
 5. **Tune families,** from DCML's soprano lines alone, across all 361 DCML
    pieces ([tunes.json](results/tunes.json)). Two melodies are compared by
    the edit distance between their interval sequences, as a share of the
@@ -149,7 +157,8 @@ BWV 86.6, 33.6, 311, 318, 302, 153.5 and 36.8 (DCML 004, 013, 016, 018, 020,
 sixteenth, the print agrees in key, metre and opening, and the tune is not a
 development tune. The two encodings also strike the same notes, except one
 tie in BWV 33.6, where the print agrees with DCML. In BWV 36.8, bar 3, the
-print repeats two alto notes that both encodings hold.
+print repeats two alto notes that both encodings hold, and in BWV 318 it
+strikes again a tenor note both encodings tie.
 
 Keep each one's tune family with it, as the handoff asks: the other DCML
 settings of the same tune (last column) stay out of any development use
@@ -163,14 +172,17 @@ set is fixed when Codex agrees.
 ## What it does not show
 
 - **A full print check.** Only the openings of the seven were read against
-  the print, and two places further on. Two encodings agreeing is good
+  the print, and three places further on. Two encodings agreeing is good
   evidence on pitch, but they can still both differ from the print, as in
-  BWV 36.8, bar 3.
+  BWV 36.8 and 318.
 - **Which key the print uses for the three transposed pieces** (BWV 184.5,
   145.5, 180.7). DCML's key is kept; key doesn't matter to the bench's
   checks, but a lesson should say which edition its key comes from.
 - **Tune identity beyond melody.** The families use DCML's soprano lines
   only, not Zahn numbers. The shortlist's Zahn numbers were not checked.
+- **Mode.** The handoff asks that modal and minor settings go in only
+  after checking the music. Mode wasn't checked here; that is for Codex,
+  with the set.
 - **Harmonization results.** None of the seven has been run through the
   bench. The prototype's lesson builder reads only its two pieces, so the
   bench needs a way to build lessons from DCML's tables first.

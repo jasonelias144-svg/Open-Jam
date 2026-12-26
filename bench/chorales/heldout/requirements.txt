@@ -17,6 +17,7 @@ more-itertools==11.2.1
 music21==9.1.0
 numpy==2.4.6
 packaging==26.4
+pillow==10.4.0
 pyparsing==3.3.4
 python-dateutil==4.0.0
 requests==2.34.2
