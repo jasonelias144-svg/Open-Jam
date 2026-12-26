@@ -88,6 +88,12 @@ module.exports=async({W,D,$,click,change,advance,flush,contexts,files,events,int
   for(const kind of ['keydown','keyup'])f('Pad').dispatchEvent(new W.KeyboardEvent(kind,{code:'Space',key:' ',bubbles:true}));
   assert.equal(label('Count'),'5 / 8');await advance(4);
   closed();assert.equal(f('Rows').children.length,8);assert.equal(D.activeElement,f('Return'));
+  // A touch scroll mid-take (a pointer press with no click) changes nothing:
+  // focus still moves to the pad at the entrance and comes back at the end.
+  enter('Return');await advance(.2);
+  for(const kind of ['pointerdown','pointercancel'])D.body.dispatchEvent(new W.Event(kind,{bubbles:true}));
+  await advance(3.4);assert.equal(D.activeElement,f('Pad'));space();
+  assert.equal(label('Count'),'5 / 8');await advance(4);closed();assert.equal(D.activeElement,f('Return'));
   // By pointer: focus is left alone, and after a mouse Stop it goes to the
   // pad, so Space starts a pad take rather than another return.
   point('Return');await advance(.2);assert.notEqual(D.activeElement,f('Stop'));
@@ -103,6 +109,7 @@ module.exports=async({W,D,$,click,change,advance,flush,contexts,files,events,int
   // before the take ends.
   enter('Fourth');await advance(.2);assert.equal(D.activeElement,f('Stop'));
   await advance(17.2);closed();assert.equal(D.activeElement,f('Fourth'));
+  enter('Fourth');await advance(.2);point('Stop');closed();assert.equal(D.activeElement,f('Pad'));
   change('brChoice','mine');f('Pad').focus();
   for(let i=0;i<8;i++){space();await advance(i===3?2.4:.65)}
   assert.equal(D.activeElement,D.body);await advance(2.2);closed();assert.equal(D.activeElement,f('Pad'));
@@ -127,6 +134,8 @@ module.exports=async({W,D,$,click,change,advance,flush,contexts,files,events,int
   // Play a recording by keyboard: Stop, then back to the button.
   enter('Recording');await open(J.render(solo,8.1));await advance(.4);
   assert.equal(D.activeElement,f('Stop'));tap('Stop');closed();assert.equal(D.activeElement,f('Recording'));
+  enter('Recording');await open(J.render(solo,8.1));await advance(.4);
+  point('Stop');closed();assert.equal(D.activeElement,f('Pad'));
   // No microphone, stream or track has been requested before this point.
   assert.equal(streams.length,0);
   mic('denied');tap('Mic');await flush();closed();
@@ -141,6 +150,12 @@ module.exports=async({W,D,$,click,change,advance,flush,contexts,files,events,int
   point('Stop');closed();assert.equal(D.activeElement,f('Pad'));
   const asked=pending.length;space();await flush();assert.equal(pending.length,asked);
   assert.equal(label('Count'),'1 / 8');tap('Stop');closed();
+  pending.pop()(getStream());await flush();assert.equal(streams.at(-1).calls,1);
+  // A mouse start ended by Escape leaves focus off Use mic, so Space
+  // cannot ask for the microphone again.
+  mic('pending');point('Mic');await flush();assert.notEqual(D.activeElement,f('Stop'));
+  D.body.dispatchEvent(new W.KeyboardEvent('keydown',{key:'Escape',code:'Escape',bubbles:true}));closed();
+  assert.notEqual(D.activeElement,f('Mic'));
   pending.pop()(getStream());await flush();assert.equal(streams.at(-1).calls,1);
   mic('stream');tap('Mic');await flush();
   assert.equal(label('State'),'Room check');

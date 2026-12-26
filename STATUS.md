@@ -118,8 +118,8 @@ the native app in Xcode last ([design note](docs/design-note.md), section 9).
   development checks guided the detector's settings, so they are not an
   independent test (now said plainly); a corrected test count; keyboard
   focus when a take starts and ends, and the pad after a mouse or touch
-  Stop; tests that copy a browser's focus rules; one help sentence. Not
-  tried with a screen reader.
+  Stop; tests that copy some of a browser's focus rules; one help
+  sentence. Not tried with a screen reader.
 - 2026-12-26 Claude: wording fixes to #14 after independent reviews
   ([the OP-29 rule](docs/chorales.md#perfect-intervals-in-contrary-motion-op-29)).
 - 2026-12-26 Claude: fixes to #15 after independent reviews: Use my

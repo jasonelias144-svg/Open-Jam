@@ -31,6 +31,9 @@ async function run(portable,ensemble=false){
   const a=D.activeElement;if(!a||a===D.body||!(a.disabled||a.closest('[hidden]')))return;
   if(a.disabled){a.disabled=false;a.blur();a.disabled=true}else a.blur();
  }).observe(D.documentElement,{subtree:true,attributes:true,attributeFilter:['hidden','disabled']});
+ // A browser also refuses to focus a hidden or disabled control.
+ const focusOf=W.HTMLElement.prototype.focus;
+ W.HTMLElement.prototype.focus=function(o){if(this.disabled||this.closest('[hidden]'))return;return focusOf.call(this,o)};
  function param(){return {value:0,cancelScheduledValues(){},setValueAtTime(v){this.value=v},setTargetAtTime(v){this.value=v},linearRampToValueAtTime(){}}}
  class NodeMock{
    constructor(){this.gain=param();this.pan=param()}

@@ -34,11 +34,9 @@ function bindBreath(desk){
   }
   let taking=false,starter=null;
   // Whether the latest press came from the keyboard rather than a pointer.
-  // A pointer press also forgets the starter, so a mouse or touch Stop after
-  // a keyboard start leaves focus on the pad, not on the starting control.
   let viaKeys=false;
   document.addEventListener('keydown',()=>{viaKeys=true},true);
-  for(const t of ['pointerdown','mousedown'])document.addEventListener(t,()=>{viaKeys=false;starter=null},true);
+  for(const t of ['pointerdown','mousedown'])document.addEventListener(t,()=>{viaKeys=false},true);
   function lock(s){
     const busy=!!s,perform=busy&&!s.listen;
     const focus=document.activeElement,before=taking;taking=busy;
@@ -58,13 +56,14 @@ function bindBreath(desk){
     text('StopLabel',perform&&!q&&s.method!=='return'?'Stop & keep rhythm':'Stop');
     // A take hides the button that started it, and its end hides Stop.
     // For a keyboard start, keep focus on a control that stays visible, and
-    // bring it back to the starting control at the end. A mouse start leaves
-    // focus alone, so Space on the page still taps.
+    // bring it back to the starting control at the end, unless the latest
+    // press was a pointer (a mouse or touch Stop): then focus goes to the pad.
+    // A mouse start leaves focus alone, so Space on the page still taps.
     if(busy&&!before&&focus&&viaKeys){
       if(['Return','Mic','Recording','Fourth'].some(k=>$(k)===focus)){starter=focus;$('Stop').focus({preventScroll:true})}
       else if(focus===$('Pad'))starter=focus;
     }else if(!busy&&before){
-      const back=starter;starter=null;
+      const back=viaKeys?starter:null;starter=null;
       if(focus===$('Stop')||back&&[document.body,null,$('Pad')].includes(focus))
         (back&&!back.hidden&&!back.disabled?back:$('Pad')).focus({preventScroll:true});
     }
