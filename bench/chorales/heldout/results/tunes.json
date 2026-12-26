@@ -1,0 +1,415 @@
+{
+ "family_threshold": 0.3,
+ "near_threshold": 0.4,
+ "pieces": 361,
+ "candidates": {
+  "001 Aus meines Herzens Grunde": {
+   "family": [],
+   "same_title_near": [],
+   "nearest_outside": [
+    {
+     "piece": "254 Weg, mein Herz, mit den Gedanken",
+     "distance": 0.391
+    },
+    {
+     "piece": "282 Freu dich sehr, o meine Seele",
+     "distance": 0.391
+    }
+   ]
+  },
+  "002 Ich danke dir, lieber Herre": {
+   "family": [
+    {
+     "piece": "340 Ich dank dir, lieber Herre",
+     "distance": 0.226
+    }
+   ],
+   "same_title_near": [],
+   "nearest_outside": [
+    {
+     "piece": "312 Allein Gott in der Höh sei Ehr",
+     "distance": 0.396
+    },
+    {
+     "piece": "352 Der Herr ist mein getreuer Hirt",
+     "distance": 0.396
+    }
+   ]
+  },
+  "003 Ach Gott, vom Himmel sieh darein": {
+   "family": [
+    {
+     "piece": "262 Ach Gott, vom Himmel sieh darein",
+     "distance": 0.163
+    }
+   ],
+   "same_title_near": [
+    {
+     "piece": "253 Ach Gott, vom Himmel sieh darein",
+     "distance": 0.316
+    }
+   ],
+   "nearest_outside": [
+    {
+     "piece": "253 Ach Gott, vom Himmel sieh darein",
+     "distance": 0.316
+    },
+    {
+     "piece": "163 Für Freuden laßt uns springen",
+     "distance": 0.442
+    }
+   ]
+  },
+  "004 Es ist das Heil uns kommen her": {
+   "family": [
+    {
+     "piece": "248 Sei lob und Ehr dem höchsten Gut",
+     "distance": 0.154
+    },
+    {
+     "piece": "353 Sei Lob und Ehr dem höchsten Gut",
+     "distance": 0.154
+    },
+    {
+     "piece": "289 Es ist das Heil uns kommen her",
+     "distance": 0.2
+    },
+    {
+     "piece": "334 Es ist das Heil uns kommen her",
+     "distance": 0.2
+    },
+    {
+     "piece": "328 Sei Lob und Ehr dem höchsten Gut",
+     "distance": 0.238
+    }
+   ],
+   "same_title_near": [],
+   "nearest_outside": [
+    {
+     "piece": "045 Vom Himmel hoch, da komm ich her",
+     "distance": 0.5
+    },
+    {
+     "piece": "124 Auf, auf mein Herz, und du mein ganzer Sinn",
+     "distance": 0.5
+    }
+   ]
+  },
+  "006 Nun lob, mein Seel, den Herren": {
+   "family": [
+    {
+     "piece": "268 Nun lob, mein Seel, den Herren",
+     "distance": 0.145
+    },
+    {
+     "piece": "295 Nun lob, mein Seel, den Herren",
+     "distance": 0.212
+    },
+    {
+     "piece": "116 Nun lob, mein Seel, den Herren",
+     "distance": 0.246
+    }
+   ],
+   "same_title_near": [],
+   "nearest_outside": [
+    {
+     "piece": "280 Eins ist not!, ach Herr, dies Eine",
+     "distance": 0.462
+    },
+    {
+     "piece": "014 O Herre Gott, dein göttlich Wort",
+     "distance": 0.492
+    }
+   ]
+  },
+  "007 Christus, der ist mein Leben": {
+   "family": [],
+   "same_title_near": [
+    {
+     "piece": "315 Christus, der ist mein Leben",
+     "distance": 0.321
+    }
+   ],
+   "nearest_outside": [
+    {
+     "piece": "315 Christus, der ist mein Leben",
+     "distance": 0.321
+    },
+    {
+     "piece": "286 Herr, ich habe mißgehandelt",
+     "distance": 0.464
+    }
+   ]
+  },
+  "008 Freuet euch, ihr Christen alle": {
+   "family": [],
+   "same_title_near": [],
+   "nearest_outside": [
+    {
+     "piece": "264 Jesu, meines Herzens Freud",
+     "distance": 0.545
+    },
+    {
+     "piece": "082 Jesu Leiden, Pein und Tod",
+     "distance": 0.547
+    }
+   ]
+  },
+  "010 Aus tiefer Not schrei ich zu dir": {
+   "family": [],
+   "same_title_near": [],
+   "nearest_outside": [
+    {
+     "piece": "054 Lobt Gott, ihr Christen allzugleich",
+     "distance": 0.5
+    },
+    {
+     "piece": "078 Herzliebster Jesu, was hast du verbrochen",
+     "distance": 0.5
+    }
+   ]
+  },
+  "012 Puer natus in Bethlehem": {
+   "family": [],
+   "same_title_near": [],
+   "nearest_outside": [
+    {
+     "piece": "048 Ach wie nichtig, ach wie flüchtig",
+     "distance": 0.435
+    },
+    {
+     "piece": "203 O Mensch, schau Jesum Christum an",
+     "distance": 0.483
+    }
+   ]
+  },
+  "013 Allein zu dir, Herr Jesu Christ": {
+   "family": [
+    {
+     "piece": "358 Allein zu dir, Herr Jesu Christ",
+     "distance": 0.174
+    }
+   ],
+   "same_title_near": [],
+   "nearest_outside": [
+    {
+     "piece": "082 Jesu Leiden, Pein und Tod",
+     "distance": 0.493
+    },
+    {
+     "piece": "121 Werde munter, mein Gemüte",
+     "distance": 0.493
+    }
+   ]
+  },
+  "014 O Herre Gott, dein göttlich Wort": {
+   "family": [],
+   "same_title_near": [],
+   "nearest_outside": [
+    {
+     "piece": "147 Wenn ich in Angst und Not",
+     "distance": 0.429
+    },
+    {
+     "piece": "051 Wenn mein Stündlein vorhanden ist",
+     "distance": 0.446
+    }
+   ]
+  },
+  "015 Christ lag in Todesbanden": {
+   "family": [
+    {
+     "piece": "184 Christ lag in Todesbanden",
+     "distance": 0.0
+    },
+    {
+     "piece": "370 Christ lag in Todesbanden",
+     "distance": 0.122
+    },
+    {
+     "piece": "261 Christ lag in Todesbanden",
+     "distance": 0.255
+    }
+   ],
+   "same_title_near": [],
+   "nearest_outside": [
+    {
+     "piece": "073 Herr Jesu Christ, du höchstes Gut",
+     "distance": 0.447
+    },
+    {
+     "piece": "095 Werde munter, mein Gemüte",
+     "distance": 0.468
+    }
+   ]
+  },
+  "016 Es woll uns Gott genädig sein": {
+   "family": [
+    {
+     "piece": "332 Es woll uns Gott genädig sein",
+     "distance": 0.09
+    },
+    {
+     "piece": "351 Es woll uns Gott genädig sein",
+     "distance": 0.149
+    }
+   ],
+   "same_title_near": [],
+   "nearest_outside": [
+    {
+     "piece": "113 Christus, der uns selig macht",
+     "distance": 0.478
+    },
+    {
+     "piece": "015 Christ lag in Todesbanden",
+     "distance": 0.493
+    }
+   ]
+  },
+  "017 Erschienen ist der herrliche Tag": {
+   "family": [],
+   "same_title_near": [],
+   "nearest_outside": [
+    {
+     "piece": "339 Befiehl du deine Wege",
+     "distance": 0.472
+    },
+    {
+     "piece": "105 Herzliebster Jesu, was hast du verbrochen",
+     "distance": 0.486
+    }
+   ]
+  },
+  "018 Gottes Sohn ist kommen": {
+   "family": [],
+   "same_title_near": [],
+   "nearest_outside": [
+    {
+     "piece": "260 Es ist gewißlich an der Zeit",
+     "distance": 0.395
+    },
+    {
+     "piece": "026 O Ewigkeit, du Donnerwort",
+     "distance": 0.442
+    }
+   ]
+  },
+  "019 Ich hab mein Sach Gott heimgestellt": {
+   "family": [],
+   "same_title_near": [],
+   "nearest_outside": [
+    {
+     "piece": "185 Nun freut euch, Gottes Kinder all",
+     "distance": 0.533
+    },
+    {
+     "piece": "221 Herr, straf mich nicht in deinem Zorn",
+     "distance": 0.536
+    }
+   ]
+  },
+  "020 Ein feste Burg ist unser Gott": {
+   "family": [
+    {
+     "piece": "250 Ein feste Burg ist unser Gott",
+     "distance": 0.042
+    },
+    {
+     "piece": "273 Ein feste Burg ist unser Gott",
+     "distance": 0.042
+    }
+   ],
+   "same_title_near": [],
+   "nearest_outside": [
+    {
+     "piece": "174 Jesus Christus, unser Heiland, der den Tod",
+     "distance": 0.468
+    },
+    {
+     "piece": "235 Heilig, heilig",
+     "distance": 0.468
+    }
+   ]
+  },
+  "021 Herzlich tut mich verlangen": {
+   "family": [
+    {
+     "piece": "087 O Haupt voll Blut und Wunden",
+     "distance": 0.158
+    },
+    {
+     "piece": "098 O Haupt voll Blut und Wunden",
+     "distance": 0.158
+    },
+    {
+     "piece": "074 O Haupt voll Blut und Wunden",
+     "distance": 0.175
+    },
+    {
+     "piece": "285 Befiehl du deine Wege",
+     "distance": 0.175
+    },
+    {
+     "piece": "366 Befiel du deine Wege",
+     "distance": 0.205
+    },
+    {
+     "piece": "270 Befiehl du deine Wege",
+     "distance": 0.231
+    },
+    {
+     "piece": "089 O Haupt voll Blut und Wunden",
+     "distance": 0.233
+    },
+    {
+     "piece": "344 O Haupt voll Blut und Wunden",
+     "distance": 0.238
+    }
+   ],
+   "same_title_near": [],
+   "nearest_outside": [
+    {
+     "piece": "095 Werde munter, mein Gemüte",
+     "distance": 0.5
+    },
+    {
+     "piece": "313 Das alte Jahr vergangen ist",
+     "distance": 0.5
+    }
+   ]
+  },
+  "022 Schmücke dich, o liebe Seele": {
+   "family": [],
+   "same_title_near": [],
+   "nearest_outside": [
+    {
+     "piece": "125 Allein Gott in der Höh sei Ehr",
+     "distance": 0.396
+    },
+    {
+     "piece": "312 Allein Gott in der Höh sei Ehr",
+     "distance": 0.415
+    }
+   ]
+  },
+  "028 Nun komm, der Heiden Heiland": {
+   "family": [
+    {
+     "piece": "170 Nun komm, der Heiden Heiland",
+     "distance": 0.0
+    }
+   ],
+   "same_title_near": [],
+   "nearest_outside": [
+    {
+     "piece": "312 Allein Gott in der Höh sei Ehr",
+     "distance": 0.474
+    },
+    {
+     "piece": "352 Der Herr ist mein getreuer Hirt",
+     "distance": 0.474
+    }
+   ]
+  }
+ }
+}
