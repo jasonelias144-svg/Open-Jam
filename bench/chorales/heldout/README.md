@@ -93,11 +93,14 @@ none is in the bench yet: that is the next step.
      read bars 10–13 in all four voices, and every pitch agrees with DCML.
 
    None of these changes the pitch a voice sounds on any beat, so none
-   changes a bench task, which samples quarter beats. But in all three
-   places read past an opening, the ties or repeats differ, and in two of
-   them both encodings differ from the print. Two encodings agreeing is not
-   the same as agreeing with the print, so work that relies on attacks,
-   such as the audio bench (OP-30), should read rhythm against the print.
+   changes a bench task, which samples quarter beats. The first place was
+   read because the attack comparison had flagged it; the other two were
+   reviewers' spot checks of bars the PR hadn't read. In both spot checks
+   the ties or repeats differ, and both encodings differ from the print.
+   Two places say nothing about how often this happens, but they show that
+   two encodings agreeing is not the same as agreeing with the print, so
+   work that relies on attacks, such as the audio bench (OP-30), should
+   read rhythm against the print.
 5. **Tune families,** from DCML's soprano lines alone, across all 361 DCML
    pieces ([tunes.json](results/tunes.json)). Two melodies are compared by
    the edit distance between their interval sequences, as a share of the
