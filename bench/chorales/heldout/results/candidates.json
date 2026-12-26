@@ -1,0 +1,3993 @@
+[
+ {
+  "dcml_piece": "001 Aus meines Herzens Grunde",
+  "candidate_bwv": "269",
+  "stage": "comparison",
+  "notes_sha256_matches": true,
+  "measures_sha256_matches": true,
+  "music21_riemenschneider_bwv": "269",
+  "dcml_notes_without_quarterbeats": 0,
+  "dcml_notes_in_unknown_voices": 0,
+  "attacks": {
+   "S": [
+    46,
+    46,
+    46
+   ],
+   "A": [
+    59,
+    60,
+    60
+   ],
+   "T": [
+    59,
+    60,
+    59
+   ],
+   "B": [
+    60,
+    60,
+    60
+   ]
+  },
+  "attacks_differ": [
+   {
+    "voice": "A",
+    "quarter": "25",
+    "midi": 67,
+    "measure": "11",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "T",
+    "quarter": "39",
+    "midi": 62,
+    "measure": "15",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "A",
+    "quarter": "49",
+    "midi": 66,
+    "measure": "19",
+    "music21_measure": "17",
+    "struck_only_in": "music21"
+   }
+  ],
+  "hidden_by_sampling": {
+   "dcml_no_length_notes": 0,
+   "music21_no_length_notes": 0,
+   "dcml_off_grid_notes": 0,
+   "music21_off_grid_notes": 0,
+   "dcml_widest_voice": 1,
+   "music21_widest_voice": 1,
+   "music21_voltas": 0
+  },
+  "music21_parts": [
+   "Soprano",
+   "Alto",
+   "Tenor",
+   "Bass"
+  ],
+  "music21_key_sharps": 1,
+  "music21_time": "3/4",
+  "dcml_key_sharps": 1,
+  "dcml_time": "3/4",
+  "music21_transposed_by": 0,
+  "agree": {
+   "S": [
+    252,
+    252
+   ],
+   "A": [
+    252,
+    252
+   ],
+   "T": [
+    252,
+    252
+   ],
+   "B": [
+    252,
+    252
+   ]
+  },
+  "agree_total": [
+   1008,
+   1008
+  ],
+  "disagreements": []
+ },
+ {
+  "dcml_piece": "002 Ich danke dir, lieber Herre",
+  "candidate_bwv": "347",
+  "stage": "comparison",
+  "notes_sha256_matches": true,
+  "measures_sha256_matches": true,
+  "music21_riemenschneider_bwv": "347",
+  "dcml_notes_without_quarterbeats": 0,
+  "dcml_notes_in_unknown_voices": 0,
+  "attacks": {
+   "S": [
+    53,
+    53,
+    53
+   ],
+   "A": [
+    52,
+    53,
+    54
+   ],
+   "T": [
+    62,
+    62,
+    62
+   ],
+   "B": [
+    60,
+    60,
+    60
+   ]
+  },
+  "attacks_differ": [
+   {
+    "voice": "A",
+    "quarter": "28",
+    "midi": 66,
+    "measure": "9",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "A",
+    "quarter": "28",
+    "midi": 64,
+    "measure": "9",
+    "music21_measure": "7",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "A",
+    "quarter": "47",
+    "midi": 69,
+    "measure": "14",
+    "music21_measure": "12",
+    "struck_only_in": "music21"
+   }
+  ],
+  "hidden_by_sampling": {
+   "dcml_no_length_notes": 0,
+   "music21_no_length_notes": 0,
+   "dcml_off_grid_notes": 0,
+   "music21_off_grid_notes": 0,
+   "dcml_widest_voice": 1,
+   "music21_widest_voice": 1,
+   "music21_voltas": 0
+  },
+  "music21_parts": [
+   "Soprano",
+   "Alto",
+   "Tenor",
+   "Bass"
+  ],
+  "music21_key_sharps": 3,
+  "music21_time": "4/4",
+  "dcml_key_sharps": 3,
+  "dcml_time": "4/4",
+  "music21_transposed_by": 0,
+  "agree": {
+   "S": [
+    208,
+    208
+   ],
+   "A": [
+    204,
+    208
+   ],
+   "T": [
+    208,
+    208
+   ],
+   "B": [
+    208,
+    208
+   ]
+  },
+  "agree_total": [
+   828,
+   832
+  ],
+  "disagreements": [
+   {
+    "voice": "A",
+    "measure": "9",
+    "kind": "other-2-semitones",
+    "sixteenths": 2,
+    "dcml": [
+     66
+    ],
+    "music21": [
+     64
+    ]
+   },
+   {
+    "voice": "A",
+    "measure": "9",
+    "kind": "rhythm",
+    "sixteenths": 2,
+    "dcml": [
+     66
+    ],
+    "music21": [
+     64
+    ]
+   }
+  ]
+ },
+ {
+  "dcml_piece": "003 Ach Gott, vom Himmel sieh darein",
+  "candidate_bwv": "153.1",
+  "stage": "nomination",
+  "notes_sha256_matches": true,
+  "measures_sha256_matches": true,
+  "music21_riemenschneider_bwv": "153.1",
+  "dcml_notes_without_quarterbeats": 0,
+  "dcml_notes_in_unknown_voices": 0,
+  "attacks": {
+   "S": [
+    47,
+    47,
+    47
+   ],
+   "A": [
+    43,
+    47,
+    49
+   ],
+   "T": [
+    44,
+    50,
+    48
+   ],
+   "B": [
+    52,
+    52,
+    52
+   ]
+  },
+  "attacks_differ": [
+   {
+    "voice": "A",
+    "quarter": "24",
+    "midi": 59,
+    "measure": "8",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "A",
+    "quarter": "24",
+    "midi": 64,
+    "measure": "8",
+    "music21_measure": "6",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "T",
+    "quarter": "24",
+    "midi": 64,
+    "measure": "8",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "T",
+    "quarter": "24",
+    "midi": 59,
+    "measure": "8",
+    "music21_measure": "6",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "A",
+    "quarter": "49/2",
+    "midi": 62,
+    "measure": "8",
+    "music21_measure": "6",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "T",
+    "quarter": "49/2",
+    "midi": 62,
+    "measure": "8",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "A",
+    "quarter": "25",
+    "midi": 57,
+    "measure": "9",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "A",
+    "quarter": "25",
+    "midi": 60,
+    "measure": "9",
+    "music21_measure": "7",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "T",
+    "quarter": "25",
+    "midi": 60,
+    "measure": "9",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "T",
+    "quarter": "25",
+    "midi": 57,
+    "measure": "9",
+    "music21_measure": "7",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "A",
+    "quarter": "51/2",
+    "midi": 62,
+    "measure": "9",
+    "music21_measure": "7",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "T",
+    "quarter": "51/2",
+    "midi": 62,
+    "measure": "9",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "A",
+    "quarter": "26",
+    "midi": 69,
+    "measure": "9",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "A",
+    "quarter": "26",
+    "midi": 64,
+    "measure": "9",
+    "music21_measure": "7",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "T",
+    "quarter": "26",
+    "midi": 64,
+    "measure": "9",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "T",
+    "quarter": "26",
+    "midi": 69,
+    "measure": "9",
+    "music21_measure": "7",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "A",
+    "quarter": "27",
+    "midi": 68,
+    "measure": "9",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "A",
+    "quarter": "27",
+    "midi": 64,
+    "measure": "9",
+    "music21_measure": "7",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "T",
+    "quarter": "27",
+    "midi": 64,
+    "measure": "9",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "T",
+    "quarter": "27",
+    "midi": 68,
+    "measure": "9",
+    "music21_measure": "7",
+    "struck_only_in": "music21"
+   }
+  ],
+  "hidden_by_sampling": {
+   "dcml_no_length_notes": 0,
+   "music21_no_length_notes": 0,
+   "dcml_off_grid_notes": 0,
+   "music21_off_grid_notes": 0,
+   "dcml_widest_voice": 1,
+   "music21_widest_voice": 1,
+   "music21_voltas": 0
+  },
+  "music21_parts": [
+   "Soprano",
+   "Alto",
+   "Tenor",
+   "Bass"
+  ],
+  "music21_key_sharps": 1,
+  "music21_time": "4/4",
+  "dcml_key_sharps": 1,
+  "dcml_time": "4/4",
+  "music21_transposed_by": 0,
+  "agree": {
+   "S": [
+    160,
+    160
+   ],
+   "A": [
+    144,
+    160
+   ],
+   "T": [
+    144,
+    160
+   ],
+   "B": [
+    160,
+    160
+   ]
+  },
+  "agree_total": [
+   608,
+   640
+  ],
+  "disagreements": [
+   {
+    "voice": "A",
+    "measure": "8",
+    "kind": "voice-exchange-AT",
+    "sixteenths": 4,
+    "dcml": [
+     59
+    ],
+    "music21": [
+     64
+    ]
+   },
+   {
+    "voice": "T",
+    "measure": "8",
+    "kind": "voice-exchange-AT",
+    "sixteenths": 4,
+    "dcml": [
+     64
+    ],
+    "music21": [
+     59
+    ]
+   },
+   {
+    "voice": "A",
+    "measure": "9",
+    "kind": "voice-exchange-AT",
+    "sixteenths": 12,
+    "dcml": [
+     57
+    ],
+    "music21": [
+     60
+    ]
+   },
+   {
+    "voice": "T",
+    "measure": "9",
+    "kind": "voice-exchange-AT",
+    "sixteenths": 12,
+    "dcml": [
+     60
+    ],
+    "music21": [
+     57
+    ]
+   }
+  ]
+ },
+ {
+  "dcml_piece": "004 Es ist das Heil uns kommen her",
+  "candidate_bwv": "86.6",
+  "stage": "nomination",
+  "notes_sha256_matches": true,
+  "measures_sha256_matches": true,
+  "music21_riemenschneider_bwv": "86.6",
+  "dcml_notes_without_quarterbeats": 0,
+  "dcml_notes_in_unknown_voices": 0,
+  "attacks": {
+   "S": [
+    43,
+    43,
+    43
+   ],
+   "A": [
+    49,
+    49,
+    49
+   ],
+   "T": [
+    45,
+    45,
+    45
+   ],
+   "B": [
+    49,
+    49,
+    49
+   ]
+  },
+  "attacks_differ": [],
+  "hidden_by_sampling": {
+   "dcml_no_length_notes": 0,
+   "music21_no_length_notes": 0,
+   "dcml_off_grid_notes": 0,
+   "music21_off_grid_notes": 0,
+   "dcml_widest_voice": 1,
+   "music21_widest_voice": 1,
+   "music21_voltas": 0
+  },
+  "music21_parts": [
+   "Soprano",
+   "Alto",
+   "Tenor",
+   "Bass"
+  ],
+  "music21_key_sharps": 4,
+  "music21_time": "4/4",
+  "dcml_key_sharps": 4,
+  "dcml_time": "4/4",
+  "music21_transposed_by": 0,
+  "agree": {
+   "S": [
+    160,
+    160
+   ],
+   "A": [
+    160,
+    160
+   ],
+   "T": [
+    160,
+    160
+   ],
+   "B": [
+    160,
+    160
+   ]
+  },
+  "agree_total": [
+   640,
+   640
+  ],
+  "disagreements": []
+ },
+ {
+  "dcml_piece": "006 Nun lob, mein Seel, den Herren",
+  "candidate_bwv": "17.7",
+  "stage": "nomination",
+  "notes_sha256_matches": true,
+  "measures_sha256_matches": true,
+  "music21_riemenschneider_bwv": "281",
+  "dcml_notes_without_quarterbeats": 0,
+  "dcml_notes_in_unknown_voices": 0,
+  "attacks": {
+   "S": [
+    82,
+    83,
+    82
+   ],
+   "A": [
+    84,
+    87,
+    87
+   ],
+   "T": [
+    86,
+    87,
+    87
+   ],
+   "B": [
+    90,
+    90,
+    90
+   ]
+  },
+  "attacks_differ": [
+   {
+    "voice": "A",
+    "quarter": "12",
+    "midi": 64,
+    "measure": "5",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "A",
+    "quarter": "12",
+    "midi": 66,
+    "measure": "5",
+    "music21_measure": "4",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "A",
+    "quarter": "25/2",
+    "midi": 66,
+    "measure": "5",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "A",
+    "quarter": "25/2",
+    "midi": 64,
+    "measure": "5",
+    "music21_measure": "4",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "S",
+    "quarter": "41",
+    "midi": 68,
+    "measure": "16",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "A",
+    "quarter": "97",
+    "midi": 68,
+    "measure": "35",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "A",
+    "quarter": "97",
+    "midi": 64,
+    "measure": "35",
+    "music21_measure": "33",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "T",
+    "quarter": "97",
+    "midi": 64,
+    "measure": "35",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "T",
+    "quarter": "97",
+    "midi": 56,
+    "measure": "35",
+    "music21_measure": "33",
+    "struck_only_in": "music21"
+   }
+  ],
+  "hidden_by_sampling": {
+   "dcml_no_length_notes": 1,
+   "music21_no_length_notes": 0,
+   "dcml_off_grid_notes": 0,
+   "music21_off_grid_notes": 0,
+   "dcml_widest_voice": 1,
+   "music21_widest_voice": 1,
+   "music21_voltas": 0
+  },
+  "music21_parts": [
+   "Soprano",
+   "Alto",
+   "Tenor",
+   "Bass"
+  ],
+  "music21_key_sharps": 3,
+  "music21_time": "3/4",
+  "dcml_key_sharps": 3,
+  "dcml_time": "3/4",
+  "music21_transposed_by": 0,
+  "agree": {
+   "S": [
+    444,
+    444
+   ],
+   "A": [
+    432,
+    444
+   ],
+   "T": [
+    436,
+    444
+   ],
+   "B": [
+    444,
+    444
+   ]
+  },
+  "agree_total": [
+   1756,
+   1776
+  ],
+  "disagreements": [
+   {
+    "voice": "A",
+    "measure": "5",
+    "kind": "rhythm",
+    "sixteenths": 4,
+    "dcml": [
+     64
+    ],
+    "music21": [
+     66
+    ]
+   },
+   {
+    "voice": "A",
+    "measure": "35",
+    "kind": "other-4-semitones",
+    "sixteenths": 6,
+    "dcml": [
+     68
+    ],
+    "music21": [
+     64
+    ]
+   },
+   {
+    "voice": "A",
+    "measure": "35",
+    "kind": "rhythm",
+    "sixteenths": 2,
+    "dcml": [
+     68
+    ],
+    "music21": [
+     64
+    ]
+   },
+   {
+    "voice": "T",
+    "measure": "35",
+    "kind": "other-8-semitones",
+    "sixteenths": 8,
+    "dcml": [
+     64
+    ],
+    "music21": [
+     56
+    ]
+   }
+  ]
+ },
+ {
+  "dcml_piece": "007 Christus, der ist mein Leben",
+  "candidate_bwv": "281",
+  "stage": "nomination",
+  "notes_sha256_matches": true,
+  "measures_sha256_matches": true,
+  "music21_riemenschneider_bwv": "17.7",
+  "dcml_notes_without_quarterbeats": 0,
+  "dcml_notes_in_unknown_voices": 0,
+  "attacks": {
+   "S": [
+    26,
+    26,
+    26
+   ],
+   "A": [
+    31,
+    32,
+    34
+   ],
+   "T": [
+    29,
+    29,
+    31
+   ],
+   "B": [
+    34,
+    34,
+    34
+   ]
+  },
+  "attacks_differ": [
+   {
+    "voice": "A",
+    "quarter": "17",
+    "midi": 69,
+    "measure": "6",
+    "music21_measure": "5",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "A",
+    "quarter": "18",
+    "midi": 67,
+    "measure": "6",
+    "music21_measure": "5",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "A",
+    "quarter": "75/4",
+    "midi": 74,
+    "measure": "6",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "A",
+    "quarter": "75/4",
+    "midi": 70,
+    "measure": "6",
+    "music21_measure": "5",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "T",
+    "quarter": "19",
+    "midi": 64,
+    "measure": "6",
+    "music21_measure": "5",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "T",
+    "quarter": "21",
+    "midi": 60,
+    "measure": "7",
+    "music21_measure": "6",
+    "struck_only_in": "music21"
+   }
+  ],
+  "hidden_by_sampling": {
+   "dcml_no_length_notes": 0,
+   "music21_no_length_notes": 0,
+   "dcml_off_grid_notes": 0,
+   "music21_off_grid_notes": 0,
+   "dcml_widest_voice": 1,
+   "music21_widest_voice": 1,
+   "music21_voltas": 0
+  },
+  "music21_parts": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "music21_key_sharps": -1,
+  "music21_time": "4/4",
+  "dcml_key_sharps": -1,
+  "dcml_time": "4/4",
+  "music21_transposed_by": 0,
+  "agree": {
+   "S": [
+    124,
+    124
+   ],
+   "A": [
+    123,
+    124
+   ],
+   "T": [
+    124,
+    124
+   ],
+   "B": [
+    124,
+    124
+   ]
+  },
+  "agree_total": [
+   495,
+   496
+  ],
+  "disagreements": [
+   {
+    "voice": "A",
+    "measure": "6",
+    "kind": "other-4-semitones",
+    "sixteenths": 1,
+    "dcml": [
+     74
+    ],
+    "music21": [
+     70
+    ]
+   }
+  ]
+ },
+ {
+  "dcml_piece": "008 Freuet euch, ihr Christen alle",
+  "candidate_bwv": "40.8",
+  "stage": "nomination",
+  "notes_sha256_matches": true,
+  "measures_sha256_matches": true,
+  "music21_riemenschneider_bwv": "40.8",
+  "dcml_notes_without_quarterbeats": 0,
+  "dcml_notes_in_unknown_voices": 0,
+  "attacks": {
+   "S": [
+    72,
+    76,
+    76
+   ],
+   "A": [
+    89,
+    89,
+    89
+   ],
+   "T": [
+    84,
+    84,
+    84
+   ],
+   "B": [
+    109,
+    109,
+    109
+   ]
+  },
+  "attacks_differ": [
+   {
+    "voice": "S",
+    "quarter": "27/2",
+    "midi": 68,
+    "measure": "4",
+    "music21_measure": "4",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "S",
+    "quarter": "55/4",
+    "midi": 68,
+    "measure": "4",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "S",
+    "quarter": "43/2",
+    "midi": 65,
+    "measure": "6",
+    "music21_measure": "6",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "S",
+    "quarter": "87/4",
+    "midi": 67,
+    "measure": "6",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "S",
+    "quarter": "123/2",
+    "midi": 68,
+    "measure": "16",
+    "music21_measure": "16",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "S",
+    "quarter": "247/4",
+    "midi": 68,
+    "measure": "16",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "S",
+    "quarter": "64",
+    "midi": 68,
+    "measure": "17",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "S",
+    "quarter": "64",
+    "midi": 63,
+    "measure": "17",
+    "music21_measure": "17",
+    "struck_only_in": "music21"
+   }
+  ],
+  "hidden_by_sampling": {
+   "dcml_no_length_notes": 0,
+   "music21_no_length_notes": 0,
+   "dcml_off_grid_notes": 0,
+   "music21_off_grid_notes": 0,
+   "dcml_widest_voice": 1,
+   "music21_widest_voice": 1,
+   "music21_voltas": 0
+  },
+  "music21_parts": [
+   "Soprano",
+   "Alto",
+   "Tenor",
+   "Bass"
+  ],
+  "music21_key_sharps": -3,
+  "music21_time": "4/4",
+  "dcml_key_sharps": -3,
+  "dcml_time": "4/4",
+  "music21_transposed_by": 0,
+  "agree": {
+   "S": [
+    312,
+    320
+   ],
+   "A": [
+    320,
+    320
+   ],
+   "T": [
+    320,
+    320
+   ],
+   "B": [
+    320,
+    320
+   ]
+  },
+  "agree_total": [
+   1272,
+   1280
+  ],
+  "disagreements": [
+   {
+    "voice": "S",
+    "measure": "4",
+    "kind": "rhythm",
+    "sixteenths": 1,
+    "dcml": [
+     70
+    ],
+    "music21": [
+     68
+    ]
+   },
+   {
+    "voice": "S",
+    "measure": "6",
+    "kind": "rhythm",
+    "sixteenths": 2,
+    "dcml": [
+     67
+    ],
+    "music21": [
+     65
+    ]
+   },
+   {
+    "voice": "S",
+    "measure": "16",
+    "kind": "rhythm",
+    "sixteenths": 1,
+    "dcml": [
+     70
+    ],
+    "music21": [
+     68
+    ]
+   },
+   {
+    "voice": "S",
+    "measure": "17",
+    "kind": "rhythm",
+    "sixteenths": 4,
+    "dcml": [
+     68
+    ],
+    "music21": [
+     63
+    ]
+   }
+  ]
+ },
+ {
+  "dcml_piece": "010 Aus tiefer Not schrei ich zu dir",
+  "candidate_bwv": "38.6",
+  "stage": "nomination",
+  "notes_sha256_matches": true,
+  "measures_sha256_matches": true,
+  "music21_riemenschneider_bwv": "38.6",
+  "dcml_notes_without_quarterbeats": 0,
+  "dcml_notes_in_unknown_voices": 0,
+  "attacks": {
+   "S": [
+    43,
+    43,
+    43
+   ],
+   "A": [
+    44,
+    46,
+    46
+   ],
+   "T": [
+    46,
+    46,
+    46
+   ],
+   "B": [
+    47,
+    47,
+    47
+   ]
+  },
+  "attacks_differ": [
+   {
+    "voice": "A",
+    "quarter": "10",
+    "midi": 67,
+    "measure": "3",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "A",
+    "quarter": "10",
+    "midi": 68,
+    "measure": "3",
+    "music21_measure": "3",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "A",
+    "quarter": "14",
+    "midi": 67,
+    "measure": "4",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "A",
+    "quarter": "14",
+    "midi": 72,
+    "measure": "4",
+    "music21_measure": "4",
+    "struck_only_in": "music21"
+   }
+  ],
+  "hidden_by_sampling": {
+   "dcml_no_length_notes": 0,
+   "music21_no_length_notes": 0,
+   "dcml_off_grid_notes": 0,
+   "music21_off_grid_notes": 0,
+   "dcml_widest_voice": 1,
+   "music21_widest_voice": 1,
+   "music21_voltas": 0
+  },
+  "music21_parts": [
+   "Soprano",
+   "Alto",
+   "Tenor",
+   "Bass"
+  ],
+  "music21_key_sharps": 0,
+  "music21_time": "4/4",
+  "dcml_key_sharps": 0,
+  "dcml_time": "4/4",
+  "music21_transposed_by": 0,
+  "agree": {
+   "S": [
+    208,
+    208
+   ],
+   "A": [
+    196,
+    208
+   ],
+   "T": [
+    208,
+    208
+   ],
+   "B": [
+    208,
+    208
+   ]
+  },
+  "agree_total": [
+   820,
+   832
+  ],
+  "disagreements": [
+   {
+    "voice": "A",
+    "measure": "3",
+    "kind": "semitone",
+    "sixteenths": 8,
+    "dcml": [
+     67
+    ],
+    "music21": [
+     68
+    ]
+   },
+   {
+    "voice": "A",
+    "measure": "4",
+    "kind": "other-5-semitones",
+    "sixteenths": 4,
+    "dcml": [
+     67
+    ],
+    "music21": [
+     72
+    ]
+   }
+  ]
+ },
+ {
+  "dcml_piece": "012 Puer natus in Bethlehem",
+  "candidate_bwv": "65.2",
+  "stage": "nomination",
+  "notes_sha256_matches": true,
+  "measures_sha256_matches": true,
+  "music21_riemenschneider_bwv": "65.2",
+  "dcml_notes_without_quarterbeats": 0,
+  "dcml_notes_in_unknown_voices": 0,
+  "attacks": {
+   "S": [
+    33,
+    33,
+    33
+   ],
+   "A": [
+    33,
+    33,
+    33
+   ],
+   "T": [
+    35,
+    35,
+    36
+   ],
+   "B": [
+    40,
+    43,
+    42
+   ]
+  },
+  "attacks_differ": [
+   {
+    "voice": "B",
+    "quarter": "34",
+    "midi": 53,
+    "measure": "13",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "T",
+    "quarter": "38",
+    "midi": 59,
+    "measure": "14",
+    "music21_measure": "13",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "B",
+    "quarter": "38",
+    "midi": 43,
+    "measure": "14",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "B",
+    "quarter": "38",
+    "midi": 54,
+    "measure": "14",
+    "music21_measure": "13",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "B",
+    "quarter": "39",
+    "midi": 55,
+    "measure": "14",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "B",
+    "quarter": "39",
+    "midi": 56,
+    "measure": "14",
+    "music21_measure": "13",
+    "struck_only_in": "music21"
+   }
+  ],
+  "hidden_by_sampling": {
+   "dcml_no_length_notes": 0,
+   "music21_no_length_notes": 0,
+   "dcml_off_grid_notes": 0,
+   "music21_off_grid_notes": 0,
+   "dcml_widest_voice": 1,
+   "music21_widest_voice": 1,
+   "music21_voltas": 0
+  },
+  "music21_parts": [
+   "Soprano",
+   "Alto",
+   "Tenor",
+   "Bass"
+  ],
+  "music21_key_sharps": 0,
+  "music21_time": "3/4",
+  "dcml_key_sharps": 0,
+  "dcml_time": "3/4",
+  "music21_transposed_by": 0,
+  "agree": {
+   "S": [
+    192,
+    192
+   ],
+   "A": [
+    192,
+    192
+   ],
+   "T": [
+    188,
+    192
+   ],
+   "B": [
+    184,
+    192
+   ]
+  },
+  "agree_total": [
+   756,
+   768
+  ],
+  "disagreements": [
+   {
+    "voice": "T",
+    "measure": "14",
+    "kind": "rhythm",
+    "sixteenths": 2,
+    "dcml": [
+     55
+    ],
+    "music21": [
+     59
+    ]
+   },
+   {
+    "voice": "T",
+    "measure": "14",
+    "kind": "other-4-semitones",
+    "sixteenths": 2,
+    "dcml": [
+     55
+    ],
+    "music21": [
+     59
+    ]
+   },
+   {
+    "voice": "B",
+    "measure": "14",
+    "kind": "other-11-semitones",
+    "sixteenths": 4,
+    "dcml": [
+     43
+    ],
+    "music21": [
+     54
+    ]
+   },
+   {
+    "voice": "B",
+    "measure": "14",
+    "kind": "semitone",
+    "sixteenths": 4,
+    "dcml": [
+     55
+    ],
+    "music21": [
+     56
+    ]
+   }
+  ]
+ },
+ {
+  "dcml_piece": "013 Allein zu dir, Herr Jesu Christ",
+  "candidate_bwv": "33.6",
+  "stage": "nomination",
+  "notes_sha256_matches": true,
+  "measures_sha256_matches": true,
+  "music21_riemenschneider_bwv": "33.6",
+  "dcml_notes_without_quarterbeats": 0,
+  "dcml_notes_in_unknown_voices": 0,
+  "attacks": {
+   "S": [
+    71,
+    71,
+    71
+   ],
+   "A": [
+    71,
+    71,
+    71
+   ],
+   "T": [
+    82,
+    82,
+    82
+   ],
+   "B": [
+    78,
+    78,
+    79
+   ]
+  },
+  "attacks_differ": [
+   {
+    "voice": "B",
+    "quarter": "49",
+    "midi": 53,
+    "measure": "15",
+    "music21_measure": "13",
+    "struck_only_in": "music21"
+   }
+  ],
+  "hidden_by_sampling": {
+   "dcml_no_length_notes": 0,
+   "music21_no_length_notes": 0,
+   "dcml_off_grid_notes": 0,
+   "music21_off_grid_notes": 0,
+   "dcml_widest_voice": 1,
+   "music21_widest_voice": 1,
+   "music21_voltas": 0
+  },
+  "music21_parts": [
+   "Soprano",
+   "Alto",
+   "Tenor",
+   "Bass"
+  ],
+  "music21_key_sharps": 0,
+  "music21_time": "4/4",
+  "dcml_key_sharps": 0,
+  "dcml_time": "4/4",
+  "music21_transposed_by": 0,
+  "agree": {
+   "S": [
+    252,
+    252
+   ],
+   "A": [
+    252,
+    252
+   ],
+   "T": [
+    252,
+    252
+   ],
+   "B": [
+    252,
+    252
+   ]
+  },
+  "agree_total": [
+   1008,
+   1008
+  ],
+  "disagreements": []
+ },
+ {
+  "dcml_piece": "014 O Herre Gott, dein göttlich Wort",
+  "candidate_bwv": "184.5",
+  "stage": "nomination",
+  "notes_sha256_matches": true,
+  "measures_sha256_matches": true,
+  "music21_riemenschneider_bwv": "184.5",
+  "dcml_notes_without_quarterbeats": 0,
+  "dcml_notes_in_unknown_voices": 0,
+  "attacks": {
+   "S": [
+    54,
+    54,
+    54
+   ],
+   "A": [
+    38,
+    55,
+    63
+   ],
+   "T": [
+    40,
+    64,
+    56
+   ],
+   "B": [
+    54,
+    61,
+    64
+   ]
+  },
+  "attacks_differ": [
+   {
+    "voice": "B",
+    "quarter": "17/2",
+    "midi": 48,
+    "measure": "3",
+    "music21_measure": "2",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "A",
+    "quarter": "10",
+    "midi": 64,
+    "measure": "4",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "A",
+    "quarter": "10",
+    "midi": 55,
+    "measure": "4",
+    "music21_measure": "3",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "T",
+    "quarter": "10",
+    "midi": 55,
+    "measure": "4",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "T",
+    "quarter": "10",
+    "midi": 52,
+    "measure": "4",
+    "music21_measure": "3",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "A",
+    "quarter": "21/2",
+    "midi": 57,
+    "measure": "4",
+    "music21_measure": "3",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "T",
+    "quarter": "21/2",
+    "midi": 57,
+    "measure": "4",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "A",
+    "quarter": "11",
+    "midi": 62,
+    "measure": "4",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "A",
+    "quarter": "11",
+    "midi": 59,
+    "measure": "4",
+    "music21_measure": "3",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "T",
+    "quarter": "11",
+    "midi": 59,
+    "measure": "4",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "T",
+    "quarter": "11",
+    "midi": 50,
+    "measure": "4",
+    "music21_measure": "3",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "A",
+    "quarter": "23/2",
+    "midi": 64,
+    "measure": "4",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "A",
+    "quarter": "23/2",
+    "midi": 60,
+    "measure": "4",
+    "music21_measure": "3",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "T",
+    "quarter": "23/2",
+    "midi": 60,
+    "measure": "4",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "T",
+    "quarter": "23/2",
+    "midi": 52,
+    "measure": "4",
+    "music21_measure": "3",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "A",
+    "quarter": "12",
+    "midi": 66,
+    "measure": "4",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "A",
+    "quarter": "12",
+    "midi": 62,
+    "measure": "4",
+    "music21_measure": "3",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "T",
+    "quarter": "12",
+    "midi": 62,
+    "measure": "4",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "T",
+    "quarter": "12",
+    "midi": 54,
+    "measure": "4",
+    "music21_measure": "3",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "A",
+    "quarter": "13",
+    "midi": 67,
+    "measure": "5",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "A",
+    "quarter": "13",
+    "midi": 60,
+    "measure": "5",
+    "music21_measure": "4",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "T",
+    "quarter": "13",
+    "midi": 60,
+    "measure": "5",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "T",
+    "quarter": "13",
+    "midi": 55,
+    "measure": "5",
+    "music21_measure": "4",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "A",
+    "quarter": "27/2",
+    "midi": 62,
+    "measure": "5",
+    "music21_measure": "4",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "T",
+    "quarter": "27/2",
+    "midi": 62,
+    "measure": "5",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "A",
+    "quarter": "14",
+    "midi": 64,
+    "measure": "5",
+    "music21_measure": "4",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "T",
+    "quarter": "14",
+    "midi": 64,
+    "measure": "5",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "A",
+    "quarter": "15",
+    "midi": 57,
+    "measure": "5",
+    "music21_measure": "4",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "T",
+    "quarter": "15",
+    "midi": 57,
+    "measure": "5",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "A",
+    "quarter": "31/2",
+    "midi": 59,
+    "measure": "5",
+    "music21_measure": "4",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "T",
+    "quarter": "31/2",
+    "midi": 59,
+    "measure": "5",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "A",
+    "quarter": "16",
+    "midi": 66,
+    "measure": "5",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "A",
+    "quarter": "16",
+    "midi": 60,
+    "measure": "5",
+    "music21_measure": "4",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "T",
+    "quarter": "16",
+    "midi": 60,
+    "measure": "5",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "T",
+    "quarter": "16",
+    "midi": 54,
+    "measure": "5",
+    "music21_measure": "4",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "A",
+    "quarter": "17",
+    "midi": 62,
+    "measure": "6",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "A",
+    "quarter": "17",
+    "midi": 59,
+    "measure": "6",
+    "music21_measure": "5",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "T",
+    "quarter": "17",
+    "midi": 59,
+    "measure": "6",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "T",
+    "quarter": "17",
+    "midi": 50,
+    "measure": "6",
+    "music21_measure": "5",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "B",
+    "quarter": "59/2",
+    "midi": 47,
+    "measure": "10",
+    "music21_measure": "8",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "B",
+    "quarter": "35",
+    "midi": 50,
+    "measure": "11",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "B",
+    "quarter": "35",
+    "midi": 38,
+    "measure": "11",
+    "music21_measure": "9",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "T",
+    "quarter": "39",
+    "midi": 57,
+    "measure": "12",
+    "music21_measure": "10",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "A",
+    "quarter": "89/2",
+    "midi": 64,
+    "measure": "13",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "A",
+    "quarter": "45",
+    "midi": 66,
+    "measure": "14",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "A",
+    "quarter": "45",
+    "midi": 62,
+    "measure": "14",
+    "music21_measure": "12",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "T",
+    "quarter": "45",
+    "midi": 59,
+    "measure": "14",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "T",
+    "quarter": "45",
+    "midi": 54,
+    "measure": "14",
+    "music21_measure": "12",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "A",
+    "quarter": "46",
+    "midi": 67,
+    "measure": "14",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "A",
+    "quarter": "46",
+    "midi": 55,
+    "measure": "14",
+    "music21_measure": "12",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "T",
+    "quarter": "46",
+    "midi": 52,
+    "measure": "14",
+    "music21_measure": "12",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "B",
+    "quarter": "46",
+    "midi": 52,
+    "measure": "14",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "B",
+    "quarter": "46",
+    "midi": 40,
+    "measure": "14",
+    "music21_measure": "12",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "A",
+    "quarter": "93/2",
+    "midi": 69,
+    "measure": "14",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "A",
+    "quarter": "93/2",
+    "midi": 57,
+    "measure": "14",
+    "music21_measure": "12",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "T",
+    "quarter": "93/2",
+    "midi": 57,
+    "measure": "14",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "B",
+    "quarter": "93/2",
+    "midi": 54,
+    "measure": "14",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "B",
+    "quarter": "93/2",
+    "midi": 42,
+    "measure": "14",
+    "music21_measure": "12",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "A",
+    "quarter": "47",
+    "midi": 62,
+    "measure": "14",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "A",
+    "quarter": "47",
+    "midi": 59,
+    "measure": "14",
+    "music21_measure": "12",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "T",
+    "quarter": "47",
+    "midi": 59,
+    "measure": "14",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "T",
+    "quarter": "47",
+    "midi": 50,
+    "measure": "14",
+    "music21_measure": "12",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "B",
+    "quarter": "47",
+    "midi": 55,
+    "measure": "14",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "B",
+    "quarter": "47",
+    "midi": 43,
+    "measure": "14",
+    "music21_measure": "12",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "A",
+    "quarter": "95/2",
+    "midi": 64,
+    "measure": "14",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "A",
+    "quarter": "95/2",
+    "midi": 60,
+    "measure": "14",
+    "music21_measure": "12",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "T",
+    "quarter": "95/2",
+    "midi": 60,
+    "measure": "14",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "T",
+    "quarter": "95/2",
+    "midi": 52,
+    "measure": "14",
+    "music21_measure": "12",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "A",
+    "quarter": "48",
+    "midi": 66,
+    "measure": "14",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "A",
+    "quarter": "48",
+    "midi": 62,
+    "measure": "14",
+    "music21_measure": "12",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "T",
+    "quarter": "48",
+    "midi": 62,
+    "measure": "14",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "T",
+    "quarter": "48",
+    "midi": 54,
+    "measure": "14",
+    "music21_measure": "12",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "B",
+    "quarter": "48",
+    "midi": 54,
+    "measure": "14",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "B",
+    "quarter": "48",
+    "midi": 42,
+    "measure": "14",
+    "music21_measure": "12",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "A",
+    "quarter": "49",
+    "midi": 67,
+    "measure": "15",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "A",
+    "quarter": "49",
+    "midi": 60,
+    "measure": "15",
+    "music21_measure": "13",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "T",
+    "quarter": "49",
+    "midi": 60,
+    "measure": "15",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "T",
+    "quarter": "49",
+    "midi": 55,
+    "measure": "15",
+    "music21_measure": "13",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "B",
+    "quarter": "49",
+    "midi": 52,
+    "measure": "15",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "B",
+    "quarter": "49",
+    "midi": 40,
+    "measure": "15",
+    "music21_measure": "13",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "A",
+    "quarter": "99/2",
+    "midi": 62,
+    "measure": "15",
+    "music21_measure": "13",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "T",
+    "quarter": "99/2",
+    "midi": 62,
+    "measure": "15",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "B",
+    "quarter": "99/2",
+    "midi": 52,
+    "measure": "15",
+    "music21_measure": "13",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "A",
+    "quarter": "50",
+    "midi": 64,
+    "measure": "15",
+    "music21_measure": "13",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "T",
+    "quarter": "50",
+    "midi": 64,
+    "measure": "15",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "A",
+    "quarter": "51",
+    "midi": 57,
+    "measure": "15",
+    "music21_measure": "13",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "T",
+    "quarter": "51",
+    "midi": 57,
+    "measure": "15",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "A",
+    "quarter": "103/2",
+    "midi": 59,
+    "measure": "15",
+    "music21_measure": "13",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "T",
+    "quarter": "103/2",
+    "midi": 59,
+    "measure": "15",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "A",
+    "quarter": "52",
+    "midi": 66,
+    "measure": "15",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "A",
+    "quarter": "52",
+    "midi": 60,
+    "measure": "15",
+    "music21_measure": "13",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "T",
+    "quarter": "52",
+    "midi": 60,
+    "measure": "15",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "T",
+    "quarter": "52",
+    "midi": 54,
+    "measure": "15",
+    "music21_measure": "13",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "A",
+    "quarter": "53",
+    "midi": 62,
+    "measure": "16",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "A",
+    "quarter": "53",
+    "midi": 59,
+    "measure": "16",
+    "music21_measure": "14",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "T",
+    "quarter": "53",
+    "midi": 59,
+    "measure": "16",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "T",
+    "quarter": "53",
+    "midi": 50,
+    "measure": "16",
+    "music21_measure": "14",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "B",
+    "quarter": "53",
+    "midi": 43,
+    "measure": "16",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "B",
+    "quarter": "53",
+    "midi": 50,
+    "measure": "16",
+    "music21_measure": "14",
+    "struck_only_in": "music21"
+   }
+  ],
+  "hidden_by_sampling": {
+   "dcml_no_length_notes": 0,
+   "music21_no_length_notes": 0,
+   "dcml_off_grid_notes": 0,
+   "music21_off_grid_notes": 0,
+   "dcml_widest_voice": 1,
+   "music21_widest_voice": 1,
+   "music21_voltas": 0
+  },
+  "music21_parts": [
+   "Soprano",
+   "Alto",
+   "Tenor",
+   "Bass"
+  ],
+  "music21_key_sharps": 2,
+  "music21_time": "4/4",
+  "dcml_key_sharps": 1,
+  "dcml_time": "4/4",
+  "music21_transposed_by": 7,
+  "agree": {
+   "S": [
+    224,
+    224
+   ],
+   "A": [
+    138,
+    224
+   ],
+   "T": [
+    140,
+    224
+   ],
+   "B": [
+    190,
+    224
+   ]
+  },
+  "agree_total": [
+   692,
+   896
+  ],
+  "disagreements": [
+   {
+    "voice": "B",
+    "measure": "3",
+    "kind": "rhythm",
+    "sixteenths": 2,
+    "dcml": [
+     50
+    ],
+    "music21": [
+     48
+    ]
+   },
+   {
+    "voice": "A",
+    "measure": "4",
+    "kind": "other-9-semitones",
+    "sixteenths": 2,
+    "dcml": [
+     64
+    ],
+    "music21": [
+     55
+    ]
+   },
+   {
+    "voice": "A",
+    "measure": "4",
+    "kind": "other-7-semitones",
+    "sixteenths": 2,
+    "dcml": [
+     64
+    ],
+    "music21": [
+     57
+    ]
+   },
+   {
+    "voice": "A",
+    "measure": "4",
+    "kind": "other-3-semitones",
+    "sixteenths": 2,
+    "dcml": [
+     62
+    ],
+    "music21": [
+     59
+    ]
+   },
+   {
+    "voice": "A",
+    "measure": "4",
+    "kind": "other-4-semitones",
+    "sixteenths": 6,
+    "dcml": [
+     64
+    ],
+    "music21": [
+     60
+    ]
+   },
+   {
+    "voice": "T",
+    "measure": "4",
+    "kind": "other-3-semitones",
+    "sixteenths": 2,
+    "dcml": [
+     55
+    ],
+    "music21": [
+     52
+    ]
+   },
+   {
+    "voice": "T",
+    "measure": "4",
+    "kind": "other-5-semitones",
+    "sixteenths": 2,
+    "dcml": [
+     57
+    ],
+    "music21": [
+     52
+    ]
+   },
+   {
+    "voice": "T",
+    "measure": "4",
+    "kind": "other-9-semitones",
+    "sixteenths": 2,
+    "dcml": [
+     59
+    ],
+    "music21": [
+     50
+    ]
+   },
+   {
+    "voice": "T",
+    "measure": "4",
+    "kind": "other-8-semitones",
+    "sixteenths": 6,
+    "dcml": [
+     60
+    ],
+    "music21": [
+     52
+    ]
+   },
+   {
+    "voice": "A",
+    "measure": "5",
+    "kind": "other-7-semitones",
+    "sixteenths": 2,
+    "dcml": [
+     67
+    ],
+    "music21": [
+     60
+    ]
+   },
+   {
+    "voice": "A",
+    "measure": "5",
+    "kind": "other-5-semitones",
+    "sixteenths": 2,
+    "dcml": [
+     67
+    ],
+    "music21": [
+     62
+    ]
+   },
+   {
+    "voice": "A",
+    "measure": "5",
+    "kind": "other-3-semitones",
+    "sixteenths": 4,
+    "dcml": [
+     67
+    ],
+    "music21": [
+     64
+    ]
+   },
+   {
+    "voice": "A",
+    "measure": "5",
+    "kind": "other-10-semitones",
+    "sixteenths": 2,
+    "dcml": [
+     67
+    ],
+    "music21": [
+     57
+    ]
+   },
+   {
+    "voice": "A",
+    "measure": "5",
+    "kind": "other-8-semitones",
+    "sixteenths": 2,
+    "dcml": [
+     67
+    ],
+    "music21": [
+     59
+    ]
+   },
+   {
+    "voice": "A",
+    "measure": "5",
+    "kind": "other-6-semitones",
+    "sixteenths": 4,
+    "dcml": [
+     66
+    ],
+    "music21": [
+     60
+    ]
+   },
+   {
+    "voice": "T",
+    "measure": "5",
+    "kind": "other-5-semitones",
+    "sixteenths": 2,
+    "dcml": [
+     60
+    ],
+    "music21": [
+     55
+    ]
+   },
+   {
+    "voice": "T",
+    "measure": "5",
+    "kind": "other-7-semitones",
+    "sixteenths": 2,
+    "dcml": [
+     62
+    ],
+    "music21": [
+     55
+    ]
+   },
+   {
+    "voice": "T",
+    "measure": "5",
+    "kind": "other-9-semitones",
+    "sixteenths": 4,
+    "dcml": [
+     64
+    ],
+    "music21": [
+     55
+    ]
+   },
+   {
+    "voice": "T",
+    "measure": "5",
+    "kind": "other-2-semitones",
+    "sixteenths": 2,
+    "dcml": [
+     57
+    ],
+    "music21": [
+     55
+    ]
+   },
+   {
+    "voice": "T",
+    "measure": "5",
+    "kind": "other-4-semitones",
+    "sixteenths": 2,
+    "dcml": [
+     59
+    ],
+    "music21": [
+     55
+    ]
+   },
+   {
+    "voice": "T",
+    "measure": "5",
+    "kind": "other-6-semitones",
+    "sixteenths": 4,
+    "dcml": [
+     60
+    ],
+    "music21": [
+     54
+    ]
+   },
+   {
+    "voice": "A",
+    "measure": "6",
+    "kind": "other-3-semitones",
+    "sixteenths": 10,
+    "dcml": [
+     62
+    ],
+    "music21": [
+     59
+    ]
+   },
+   {
+    "voice": "A",
+    "measure": "6",
+    "kind": "rhythm",
+    "sixteenths": 2,
+    "dcml": [
+     62
+    ],
+    "music21": [
+     59
+    ]
+   },
+   {
+    "voice": "T",
+    "measure": "6",
+    "kind": "other-9-semitones",
+    "sixteenths": 10,
+    "dcml": [
+     59
+    ],
+    "music21": [
+     50
+    ]
+   },
+   {
+    "voice": "T",
+    "measure": "6",
+    "kind": "rhythm",
+    "sixteenths": 2,
+    "dcml": [
+     59
+    ],
+    "music21": [
+     50
+    ]
+   },
+   {
+    "voice": "B",
+    "measure": "10",
+    "kind": "rhythm",
+    "sixteenths": 2,
+    "dcml": [
+     49
+    ],
+    "music21": [
+     47
+    ]
+   },
+   {
+    "voice": "B",
+    "measure": "11",
+    "kind": "octave",
+    "sixteenths": 4,
+    "dcml": [
+     50
+    ],
+    "music21": [
+     38
+    ]
+   },
+   {
+    "voice": "A",
+    "measure": "13",
+    "kind": "other-2-semitones",
+    "sixteenths": 2,
+    "dcml": [
+     64
+    ],
+    "music21": [
+     62
+    ]
+   },
+   {
+    "voice": "A",
+    "measure": "14",
+    "kind": "other-4-semitones",
+    "sixteenths": 10,
+    "dcml": [
+     66
+    ],
+    "music21": [
+     62
+    ]
+   },
+   {
+    "voice": "A",
+    "measure": "14",
+    "kind": "octave",
+    "sixteenths": 4,
+    "dcml": [
+     67
+    ],
+    "music21": [
+     55
+    ]
+   },
+   {
+    "voice": "A",
+    "measure": "14",
+    "kind": "other-3-semitones",
+    "sixteenths": 2,
+    "dcml": [
+     62
+    ],
+    "music21": [
+     59
+    ]
+   },
+   {
+    "voice": "T",
+    "measure": "14",
+    "kind": "other-5-semitones",
+    "sixteenths": 6,
+    "dcml": [
+     59
+    ],
+    "music21": [
+     54
+    ]
+   },
+   {
+    "voice": "T",
+    "measure": "14",
+    "kind": "other-7-semitones",
+    "sixteenths": 2,
+    "dcml": [
+     59
+    ],
+    "music21": [
+     52
+    ]
+   },
+   {
+    "voice": "T",
+    "measure": "14",
+    "kind": "other-9-semitones",
+    "sixteenths": 2,
+    "dcml": [
+     59
+    ],
+    "music21": [
+     50
+    ]
+   },
+   {
+    "voice": "T",
+    "measure": "14",
+    "kind": "other-8-semitones",
+    "sixteenths": 6,
+    "dcml": [
+     60
+    ],
+    "music21": [
+     52
+    ]
+   },
+   {
+    "voice": "B",
+    "measure": "14",
+    "kind": "octave",
+    "sixteenths": 12,
+    "dcml": [
+     52
+    ],
+    "music21": [
+     40
+    ]
+   },
+   {
+    "voice": "A",
+    "measure": "15",
+    "kind": "other-7-semitones",
+    "sixteenths": 2,
+    "dcml": [
+     67
+    ],
+    "music21": [
+     60
+    ]
+   },
+   {
+    "voice": "A",
+    "measure": "15",
+    "kind": "other-5-semitones",
+    "sixteenths": 2,
+    "dcml": [
+     67
+    ],
+    "music21": [
+     62
+    ]
+   },
+   {
+    "voice": "A",
+    "measure": "15",
+    "kind": "other-3-semitones",
+    "sixteenths": 4,
+    "dcml": [
+     67
+    ],
+    "music21": [
+     64
+    ]
+   },
+   {
+    "voice": "A",
+    "measure": "15",
+    "kind": "other-10-semitones",
+    "sixteenths": 2,
+    "dcml": [
+     67
+    ],
+    "music21": [
+     57
+    ]
+   },
+   {
+    "voice": "A",
+    "measure": "15",
+    "kind": "other-8-semitones",
+    "sixteenths": 2,
+    "dcml": [
+     67
+    ],
+    "music21": [
+     59
+    ]
+   },
+   {
+    "voice": "A",
+    "measure": "15",
+    "kind": "other-6-semitones",
+    "sixteenths": 4,
+    "dcml": [
+     66
+    ],
+    "music21": [
+     60
+    ]
+   },
+   {
+    "voice": "T",
+    "measure": "15",
+    "kind": "other-5-semitones",
+    "sixteenths": 2,
+    "dcml": [
+     60
+    ],
+    "music21": [
+     55
+    ]
+   },
+   {
+    "voice": "T",
+    "measure": "15",
+    "kind": "other-7-semitones",
+    "sixteenths": 2,
+    "dcml": [
+     62
+    ],
+    "music21": [
+     55
+    ]
+   },
+   {
+    "voice": "T",
+    "measure": "15",
+    "kind": "other-9-semitones",
+    "sixteenths": 4,
+    "dcml": [
+     64
+    ],
+    "music21": [
+     55
+    ]
+   },
+   {
+    "voice": "T",
+    "measure": "15",
+    "kind": "other-2-semitones",
+    "sixteenths": 2,
+    "dcml": [
+     57
+    ],
+    "music21": [
+     55
+    ]
+   },
+   {
+    "voice": "T",
+    "measure": "15",
+    "kind": "other-4-semitones",
+    "sixteenths": 2,
+    "dcml": [
+     59
+    ],
+    "music21": [
+     55
+    ]
+   },
+   {
+    "voice": "T",
+    "measure": "15",
+    "kind": "other-6-semitones",
+    "sixteenths": 4,
+    "dcml": [
+     60
+    ],
+    "music21": [
+     54
+    ]
+   },
+   {
+    "voice": "B",
+    "measure": "15",
+    "kind": "rhythm",
+    "sixteenths": 2,
+    "dcml": [
+     52
+    ],
+    "music21": [
+     40
+    ]
+   },
+   {
+    "voice": "A",
+    "measure": "16",
+    "kind": "other-3-semitones",
+    "sixteenths": 12,
+    "dcml": [
+     62
+    ],
+    "music21": [
+     59
+    ]
+   },
+   {
+    "voice": "T",
+    "measure": "16",
+    "kind": "other-9-semitones",
+    "sixteenths": 12,
+    "dcml": [
+     59
+    ],
+    "music21": [
+     50
+    ]
+   },
+   {
+    "voice": "B",
+    "measure": "16",
+    "kind": "other-7-semitones",
+    "sixteenths": 12,
+    "dcml": [
+     43
+    ],
+    "music21": [
+     50
+    ]
+   }
+  ]
+ },
+ {
+  "dcml_piece": "015 Christ lag in Todesbanden",
+  "candidate_bwv": "277",
+  "stage": "nomination",
+  "notes_sha256_matches": true,
+  "measures_sha256_matches": true,
+  "music21_riemenschneider_bwv": "277",
+  "dcml_notes_without_quarterbeats": 0,
+  "dcml_notes_in_unknown_voices": 0,
+  "attacks": {
+   "S": [
+    51,
+    51,
+    51
+   ],
+   "A": [
+    54,
+    54,
+    59
+   ],
+   "T": [
+    64,
+    64,
+    66
+   ],
+   "B": [
+    51,
+    61,
+    61
+   ]
+  },
+  "attacks_differ": [
+   {
+    "voice": "A",
+    "quarter": "5",
+    "midi": 71,
+    "measure": "3",
+    "music21_measure": "2",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "A",
+    "quarter": "9",
+    "midi": 64,
+    "measure": "4",
+    "music21_measure": "3",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "T",
+    "quarter": "22",
+    "midi": 65,
+    "measure": "7",
+    "music21_measure": "6",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "A",
+    "quarter": "26",
+    "midi": 70,
+    "measure": "8",
+    "music21_measure": "7",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "A",
+    "quarter": "29",
+    "midi": 64,
+    "measure": "9",
+    "music21_measure": "8",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "T",
+    "quarter": "29",
+    "midi": 59,
+    "measure": "9",
+    "music21_measure": "8",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "A",
+    "quarter": "33",
+    "midi": 65,
+    "measure": "10",
+    "music21_measure": "9",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "B",
+    "quarter": "34",
+    "midi": 53,
+    "measure": "10",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "B",
+    "quarter": "34",
+    "midi": 41,
+    "measure": "10",
+    "music21_measure": "9",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "B",
+    "quarter": "69/2",
+    "midi": 55,
+    "measure": "10",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "B",
+    "quarter": "69/2",
+    "midi": 43,
+    "measure": "10",
+    "music21_measure": "9",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "B",
+    "quarter": "35",
+    "midi": 57,
+    "measure": "10",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "B",
+    "quarter": "35",
+    "midi": 45,
+    "measure": "10",
+    "music21_measure": "9",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "B",
+    "quarter": "71/2",
+    "midi": 58,
+    "measure": "10",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "B",
+    "quarter": "71/2",
+    "midi": 46,
+    "measure": "10",
+    "music21_measure": "9",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "B",
+    "quarter": "36",
+    "midi": 60,
+    "measure": "10",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "B",
+    "quarter": "36",
+    "midi": 48,
+    "measure": "10",
+    "music21_measure": "9",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "B",
+    "quarter": "73/2",
+    "midi": 58,
+    "measure": "10",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "B",
+    "quarter": "73/2",
+    "midi": 46,
+    "measure": "10",
+    "music21_measure": "9",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "B",
+    "quarter": "37",
+    "midi": 57,
+    "measure": "11",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "B",
+    "quarter": "37",
+    "midi": 45,
+    "measure": "11",
+    "music21_measure": "10",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "B",
+    "quarter": "75/2",
+    "midi": 53,
+    "measure": "11",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "B",
+    "quarter": "75/2",
+    "midi": 41,
+    "measure": "11",
+    "music21_measure": "10",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "B",
+    "quarter": "38",
+    "midi": 55,
+    "measure": "11",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "B",
+    "quarter": "38",
+    "midi": 43,
+    "measure": "11",
+    "music21_measure": "10",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "B",
+    "quarter": "77/2",
+    "midi": 57,
+    "measure": "11",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "B",
+    "quarter": "77/2",
+    "midi": 45,
+    "measure": "11",
+    "music21_measure": "10",
+    "struck_only_in": "music21"
+   }
+  ],
+  "hidden_by_sampling": {
+   "dcml_no_length_notes": 0,
+   "music21_no_length_notes": 0,
+   "dcml_off_grid_notes": 0,
+   "music21_off_grid_notes": 0,
+   "dcml_widest_voice": 1,
+   "music21_widest_voice": 1,
+   "music21_voltas": 0
+  },
+  "music21_parts": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "music21_key_sharps": 0,
+  "music21_time": "4/4",
+  "dcml_key_sharps": 0,
+  "dcml_time": "4/4",
+  "music21_transposed_by": 0,
+  "agree": {
+   "S": [
+    192,
+    192
+   ],
+   "A": [
+    192,
+    192
+   ],
+   "T": [
+    192,
+    192
+   ],
+   "B": [
+    172,
+    192
+   ]
+  },
+  "agree_total": [
+   748,
+   768
+  ],
+  "disagreements": [
+   {
+    "voice": "B",
+    "measure": "10",
+    "kind": "octave",
+    "sixteenths": 12,
+    "dcml": [
+     53
+    ],
+    "music21": [
+     41
+    ]
+   },
+   {
+    "voice": "B",
+    "measure": "11",
+    "kind": "octave",
+    "sixteenths": 8,
+    "dcml": [
+     57
+    ],
+    "music21": [
+     45
+    ]
+   }
+  ]
+ },
+ {
+  "dcml_piece": "016 Es woll uns Gott genädig sein",
+  "candidate_bwv": "311",
+  "stage": "nomination",
+  "notes_sha256_matches": true,
+  "measures_sha256_matches": true,
+  "music21_riemenschneider_bwv": "311",
+  "dcml_notes_without_quarterbeats": 0,
+  "dcml_notes_in_unknown_voices": 0,
+  "attacks": {
+   "S": [
+    68,
+    68,
+    68
+   ],
+   "A": [
+    79,
+    79,
+    79
+   ],
+   "T": [
+    72,
+    72,
+    72
+   ],
+   "B": [
+    74,
+    74,
+    74
+   ]
+  },
+  "attacks_differ": [],
+  "hidden_by_sampling": {
+   "dcml_no_length_notes": 0,
+   "music21_no_length_notes": 0,
+   "dcml_off_grid_notes": 0,
+   "music21_off_grid_notes": 0,
+   "dcml_widest_voice": 1,
+   "music21_widest_voice": 1,
+   "music21_voltas": 0
+  },
+  "music21_parts": [
+   "Soprano",
+   "Alto",
+   "Tenor",
+   "Bass"
+  ],
+  "music21_key_sharps": 2,
+  "music21_time": "4/4",
+  "dcml_key_sharps": 2,
+  "dcml_time": "4/4",
+  "music21_transposed_by": 0,
+  "agree": {
+   "S": [
+    268,
+    268
+   ],
+   "A": [
+    268,
+    268
+   ],
+   "T": [
+    268,
+    268
+   ],
+   "B": [
+    268,
+    268
+   ]
+  },
+  "agree_total": [
+   1072,
+   1072
+  ],
+  "disagreements": []
+ },
+ {
+  "dcml_piece": "017 Erschienen ist der herrliche Tag",
+  "candidate_bwv": "145.5",
+  "stage": "nomination",
+  "notes_sha256_matches": true,
+  "measures_sha256_matches": true,
+  "music21_riemenschneider_bwv": "145.5",
+  "dcml_notes_without_quarterbeats": 0,
+  "dcml_notes_in_unknown_voices": 0,
+  "attacks": {
+   "S": [
+    39,
+    39,
+    39
+   ],
+   "A": [
+    46,
+    47,
+    47
+   ],
+   "T": [
+    45,
+    45,
+    45
+   ],
+   "B": [
+    44,
+    44,
+    44
+   ]
+  },
+  "attacks_differ": [
+   {
+    "voice": "A",
+    "quarter": "2",
+    "midi": 60,
+    "measure": "1",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "A",
+    "quarter": "2",
+    "midi": 61,
+    "measure": "1",
+    "music21_measure": "1",
+    "struck_only_in": "music21"
+   }
+  ],
+  "hidden_by_sampling": {
+   "dcml_no_length_notes": 0,
+   "music21_no_length_notes": 0,
+   "dcml_off_grid_notes": 0,
+   "music21_off_grid_notes": 0,
+   "dcml_widest_voice": 1,
+   "music21_widest_voice": 1,
+   "music21_voltas": 0
+  },
+  "music21_parts": [
+   "Soprano",
+   "Alto",
+   "Tenor",
+   "Bass"
+  ],
+  "music21_key_sharps": 2,
+  "music21_time": "3/4",
+  "dcml_key_sharps": 1,
+  "dcml_time": "3/4",
+  "music21_transposed_by": 2,
+  "agree": {
+   "S": [
+    216,
+    216
+   ],
+   "A": [
+    212,
+    216
+   ],
+   "T": [
+    216,
+    216
+   ],
+   "B": [
+    216,
+    216
+   ]
+  },
+  "agree_total": [
+   860,
+   864
+  ],
+  "disagreements": [
+   {
+    "voice": "A",
+    "measure": "1",
+    "kind": "semitone",
+    "sixteenths": 4,
+    "dcml": [
+     60
+    ],
+    "music21": [
+     61
+    ]
+   }
+  ]
+ },
+ {
+  "dcml_piece": "018 Gottes Sohn ist kommen",
+  "candidate_bwv": "318",
+  "stage": "nomination",
+  "notes_sha256_matches": true,
+  "measures_sha256_matches": true,
+  "music21_riemenschneider_bwv": "318",
+  "dcml_notes_without_quarterbeats": 0,
+  "dcml_notes_in_unknown_voices": 0,
+  "attacks": {
+   "S": [
+    46,
+    46,
+    46
+   ],
+   "A": [
+    55,
+    55,
+    55
+   ],
+   "T": [
+    51,
+    51,
+    51
+   ],
+   "B": [
+    47,
+    47,
+    47
+   ]
+  },
+  "attacks_differ": [],
+  "hidden_by_sampling": {
+   "dcml_no_length_notes": 0,
+   "music21_no_length_notes": 0,
+   "dcml_off_grid_notes": 0,
+   "music21_off_grid_notes": 0,
+   "dcml_widest_voice": 1,
+   "music21_widest_voice": 1,
+   "music21_voltas": 0
+  },
+  "music21_parts": [
+   "Soprano",
+   "Alto",
+   "Tenor",
+   "Bass"
+  ],
+  "music21_key_sharps": 1,
+  "music21_time": "4/4",
+  "dcml_key_sharps": 1,
+  "dcml_time": "4/4",
+  "music21_transposed_by": 0,
+  "agree": {
+   "S": [
+    208,
+    208
+   ],
+   "A": [
+    208,
+    208
+   ],
+   "T": [
+    208,
+    208
+   ],
+   "B": [
+    208,
+    208
+   ]
+  },
+  "agree_total": [
+   832,
+   832
+  ],
+  "disagreements": []
+ },
+ {
+  "dcml_piece": "019 Ich hab mein Sach Gott heimgestellt",
+  "candidate_bwv": "351",
+  "stage": "nomination",
+  "notes_sha256_matches": true,
+  "measures_sha256_matches": true,
+  "music21_riemenschneider_bwv": "351",
+  "dcml_notes_without_quarterbeats": 0,
+  "dcml_notes_in_unknown_voices": 0,
+  "attacks": {
+   "S": [
+    36,
+    36,
+    36
+   ],
+   "A": [
+    44,
+    45,
+    45
+   ],
+   "T": [
+    45,
+    46,
+    48
+   ],
+   "B": [
+    49,
+    50,
+    49
+   ]
+  },
+  "attacks_differ": [
+   {
+    "voice": "T",
+    "quarter": "9",
+    "midi": 57,
+    "measure": "4",
+    "music21_measure": "3",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "B",
+    "quarter": "9",
+    "midi": 51,
+    "measure": "4",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "A",
+    "quarter": "53/2",
+    "midi": 55,
+    "measure": "8",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "A",
+    "quarter": "53/2",
+    "midi": 60,
+    "measure": "8",
+    "music21_measure": "7",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "T",
+    "quarter": "53/2",
+    "midi": 60,
+    "measure": "8",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "T",
+    "quarter": "53/2",
+    "midi": 55,
+    "measure": "8",
+    "music21_measure": "7",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "T",
+    "quarter": "32",
+    "midi": 55,
+    "measure": "9",
+    "music21_measure": "8",
+    "struck_only_in": "music21"
+   }
+  ],
+  "hidden_by_sampling": {
+   "dcml_no_length_notes": 0,
+   "music21_no_length_notes": 0,
+   "dcml_off_grid_notes": 0,
+   "music21_off_grid_notes": 0,
+   "dcml_widest_voice": 1,
+   "music21_widest_voice": 1,
+   "music21_voltas": 0
+  },
+  "music21_parts": [
+   "Soprano",
+   "Alto",
+   "Tenor",
+   "Bass"
+  ],
+  "music21_key_sharps": -1,
+  "music21_time": "4/4",
+  "dcml_key_sharps": -1,
+  "dcml_time": "4/4",
+  "music21_transposed_by": 0,
+  "agree": {
+   "S": [
+    144,
+    144
+   ],
+   "A": [
+    142,
+    144
+   ],
+   "T": [
+    142,
+    144
+   ],
+   "B": [
+    144,
+    144
+   ]
+  },
+  "agree_total": [
+   572,
+   576
+  ],
+  "disagreements": [
+   {
+    "voice": "A",
+    "measure": "8",
+    "kind": "voice-exchange-AT",
+    "sixteenths": 2,
+    "dcml": [
+     55
+    ],
+    "music21": [
+     60
+    ]
+   },
+   {
+    "voice": "T",
+    "measure": "8",
+    "kind": "voice-exchange-AT",
+    "sixteenths": 2,
+    "dcml": [
+     60
+    ],
+    "music21": [
+     55
+    ]
+   }
+  ]
+ },
+ {
+  "dcml_piece": "020 Ein feste Burg ist unser Gott",
+  "candidate_bwv": "302",
+  "stage": "nomination",
+  "notes_sha256_matches": true,
+  "measures_sha256_matches": true,
+  "music21_riemenschneider_bwv": "302",
+  "dcml_notes_without_quarterbeats": 0,
+  "dcml_notes_in_unknown_voices": 0,
+  "attacks": {
+   "S": [
+    52,
+    52,
+    52
+   ],
+   "A": [
+    58,
+    58,
+    58
+   ],
+   "T": [
+    63,
+    63,
+    63
+   ],
+   "B": [
+    61,
+    61,
+    61
+   ]
+  },
+  "attacks_differ": [],
+  "hidden_by_sampling": {
+   "dcml_no_length_notes": 0,
+   "music21_no_length_notes": 0,
+   "dcml_off_grid_notes": 0,
+   "music21_off_grid_notes": 0,
+   "dcml_widest_voice": 1,
+   "music21_widest_voice": 1,
+   "music21_voltas": 0
+  },
+  "music21_parts": [
+   "Soprano",
+   "Alto",
+   "Tenor",
+   "Bass"
+  ],
+  "music21_key_sharps": 2,
+  "music21_time": "4/4",
+  "dcml_key_sharps": 2,
+  "dcml_time": "4/4",
+  "music21_transposed_by": 0,
+  "agree": {
+   "S": [
+    192,
+    192
+   ],
+   "A": [
+    192,
+    192
+   ],
+   "T": [
+    192,
+    192
+   ],
+   "B": [
+    192,
+    192
+   ]
+  },
+  "agree_total": [
+   768,
+   768
+  ],
+  "disagreements": []
+ },
+ {
+  "dcml_piece": "021 Herzlich tut mich verlangen",
+  "candidate_bwv": "153.5",
+  "stage": "nomination",
+  "notes_sha256_matches": true,
+  "measures_sha256_matches": true,
+  "music21_riemenschneider_bwv": "153.5",
+  "dcml_notes_without_quarterbeats": 0,
+  "dcml_notes_in_unknown_voices": 0,
+  "attacks": {
+   "S": [
+    40,
+    40,
+    40
+   ],
+   "A": [
+    47,
+    47,
+    47
+   ],
+   "T": [
+    52,
+    52,
+    52
+   ],
+   "B": [
+    44,
+    44,
+    44
+   ]
+  },
+  "attacks_differ": [],
+  "hidden_by_sampling": {
+   "dcml_no_length_notes": 0,
+   "music21_no_length_notes": 0,
+   "dcml_off_grid_notes": 0,
+   "music21_off_grid_notes": 0,
+   "dcml_widest_voice": 1,
+   "music21_widest_voice": 1,
+   "music21_voltas": 0
+  },
+  "music21_parts": [
+   "Soprano",
+   "Alto",
+   "Tenor",
+   "Bass"
+  ],
+  "music21_key_sharps": 0,
+  "music21_time": "4/4",
+  "dcml_key_sharps": 0,
+  "dcml_time": "4/4",
+  "music21_transposed_by": 0,
+  "agree": {
+   "S": [
+    192,
+    192
+   ],
+   "A": [
+    192,
+    192
+   ],
+   "T": [
+    192,
+    192
+   ],
+   "B": [
+    192,
+    192
+   ]
+  },
+  "agree_total": [
+   768,
+   768
+  ],
+  "disagreements": []
+ },
+ {
+  "dcml_piece": "022 Schmücke dich, o liebe Seele",
+  "candidate_bwv": "180.7",
+  "stage": "nomination",
+  "notes_sha256_matches": true,
+  "measures_sha256_matches": true,
+  "music21_riemenschneider_bwv": "180.7",
+  "dcml_notes_without_quarterbeats": 0,
+  "dcml_notes_in_unknown_voices": 0,
+  "attacks": {
+   "S": [
+    61,
+    61,
+    61
+   ],
+   "A": [
+    63,
+    63,
+    63
+   ],
+   "T": [
+    67,
+    67,
+    67
+   ],
+   "B": [
+    62,
+    62,
+    62
+   ]
+  },
+  "attacks_differ": [],
+  "hidden_by_sampling": {
+   "dcml_no_length_notes": 0,
+   "music21_no_length_notes": 0,
+   "dcml_off_grid_notes": 0,
+   "music21_off_grid_notes": 0,
+   "dcml_widest_voice": 1,
+   "music21_widest_voice": 1,
+   "music21_voltas": 0
+  },
+  "music21_parts": [
+   "Soprano",
+   "Alto",
+   "Tenor",
+   "Bass"
+  ],
+  "music21_key_sharps": -1,
+  "music21_time": "4/4",
+  "dcml_key_sharps": -3,
+  "dcml_time": "4/4",
+  "music21_transposed_by": 2,
+  "agree": {
+   "S": [
+    236,
+    240
+   ],
+   "A": [
+    236,
+    240
+   ],
+   "T": [
+    236,
+    240
+   ],
+   "B": [
+    236,
+    240
+   ]
+  },
+  "agree_total": [
+   944,
+   960
+  ],
+  "disagreements": [
+   {
+    "voice": "S",
+    "measure": null,
+    "kind": "rest-or-length",
+    "sixteenths": 4,
+    "dcml": null,
+    "music21": [
+     63
+    ]
+   },
+   {
+    "voice": "A",
+    "measure": null,
+    "kind": "rest-or-length",
+    "sixteenths": 4,
+    "dcml": null,
+    "music21": [
+     58
+    ]
+   },
+   {
+    "voice": "T",
+    "measure": null,
+    "kind": "rest-or-length",
+    "sixteenths": 4,
+    "dcml": null,
+    "music21": [
+     55
+    ]
+   },
+   {
+    "voice": "B",
+    "measure": null,
+    "kind": "rest-or-length",
+    "sixteenths": 4,
+    "dcml": null,
+    "music21": [
+     39
+    ]
+   }
+  ]
+ },
+ {
+  "dcml_piece": "028 Nun komm, der Heiden Heiland",
+  "candidate_bwv": "36.8",
+  "stage": "nomination",
+  "notes_sha256_matches": true,
+  "measures_sha256_matches": true,
+  "music21_riemenschneider_bwv": "36.8-2",
+  "dcml_notes_without_quarterbeats": 0,
+  "dcml_notes_in_unknown_voices": 0,
+  "attacks": {
+   "S": [
+    33,
+    33,
+    33
+   ],
+   "A": [
+    37,
+    37,
+    37
+   ],
+   "T": [
+    38,
+    38,
+    38
+   ],
+   "B": [
+    41,
+    41,
+    41
+   ]
+  },
+  "attacks_differ": [],
+  "hidden_by_sampling": {
+   "dcml_no_length_notes": 0,
+   "music21_no_length_notes": 0,
+   "dcml_off_grid_notes": 0,
+   "music21_off_grid_notes": 0,
+   "dcml_widest_voice": 1,
+   "music21_widest_voice": 1,
+   "music21_voltas": 0
+  },
+  "music21_parts": [
+   "Soprano",
+   "Alto",
+   "Tenor",
+   "Bass"
+  ],
+  "music21_key_sharps": 2,
+  "music21_time": "4/4",
+  "dcml_key_sharps": 2,
+  "dcml_time": "4/4",
+  "music21_transposed_by": 0,
+  "agree": {
+   "S": [
+    128,
+    128
+   ],
+   "A": [
+    128,
+    128
+   ],
+   "T": [
+    128,
+    128
+   ],
+   "B": [
+    128,
+    128
+   ]
+  },
+  "agree_total": [
+   512,
+   512
+  ],
+  "disagreements": []
+ }
+]

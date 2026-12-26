@@ -87,7 +87,8 @@ Two pitches moved toward the edition, three moved away, and two
 alternatives changed to other alternatives. Glion retained 64 matches
 and the network went from 62 to 61. Glion keeps separate memories for
 alto and tenor. The network shares one set of parameters between the
-voices. A change of alto example can therefore affect its tenor.
+voices. A change of alto example can therefore affect the network's
+tenor.
 These counts describe this one intervention.
 
 At `#teach` choose a BWV 269 phrase and write a complete alto or tenor.
@@ -132,8 +133,9 @@ are zero, so both students start from exactly the same line.
   supplies the musical encoding and voting. The browser uses a focused
   port of the project's [Glion memory](https://github.com/jasonelias144-svg/Glion/tree/69c4485b172f3b15303f7a9810ae439659231e27/inner_theater).
   The Python replay agreed on the source IDs and ticks of 1,831 direct
-  and 1,016 composite results over 672 queries. That test covers these
-  queries only. This is one subsystem of Glion.
+  and 1,016 composite results over 672 queries; 576 of them have memories
+  to recall, and the 96 before practice return none in both. That test
+  covers these queries only. This is one subsystem of Glion.
 - **Neural learner.** A shared candidate scorer has 58 inputs, 14 tanh
   units and one scalar output. Each unit has 58 input weights, one bias
   and one outgoing weight. The total is 840. Features include four
@@ -152,6 +154,8 @@ are zero, so both students start from exactly the same line.
 | Glion after six phrases | 64 | 11 | 2.086 |
 | Network after six phrases | 62 | 12 | 1.938 |
 | Original rule harmonizer | 62 | 12 | — |
+
+The network's 62 equals the original rule harmonizer's 62.
 
 The [complete table](study-results.csv) includes all seven stages and
 controls. The study hides each inner voice separately, giving the other

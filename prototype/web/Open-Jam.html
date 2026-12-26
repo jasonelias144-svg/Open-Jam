@@ -1129,7 +1129,7 @@ registerProcessor('openjam-tap',LocalAttacks);
     <h2>Does practice help?</h2>
     <p>Glion recalls intervals from similar passages. A tiny neural network learns how to rank pitches. Both study BWV 269, then try a different tune, BWV 347.</p>
     <div class="ends"><label for="clStudy">Phrases studied</label><output id="clCount" for="clStudy">6 / 6</output></div>
-    <input type="range" id="clStudy" min="0" max="6" step="1" value="6" aria-label="Number of practice phrases">
+    <input type="range" id="clStudy" min="0" max="6" step="1" value="6">
     <div class="clPair"><button id="clBefore" disabled>Before practice</button><button id="clCompare" disabled>Before &amp; after</button></div>
     <p class="hint" id="clProgress" role="status"></p>
     <button id="clPractice" class="link">Teach a phrase</button>
@@ -4446,7 +4446,10 @@ J.bindChoir=bindChoir;
 /* Open Jam. Numerical port of the cue matching, linked incubation and
    synthesis in Glion inner_theater/subconscious_lake.py at 69c4485.
    CC0 source, see THIRD_PARTY.md. Only this task's controlled token
-   vocabulary, fixed parameters and a fresh query per column. */
+   vocabulary, fixed parameters and a fresh query per column. Glion
+   divides by the query's cue count; dividing by records[0].cues.length
+   gives the same result only because every record and query here
+   carries the same seven distinct cues. */
 (function(G){
 'use strict';
 function choose(records,hits,levels){
@@ -4982,7 +4985,7 @@ function bindClassroom(desk){
     if($('Report').open)report();
   }
   function showNames(){
-    text('Reveal',revealed?'Hide names':'Reveal names');press('Reveal',revealed);
+    text('Reveal',revealed?'Hide names':'Reveal names');
     for(const k of seats)$(k).querySelector('span').textContent=aName(k);
     const diff=differences().length;
     $('Diff').disabled=!diff||!model;$('Excerpt').disabled=!model;

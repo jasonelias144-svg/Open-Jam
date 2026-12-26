@@ -93,7 +93,7 @@ function bindClassroom(desk){
     if($('Report').open)report();
   }
   function showNames(){
-    text('Reveal',revealed?'Hide names':'Reveal names');press('Reveal',revealed);
+    text('Reveal',revealed?'Hide names':'Reveal names');
     for(const k of seats)$(k).querySelector('span').textContent=aName(k);
     const diff=differences().length;
     $('Diff').disabled=!diff||!model;$('Excerpt').disabled=!model;
