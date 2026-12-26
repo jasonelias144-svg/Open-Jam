@@ -582,6 +582,97 @@ nav{gap:.7rem}
 #clRecital .settings{max-width:38rem}
 #clRecital[open]{scroll-margin-top:1.5rem}
 @media(max-width:375px){.clCue span,.clCue small{font-size:.8rem}}
+
+/* As if · a complete line, with room for the listener's own words. */
+.lfShort{display:none}
+.lfScreen{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.lfSelect{margin:0;position:relative;align-self:flex-end}
+.lfSelect select{background:transparent;padding-right:1.95rem}
+.lfSelect:after{content:"";position:absolute;right:.76rem;top:1.04rem;width:.5rem;height:.5rem;border:solid currentColor;border-width:0 1.7px 1.7px 0;transform:rotate(45deg);pointer-events:none}
+#asIf{padding-bottom:1.5rem}
+#asIf h1{padding:0;white-space:nowrap}
+#asIf .clHeading>div{min-width:0}
+#asIf button:disabled{opacity:1;color:#767671;border-color:#c4c4bf}
+#asIf button.primary:disabled,#asIf button[aria-pressed=true]:disabled{background:#e0e1dd;color:#53534f}
+#lfInvite{font:1.42rem/1.32 var(--face);letter-spacing:-.018em;max-width:43ch;margin:.78rem 0 1.5rem;text-wrap:pretty}
+.lfGrid{display:grid;grid-template-columns:1.3fr 1fr;gap:2.5rem;border-top:1px solid var(--ink);padding:1.42rem 0 1.6rem}
+.lfGrid>div{min-width:0}
+.lfMatch{border-left:1px solid var(--line);padding-left:2.2rem}
+.lfMatch h2{margin-bottom:1rem}
+#asIf .lfMatch p,#lfMoment p,#asIf details p{margin:.68rem 0;max-width:72ch;text-wrap:pretty}
+#lfStaff{margin:.1rem 0 .7rem}
+#lfStaff svg{width:100%;font:normal 1rem var(--face)}
+#lfStaff text{font-size:17px}
+.lfLine{position:relative;height:3px;background:var(--line);margin:.4rem 0 .62rem}
+#lfHead{position:absolute;inset:0 auto 0 0;width:0;background:var(--ink)}
+#lfPin{position:absolute;top:50%;width:11px;height:11px;transform:translate(-50%,-50%) rotate(45deg);background:var(--ink);border:1px solid var(--paper)}
+.lfCounter,.lfFiles{display:flex;align-items:center;gap:.5rem;justify-content:space-between;flex-wrap:wrap}
+#lfNow{color:var(--ink)}
+.lfPair,#lfPlayers,#lfVotes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.48rem}
+.lfGrid button,#asIf details button{padding-inline:.42rem;font-size:.966rem;gap:.35rem}
+.lfStart{margin:1rem 0 1.2rem}
+.lfStart button{min-height:3.2rem}
+.lfTab{gap:0}
+.lfTab button:first-child{border-radius:.43rem 0 0 .43rem}
+.lfTab button:last-child{border-radius:0 .43rem .43rem 0}
+#lfPlayers{grid-template-columns:1fr 1fr 1.65fr;margin-bottom:1.26rem}
+#lfPlayers button{font-weight:600}
+#lfVotes{grid-template-columns:.77fr .77fr 1fr 1.22fr 1.21fr;gap:.31rem}
+#lfVotes button{padding-inline:0;font-size:.91rem}
+#lfQuestion{padding-top:1.05rem;border-top:1px solid var(--line);font-weight:540}
+.lfTeachRow{margin-top:.58rem}
+.lfHint,#asIf details .lfHint{font-size:.92rem;color:var(--soft);line-height:1.4}
+#lfStatus{margin-bottom:0}
+#lfGraph{padding:.1rem .25rem .1rem 1.3rem}
+#lfGraph div{font:normal .86rem/1 var(--mono);text-indent:-1.25rem;position:relative;margin:.95rem 0}
+#lfGraph div:before{content:"";position:absolute;top:50%;width:100%;left:0;height:1px;background:#95968f}
+#lfGraph i{position:absolute;top:50%;background:var(--ink);width:.47rem;height:.47rem;transform:translate(-50%,-50%);border-radius:50%}
+#lfScene{display:block;width:100%;font:1.07rem/1.46 var(--face);padding:.72rem .83rem;background:transparent;color:var(--ink);resize:vertical;min-height:5rem;border:1px solid #95968f;border-radius:.43rem}
+#lfScene:focus-visible{outline:2px dotted currentColor;outline-offset:3px}
+#lfJournal label{margin-top:0}
+#lfQualities>div{display:grid;grid-template-columns:minmax(5.6rem,2.4fr) repeat(5,1fr);gap:.35rem;align-items:center;margin:.35rem 0}
+#lfQualities button{padding:0;font:1rem var(--mono)}
+#lfTap{font:1.7rem var(--face)!important;min-height:6.3rem;width:min(26rem,100%);-webkit-user-select:none;user-select:none;background:var(--ink);color:var(--paper);border-color:var(--ink)}
+#lfTap:active{background:var(--paper);color:var(--ink)}
+.lfFiles{justify-content:flex-start}
+#lfNotes .lfPair{max-width:28rem}
+#lfWav{width:min(28rem,100%);margin:0 0 .5rem}
+#asIf .link{padding-left:0}
+@media(max-width:920px){
+ .lfGrid{gap:1.6rem;grid-template-columns:1fr 1fr}
+ .lfMatch{padding-left:1.4rem}
+}
+@media(max-width:815px){
+ .lfGrid{display:block;border:0;padding:0 0 1.1rem}
+ .lfMatch{border:0;border-top:1px solid var(--line);padding:1.1rem 0 0}
+ #lfStaff{margin:0 auto .7rem;max-width:31rem}
+ #lfInvite{margin-bottom:.8rem}
+ .lfMatch h2{margin-bottom:.82rem}
+}
+@media(max-width:560px){
+ #lfInvite{font-size:1.18rem}
+ #asIf .clHeading{margin-top:1.05rem}
+ #asIf .clHeading h1{font-size:3rem;letter-spacing:-.057em}
+ .lfSelect select{padding-left:.63rem}
+ .lfStart{margin:.7rem 0 .92rem}
+ .lfStart button{min-height:2.9rem}
+ #lfPlayers{margin-bottom:1rem}
+ .lfCounter small{font-size:.77rem}
+ .lfHint{font-size:.89rem}
+ #lfStatus{margin-bottom:.28rem}
+}
+@media(max-width:355px){
+ .lfShort{display:inline}
+ .lfFull{display:none}
+ #lfQualities>div{font-size:.86rem;gap:.24rem}
+ .lfGrid button{font-size:.92rem}
+}
+@media(max-width:355px){
+ #asIf .clHeading small{letter-spacing:-.04em;font-size:.75rem}
+ .lfGrid button,#lfVotes button{font-size:.875rem;padding-inline:.1rem}
+ .lfSelect select{max-width:8.8rem}
+ #lfQualities>div{grid-template-columns:5rem repeat(5,1fr)}
+}
 </style>
 <script id="embeddedTap" type="text/plain">
 /* Zero-output tap. Four short blocks go to the local onset detector.
@@ -737,10 +828,104 @@ registerProcessor('openjam-tap',LocalAttacks);
 </details>
 </section>
 <div id="scoreBook" hidden role="group" aria-label="Score workspace">
-<button id="freeDesk" class="nav" aria-pressed="true">Free score</button>
+<button id="freeDesk" class="nav" aria-pressed="true" aria-label="Free score"><span class="lfFull">Free score</span><span class="lfShort">Score</span></button>
 <button id="choraleDesk" class="nav" aria-pressed="false">Chorale<span class="clLong">&nbsp;harmonization</span></button>
 <button id="classDesk" class="nav" aria-pressed="false">Classroom</button>
+<button id="listenDesk" class="nav" aria-pressed="false">Listen</button>
 </div>
+<section id="asIf" aria-label="As if, a listening study" hidden>
+  <div class="clHeading">
+    <div><small id="lfCaption"></small><h1>As <i>if</i></h1></div>
+    <label class="lfSelect"><span class="lfScreen">Phrase</span><select id="lfPhrase">
+      <option value="0">I · BWV 347</option><option value="1">II · BWV 269</option>
+    </select></label>
+  </div>
+  <p id="lfInvite">Listen once. If this were the music for a scene, what would be happening?</p>
+  <div class="lfGrid">
+    <div class="lfMusic">
+      <div id="lfStaff" role="img"></div>
+      <div class="lfLine"><span id="lfHead"></span><i id="lfPin" hidden></i></div>
+      <div class="lfCounter"><small id="lfNow">Ready</small><small id="lfTime"></small></div>
+      <div class="lfPair lfStart">
+        <button id="lfSolo" class="primary"><svg aria-hidden="true"><use href="#play"/></svg><span>Play melody</span></button>
+        <button id="lfMark" disabled>Mark a moment</button>
+      </div>
+      <div id="lfMoment" hidden>
+        <p id="lfWhen"></p>
+        <div class="lfPair"><button id="lfReplay">Replay here</button><button id="lfAround">A &amp; B here</button></div>
+        <div class="lfCounter"><button id="lfClass" class="link">Find this beat in class</button>
+        <button id="lfUnmark" class="link">Remove mark</button></div>
+      </div>
+      <details id="lfJournal">
+        <summary>First impression</summary>
+        <label for="lfScene">What did you imagine? What changed?</label>
+        <textarea id="lfScene" rows="3" maxlength="800" autocomplete="off" spellcheck="false" placeholder="A scene, a gesture, a few words…"></textarea>
+        <p class="lfHint">How did the idea come to you? Choose any, from 1 (faint) to 5 (strong). Tap again to clear.</p>
+        <div id="lfQualities"></div>
+        <p class="lfHint">Force is how strongly it struck you. Clarity is how clearly you saw or heard it. Persistence is how long it stayed. Fittingness is how well it suited the music.</p>
+      </details>
+    </div>
+    <div class="lfMatch">
+      <h2>Two partners</h2>
+      <div class="lfPair lfTab" role="group" aria-label="Your part">
+        <button id="lfHear" aria-pressed="true">Listen</button>
+        <button id="lfSing" aria-pressed="false">Sing along</button>
+      </div>
+      <p id="lfInstruction"></p>
+      <div id="lfPlayers" role="group" aria-label="Play the partners">
+        <button id="lfA"><svg aria-hidden="true"><use href="#play"/></svg><span>A</span></button>
+        <button id="lfB"><svg aria-hidden="true"><use href="#play"/></svg><span>B</span></button>
+        <button id="lfBoth">Both in turn</button>
+      </div>
+      <p id="lfQuestion"></p>
+      <div id="lfVotes" role="group" aria-labelledby="lfQuestion"></div>
+      <div class="lfPair lfTeachRow">
+        <button id="lfTeach" class="primary" disabled>Teach this choice</button>
+        <button id="lfReveal" aria-expanded="false" aria-controls="lfKey">Show timing</button>
+      </div>
+      <p id="lfStatus" class="lfHint" role="status"></p>
+      <div id="lfKey" hidden>
+        <p id="lfResult"></p>
+        <div id="lfGraph" role="img"></div>
+        <p class="lfHint" id="lfExplain"></p>
+        <p id="lfBass" hidden></p>
+      </div>
+      <div id="lfRecall" hidden>
+        <p id="lfWhat"></p>
+        <div class="lfPair"><button id="lfUse">Use my choice</button><button id="lfForget">Forget choice</button></div>
+      </div>
+    </div>
+  </div>
+  <details id="lfPianist">
+    <summary>Play it in your own time</summary>
+    <p>Give the first phrase your timing. Tap once for each of the eight notes, leaving a quarter of a second to two seconds between taps. Try letting the fourth A linger.</p>
+    <button id="lfTap">Tap the first A</button>
+    <p id="lfTapCount" class="lfHint" role="status"></p>
+    <button id="lfCancel" hidden>Cancel take</button>
+    <p>Each tap sounds a short guide note. After eight taps, listen to your phrasing with A and B. Both partners know your whole take. A new take replaces your previous taps and their notes.</p>
+  </details>
+  <details id="lfNotes">
+    <summary>My listening book</summary>
+    <p>Each phrase has one mark and a page for your impressions. Listening and singing can have different partners. Only <b>Teach this choice</b> sets a timing preference for that role across the three pages.</p>
+    <p id="lfSummary"></p>
+    <p>Everything stays in this tab until you leave. Save a file to keep your words, marks, ratings, taps and choices. Open a saved book to continue.</p>
+    <div class="lfFiles"><button id="lfSave">Save book</button><button id="lfLoad">Open book</button>
+    <button class="link" id="lfReset">Clear book</button></div>
+    <input id="lfFile" type="file" accept=".json,application/json" hidden>
+    <p id="lfFileMsg" class="lfHint" role="status"></p>
+    <h3>Keep the music</h3>
+    <p>Save the pair as one audio file, A then B. Sing along includes the cues in the audio. The separate MIDI files have one track per part and omit the cues. Your words stay out of the music.</p>
+    <button id="lfWav">Save both · WAV</button>
+    <div class="lfPair"><button id="lfMidiA">Save A · MIDI</button><button id="lfMidiB">Save B · MIDI</button></div>
+  </details>
+  <details>
+    <summary>About this study</summary>
+    <p><i>Eva, at the piano</i> asks what one musician can hear in another’s playing. The two partners share the score, touch and instrument. The letters are shuffled separately for each phrase and stay put when you switch roles.</p>
+    <p>The soprano shows the written line. The partners play the other three parts, including their smaller notes. The mark records when you tapped after the count-in. Your reaction time and speaker delay can move it a little.</p>
+    <p>J. S. Bach, BWV 347, phrase 1, and BWV 269, phrase 3. Public-domain scores prepared by Laurent Ducos for Mutopia. Timing and piano realization by Codex. The two phrases are practice material. Your response is yours to interpret.</p>
+  </details>
+  <p class="lfHint">No microphone. No upload. Save the book before closing this tab.</p>
+</section>
 <section id="choir" hidden aria-label="Chorale harmonization">
 <div class="chHeading">
 <div><small id="chCaption"></small><h1 id="chTitle"></h1></div>
@@ -1105,6 +1290,7 @@ registerProcessor('openjam-tap',LocalAttacks);
 <h3>Keep a phrase</h3><p>Stop the band, then open Keep the accompaniment. Choose complete bars for the Score page. Set a loop, add a line, or pass someone a copy to answer. The Score page also has both entrances from the Conservatory’s fourth study.</p>
 <h3>Write an answer</h3><p>On Score, open Choose a starting point. Try Quartet invitation. Tap the notes D, E, G and A into bar 3. Play the whole score or repeat a smaller passage. Tap Hear the answer to compare a complete version. Save edits you want before replacing them.</p>
 <h3>Make it yours</h3><p>Try a 12-bar blues in Bass, harmony &amp; response. Play the same line with Short pluck and Slow swell in Synthesizer. In Remember my setup, test your beat preference on the same guitar before saving.</p>
+<h3>As if</h3><p>Open Score and Listen. Hear one melody alone, then compare its two partners. Try singing the same line or tapping your own timing. Save the listening book to keep your notes and choices.</p>
 <h3>The classroom</h3><p>Open Score and Classroom. Listen to the two answers without names. Borrow a note or write your own line, then use Return to class. Switch to the practice tune to teach both students. Save the class before leaving to carry the lesson forward.</p>
 <h3>Harmonize a chorale</h3><p>Choose Score, then Chorale harmonization. Listen to the given voices. Tap a pitch, try Suggest note or fill the remaining parts. Check your draft before you hear Bach. Choose Change exercise to try another voice, phrase or bass.</p>
 <h3>Two ways to collaborate</h3><p>Two voices passes words and gestures. Edit music in Score brings over only their notes. Save &amp; collaborate passes musical parts by file. A recipient can preview the invitation before opening it. There is no live connection between phones.</p>
@@ -3599,12 +3785,13 @@ function sign(parent,x,y,symbol){
     path(g,'M-2 -10V5 L2 3 M2 10V-5 L-2 -3',1.35);
   }
 }
-function clefs(g){
+function clefs(g,trebleOnly=false){
   // Treble curl through the G line and two bass dots around the F line.
   const top=svg(g,'g',{transform:'translate(23 65)'});
   path(top,'M-1 4 C-10 -4 0 -14 6 -7 C17 5 0 14 -9 5 C-20 -7 11 -24 3 -45 C-8 -36 2 -7 4 15 C6 27 -7 26 -6 19',1.9);
   path(top,'M-10 2 C-17 -12 8 -18 4 -39 M-4 0 C-7 -10 7 -13 8 -2',3);
   oval(top,-5,19,3.1,3);
+  if(trebleOnly)return;
   const low=svg(g,'g',{transform:'translate(21 127)'});
   oval(low,-6,0,3.8,3.6);oval(low,12,-4.7,1.7,1.7);oval(low,12,4.7,1.7,1.7);
   path(low,'M-9 0 C-8 -13 11 -13 6 3 C4 10 -3 16 -10 20',1.6);
@@ -3708,7 +3895,41 @@ function drawStaff(node,q,voices,view,choose){
   else path(g,'M'+(width-4)+' 35 V157');
   return {left:lo,count};
 }
-J.stave={drawStaff,spelling,signature};
+// The entire treble line of either eight-attack listening study. A fixed
+// score gives no visual clue to the timing of either accompaniment.
+function melody(node,q){
+  node.replaceChildren();
+  const g=svg(node,'svg',{viewBox:'0 0 474 122','aria-hidden':'true'});
+  const key=signature(q);
+  for(let i=35;i<=75;i+=10)path(g,'M3 '+i+' H471',.95);
+  path(g,'M3 35V75 M471 35V75');clefs(g,true);
+  key.forEach((_,i)=>sign(g,43+10*i,[35,50,30][i],'♯'));
+  const meter=q.task.meter;
+  for(const [v,y] of [[meter,52],[4,72]])text(g,82,y,v,21).setAttribute('font-weight','bold');
+  const notes=q.original[0].map(({n,at,len},i)=>{
+    const x=112+i*47+(q.work==='269'&&i===5?5:0);
+    const y=coordinate(q,n,0),group=svg(g,'g',{});
+    svg(group,'rect',{x:x-16,y:7,width:33,height:84,rx:6,fill:ink,opacity:0});
+    if(at>=1&&(at-1)%meter===0)path(group,'M'+(x-25)+' 35V75');
+    if(q.work==='347'&&n===67)sign(group,x-12,y,'♮');
+    const head=oval(group,x,y,6.8,4.5,len===2?'var(--paper)':ink);
+    head.setAttribute('transform','rotate(-20 '+x+' '+y+')');
+    head.setAttribute('stroke',ink);head.setAttribute('stroke-width',len===2?2:1);
+    const up=y>55;
+    path(group,'M'+(x+(up?6:-6))+' '+y+'v'+(up?-33:33),1.55);
+    if(len===1.5)oval(group,x+12,y-(y%10===5?5:0),2,2);
+    if(len===.5)path(group,'M'+(x-6)+' '+(y+33)+'q14 -12 9 -24',2.8);
+    if(i===7){
+      path(group,'M'+(x-11)+' 23q11 -21 22 0',2.5);
+      oval(group,x,21,2.4,2.4);
+    }
+    text(group,x,111,spelling(q,n).slice(0,-1),17);
+    return group;
+  });
+  node.setAttribute('aria-label','Soprano · '+q.original[0].map(e=>spelling(q,e.n)).join(', '));
+  return i=>notes.forEach((group,n)=>group.firstChild.setAttribute('opacity',i===n?.18:0));
+}
+J.stave={drawStaff,spelling,signature,melody};
 })(globalThis);
 
 </script>
@@ -4704,10 +4925,11 @@ function bindClassroom(desk){
   const pitches=(what,i)=>[...q.open].map(k=>readings[what][k][i]===null?'—':J.stave.spelling(q,readings[what][k][i])).join(' / ');
   const differences=()=>q.task.voices.S.map((_,i)=>i).filter(i=>
     [...q.open].some(k=>readings.A[k][i]!==readings.B[k][i]));
-  function pick(l,i=0){
+  function pick(l,i=0,reference=false){
     if(q.work!==l.work||q.phrase!==l.phrase||q.open!==l.open){
       seat=selected='A';revealed=false;solo=false;order=null;
     }else selected='Mine';
+    if(reference){selected='Bach';solo=false}
     q=l;beat=i;left=0;frame=null;
   }
   function prepare(){
@@ -4852,11 +5074,11 @@ function bindClassroom(desk){
   }
   // Pause between small batches to leave room for paint and navigation.
   // Jobs are private to one revision. Never resume a superseded job.
-  function study(next,notice='',verified=null){
+  function study(next,notice='',verified=null,focus='A'){
     stop();cancelFile();
     const job=++revision;
     arrangement=null;text('MusicFile','');
-    plan=next;stats=null;trail=null;where=0;order=null;model=verified;selected=seat='A';revealed=false;
+    plan=next;stats=null;trail=null;where=0;order=null;model=verified;selected=focus;seat='A';revealed=false;
     prepare();
     if(model){say(notice);return}
     const work=L.steps(U.practice(plan));
@@ -5223,7 +5445,7 @@ function bindClassroom(desk){
   if(G.ResizeObserver)new G.ResizeObserver(draw).observe($('Staff'));
   return {pick,clearPlayback,show(){
     visible=true;settings(false);
-    if(model)prepare();else study(plan);
+    if(model)prepare();else study(plan,'',null,selected==='Bach'?'Bach':'A');
     if(firstEntry&&G.location.hash==='#ear-lesson')openEar();
     if(firstEntry&&G.location.hash==='#sing')$('Recital').scrollIntoView({block:'start'});
     if(firstEntry&&G.location.hash==='#one-note')$('Trail').scrollIntoView({block:'start'});
@@ -5233,6 +5455,497 @@ function bindClassroom(desk){
   }};
 }
 J.bindClassroom=bindClassroom;
+})(globalThis);
+
+</script>
+<script>
+/* As if · the score, a player's timing and a listener's answers are
+   independent. Both partners have the complete take before they play. */
+(function(G){
+'use strict';
+const J=G.OpenJam;
+const studies=[
+  {work:'347',phrase:0,step:860,end:7620,offset:[0,-23,-52,22,232,92,-4,181]},
+  {work:'269',phrase:2,step:800,end:7550,offset:[0,36,120,44,-26,130,69,196]}
+];
+const qualities=['Force','Clarity','Persistence','Fittingness'];
+const roles=['hear','sing'];
+const choices=['A','B','Both','Neither','Unsure'];
+const clocks=['steady','follow'];
+function check(ok){if(!ok)throw Error('Choose an unedited Open Jam listening book.')}
+function validTaps(t){
+  return Array.isArray(t)&&t.length===8&&t[0]===0&&t.every((x,i)=>
+    Number.isInteger(x)&&(!i||(x-t[i-1]>=250&&x-t[i-1]<=2000)));
+}
+// All times are integer milliseconds in the notebook. For a new take the
+// steady partner spans the same first and last attacks, at a constant rate.
+function performance(index,taps=null){
+  const spec=studies[index];
+  check(spec&&(taps===null||validTaps(taps)));
+  const q=J.chorale.lesson(spec.work,spec.phrase,'A'),top=q.original[0];
+  const step=(taps?taps[7]/top[7].at:spec.step)/1000;
+  const steady=top.map(e=>e.at*step);
+  const follow=steady.map((x,i)=>taps?taps[i]/1000:x+spec.offset[i]/1000);
+  const end=taps?follow[7]+Math.min(2.65,step*(q.task.hold===1?1.65:2)):spec.end/1000;
+  const at=top.map(e=>e.at).concat(top[7].at+top[7].len);
+  function time(clock,beat){
+    const i=at.findIndex(x=>x>beat)-1;
+    if(i<0)return end;
+    const arr=clock==='steady'?steady:follow;
+    return arr[i]+(beat-at[i])/(at[i+1]-at[i])*((arr[i+1]??end)-arr[i]);
+  }
+  return {q,step,steady,follow,end,time};
+}
+// The first study uses the touch and breath of the original Eva study
+// on Open Jam's own instrument. The second has an independent reading.
+const levels=[[-2.8,0,-1.3,1.35,-.55,-.1,-1.65,-3.5],
+  [-7.1,-6,-6.7,-5.9,-6.4,-5.8,-4.8,-8.7],[-8.7,-8.5,-7.1,-6.5,-7.1,-8.3,-9.2,-6.8,-6.5,-8.8],
+  [-4.3,-5.4,-6.1,-6.5,-4.9,-3.9,-4.6,-4.5,-6]];
+const gaps=[[106,85,142,76,19,24,32,15],[49,32,35,61,24,30,26,14],
+  [82,65,5,6,3,3,29,-3,5,22],[3,31,66,73,63,36,35,35,0]];
+function take(p,part,clock){
+  check(part==='solo'||(roles.includes(part)&&clocks.includes(clock)));
+  const {q,step,end,time}=p,events=[];
+  const lead=part==='sing'?2*step:0;
+  if(lead)for(const t of [0,step])events.push({...J.event('piano',q.original[0][0].n,t,
+    Math.min(.26,.55*step),.13),lane:'Cue'});
+  q.original.forEach((line,voice)=>{
+    if((!voice&&part==='sing')||(voice&&part==='solo'))return;
+    const rule=voice?clock:'follow';
+    line.forEach(({n,at,len},i)=>{
+      const start=time(rule,at),span=time(rule,at+len)-start;
+      const db=q.work==='347'?levels[voice][i]:[0,-6,-8,-5][voice]+(at===3?1:at===7?-2:-.8);
+      const gap=q.work==='347'?gaps[voice][i]:[52,31,19,14][voice];
+      const touch=Math.min(gap/1000,span*.32);
+      // At the slowest tap rate the dotted tenor note fills the entire piano buffer.
+      const e=J.event('piano',n,start+lead,Math.min(3,span-touch),.285*10**(db/20),[.18,.065,-.15,-.22][voice]);
+      events.push({...e,lane:J.harmony.names[voice],chorale:true});
+    });
+  });
+  events.sort((a,b)=>a.time-b.time);
+  return {events,lead,length:lead+end,marks:[{time:0,p:step,meter:q.task.meter,beat:q.task.meter-q.task.pickup}]};
+}
+// An excerpt starts before the marked time and retains the original attacks.
+// In particular, do not re-strike sustained notes at the left edge.
+function excerpt(clip,point){
+  const start=point===null?0:Math.max(clip.lead,point-1.7);
+  const end=point===null?clip.length:Math.min(clip.length,point+1.9);
+  return {start,length:end-start};
+}
+function midi(p,role,clock){
+  const song=take(p,role,clock);
+  song.events=song.events.filter(e=>e.lane!=='Cue').map(e=>({...e,time:e.time-song.lead}));
+  song.length-=song.lead;
+  return J.chorale.midi(song);
+}
+// Project a wall-time mark onto the written score. The reference is the
+// soprano when present, or the chosen trio's beat when the player sings.
+function locate(p,sheet){
+  const {ms,key}=sheet.mark;
+  const clock=key.startsWith('sing')?partner(sheet,key.at(-1)):'follow';
+  const before=(rule,at)=>Math.round(1000*p.time(rule,at))<=ms;
+  let beat=0;
+  while(beat+1<p.q.size&&before(clock,beat+1))beat++;
+  const bass=k=>{
+    const rule=partner(sheet,k),e=p.q.original[3].findLast(note=>before(rule,note.at));
+    return {name:J.harmony.note(e.n),ms:Math.round(1000*p.time(rule,e.at))};
+  };
+  return {beat,A:bass('A'),B:bass('B')};
+}
+function pairWav(p,role,sheet){
+  const [a,b]=['A','B'].map(k=>take(p,role,partner(sheet,k)));
+  const second=a.length+.7;
+  const events=a.events.concat(b.events.map(e=>({...e,time:e.time+second})));
+  // Render both halves in one pass so they always have the same gain.
+  return J.phraseWav({events,length:second+b.length,patch:{}});
+}
+function page(taps=null){
+  return {taps,a:Math.random()<.5?'follow':'steady',revealed:false,
+    answer:{hear:null,sing:null},note:'',ratings:[null,null,null,null],mark:null};
+}
+function fresh(){
+  return {format:'open-jam-listening-1',pages:[page(),page(),null],memory:{hear:null,sing:null}};
+}
+function partner(sheet,key){
+  check(key==='A'||key==='B');
+  return key==='A'?sheet.a:clocks.find(x=>x!==sheet.a);
+}
+function teach(book,index,role){
+  check(roles.includes(role));
+  const sheet=book.pages[index],key=sheet.answer[role];
+  if(key!=='A'&&key!=='B')return false;
+  book.memory[role]=partner(sheet,key);
+  return true;
+}
+function fields(x,names){
+  check(x&&typeof x==='object'&&!Array.isArray(x)&&Object.keys(x).length===names.length&&
+    names.every(k=>Object.hasOwn(x,k)));
+}
+function read(raw){
+  check(typeof raw==='string'&&raw.length<=32768);
+  const b=JSON.parse(raw);
+  fields(b,['format','pages','memory']);
+  check(b.format==='open-jam-listening-1'&&Array.isArray(b.pages)&&b.pages.length===3);
+  fields(b.memory,roles);
+  for(const k of roles)check(b.memory[k]===null||clocks.includes(b.memory[k]));
+  b.pages.forEach((s,i)=>{
+    if(i===2&&s===null)return;
+    fields(s,['taps','a','revealed','answer','note','ratings','mark']);
+    check(i===2?validTaps(s.taps):s.taps===null);
+    check(typeof s.revealed==='boolean'&&clocks.includes(s.a));
+    fields(s.answer,roles);
+    for(const k of roles)check(s.answer[k]===null||choices.includes(s.answer[k]));
+    check(typeof s.note==='string'&&s.note.length<=800);
+    check(Array.isArray(s.ratings)&&s.ratings.length===4&&s.ratings.every(v=>
+      v===null||(Number.isInteger(v)&&v>=1&&v<=5)));
+    if(s.mark!==null){
+      fields(s.mark,['key','ms']);
+      check(['solo','hearA','hearB','singA','singB'].includes(s.mark.key));
+      check(Number.isInteger(s.mark.ms)&&s.mark.ms>=0&&s.mark.ms<=Math.round(performance(i%2,s.taps).end*1000));
+    }
+  });
+  return b;
+}
+J.listening={performance,take,excerpt,midi,locate,pairWav,fresh,page,partner,teach,read,validTaps,roles,choices,qualities};
+})(globalThis);
+
+</script>
+<script>
+/* The listening desk shares the studio's single transport. No recordings,
+   automatic storage or calls to the live tracker. */
+(function(G){
+'use strict';
+const J=G.OpenJam,L=J.listening,$=id=>document.getElementById('lf'+id);
+const text=(id,value)=>{$(id).textContent=value};
+const show=(id,on)=>{$(id).hidden=!on};
+const press=(node,on)=>node.setAttribute('aria-pressed',String(on));
+const letter=key=>key.slice(-1);
+const seconds=t=>t.toFixed(2)+' s';
+const title=key=>key==='solo'?'Melody':(key.startsWith('sing')?'Sing with ':'Partner ')+letter(key);
+const names={steady:'keeps the pulse',follow:'moves with the melody'};
+const activeRole=role=>role==='hear'?'Listening':'Singing';
+function button(parent,label,action){
+  const b=document.createElement('button');b.textContent=label;b.onclick=action;
+  parent.append(b);return b;
+}
+function bindListening(desk){
+  let book=L.fresh(),index=0,role='hear',sheet,p,light,position=-1,revision=0,fileId=0;
+  let heard=new Set();
+  const playing=()=>desk.active()?.mode==='listening'?desk.active():null;
+  const stop=()=>{if(playing())desk.finish()};
+  function controls(){
+    for(const k of ['A','B'])$(k).setAttribute('aria-label',($(k).querySelector('span').textContent==='Stop'?
+      'Stop ':'Play ')+title(role+k));
+  }
+  const say=msg=>text('Status',msg);
+  const seen=slot=>index+role+slot;
+  const tested=()=>heard.has(seen('A'))&&heard.has(seen('B'));
+  const remembered=()=>L.partner(sheet,'A')===book.memory[role]?'A':'B';
+  function highlight(i){
+    if(position!==i){position=i;light(i)}
+  }
+  function choices(){
+    const pick=sheet.answer[role];
+    for(const b of $('Votes').children){
+      press(b,b.textContent===pick);
+      b.disabled=!tested();
+    }
+    $('Teach').disabled=!tested()||!['A','B'].includes(pick);
+    show('Recall',!!book.memory[role]);
+    text('What',activeRole(role)+' · '+(sheet.revealed&&book.memory[role]?
+      'Your partner '+names[book.memory[role]]+'.':'Your choice carries across phrases.'));
+    const roles=L.roles.filter(k=>book.memory[k]).map(activeRole);
+    text('Summary',roles.length?'Taught in this book · '+roles.join(' and ')+'.':'No partner has been taught yet.');
+  }
+  function advice(){
+    say(!tested()?'Hear both takes in full to choose. You can also pass.':
+      ['A','B'].includes(sheet.answer[role])?'Teach this timing to try it on the other phrase.':
+      sheet.answer[role]?'Your answer is in the book. The partner is unchanged.':'A choice is optional.');
+  }
+  function reveal(){
+    bass();
+    const on=sheet.revealed;
+    $('Reveal').setAttribute('aria-expanded',String(on));text('Reveal',on?'Hide timing':'Show timing');
+    show('Key',on);
+    $('Graph').replaceChildren();text('Result','');text('Explain','');
+    if(!on)return;
+    const follows=sheet.a==='follow'?'A':'B',steady=follows==='A'?'B':'A';
+    text('Result',steady+' keeps the pulse. '+follows+' moves with the melody. The same soprano plays in both duets.');
+    const delta=p.follow.map((t,i)=>Math.round((t-p.steady[i])*1000));
+    const span=Math.max(...delta.map(Math.abs));
+    // Labels are the soprano note names, even in the accompaniment-only mode.
+    for(const [k,word] of [[steady,'Pulse'],[follows,'With the melody']]){
+      const row=document.createElement('div');row.textContent=k;
+      for(const t of p[k===steady?'steady':'follow']){
+        const n=document.createElement('i');n.style.left=(t/p.end*100)+'%';row.append(n);
+      }
+      row.setAttribute('title',word);$('Graph').append(row);
+    }
+    const explain=i=>'Note '+(i+1)+' ('+J.harmony.note(p.q.original[0][i].n)+') is '+
+      Math.abs(delta[i])+' ms '+(delta[i]>0?'later':'earlier');
+    const j=delta.findIndex(t=>Math.abs(t)===span);
+    const info=span<20?'Your taps nearly match a steady pulse.':
+      explain(j)+(index===0?' and the last E is 181 ms later.':'.');
+    text('Explain','The eight marks show each partner’s timing at the melody notes. '+info);
+    $('Graph').setAttribute('aria-label',follows+' relative to '+steady+', in milliseconds. '+delta.join(', '));
+  }
+  function bass(){
+    const on=sheet.mark!==null&&sheet.revealed;
+    show('Bass',on);
+    if(!on){text('Bass','');return}
+    const spot=L.locate(p,sheet);
+    const note=k=>k+' plays '+spot[k].name+' at '+seconds(spot[k].ms/1000);
+    text('Bass','The last bass notes up to your mark · '+note('A')+'. '+note('B')+'.');
+  }
+  function mark(){
+    bass();
+    const m=sheet.mark;
+    show('Moment',!!m);show('Pin',!!m);
+    if(!m)return;
+    $('Pin').style.left=Math.min(100,100*m.ms/(p.end*1000))+'%';
+    text('When',title(m.key)+' · '+seconds(m.ms/1000)+' into the phrase');
+  }
+  function ratings(){
+    Array.from($('Qualities').children).forEach((row,i)=>{
+      row.querySelectorAll('button').forEach((b,j)=>press(b,sheet.ratings[i]===j+1));
+    });
+  }
+  function changeRole(k){
+    stop();role=k;controls();const sing=k==='sing';
+    press($('Hear'),!sing);press($('Sing'),sing);
+    text('Instruction',sing?'Two soft notes give you the pitch. Come in on the next beat, in either octave.':
+      'The very same melody, twice. Only the other three voices change their timing.');
+    text('Question',sing?'Which would you sing with again?':'Which would you listen to again?');
+    choices();advice();
+  }
+  function openPage(n){
+    stop();index=n;sheet=book.pages[n];p=L.performance(index%2,sheet.taps);
+    if(book.pages[2]&&$('Phrase').options.length===2)$('Phrase').add(new Option('III · My timing','2'));
+    if(!book.pages[2]&&$('Phrase').options.length===3)$('Phrase').remove(2);
+    $('Phrase').value=String(n);
+    text('Caption',['LISTENING STUDY  /  01','ANOTHER TUNE  /  02','YOUR TIMING  /  03'][n]);
+    text('Invite',['Listen once. If this were the music for a scene, what would be happening?',
+      'A different line. Would you still choose the same partner?',
+      'Your eight taps set the melody. Where does the pianist leave you room?'][n]);
+    text('Time',seconds(p.end));text('Now','Ready');
+    light=J.stave.melody($('Staff'),p.q);position=-1;
+    $('Scene').value=sheet.note;
+    mark();ratings();reveal();changeRole(role);
+  }
+  for(const v of L.choices)button($('Votes'),v,()=>{
+    if(!tested())return;
+    sheet.answer[role]=sheet.answer[role]===v?null:v;
+    revision++;choices();advice();
+  });
+  L.qualities.forEach((q,i)=>{
+    const row=document.createElement('div');row.setAttribute('role','group');row.setAttribute('aria-label',q);
+    const t=document.createElement('span');t.textContent=q;row.append(t);
+    for(let j=1;j<=5;j++)button(row,String(j),()=>{
+      sheet.ratings[i]=sheet.ratings[i]===j?null:j;revision++;ratings();
+    });
+    $('Qualities').append(row);
+  });
+  $('Phrase').onchange=()=>openPage(Number($('Phrase').value));
+  $('Hear').onclick=()=>changeRole('hear');$('Sing').onclick=()=>changeRole('sing');
+  $('Scene').oninput=()=>{sheet.note=$('Scene').value;revision++};
+  $('Reveal').onclick=()=>{sheet.revealed=!sheet.revealed;revision++;reveal();choices()};
+  $('Teach').onclick=()=>{
+    if(!tested()||!L.teach(book,index,role))return;
+    revision++;choices();say('Choice taught for '+(role==='hear'?'listening':'singing')+'. Switch phrases and tap Use my choice.');
+  };
+  $('Forget').onclick=()=>{
+    stop();book.memory[role]=null;revision++;choices();say('Preference cleared. Your impressions and answers remain.');
+  };
+  function clearPlayback(msg){
+    if(!$('Cancel').hidden)text('TapCount','Take interrupted. Start again when you’re ready.');
+    if(label){label.node.textContent=label.word;label=null}
+    for(const b of ['Solo','A','B'])$(b).querySelector('use').setAttribute('href','#play');
+    controls();$('Mark').disabled=true;
+    $('Head').style.width='0';highlight(-1);
+    text('Time',seconds(p.end));text('Now','Ready');
+    $('Tap').disabled=false;show('Cancel',false);text('Tap','Tap the first A');
+    if(msg)say(msg);
+  }
+  // Render once at fixed gain, then play the requested section from that
+  // same sound. A cut through a held chord never creates a new attack.
+  function prepare(s,key,point){
+    const part=key==='solo'?'solo':key.slice(0,-1);
+    const song=L.take(p,part,part==='solo'?null:L.partner(sheet,letter(key)));
+    const cut=L.excerpt(song,point===null?null:song.lead+point);
+    const a=J.render(song.events,song.length,true),buffer=s.ctx.createBuffer(2,a.length/2,J.rate);
+    for(let i=0;i<2;i++){
+      const ch=buffer.getChannelData(i);
+      for(let j=0;j<ch.length;j++)ch[j]=a[j*2+i];
+    }
+    return {...cut,key,buffer,lead:song.lead};
+  }
+  function queue(s,item){
+    const source=s.ctx.createBufferSource(),bus=s.ctx.createGain();
+    const start=item.when,end=start+item.length;
+    source.buffer=item.buffer;
+    bus.gain.setValueAtTime(item.start>0?0:1,start);bus.gain.linearRampToValueAtTime(1,start+.012);
+    bus.gain.setValueAtTime(1,end-.03);bus.gain.linearRampToValueAtTime(0,end);
+    source.connect(bus);bus.connect(s.partner);
+    source.start(start,item.start);source.stop(end+.002);
+  }
+  function at(s,now=s.ctx.currentTime){
+    const item=s.items?.find(c=>now>=c.when&&now<c.when+c.length);
+    return item?{key:item.key,t:now-item.when+item.start-item.lead}:null;
+  }
+  let label;
+  async function play(id,keys,point=null){
+    const again=playing()?.id===id;
+    stop();if(again)return;
+    let s;
+    try{
+      s=desk.create('listening');s.id=id;
+      const node=$(id).querySelector('span')||$(id);
+      label={node,word:node.textContent};node.textContent='Stop';
+      $(id).querySelector('use')?.setAttribute('href','#stop');
+      controls();text('Now','Preparing…');
+      await s.resume;if(playing()!==s)return;
+      s.ready=true;
+      s.items=keys.map(k=>prepare(s,k,point));
+      let start=s.ctx.currentTime+.055;
+      for(const item of s.items){
+        item.when=start;queue(s,item);start+=item.length+.7;
+      }
+      function frame(){
+        if(playing()!==s)return;
+        const now=s.ctx.currentTime;
+        for(const item of s.items)if(!item.done&&now>=item.when+item.length){
+          item.done=true;
+          // Use my choice plays the taught partner unnamed; counting it as
+          // heard would reveal its letter through the vote buttons.
+          if(point===null&&item.key!=='solo'&&s.id!=='Use'){
+            heard.add(index+item.key);choices();advice();
+          }
+        }
+        if(s.items.at(-1).done){desk.finish();return}
+        const hit=at(s,now),t=hit?.t??-1;
+        // Use my choice must not name the partner: this phrase's letters
+        // are shuffled, so a letter (or a mark that shows one) would
+        // unblind its comparison.
+        const hidden=s.id==='Use';
+        $('Mark').disabled=t<0||hidden;
+        text('Now',!hit?(s.items[0].done?'Next take…':'Ready'):(hidden?'Your choice':title(hit.key))+(t<0?' · cue':''));
+        text('Time',seconds(Math.max(0,t))+' / '+seconds(p.end));
+        $('Head').style.width=Math.max(0,100*t/p.end)+'%';
+        // In sing-along the soprano is absent. Never cue the answer by
+        // animating one partner's grid on top of the other.
+        highlight(!hit||t<0||hit.key.startsWith('sing')?-1:p.follow.findLastIndex(x=>x<=t));
+        s.frame=G.requestAnimationFrame(frame);
+      }
+      frame();
+    }catch{
+      if(s&&playing()===s)desk.finish();
+      say('Audio unavailable. Open in a current browser and tap again.');
+    }
+  }
+  $('Solo').onclick=()=>play('Solo',['solo']);
+  for(const key of ['A','B'])$(key).onclick=()=>play(key,[role+key]);
+  $('Both').onclick=()=>play('Both',[role+'A',role+'B']);
+  $('Use').onclick=()=>{if(book.memory[role])play('Use',[role+remembered()])};
+  $('Mark').onclick=()=>{
+    const s=playing(),hit=s&&at(s);
+    if(!hit||hit.t<0||s.id==='Use')return;
+    sheet.mark={key:hit.key,ms:Math.round(1000*hit.t)};revision++;mark();
+  };
+  $('Class').onclick=()=>desk.study(p.q,L.locate(p,sheet).beat,true);
+  $('Unmark').onclick=()=>{sheet.mark=null;revision++;mark();$('Solo').focus({preventScroll:true})};
+  $('Around').onclick=()=>play('Around',[role+'A',role+'B'],sheet.mark.ms/1000);
+  $('Replay').onclick=()=>play('Replay',[sheet.mark.key],sheet.mark.ms/1000);
+  const line=L.performance(0).q.original[0];
+  function taps(){
+    let s=playing();
+    let now=Math.round(G.performance.now());
+    try{
+      if(!s?.hits){
+        if(book.pages[2]&&!G.confirm('Replace your previous take and its impressions after eight taps? Save your book first to keep them.'))return;
+        stop();
+        now=Math.round(G.performance.now());
+        s=desk.create('listening');s.hits=[];s.first=now;
+        s.resume.then(()=>{if(s===playing())s.ready=true},()=>{});
+        show('Cancel',true);
+      }
+      let t=now-s.first;
+      const dt=t-s.hits.at(-1);
+      if(dt<250){text('TapCount','Too close. Give the next note a little more time.');return}
+      const restart=dt>2000;
+      if(restart){s.hits=[];s.first=now;t=0}
+      const i=s.hits.length;
+      desk.sound(s,J.event('piano',line[i].n,s.ctx.currentTime+.004,.24,.245));
+      s.hits.push(t);G.clearTimeout(s.end);
+      text('TapCount',(restart?'New take · ':'')+(i+1)+' of 8 · '+J.harmony.note(line[i].n));
+      if(i<7){
+        text('Tap','Tap '+J.harmony.note(line[i+1].n)+' · '+(i+2)+' of 8');
+        s.end=G.setTimeout(()=>{if(playing()===s){
+          desk.finish();text('TapCount','Take paused. Start again when you’re ready.');
+        }},2100);
+      }else{
+        text('Tap','Take complete');$('Tap').disabled=true;show('Cancel',false);
+        // Give the eighth note time to sound. A quick navigation must
+        // never switch the page after the player has already left it.
+        s.end=G.setTimeout(()=>{if(playing()===s){
+          book.pages[2]=L.page(s.hits);revision++;
+          heard=new Set(Array.from(heard).filter(k=>k[0]!=='2'));
+          desk.finish();role='hear';openPage(2);$('Pianist').open=false;
+          text('TapCount','Timing saved in My timing. Try both partners.');
+          $('Solo').focus({preventScroll:true});$('Staff').scrollIntoView({block:'center'});
+        }},270);
+      }
+    }catch{
+      if(playing())desk.finish();
+      text('TapCount','Could not play the guide. Open in a current browser.');
+    }
+  }
+  $('Tap').onpointerdown=e=>{if(e.isPrimary&&e.button===0&&!$('Tap').disabled)taps()};
+  $('Tap').onclick=e=>{if(e.detail===0||!G.PointerEvent)taps()};
+  // A touch pointerdown may not count as a user activation in every
+  // browser, so a suspended guide gets another chance on release.
+  $('Tap').onpointerup=()=>{const s=playing();if(s?.hits&&s.ctx.state==='suspended')s.ctx.resume().catch(()=>{})};
+  $('Cancel').onclick=()=>{stop();text('TapCount','Take cancelled.')};
+  $('Pianist').ontoggle=()=>{if(!$('Pianist').open&&playing()?.hits)stop()};
+  function replace(next){
+    stop();book=next;fileId++;revision++;heard=new Set();role='hear';
+    text('TapCount','');$('Pianist').open=false;
+    openPage(0);
+  }
+  $('Save').onclick=()=>{
+    desk.save(JSON.stringify(book,null,2),'application/json','Open-Jam-listening.json');
+    text('FileMsg','Book prepared. Keep the file private if your impressions are personal.');
+  };
+  $('Load').onclick=()=>{$('File').value='';$('File').click()};
+  $('File').onchange=async()=>{
+    const f=$('File').files[0];if(!f)return;
+    const id=++fileId,initial=revision;
+    try{
+      if(f.size>32768)throw Error();
+      const next=L.read(await f.text());
+      if(id!==fileId)return;
+      if(initial!==revision){text('FileMsg','Book changed while loading. Open the file again.');return}
+      if(!G.confirm('Replace the book in this tab with your saved book?'))return;
+      replace(next);text('FileMsg','Book opened at the first phrase. Hear both takes again before choosing.');
+    }catch{
+      if(id===fileId)text('FileMsg','Choose an Open Jam listening book (.json, up to 32 KB). Your book is unchanged.');
+    }
+  };
+  $('Reset').onclick=()=>{
+    if(!G.confirm('Clear your impressions, marks, choices and taps in this tab?'))return;
+    replace(L.fresh());text('FileMsg','New book. Saved files on your device are unchanged.');
+  };
+  $('Wav').onclick=()=>{
+    desk.save(L.pairWav(p,role,sheet),'audio/wav','Open-Jam-'+p.q.work+'-'+(index===2?'taps-':'')+role+'-AB.wav');
+    text('FileMsg','Both takes prepared as a single mono WAV.');
+  };
+  for(const k of ['A','B'])$('Midi'+k).onclick=()=>{
+    desk.save(L.midi(p,role,L.partner(sheet,k)),'audio/midi','Open-Jam-'+p.q.work+'-'+(index===2?'taps-':'')+role+'-'+k+'.mid');
+    text('FileMsg','MIDI prepared for '+title(role+k)+'.');
+  };
+  openPage(0);
+  return {clearPlayback};
+}
+J.bindListening=bindListening;
 })(globalThis);
 
 </script>
@@ -5395,6 +6108,7 @@ function finish(reason){
   if(s.mode==='paper'){workshop.clearPlayback(reason);return}
   if(s.mode==='choir'){choir.clearPlayback(reason);return}
   if(s.mode==='classroom'){room.clearPlayback(reason);return}
+  if(s.mode==='listening'){listening.clearPlayback(reason);return}
   if(s.mode==='chord'||s.mode==='key'){configure();return}
   if(take&&s.clock&&take.clock===s.clock){
     take.tempo=s.lastBpm||take.tempo;take.activity=s.lastBusy||0;
@@ -5943,13 +6657,15 @@ function goto(which){
   for(const [id,v]of [['live','navLive'],['page','navPage'],['duet','navDuet']]){
     show(id,id===which);$(v).setAttribute('aria-pressed',String(id===which))
   }
-  const writing=tab==='page'||tab==='choir'||tab==='classroom';
+  const writing=tab==='page'||tab==='choir'||tab==='classroom'||tab==='listening';
   show('scoreBook',writing);show('choir',tab==='choir');
   $('navPage').setAttribute('aria-pressed',String(writing));
   $('freeDesk').setAttribute('aria-pressed',String(tab==='page'));
   $('choraleDesk').setAttribute('aria-pressed',String(tab==='choir'));
   show('classroom',tab==='classroom');
   $('classDesk').setAttribute('aria-pressed',String(tab==='classroom'));
+  show('asIf',tab==='listening');
+  $('listenDesk').setAttribute('aria-pressed',String(tab==='listening'));
   if(tab==='classroom')room.show();
   if(tab==='choir')choir.show();
   if(tab==='duet')repaint()
@@ -5969,8 +6685,8 @@ G.addEventListener('keydown',e=>{
   if(e.code==='Space'&&!e.repeat&&e.target===document.body&&tab==='live'&&!$('guide').open&&!$('tap').disabled){e.preventDefault();tap()}
 });
 const workshop=J.bindWorkshop({create,active:()=>active,go:goto,finish,sound,save,opt,mix});
-function study(q,i){
-  if(q)room.pick(q,i);
+function study(q,i,reference){
+  if(q)room.pick(q,i,reference);
   goto('classroom');$('scoreBook').scrollIntoView({block:'start'});
 }
 const choir=J.bindChoir({create,active:()=>active,finish,sound,save,workshop,study});
@@ -5981,6 +6697,8 @@ const room=J.bindClassroom({create,active:()=>active,finish,sound,save,choir,
   }
 });
 $('classDesk').onclick=$('classEntry').onclick=()=>study();
+const listening=J.bindListening({create,active:()=>active,finish,sound,save,study});
+$('listenDesk').onclick=()=>goto('listening');
 const {baton,resetBaton,ensembleView,pickBars,memoryButtons}=J.bindLiveDesk({
   create,active:()=>active,getTake:()=>take,finish,sound,save,opt,mix,keyboard,configure,
   drawGrid,forecast,explain,workshop,show,txt
@@ -5988,6 +6706,8 @@ const {baton,resetBaton,ensembleView,pickBars,memoryButtons}=J.bindLiveDesk({
 function pitched(){return opt.keys!=='off'||mix.bass!=='off'||mix.answer!=='off'}
 function listenChords(s){return ['mic','file'].includes(s.mode)&&pitched()&&opt.fixed==null&&!mix.chart.length}
 bindLive();bindDuet();drawGrid();water(0,true);configure();updateTake();
+const listeningLink=()=>{if(['#listen','#as-if','#eva'].includes(G.location.hash))goto('listening')};
+listeningLink();G.addEventListener('hashchange',listeningLink);
 if(G.location.hash==='#score')goto('page');
 if(['#classroom','#together','#teach','#one-note','#ear-lesson','#sing'].includes(G.location.hash))goto('classroom');
 if(['#chorale','#bwv269','#bwv347','#figures','#same-tune'].includes(G.location.hash))goto('choir');

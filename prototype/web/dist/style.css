@@ -571,3 +571,94 @@ nav{gap:.7rem}
 #clRecital .settings{max-width:38rem}
 #clRecital[open]{scroll-margin-top:1.5rem}
 @media(max-width:375px){.clCue span,.clCue small{font-size:.8rem}}
+
+/* As if · a complete line, with room for the listener's own words. */
+.lfShort{display:none}
+.lfScreen{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.lfSelect{margin:0;position:relative;align-self:flex-end}
+.lfSelect select{background:transparent;padding-right:1.95rem}
+.lfSelect:after{content:"";position:absolute;right:.76rem;top:1.04rem;width:.5rem;height:.5rem;border:solid currentColor;border-width:0 1.7px 1.7px 0;transform:rotate(45deg);pointer-events:none}
+#asIf{padding-bottom:1.5rem}
+#asIf h1{padding:0;white-space:nowrap}
+#asIf .clHeading>div{min-width:0}
+#asIf button:disabled{opacity:1;color:#767671;border-color:#c4c4bf}
+#asIf button.primary:disabled,#asIf button[aria-pressed=true]:disabled{background:#e0e1dd;color:#53534f}
+#lfInvite{font:1.42rem/1.32 var(--face);letter-spacing:-.018em;max-width:43ch;margin:.78rem 0 1.5rem;text-wrap:pretty}
+.lfGrid{display:grid;grid-template-columns:1.3fr 1fr;gap:2.5rem;border-top:1px solid var(--ink);padding:1.42rem 0 1.6rem}
+.lfGrid>div{min-width:0}
+.lfMatch{border-left:1px solid var(--line);padding-left:2.2rem}
+.lfMatch h2{margin-bottom:1rem}
+#asIf .lfMatch p,#lfMoment p,#asIf details p{margin:.68rem 0;max-width:72ch;text-wrap:pretty}
+#lfStaff{margin:.1rem 0 .7rem}
+#lfStaff svg{width:100%;font:normal 1rem var(--face)}
+#lfStaff text{font-size:17px}
+.lfLine{position:relative;height:3px;background:var(--line);margin:.4rem 0 .62rem}
+#lfHead{position:absolute;inset:0 auto 0 0;width:0;background:var(--ink)}
+#lfPin{position:absolute;top:50%;width:11px;height:11px;transform:translate(-50%,-50%) rotate(45deg);background:var(--ink);border:1px solid var(--paper)}
+.lfCounter,.lfFiles{display:flex;align-items:center;gap:.5rem;justify-content:space-between;flex-wrap:wrap}
+#lfNow{color:var(--ink)}
+.lfPair,#lfPlayers,#lfVotes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.48rem}
+.lfGrid button,#asIf details button{padding-inline:.42rem;font-size:.966rem;gap:.35rem}
+.lfStart{margin:1rem 0 1.2rem}
+.lfStart button{min-height:3.2rem}
+.lfTab{gap:0}
+.lfTab button:first-child{border-radius:.43rem 0 0 .43rem}
+.lfTab button:last-child{border-radius:0 .43rem .43rem 0}
+#lfPlayers{grid-template-columns:1fr 1fr 1.65fr;margin-bottom:1.26rem}
+#lfPlayers button{font-weight:600}
+#lfVotes{grid-template-columns:.77fr .77fr 1fr 1.22fr 1.21fr;gap:.31rem}
+#lfVotes button{padding-inline:0;font-size:.91rem}
+#lfQuestion{padding-top:1.05rem;border-top:1px solid var(--line);font-weight:540}
+.lfTeachRow{margin-top:.58rem}
+.lfHint,#asIf details .lfHint{font-size:.92rem;color:var(--soft);line-height:1.4}
+#lfStatus{margin-bottom:0}
+#lfGraph{padding:.1rem .25rem .1rem 1.3rem}
+#lfGraph div{font:normal .86rem/1 var(--mono);text-indent:-1.25rem;position:relative;margin:.95rem 0}
+#lfGraph div:before{content:"";position:absolute;top:50%;width:100%;left:0;height:1px;background:#95968f}
+#lfGraph i{position:absolute;top:50%;background:var(--ink);width:.47rem;height:.47rem;transform:translate(-50%,-50%);border-radius:50%}
+#lfScene{display:block;width:100%;font:1.07rem/1.46 var(--face);padding:.72rem .83rem;background:transparent;color:var(--ink);resize:vertical;min-height:5rem;border:1px solid #95968f;border-radius:.43rem}
+#lfScene:focus-visible{outline:2px dotted currentColor;outline-offset:3px}
+#lfJournal label{margin-top:0}
+#lfQualities>div{display:grid;grid-template-columns:minmax(5.6rem,2.4fr) repeat(5,1fr);gap:.35rem;align-items:center;margin:.35rem 0}
+#lfQualities button{padding:0;font:1rem var(--mono)}
+#lfTap{font:1.7rem var(--face)!important;min-height:6.3rem;width:min(26rem,100%);-webkit-user-select:none;user-select:none;background:var(--ink);color:var(--paper);border-color:var(--ink)}
+#lfTap:active{background:var(--paper);color:var(--ink)}
+.lfFiles{justify-content:flex-start}
+#lfNotes .lfPair{max-width:28rem}
+#lfWav{width:min(28rem,100%);margin:0 0 .5rem}
+#asIf .link{padding-left:0}
+@media(max-width:920px){
+ .lfGrid{gap:1.6rem;grid-template-columns:1fr 1fr}
+ .lfMatch{padding-left:1.4rem}
+}
+@media(max-width:815px){
+ .lfGrid{display:block;border:0;padding:0 0 1.1rem}
+ .lfMatch{border:0;border-top:1px solid var(--line);padding:1.1rem 0 0}
+ #lfStaff{margin:0 auto .7rem;max-width:31rem}
+ #lfInvite{margin-bottom:.8rem}
+ .lfMatch h2{margin-bottom:.82rem}
+}
+@media(max-width:560px){
+ #lfInvite{font-size:1.18rem}
+ #asIf .clHeading{margin-top:1.05rem}
+ #asIf .clHeading h1{font-size:3rem;letter-spacing:-.057em}
+ .lfSelect select{padding-left:.63rem}
+ .lfStart{margin:.7rem 0 .92rem}
+ .lfStart button{min-height:2.9rem}
+ #lfPlayers{margin-bottom:1rem}
+ .lfCounter small{font-size:.77rem}
+ .lfHint{font-size:.89rem}
+ #lfStatus{margin-bottom:.28rem}
+}
+@media(max-width:355px){
+ .lfShort{display:inline}
+ .lfFull{display:none}
+ #lfQualities>div{font-size:.86rem;gap:.24rem}
+ .lfGrid button{font-size:.92rem}
+}
+@media(max-width:355px){
+ #asIf .clHeading small{letter-spacing:-.04em;font-size:.75rem}
+ .lfGrid button,#lfVotes button{font-size:.875rem;padding-inline:.1rem}
+ .lfSelect select{max-width:8.8rem}
+ #lfQualities>div{grid-template-columns:5rem repeat(5,1fr)}
+}

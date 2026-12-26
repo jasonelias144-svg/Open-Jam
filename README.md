@@ -29,6 +29,10 @@ solid." The steps are in the design note, section 9.
 
 ## State
 
+- **Listen to a player.** Open **Score → Listen** for [As if](docs/listening.md).
+  Mark a moment, imagine a scene, and try the same eight melody notes with
+  two partners. Sing the line yourself or tap its timing. You can teach separate
+  preferences for listening and for singing, then try a different tune.
 - **Study the inner voices.** Choose **Score → Classroom** to supply an
   alto or tenor alongside a Glion memory and a small neural network.
   Listen before revealing the names, teach both students a line, then

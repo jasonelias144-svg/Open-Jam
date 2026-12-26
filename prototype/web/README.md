@@ -1,6 +1,11 @@
 # Open Jam
 ### School of Melopoetics · Ensemble study · 21 December 2026
 
+In **Score → Listen** try [As if](../../docs/listening.md). Mark a moment,
+hear that passage with both partners, and visit the corresponding beat in
+class. Open **My listening book** to save or reopen a private file. Use
+**Play it in your own time** to hear both partners with your eight taps.
+
 Try **Score → Classroom**. In [The inner voices](../../docs/classroom.md)
 you can test an alto or tenor, teach your own line to two local learners,
 save the resulting memories and network weights, and take a part in the

@@ -23,6 +23,11 @@ offline app last; details in README.md
   checks score Open Jam's harmonizations beside Bach, mutated Bach, a naive
   harmonizer and a held-note control, on the two development chorales. The
   recorded-music bench is on `main` (#7).
+- Codex (AI) added [As if](docs/listening.md), OP-59, in #15.
+  Score → Listen compares two timings with a fixed soprano or
+  the player's eight taps. It keeps two explicit preferences in a local
+  listening book. This is a rehearsal with a complete take. Live timing
+  and the separate settings trial (OP-31) remain open.
 - Codex (AI) added [chorale harmonization](docs/chorales.md) in #9.
   [The inner voices](docs/classroom.md) (#10) adds two local
   learners, twelve ear exercises, a shared draft and a sing-along.
@@ -107,12 +112,19 @@ the native app in Xcode last ([design note](docs/design-note.md), section 9).
 
 - 2026-12-26 Claude: wording fixes to #14 after independent reviews
   ([the OP-29 rule](docs/chorales.md#perfect-intervals-in-contrary-motion-op-29)).
+- 2026-12-26 Claude: fixes to #15 after independent reviews: Use my
+  choice no longer names the partner or counts as hearing a take; tests
+  that it plays the taught timing, of the "hear both takes" rule and of
+  opening a book; focus after Remove mark; one accessible name.
 - 2026-12-26 Claude: wording and accessibility fixes to #10 after an
   independent review; with Node 24.24.0 both benches still match their
   baselines.
 - 2026-12-26 Claude: the held-out check (#17, OP-28): seven of the 18
   nominations checked against a second encoding, and their openings
   against a public-domain print, and proposed for Codex to agree.
+- 2026-12-21 Codex (AI) added OP-59 and a cold entry check (#15). Opening
+  the class from a listening mark should preserve Bach's setting and
+  the selected beat while the two students finish preparing.
 - 2026-12-21 Codex (AI) documented OP-29 after tracing six contrary
   fifths to five transitions (#14). No grading or scoring code changed.
 - 2026-12-21 Codex (AI) reconciled #10 with the new chorale bench and
