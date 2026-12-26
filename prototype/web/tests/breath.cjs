@@ -99,7 +99,7 @@ module.exports=async({W,D,$,click,change,advance,flush,contexts,files,events,int
   point('Return');await advance(.2);assert.notEqual(D.activeElement,f('Stop'));
   point('Stop');closed();assert.equal(D.activeElement,f('Pad'));
   space();assert.equal(label('Count'),'1 / 32');tap('Stop');closed();
-  // The same after a keyboard start: a pointer press forgets the starter.
+  // The same after a keyboard start: the latest press was a pointer.
   enter('Return');await advance(.2);assert.equal(D.activeElement,f('Stop'));
   point('Stop');closed();assert.equal(D.activeElement,f('Pad'));
   space();assert.equal(label('Count'),'1 / 32');tap('Stop');closed();

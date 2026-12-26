@@ -57,7 +57,8 @@ function bindBreath(desk){
     // A take hides the button that started it, and its end hides Stop.
     // For a keyboard start, keep focus on a control that stays visible, and
     // bring it back to the starting control at the end, unless the latest
-    // press was a pointer (a mouse or touch Stop): then focus goes to the pad.
+    // press was a pointer (any mouse or touch press, such as a Stop or a
+    // scroll): then focus goes to the pad.
     // A mouse start leaves focus alone, so Space on the page still taps.
     if(busy&&!before&&focus&&viaKeys){
       if(['Return','Mic','Recording','Fourth'].some(k=>$(k)===focus)){starter=focus;$('Stop').focus({preventScroll:true})}
