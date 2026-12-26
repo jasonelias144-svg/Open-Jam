@@ -228,8 +228,9 @@ function variants(options={}){
 function midi(song){
   if(!song?.marks.length)throw Error('Choose a passage.');
   const {p,beat,meter}=song.marks[0],offset=p*beat;
-  if(!offset)return J.phraseMidi(song);
-  const events=song.events.map(e=>({...e,time:e.time+offset}));
+  // Equal timbres still need independent note-offs at a unison.
+  const events=song.events.map(e=>({...e,time:e.time+offset,chorale:true}));
+  if(!offset)return J.phraseMidi({...song,events});
   const marks=[{p,time:0,beat:0,meter},...song.marks.map(e=>({...e,time:e.time+offset}))];
   return J.phraseMidi({events,marks,length:song.length+offset});
 }

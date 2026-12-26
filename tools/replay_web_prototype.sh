@@ -54,6 +54,15 @@ node tests/harmony.cjs build
 python3 tests/chorales.py build
 node research/chorale.cjs check
 
+step "Joint practice, transfer, Glion parity and accompaniment"
+node research/classroom.cjs build
+cmp build/study-results.csv "$repo/docs/study-results.csv"
+node tests/seminar.cjs build
+python3 -IB tests/lake.py build/class-probes.json
+node research/answers.cjs check
+node research/answers.cjs files build/classroom
+python3 tests/recital.py build/classroom
+
 step "Maestro lesson round trips"
 node tests/lesson.mjs build/demo-lesson.json | tee -a "$log"
 cmp build/demo-lesson.json Recordings/Open-Jam-Maestro.json

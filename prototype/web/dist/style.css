@@ -330,12 +330,12 @@ nav{gap:.7rem}
 .chTransport{display:grid;grid-template-columns:1.08fr 1fr 1fr;gap:.5rem}
 .chTransport button{min-width:0}
 .chPaper{margin-top:1.05rem;padding:.82rem 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line)}
-#chStaff{position:relative;width:100%;height:222px;margin:.12rem 0 0}
-#chStaff svg{position:absolute;inset:0;width:100%;height:222px;font-family:var(--face)}
-#chStaff .chCount{font-family:var(--mono)}
-#chStaff button,#chStaff button[aria-pressed=true]:not(.nav){position:absolute;top:0;height:100%;min-width:0;padding:0;border:0;background:transparent;color:inherit;border-radius:4px;outline-offset:-2px}
-#chStaff button:focus-visible{outline:2px dotted var(--ink)}
-@media(hover:hover){#chStaff button:hover{background:#1416150c}}
+:is(#chStaff,#clStaff){position:relative;width:100%;height:222px;margin:.12rem 0 0}
+:is(#chStaff,#clStaff) svg{position:absolute;inset:0;width:100%;height:222px;font-family:var(--face)}
+:is(#chStaff,#clStaff) .chCount{font-family:var(--mono)}
+:is(#chStaff,#clStaff) button,:is(#chStaff,#clStaff) button[aria-pressed=true]:not(.nav){position:absolute;top:0;height:100%;min-width:0;padding:0;border:0;background:transparent;color:inherit;border-radius:4px;outline-offset:-2px}
+:is(#chStaff,#clStaff) button:focus-visible{outline:2px dotted var(--ink)}
+@media(hover:hover){:is(#chStaff,#clStaff) button:hover{background:#1416150c}}
 .chNav{max-width:27rem;margin:0 auto .45rem;text-align:center}
 .chNav button{font:1.75rem/1 var(--face);padding:.15rem 1rem .42rem;min-width:3rem;border-color:var(--line)}
 .chNav span{color:var(--ink);font-size:.91rem}
@@ -461,3 +461,113 @@ nav{gap:.7rem}
   #chParts small{letter-spacing:-.06em}
   #chChoose{font-size:.875rem}
 }
+/* Classroom · share the same music paper with the chorale desk. */
+#choraleDesk{gap:0}
+#classroom{padding-bottom:1.5rem}
+.clHeading{display:flex;gap:.9rem;align-items:center;justify-content:space-between;margin:1.35rem 0 .4rem}
+.clHeading small,#classroom .chPaper small,#clTitle{color:var(--soft);font:normal .83rem/1.38 var(--mono);letter-spacing:-.018em}
+.clHeading h1{font-size:clamp(2.5rem,6.8vw,4.9rem);letter-spacing:-.065em;line-height:1.05;margin:.33rem 0 0}
+.clHeading button{flex-shrink:0}
+#clSettings{background:var(--pale);padding:.7rem 1rem 1rem;margin-top:1rem}
+#clSettings .settings>button{align-self:end}
+.clTitle{margin-bottom:.24rem}
+#clIntro{font:1.245rem/1.33 var(--face);color:var(--soft);margin-bottom:1rem;text-wrap:pretty}
+.clActions,.clChoices,.clPair{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:.55rem}
+.clChoices{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:1rem}
+.clChoices button{padding:.64rem .2rem;flex-direction:column;gap:.18rem;min-width:0;font-size:.94rem}
+.clChoices strong{font:1.44rem/1.1 var(--face);white-space:nowrap;font-variant-numeric:tabular-nums}
+.clSub{display:flex;align-items:center;gap:1.25rem;margin-top:.6rem}
+.clSub button:last-child{margin-left:auto}
+#clRemark,#clTeachMsg,#clSaved{font-size:.95rem;line-height:1.42;color:var(--soft);margin:.65rem 0 0}
+#clTeachMsg:empty,#clSaved:empty{display:none}
+.clBody{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.5rem,5vw,4.5rem);border-top:1px solid var(--ink);margin-top:1rem;padding:1.35rem 0}
+.clBody h2{font-size:2rem}
+.clBody p,#classroom details p{font-size:1rem;line-height:1.45;margin:.6rem 0 .92rem;max-width:72ch;text-wrap:pretty}
+#classroom .hint{font-size:.92rem}
+.clPair{grid-template-columns:repeat(2,minmax(0,1fr));margin:.55rem 0;max-width:38rem}
+#clCount{white-space:nowrap}
+#clStudy{margin:.5rem 0;display:block;width:100%}
+#clPractice{margin-right:1.1rem}
+:is(#clReport,#clLens) table{width:100%;max-width:38rem;text-align:left;border-collapse:collapse;font-variant-numeric:tabular-nums}
+:is(#clReport,#clLens) :is(td,th){padding:.5rem .35rem .5rem 0;border-bottom:1px solid var(--line);vertical-align:bottom}
+:is(#clReport,#clLens) :is(td,th):not(:first-child){text-align:right}
+:is(#clReport,#clLens) tr:last-child td{border-bottom-color:var(--ink)}
+#chToClass{margin:0}
+@media(max-width:820px){
+ .clBody{grid-template-columns:1fr;gap:1.25rem}
+ .clBody section+section{padding-top:1.35rem;border-top:1px solid var(--line)}
+ .clPair{max-width:none}
+}
+@media(max-width:560px){
+ .clLong{display:none}
+ #scoreBook{justify-content:space-between;gap:.25rem}
+ .clHeading{margin:1.08rem 0 .18rem;gap:.4rem;position:relative}
+ .clHeading small{display:block;font-size:.75rem}
+ .clHeading h1{font-size:clamp(1.85rem,8.2vw,2.65rem);padding-right:5.5rem;margin:.6rem 0 .1rem;line-height:1.1}
+ .clHeading button{position:absolute;top:1.24rem;right:0;min-height:2.7rem;padding:.35rem .54rem;max-width:5.3rem;font-size:.87rem}
+ #clTitle,#classroom .chPaper small{font-size:.76rem;letter-spacing:-.03em}
+ #clTime{text-align:right}
+ .clTitle{margin:.32rem 0 .15rem;gap:.4rem}
+ #clIntro{font-size:1.09rem;line-height:1.34;margin-bottom:.85rem}
+ .clActions,.clChoices,.clPair{gap:.35rem}
+ .clActions button,.clPair button,.clSub button,.clTitle button{font-size:.91rem;padding:.42rem .32rem;min-width:0}
+ .clChoices{margin-top:.65rem}
+ .clChoices button{font-size:.87rem}
+ .clChoices strong{font-size:1.17rem}
+ .clChoices.isPair strong{font-size:clamp(.8rem,3.47vw,1.16rem)}
+ .clSub{justify-content:space-between;gap:.32rem;margin-top:.5rem}
+ .clSub .link{padding-inline:0}
+ .clSub button:last-child{margin-left:0;padding-inline:.65rem}
+ .clBody{padding:1.15rem 0;gap:1rem}
+ .clBody h2{font-size:1.77rem}
+ .clBody p,#classroom details p{font-size:.965rem}
+ #clRemark{font-size:.92rem}
+ :is(#clReport,#clLens) table{font-size:.9rem}
+}
+@media(max-width:365px){
+ .clSub button,.clTitle button{font-size:.82rem}
+ .clActions button,.clChoices button{font-size:.815rem}
+ .clHeading h1{font-size:1.72rem}
+ #clTitle,#classroom .chPaper small{font-size:.715rem}
+}
+#clTrail{margin-top:.1rem;border-color:var(--ink)}
+#clTrail:not([open])+.clBody{border-color:var(--line)}
+#clTraceNote{font:normal .88rem/1.55 var(--mono)!important}
+#clEffects{background:var(--pale);padding:1rem;margin-top:1rem}
+#clEffects h3{margin-top:0}
+#clLater,#clListenEffect{background:var(--paper)}
+#clPrompt{margin-bottom:.5rem}
+:is(#clReport,#clLens) td:first-child{font-family:var(--face);font-size:1.1rem}
+#clUseA,#clUseB{line-height:1.32}
+.clChallenge{margin:1.22rem 0 0;padding:1.15rem 0;gap:.7rem;border-top:1px solid var(--ink)}
+.clChallenge h2{font-size:1.7rem}
+.clChallenge p{font-size:.965rem;margin-top:.35rem}
+#clEar{flex-shrink:0}
+#clHearing{overscroll-behavior:contain}
+#clHearing h2{margin:1.35rem 0 .6rem}
+#clHearing p{margin:.85rem 0}
+#clHearing .hint{font-size:.9rem}
+#clHearTexture{width:100%}
+#clMini{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-top:.9rem}
+#clMini span{text-align:center;font:1.7rem/1.25 var(--face);background:var(--pale);padding:.62rem 0}
+#clMini span.hit{background:var(--ink);color:var(--paper)}
+#clTally{border-top:1px solid var(--line);padding-top:.8rem}
+@media(max-width:500px){
+ .clChallenge h2{font-size:1.46rem}
+ .clChallenge p{font-size:.9rem}
+ #clEar{font-size:.9rem;padding:.55rem}
+ #clHearing h2{font-size:1.65rem}
+ #clHearing .clPair button{padding-inline:.4rem}
+}
+.clCue{border-block:1px solid var(--ink);margin:1.1rem 0 .9rem;padding:.85rem 0;max-width:38rem}
+.clCue b{font:normal clamp(2.9rem,11vw,4.7rem)/1.18 var(--face);font-variant-numeric:lining-nums}
+.clCue .ends{gap:1rem}
+.clCue span,.clCue small{font:normal .91rem/1.45 var(--mono);overflow-wrap:anywhere}
+.clCue span{text-align:right}
+#clRole,#clLine{display:block}
+#clRole{color:var(--soft)}
+#clLine{min-height:2.9em}
+#clRecital .clActions{max-width:38rem;grid-template-columns:1fr 1fr 1.26fr}
+#clRecital .settings{max-width:38rem}
+#clRecital[open]{scroll-margin-top:1.5rem}
+@media(max-width:375px){.clCue span,.clCue small{font-size:.8rem}}
