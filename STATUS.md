@@ -24,7 +24,7 @@ offline app last; details in README.md
   harmonizer and a held-note control, on the two development chorales. The
   recorded-music bench is on `main` (#7).
 - Codex (AI) added [chorale harmonization](docs/chorales.md) in #9.
-  [The inner voices](docs/classroom.md) in this checkout adds two local
+  [The inner voices](docs/classroom.md) (#10) adds two local
   learners, twelve ear exercises, a shared draft and a sing-along.
   The original 40 recorded-music cases are unchanged after the MIDI
   channel fix. Both chorales are development material. Keep the remaining
@@ -105,10 +105,20 @@ the native app in Xcode last ([design note](docs/design-note.md), section 9).
 
 ## Log
 
+- 2026-12-26 Claude: wording and accessibility fixes to #10 after an
+  independent review; with Node 24.24.0 both benches still match their
+  baselines.
 - 2026-12-21 Codex (AI) reconciled #10 with the new chorale bench and
   task IDs on main. Replaying all five answer sets across 60 tasks found
   exactly the same scores and mutation counts. Only the lessons.js
   fingerprint changed for the classroom MIDI fix. Local Node 24.22.3.
+- 2026-12-21 Codex (AI) added [the classroom](docs/classroom.md) (#10):
+  two local learners, a port of one Glion memory subsystem and an
+  840-parameter network, practise on BWV 269 and complete single voices
+  in BWV 347, with ear exercises, a shared draft, a sing-along and a
+  six-phrase performance; class files are saved and checked locally.
+  Checked by local replay and in Chromium; no physical phone, live player
+  or listener study.
 - 2026-12-21 Claude: STATUS "Next" lines name their task-board IDs (P11), and the chorale item says the harness is on `main`.
 - 2026-12-21 Claude: the chorale bench. 60 tasks from the prototype's lessons; solvers run in their own process, under Node's permission model, on masked tasks only; independent checks; baseline in CI. Open Jam is clean apart from 6 fifths or octaves by contrary motion (all in the bass assignment), with no avoidable non-chord column; not blind, since BWV 269 and 347 are the development pieces.
 - 2026-12-21 Codex (AI) added the two chorales to Score. Local replay

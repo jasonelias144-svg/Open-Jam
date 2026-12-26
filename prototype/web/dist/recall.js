@@ -1,7 +1,10 @@
 /* Open Jam. Numerical port of the cue matching, linked incubation and
    synthesis in Glion inner_theater/subconscious_lake.py at 69c4485.
    CC0 source, see THIRD_PARTY.md. Only this task's controlled token
-   vocabulary, fixed parameters and a fresh query per column. */
+   vocabulary, fixed parameters and a fresh query per column. Glion
+   divides by the query's cue count; dividing by records[0].cues.length
+   gives the same result only because every record and query here
+   carries the same seven distinct cues. */
 (function(G){
 'use strict';
 function choose(records,hits,levels){
