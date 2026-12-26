@@ -6473,9 +6473,11 @@ function bindBreath(desk){
   }
   let taking=false,starter=null;
   // Whether the latest press came from the keyboard rather than a pointer.
+  // A pointer press also forgets the starter, so a mouse or touch Stop after
+  // a keyboard start leaves focus on the pad, not on the starting control.
   let viaKeys=false;
   document.addEventListener('keydown',()=>{viaKeys=true},true);
-  for(const t of ['pointerdown','mousedown'])document.addEventListener(t,()=>{viaKeys=false},true);
+  for(const t of ['pointerdown','mousedown'])document.addEventListener(t,()=>{viaKeys=false;starter=null},true);
   function lock(s){
     const busy=!!s,perform=busy&&!s.listen;
     const focus=document.activeElement,before=taking;taking=busy;

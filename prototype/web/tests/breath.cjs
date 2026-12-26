@@ -71,17 +71,42 @@ module.exports=async({W,D,$,click,change,advance,flush,contexts,files,events,int
   assert(f('Staff').hidden&&!f('Beats').hidden);
   tap('Pad');await advance(.65);tap('Pad');await advance(.68);tap('Pad');tap('Stop');closed();
   assert.equal(f('Rows').children.length,3);
+  // Presses as a browser makes them. Enter on a focused button; a mouse or
+  // touch press, which focuses the button; Space, which the page handles
+  // first and which otherwise clicks the focused button on release.
+  const enter=k=>{f(k).focus();for(const kind of ['keydown','keyup'])f(k).dispatchEvent(new W.KeyboardEvent(kind,{key:'Enter',code:'Enter',bubbles:true}));tap(k)};
+  const point=k=>{f(k).dispatchEvent(new W.Event('pointerdown',{bubbles:true}));f(k).focus();tap(k)};
+  const space=()=>{
+    const t=D.activeElement||D.body,down=new W.KeyboardEvent('keydown',{code:'Space',key:' ',bubbles:true,cancelable:true});
+    t.dispatchEvent(down);t.dispatchEvent(new W.KeyboardEvent('keyup',{code:'Space',key:' ',bubbles:true}));
+    if(!down.defaultPrevented&&t.tagName==='BUTTON'&&!t.disabled)t.click();
+  };
   // By keyboard: focus to Stop, to the pad at the entrance, Space as the
   // fifth cue, and back to Lead the return at the end.
-  f('Return').focus();for(const kind of ['keydown','keyup'])f('Return').dispatchEvent(new W.KeyboardEvent(kind,{key:'Enter',code:'Enter',bubbles:true}));tap('Return');await advance(.2);assert.equal(D.activeElement,f('Stop'));
+  enter('Return');await advance(.2);assert.equal(D.activeElement,f('Stop'));
   await advance(3.4);assert.equal(D.activeElement,f('Pad'));
   for(const kind of ['keydown','keyup'])f('Pad').dispatchEvent(new W.KeyboardEvent(kind,{code:'Space',key:' ',bubbles:true}));
   assert.equal(label('Count'),'5 / 8');await advance(4);
   closed();assert.equal(f('Rows').children.length,8);assert.equal(D.activeElement,f('Return'));
-  // By pointer: focus stays where the press put it, so Space still taps.
-  f('Return').dispatchEvent(new W.Event('pointerdown',{bubbles:true}));tap('Return');await advance(.2);
-  assert.notEqual(D.activeElement,f('Stop'));tap('Stop');closed();
+  // By pointer: focus is left alone, and after a mouse Stop it goes to the
+  // pad, so Space starts a pad take rather than another return.
+  point('Return');await advance(.2);assert.notEqual(D.activeElement,f('Stop'));
+  point('Stop');closed();assert.equal(D.activeElement,f('Pad'));
+  space();assert.equal(label('Count'),'1 / 32');tap('Stop');closed();
+  // The same after a keyboard start: a pointer press forgets the starter.
+  enter('Return');await advance(.2);assert.equal(D.activeElement,f('Stop'));
+  point('Stop');closed();assert.equal(D.activeElement,f('Pad'));
+  space();assert.equal(label('Count'),'1 / 32');tap('Stop');closed();
   change('brWork','347');assert.equal(f('Rows').children.length,8);
+  // Two ways to wait and the pad by keyboard also bring focus back. The
+  // pad is disabled for the closing notes, so focus falls to the page
+  // before the take ends.
+  enter('Fourth');await advance(.2);assert.equal(D.activeElement,f('Stop'));
+  await advance(17.2);closed();assert.equal(D.activeElement,f('Fourth'));
+  change('brChoice','mine');f('Pad').focus();
+  for(let i=0;i<8;i++){space();await advance(i===3?2.4:.65)}
+  assert.equal(D.activeElement,D.body);await advance(2.2);closed();assert.equal(D.activeElement,f('Pad'));
+  assert.equal(f('Choice').value,'mine');
   // Playback dispatches only past frames. Occasional silences, unsupported
   // files and stale async decoders must never manufacture an eighth cue.
   async function open(wave,size=1024){
@@ -99,7 +124,9 @@ module.exports=async({W,D,$,click,change,advance,flush,contexts,files,events,int
   assert.equal(label('Count'),'4 / 8');assert.match(label('State'),/Leaving space/);
   await advance(5);closed();assert.match(label('Timing'),/Recording timing/);
   assert.match(label('Result'),/bass/);assert.equal(events.length-start,1+25);
-  await open(J.render(solo,8.1));await advance(.4);tap('Stop');closed();
+  // Play a recording by keyboard: Stop, then back to the button.
+  enter('Recording');await open(J.render(solo,8.1));await advance(.4);
+  assert.equal(D.activeElement,f('Stop'));tap('Stop');closed();assert.equal(D.activeElement,f('Recording'));
   // No microphone, stream or track has been requested before this point.
   assert.equal(streams.length,0);
   mic('denied');tap('Mic');await flush();closed();
@@ -107,6 +134,13 @@ module.exports=async({W,D,$,click,change,advance,flush,contexts,files,events,int
   // Use mic and Stop hide themselves; focus moves to the visible control.
   f('Mic').focus();mic('pending');for(const kind of ['keydown','keyup'])f('Mic').dispatchEvent(new W.KeyboardEvent(kind,{key:'Enter',code:'Enter',bubbles:true}));tap('Mic');await flush();assert.equal(D.activeElement,f('Stop'));
   tap('Stop');closed();assert.equal(D.activeElement,f('Mic'));
+  pending.pop()(getStream());await flush();assert.equal(streams.at(-1).calls,1);
+  // A keyboard start and a mouse Stop: focus goes to the pad, so Space
+  // starts a pad take and asks for no microphone.
+  mic('pending');enter('Mic');await flush();assert.equal(D.activeElement,f('Stop'));
+  point('Stop');closed();assert.equal(D.activeElement,f('Pad'));
+  const asked=pending.length;space();await flush();assert.equal(pending.length,asked);
+  assert.equal(label('Count'),'1 / 8');tap('Stop');closed();
   pending.pop()(getStream());await flush();assert.equal(streams.at(-1).calls,1);
   mic('stream');tap('Mic');await flush();
   assert.equal(label('State'),'Room check');

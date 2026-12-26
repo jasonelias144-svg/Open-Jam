@@ -24,6 +24,13 @@ async function run(portable,ensemble=false){
  W.URL.revokeObjectURL=()=>{};
  W.HTMLAnchorElement.prototype.click=function(){files.push(this.download)};
  W.HTMLElement.prototype.scrollIntoView=function(){};
+ // As in a browser, focus falls to the page when the focused control is
+ // disabled or hidden; jsdom would keep it there. jsdom's blur() ignores a
+ // disabled control, so the attribute is lifted for the call.
+ new W.MutationObserver(()=>{
+  const a=D.activeElement;if(!a||a===D.body||!(a.disabled||a.closest('[hidden]')))return;
+  if(a.disabled){a.disabled=false;a.blur();a.disabled=true}else a.blur();
+ }).observe(D.documentElement,{subtree:true,attributes:true,attributeFilter:['hidden','disabled']});
  function param(){return {value:0,cancelScheduledValues(){},setValueAtTime(v){this.value=v},setTargetAtTime(v){this.value=v},linearRampToValueAtTime(){}}}
  class NodeMock{
    constructor(){this.gain=param();this.pan=param()}
