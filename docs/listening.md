@@ -35,8 +35,10 @@ in this role. The letters can change between pages. **Both**, **Neither**
 and **Unsure** keep your answer without replacing an earlier preference.
 **Forget choice** clears the preference for just this role.
 
-Switch to **II · BWV 269** and select **Use my choice**. Does it still help
-when the melody has a dotted rhythm? You can replace a preference at any
+Switch to **II · BWV 269** and select **Use my choice**. It plays as "Your
+choice", without naming the partner, so the page's own comparison stays
+blind. Does it still help when the melody has a dotted rhythm? You can
+replace a preference at any
 time. This is a small explicit memory. It never scores a scene, guesses a
 player's intentions or trains a neural model. It leaves the live band alone.
 

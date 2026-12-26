@@ -23,8 +23,8 @@ offline app last; details in README.md
   checks score Open Jam's harmonizations beside Bach, mutated Bach, a naive
   harmonizer and a held-note control, on the two development chorales. The
   recorded-music bench is on `main` (#7).
-- Codex (AI) added [As if](docs/listening.md), OP-59, on the classroom
-  branch. Score → Listen compares two timings with a fixed soprano or
+- Codex (AI) added [As if](docs/listening.md), OP-59, in #15.
+  Score → Listen compares two timings with a fixed soprano or
   the player's eight taps. It keeps two explicit preferences in a local
   listening book. This is a rehearsal with a complete take. Live timing
   and the separate settings trial (OP-31) remain open.
@@ -110,6 +110,9 @@ the native app in Xcode last ([design note](docs/design-note.md), section 9).
 
 ## Log
 
+- 2026-12-26 Claude: fixes to #15 after an independent review: Use my
+  choice no longer names the partner, three tests of the "hear both
+  takes" rule, focus after Remove mark, one accessible name.
 - 2026-12-26 Claude: wording and accessibility fixes to #10 after an
   independent review; with Node 24.24.0 both benches still match their
   baselines.
