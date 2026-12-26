@@ -79,7 +79,7 @@ none is in the bench yet: that is the next step.
    or two bars) in all four voices
    ([print-check.csv](results/print-check.csv)). All seven openings agree
    with DCML. This is not a note-by-note reading of each setting. The
-   review read two places further on, and both matter:
+   reviews read three places further on, and all three matter:
    - **BWV 33.6, the bass across DCML's bars 14–15** (quarters 48–49): DCML
      ties the F3 and music21 strikes it again. The print ties it (scan page
      17, end of the third system), so DCML is right here.
@@ -96,7 +96,7 @@ none is in the bench yet: that is the next step.
    changes a bench task, which samples quarter beats. The first place was
    read because the attack comparison had flagged it; the other two were
    reviewers' spot checks of bars the PR hadn't read. In both spot checks
-   the ties or repeats differ, and both encodings differ from the print.
+   both encodings differ from the print in ties or repeats.
    Two places say nothing about how often this happens, but they show that
    two encodings agreeing is not the same as agreeing with the print, so
    work that relies on attacks, such as the audio bench (OP-30), should
