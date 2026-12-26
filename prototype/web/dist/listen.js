@@ -208,8 +208,12 @@ function bindListening(desk){
         }
         if(s.items.at(-1).done){desk.finish();return}
         const hit=at(s,now),t=hit?.t??-1;
-        $('Mark').disabled=t<0;
-        text('Now',!hit?(s.items[0].done?'Next take…':'Ready'):title(hit.key)+(t<0?' · cue':''));
+        // Use my choice must not name the partner: this phrase's letters
+        // are shuffled, so a letter (or a mark that shows one) would
+        // unblind its comparison.
+        const hidden=s.id==='Use';
+        $('Mark').disabled=t<0||hidden;
+        text('Now',!hit?(s.items[0].done?'Next take…':'Ready'):(hidden?'Your choice':title(hit.key))+(t<0?' · cue':''));
         text('Time',seconds(Math.max(0,t))+' / '+seconds(p.end));
         $('Head').style.width=Math.max(0,100*t/p.end)+'%';
         // In sing-along the soprano is absent. Never cue the answer by
@@ -229,11 +233,11 @@ function bindListening(desk){
   $('Use').onclick=()=>{if(book.memory[role])play('Use',[role+remembered()])};
   $('Mark').onclick=()=>{
     const s=playing(),hit=s&&at(s);
-    if(!hit||hit.t<0)return;
+    if(!hit||hit.t<0||s.id==='Use')return;
     sheet.mark={key:hit.key,ms:Math.round(1000*hit.t)};revision++;mark();
   };
   $('Class').onclick=()=>desk.study(p.q,L.locate(p,sheet).beat,true);
-  $('Unmark').onclick=()=>{sheet.mark=null;revision++;mark()};
+  $('Unmark').onclick=()=>{sheet.mark=null;revision++;mark();$('Solo').focus({preventScroll:true})};
   $('Around').onclick=()=>play('Around',[role+'A',role+'B'],sheet.mark.ms/1000);
   $('Replay').onclick=()=>play('Replay',[sheet.mark.key],sheet.mark.ms/1000);
   const line=L.performance(0).q.original[0];
@@ -282,6 +286,9 @@ function bindListening(desk){
   }
   $('Tap').onpointerdown=e=>{if(e.isPrimary&&e.button===0&&!$('Tap').disabled)taps()};
   $('Tap').onclick=e=>{if(e.detail===0||!G.PointerEvent)taps()};
+  // A touch pointerdown may not count as a user activation in every
+  // browser, so a suspended guide gets another chance on release.
+  $('Tap').onpointerup=()=>{const s=playing();if(s?.hits&&s.ctx.state==='suspended')s.ctx.resume().catch(()=>{})};
   $('Cancel').onclick=()=>{stop();text('TapCount','Take cancelled.')};
   $('Pianist').ontoggle=()=>{if(!$('Pianist').open&&playing()?.hits)stop()};
   function replace(next){

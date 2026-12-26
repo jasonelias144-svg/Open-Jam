@@ -60,6 +60,32 @@ lockfile for npm (installed with `npm ci --ignore-scripts`) and hashes for pip.
 | FFmpeg | Ubuntu's package: 6.1.1 locally, 8.0.1 in CI | GPL, version 2 or later, for the local build (configured with `--enable-gpl`) | locally, with `ffmpeg -L`, 2026-12-20; *not checked* for CI's build. It runs as a separate program to encode and decode the MP3s, and nothing is linked |
 | Node.js, Python | 24.24.0 (pinned exactly: the recordings' raw audio depends on it), 3.11 in CI | their own licences | *not checked* in detail |
 
+## Research tools, run by hand
+
+The [held-out chorale check](bench/chorales/heldout/README.md) is run by
+hand, not in CI, and nothing from it is shipped. Its exact environment is
+pinned in `bench/chorales/heldout/requirements.txt`.
+
+- **music21** 9.1.0, BSD-3-Clause. Its corpus supplies a second encoding of
+  each chorale for comparison; only counts and the pitches at each
+  disagreement are kept here. *Not checked:* the licences of the corpus
+  files themselves.
+- **The packages music21 needs,** at the versions in requirements.txt, all
+  permissive except certifi (MPL-2.0, a weak copyleft that covers only its
+  own files; nothing here is shipped): chardet (0BSD); charset-normalizer,
+  fonttools, more-itertools, pyparsing and urllib3 (MIT); cloudpickle,
+  contourpy, cycler, idna, joblib, jsonpickle, kiwisolver, python-dateutil
+  and webcolors (BSD); numpy (BSD-3-Clause, with 0BSD, MIT, Zlib and
+  CC0-1.0 parts); matplotlib (its own PSF-style licence); packaging
+  (Apache-2.0 or BSD-2-Clause); Pillow, which matplotlib needs (HPND);
+  requests and tzdata (Apache-2.0). Read from each wheel's metadata,
+  2026-12-26.
+- **A print of a public-domain edition** for reading against: Richter's
+  *389 Choralgesänge* (his preface dated Leipzig, [1912?]), in a later
+  Wiesbaden printing (Edition Breitkopf Nr. 3765) scanned at the Internet
+  Archive, whose added English preface may not be public domain. Nothing
+  from it is copied here.
+
 ## Model outputs in the prototype
 
 `prototype/web/research/takes/` and `prototype/web/dist/readings.js` hold short

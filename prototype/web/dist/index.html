@@ -143,7 +143,7 @@
 </details>
 </section>
 <div id="scoreBook" hidden role="group" aria-label="Score workspace">
-<button id="freeDesk" class="nav" aria-pressed="true"><span class="lfFull">Free score</span><span class="lfShort">Score</span></button>
+<button id="freeDesk" class="nav" aria-pressed="true" aria-label="Free score"><span class="lfFull">Free score</span><span class="lfShort">Score</span></button>
 <button id="choraleDesk" class="nav" aria-pressed="false">Chorale<span class="clLong">&nbsp;harmonization</span></button>
 <button id="classDesk" class="nav" aria-pressed="false">Classroom</button>
 <button id="listenDesk" class="nav" aria-pressed="false">Listen</button>
@@ -532,7 +532,7 @@
     <h2>Does practice help?</h2>
     <p>Glion recalls intervals from similar passages. A tiny neural network learns how to rank pitches. Both study BWV 269, then try a different tune, BWV 347.</p>
     <div class="ends"><label for="clStudy">Phrases studied</label><output id="clCount" for="clStudy">6 / 6</output></div>
-    <input type="range" id="clStudy" min="0" max="6" step="1" value="6" aria-label="Number of practice phrases">
+    <input type="range" id="clStudy" min="0" max="6" step="1" value="6">
     <div class="clPair"><button id="clBefore" disabled>Before practice</button><button id="clCompare" disabled>Before &amp; after</button></div>
     <p class="hint" id="clProgress" role="status"></p>
     <button id="clPractice" class="link">Teach a phrase</button>

@@ -24,6 +24,8 @@ audio, recordings of players or additional packages are included. The
 second timing, the notebook and the tap exercise were written for this
 version. Both scores come from the same Mutopia editions as the chorale
 desk. The test-only MIDI reader is already pinned by the web prototype.
+Like the rest of the web prototype, this code is under its MIT licence
+(`prototype/web/LICENSE`); nothing third-party is added.
 
 ## Classroom in Score
 

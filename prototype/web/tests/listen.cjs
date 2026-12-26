@@ -36,6 +36,9 @@ module.exports=async({W,D,$,click,change,advance,flush,contexts,files,events,fra
   level.click();assert.equal(level.getAttribute('aria-pressed'),'false');
   await play('A');click('navLive');closed();click('listenDesk');
   assert(f('Votes').children[0].disabled);
+  // Stopping Both during B leaves B unheard: no vote yet.
+  await play('Both',12);tap('Both');closed();
+  assert(f('Votes').children[0].disabled&&f('Teach').disabled);
   await play('Both',17);closed();
   assert(f('Key').hidden&&!f('Votes').children[0].disabled);
   vote(3);assert(choice(3)&&f('Teach').disabled);
@@ -53,7 +56,9 @@ module.exports=async({W,D,$,click,change,advance,flush,contexts,files,events,fra
   tap('MidiB');assert.equal(files.at(-1),'Open-Jam-347-sing-B.mid');
   change('lfPhrase','1');
   assert(!f('Recall').hidden&&f('Key').hidden&&f('Moment').hidden&&!f('Scene').value);
-  await play('Use',10.2);closed();
+  tap('Use');await flush();await advance(2);
+  assert.match(label('Now'),/^Your choice/);assert(!/Partner/.test(label('Now'))&&f('Mark').disabled);
+  await advance(8.2);closed();
   tap('Forget');assert(f('Recall').hidden);
   tap('Hear');assert(!f('Recall').hidden);tap('Forget');assert(f('Recall').hidden);
   change('lfPhrase','0');assert.equal(f('Scene').value,'<b>sea</b>');assert(choice(0));
@@ -76,7 +81,12 @@ module.exports=async({W,D,$,click,change,advance,flush,contexts,files,events,fra
   }
   const b=W.OpenJam.listening.fresh();
   b.pages[0].note='Return';b.memory.hear='steady';b.pages[0].mark={key:'solo',ms:1800};
-  await upload(JSON.stringify(b));
+  b.pages[0].answer.hear='A';
+  const confirm=W.confirm;let asked=0;W.confirm=m=>{asked++;return confirm(m)};
+  await upload(JSON.stringify(b));W.confirm=confirm;
+  assert.equal(asked,1);
+  // Takes heard before the book was opened don't count for it.
+  assert(f('Votes').children[0].disabled&&f('Teach').disabled);
   assert.equal(f('Scene').value,'Return');assert(!f('Recall').hidden&&!f('Pin').hidden);
   assert.equal(f('Phrase').options.length,2);
   await play('Both');tap('Reset');closed();assert.equal(f('Scene').value,'');

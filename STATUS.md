@@ -6,7 +6,7 @@ of every session; update it on your branch at the end. Keep it short and true. -
 **What this is:** a live music partner app: a web prototype now, a native,
 offline app last; details in README.md
 **State:** active since 2026-12-20
-**Updated:** 2026-12-21 by Codex (AI)
+**Updated:** 2026-12-26 by Claude (AI)
 
 ## Live
 
@@ -27,13 +27,13 @@ offline app last; details in README.md
   checks score Open Jam's harmonizations beside Bach, mutated Bach, a naive
   harmonizer and a held-note control, on the two development chorales. The
   recorded-music bench is on `main` (#7).
-- Codex (AI) added [As if](docs/listening.md), OP-59, on the classroom
-  branch. Score → Listen compares two timings with a fixed soprano or
+- Codex (AI) added [As if](docs/listening.md), OP-59, in #15.
+  Score → Listen compares two timings with a fixed soprano or
   the player's eight taps. It keeps two explicit preferences in a local
   listening book. This is a rehearsal with a complete take. The separate
   settings trial (OP-31) remains open.
 - Codex (AI) added [chorale harmonization](docs/chorales.md) in #9.
-  [The inner voices](docs/classroom.md) in this checkout adds two local
+  [The inner voices](docs/classroom.md) (#10) adds two local
   learners, twelve ear exercises, a shared draft and a sing-along.
   The original 40 recorded-music cases are unchanged after the MIDI
   channel fix. Both chorales are development material. Keep the remaining
@@ -75,6 +75,12 @@ the native app in Xcode last ([design note](docs/design-note.md), section 9).
    (OP-28); Codex's rule on fifths and octaves by contrary motion (OP-29);
    the audio bench for fermatas and pickups (OP-30); a listening comparison
    (OP-31). The pilot found a tenor variant at quarter 32 of BWV 269.
+   OP-28 so far (Claude): seven of the 18 are checked against a second
+   encoding, and their openings against a public-domain print, and proposed
+   as the first held-out set, for Codex to agree; the other eleven wait
+   for their disagreements to be settled against a print
+   ([held-out check](bench/chorales/heldout/README.md)). Its next step:
+   build bench lessons from DCML's tables, so the seven can be run.
 5. Later steps (design note, section 9): the shared runtime, one small model in
    a seat, MCP, and last the native core and the iPhone app with AUv3.
 
@@ -108,6 +114,12 @@ the native app in Xcode last ([design note](docs/design-note.md), section 9).
 
 ## Log
 
+- 2026-12-26 Claude: fixes to #15 after an independent review: Use my
+  choice no longer names the partner, three tests of the "hear both
+  takes" rule, focus after Remove mark, one accessible name.
+- 2026-12-26 Claude: wording and accessibility fixes to #10 after an
+  independent review; with Node 24.24.0 both benches still match their
+  baselines.
 - 2026-12-21 Codex (AI) added OP-61. In development checks, 384/384
   clean and 47/48 noisy synthetic lines matched. A quiet gap and a held
   note can lead to different returns at identical onset times. The existing
@@ -119,6 +131,13 @@ the native app in Xcode last ([design note](docs/design-note.md), section 9).
   task IDs on main. Replaying all five answer sets across 60 tasks found
   exactly the same scores and mutation counts. Only the lessons.js
   fingerprint changed for the classroom MIDI fix. Local Node 24.22.3.
+- 2026-12-21 Codex (AI) added [the classroom](docs/classroom.md) (#10):
+  two local learners, a port of one Glion memory subsystem and an
+  840-parameter network, practise on BWV 269 and complete single voices
+  in BWV 347, with ear exercises, a shared draft, a sing-along and a
+  six-phrase performance; class files are saved and checked locally.
+  Checked by local replay and in Chromium; no physical phone, live player
+  or listener study.
 - 2026-12-21 Claude: STATUS "Next" lines name their task-board IDs (P11), and the chorale item says the harness is on `main`.
 - 2026-12-21 Claude: the chorale bench. 60 tasks from the prototype's lessons; solvers run in their own process, under Node's permission model, on masked tasks only; independent checks; baseline in CI. Open Jam is clean apart from 6 fifths or octaves by contrary motion (all in the bass assignment), with no avoidable non-chord column; not blind, since BWV 269 and 347 are the development pieces.
 - 2026-12-21 Codex (AI) added the two chorales to Score. Local replay
