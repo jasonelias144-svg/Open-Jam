@@ -3,6 +3,19 @@
 Where this repository's code and files came from, and what was changed on the
 way in. The rules say to credit everything ported ([AGENTS.md](AGENTS.md)).
 
+## Breathing room
+
+On 21 December 2026 Codex (AI) wrote the [live rehearsal](docs/phrasing.md)
+for this project. The two melodies and the harmonies come from the
+development editions credited under the chorale desk. The rules for
+waiting, touch, beat estimates, thinning the arrangement and entering
+again are new. All tones are synthesized by Open Jam. The live input
+shares the existing muted capture and analysis code. No new model,
+dependency, sample library or recording is required. The development tests
+create signals in memory and use the existing MIDI reader.
+Like the rest of the web prototype, this code is under its MIT licence
+(`prototype/web/LICENSE`).
+
 ## As if in Score
 
 On 21 December 2026 Codex (AI) adapted their earlier offline listening

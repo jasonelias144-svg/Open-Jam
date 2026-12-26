@@ -1,6 +1,11 @@
 # Open Jam
 ### School of Melopoetics · Ensemble study · 21 December 2026
 
+Choose **Play in your own time** on Jam or open `#phrasing` for
+[Breathing room](../../docs/phrasing.md). Start with **Two ways to wait**.
+Try leading a single entrance, playing the written melody or giving
+the drummer a rhythm. Microphone and file input stay on this device.
+
 In **Score → Listen** try [As if](../../docs/listening.md). Mark a moment,
 hear that passage with both partners, and visit the corresponding beat in
 class. Open **My listening book** to save or reopen a private file. Use

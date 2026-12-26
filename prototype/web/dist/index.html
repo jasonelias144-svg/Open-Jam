@@ -51,6 +51,7 @@
 </div>
 <div class="tapRow"><button id="tap"><svg aria-hidden="true"><use href="#metronome"/></svg><span>Tap tempo</span></button><span id="taps">4 taps</span><button id="follow" hidden>Reset pulse</button></div>
 <p id="message" role="status" aria-live="polite">The demo plays an original guitar part. No microphone needed.</p>
+<button class="link" id="brLive">Play in your own time · Breathing room →</button>
 <button class="keepJump" id="jumpTake" hidden>Keep the last few bars</button>
 <input type="file" id="audioFile" hidden accept="audio/*,.wav,.m4a,.mp3,.aac,.aif,.aiff,.flac,.ogg"><button id="chooseFile" class="link">Play along with a recording</button>
 <div class="privacy"><svg aria-hidden="true"><use href="#headset"/></svg><span>Use headphones with the mic. Audio stays on this device.</span></div>
@@ -147,6 +148,93 @@
 <button id="classDesk" class="nav" aria-pressed="false">Classroom</button>
 <button id="listenDesk" class="nav" aria-pressed="false">Listen</button>
 </div>
+<section id="breath" aria-label="Breathing room, live accompaniment" hidden>
+  <div class="brTitle">
+    <button id="brBack" class="link">← As if</button>
+    <label class="lfSelect"><span class="lfScreen">Music</span><select id="brWork">
+      <option value="347">Bach · BWV 347</option><option value="269">Bach · BWV 269</option><option value="drums">Free drums</option>
+    </select></label>
+  </div>
+  <h1>Breathing <i>room</i></h1>
+  <p id="brInvite"></p>
+  <div class="brGrid">
+    <div class="brInstrument">
+      <div class="brBar"><button id="brFourth" class="link"><svg aria-hidden="true"><use href="#play"/></svg>Two ways to wait</button><span id="brState"></span><small id="brCount"></small></div>
+      <div id="brStaff" role="img"></div>
+      <div id="brBeats" role="img" hidden></div>
+      <button class="primary" id="brPad"><span id="brTap"></span><small id="brNext"></small></button>
+      <div class="lfPair brActions">
+        <button id="brReturn">Lead the return</button>
+        <button id="brMic"><svg aria-hidden="true"><use href="#mic"/></svg>Use mic</button>
+        <button id="brStop" hidden><svg aria-hidden="true"><use href="#stop"/></svg><span id="brStopLabel">Stop</span></button>
+      </div>
+      <label id="brKeyLabel"><input type="checkbox" id="brKey">Shape notes with touch</label>
+      <p id="brStatus" role="status"></p>
+      <button class="link" id="brRecording">Play with a recording</button>
+      <input type="file" id="brAudio" accept="audio/*,.wav,.m4a,.mp3,.aac,.aif,.aiff,.flac,.ogg" hidden>
+      <div class="brAside"><svg aria-hidden="true"><use href="#headset"/></svg><span>Wear headphones. The mic hears attacks only. Audio stays on this device.</span></div>
+    </div>
+    <div class="brListen">
+      <div class="brBar"><h2>Same line, twice</h2>
+        <label class="lfSelect"><span class="lfScreen">Take to hear</span><select id="brChoice">
+          <option value="breath">Long pause</option><option value="hold">Hold note 4</option><option value="forward">Press ahead</option>
+          <option value="widen">Broaden</option><option value="even">Even time</option>
+          <option value="mine" disabled>My take</option>
+        </select></label>
+      </div>
+      <p id="brAbout"></p>
+      <div class="brPlot" id="brPlot" role="img">
+        <div><span>Pulse</span><div id="brRowA"></div></div>
+        <div><span>Follow</span><div id="brRowB"></div></div>
+        <i aria-hidden="true" id="brNeedle" hidden></i>
+      </div>
+      <button id="brBoth"><svg aria-hidden="true"><use href="#play"/></svg><span>Hear both</span><small id="brDuration"></small></button>
+      <div class="lfPair brActions"><button id="brSteady">Pulse only</button><button id="brFollow">Follow only</button></div>
+      <p id="brResult"></p>
+    </div>
+  </div>
+  <details id="brTrace">
+    <summary>What the partner heard</summary>
+    <p id="brTiming"></p>
+    <table><caption class="lfScreen">Cues in the selected take</caption>
+      <thead><tr><th>Cue</th><th>Gap</th><th>From pulse</th><th>Reading</th></tr></thead>
+      <tbody id="brRows"></tbody>
+    </table>
+    <p id="brExplanation"></p>
+    <button id="brShare">Try this timing in As if</button>
+    <p id="brTransfer"></p>
+  </details>
+  <details id="brFiles">
+    <summary>Keep or open a take</summary>
+    <p id="brSaveText"></p>
+    <div class="brSaves">
+      <button id="brWav">WAV · both</button>
+      <button id="brMidi">MIDI · follow</button>
+      <button id="brSave">Save timing</button>
+      <button id="brLoad">Open timing</button>
+      <input id="brFile" type="file" accept=".json,application/json" hidden>
+    </div>
+    <p id="brFileMsg" role="status"></p>
+    <button id="brClear" class="link" disabled>Forget my take</button>
+  </details>
+  <details id="brHelp">
+    <summary>How to play together</summary>
+    <h3>One entrance</h3>
+    <p>Choose Lead the return. The first four notes will sound. Take as long as you like within ten seconds, then touch the dark pad once. The last three notes follow. Try again with a shorter pause.</p>
+    <h3>Conduct the whole line</h3>
+    <p>Tap the pad or press Space for every melody note. The lower voices wait for your cues. Try a few even notes before you change pace. A new complete take replaces My take for that part. Switching parts keeps each one in this tab.</p>
+    <h3>Shape notes with touch</h3>
+    <p>With this on, hold the pad or Space for each written note. Lift early to end the chord and skip any unplayed passing notes. A note can ring for up to three seconds. Try Long pause and Hold note 4. All eight entrances match. Only the fourth release changes the cue for the next chord.</p>
+    <h3>With an instrument</h3>
+    <p>Use headphones and a quiet room. Choose Use mic and stay quiet until “Mic on”. A short check of the room adjusts sensitivity for this take. Play the written line with a clear attack on every note. Open Jam follows timing and assumes the written pitches. A chord, echo, slur or other sound can move the cursor too far or leave it behind. Stop and start again to reset.</p>
+    <h3>Play with a recording</h3>
+    <p>Choose a solo recording of the written melody, or use Free drums for any tune. Try a short WAV or MP3 with one clear attack per beat. The file plays locally. The first eight notes or 32 beats lead the partner. A full mix can give misleading cues. Allow 2 to 70 seconds and up to 12 MB. Only timing passes to My take.</p>
+    <h3>Free drums</h3>
+    <p>Play any pitches, one attack per beat. With Lead the return, the drummer counts four and leaves the next beat to you; with taps, the mic or a file, the drummer answers each attack. Stop after two or more strokes to keep a shorter take. Replays give your rhythm to a wood tap.</p>
+    <h3>Where the limits are</h3>
+    <p>Allow at least 220 ms between attacks. Try 50–130 beats per minute. A take ends at eight written notes or 32 drum cues, after ten seconds without a new cue, or at 70 seconds. Use Stop at any time. Timing files contain cues and timer readings. They never contain microphone sound.</p>
+  </details>
+</section>
 <section id="asIf" aria-label="As if, a listening study" hidden>
   <div class="clHeading">
     <div><small id="lfCaption"></small><h1>As <i>if</i></h1></div>
@@ -210,6 +298,7 @@
       </div>
     </div>
   </div>
+  <button id="brLaunch" class="link">Play with a live partner · Breathing room →</button>
   <details id="lfPianist">
     <summary>Play it in your own time</summary>
     <p>Give the first phrase your timing. Tap once for each of the eight notes, leaving a quarter of a second to two seconds between taps. Try letting the fourth A linger.</p>
@@ -595,6 +684,7 @@
 <div class="sectionTitle"><h2 id="guideTitle">Playing together</h2><button id="close">Done</button></div>
 <h3>A one-minute rehearsal</h3>
 <p>Choose Quartet and Try the demo. Once you hear the bass, tap Hold, then Make room. The guitar has a bar alone. Choose Follow, let the band play a few more bars, then stop and keep a phrase.</p>
+<h3>Breathing room</h3><p>Choose Play in your own time. Try a Bach line or free drums. Lead the return lets you decide when to break the silence.</p>
 <h3>Try the demo</h3><p><i>The Empty Chair</i> opens on a synthesized guitar. The drummer hears its sound. Add a keyboard and it follows the written chords. Change the feel while the player keeps going.</p>
 <h3>Bring a riff</h3><p>Choose an audio file from your device. Use a short recording, up to 90 seconds and 12 MB. It plays locally while the same detector listens. Only the accompaniment can be exported. A browser that cannot decode that format will tell you. Try a WAV or MP3.</p>
 <h3>Invite the drummer</h3><p>Wear headphones so the microphone hears your instrument. Open the page in your browser, tap Listen &amp; play, and allow microphone access. Play at least four clear strokes, one per beat. Keep playing. Try 60–135 BPM. After a rest, give another steady pickup.</p>
@@ -635,6 +725,8 @@
 <script src="classroom.js"></script>
 <script src="listening.js"></script>
 <script src="listen.js"></script>
+<script src="phrasing.js"></script>
+<script src="breath.js"></script>
 <script src="studio.js"></script>
 </body>
 </html>

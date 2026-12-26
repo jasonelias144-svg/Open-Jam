@@ -24,7 +24,17 @@ async function run(portable,ensemble=false){
  W.URL.revokeObjectURL=()=>{};
  W.HTMLAnchorElement.prototype.click=function(){files.push(this.download)};
  W.HTMLElement.prototype.scrollIntoView=function(){};
- function param(){return {value:0,setValueAtTime(v){this.value=v},setTargetAtTime(v){this.value=v},linearRampToValueAtTime(){}}}
+ // As in a browser, focus falls to the page when the focused control is
+ // disabled or hidden; jsdom would keep it there. jsdom's blur() ignores a
+ // disabled control, so the attribute is lifted for the call.
+ new W.MutationObserver(()=>{
+  const a=D.activeElement;if(!a||a===D.body||!(a.disabled||a.closest('[hidden]')))return;
+  if(a.disabled){a.disabled=false;a.blur();a.disabled=true}else a.blur();
+ }).observe(D.documentElement,{subtree:true,attributes:true,attributeFilter:['hidden','disabled']});
+ // A browser also refuses to focus a hidden or disabled control.
+ const focusOf=W.HTMLElement.prototype.focus;
+ W.HTMLElement.prototype.focus=function(o){if(this.disabled||this.closest('[hidden]'))return;return focusOf.call(this,o)};
+ function param(){return {value:0,cancelScheduledValues(){},setValueAtTime(v){this.value=v},setTargetAtTime(v){this.value=v},linearRampToValueAtTime(){}}}
  class NodeMock{
    constructor(){this.gain=param();this.pan=param()}
    connect(to){this.to=to;return to}disconnect(){this.to=null}
@@ -79,7 +89,10 @@ async function run(portable,ensemble=false){
    await require('./choir.cjs')({W,D,$,click,change,advance,flush,contexts,files,events,intervals,portable});
    await require('./classroom.cjs')({W,D,$,click,change,advance,flush,contexts,files,events,intervals,portable});
    await require('./listen.cjs')({W,D,$,click,change,advance,flush,contexts,files,events,intervals,frames,portable});
-   assert.equal(request,0);assert.deepEqual(failures,[]);
+   assert.equal(request,0);
+   await require('./breath.cjs')({W,D,$,click,change,advance,flush,contexts,files,events,intervals,portable,
+     mic:k=>{type=k},streams,workers,pending,getStream});
+   assert.deepEqual(failures,[]);
    assert.equal(intervals.size+frames.size,0);
    assert(contexts.every(c=>c.state==='closed'));
    console.log('Ensemble '+(portable?'portable':'site')+' passed, including callbacks, memory, rests and invitations.');

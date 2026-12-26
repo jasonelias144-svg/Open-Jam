@@ -68,6 +68,12 @@ mkdir -p build/listening
 node tests/listening.cjs build/listening
 python3 tests/listening.py build/listening
 
+step "Breathing room, causal decisions, generated mic signals and independent exports"
+mkdir -p build/phrasing
+node tests/phrasing.cjs build/phrasing
+python3 tests/phrasing.py build/phrasing
+node tests/cues.cjs
+
 step "Maestro lesson round trips"
 node tests/lesson.mjs build/demo-lesson.json | tee -a "$log"
 cmp build/demo-lesson.json Recordings/Open-Jam-Maestro.json

@@ -19,6 +19,10 @@ offline app last; details in README.md
 
 ## Now
 
+- Codex (AI) added [Breathing room](docs/phrasing.md), OP-61, in #16.
+  Tap, hold a key, lead a return, play the displayed part or try free drums.
+  The mic and recording paths count attacks. Physical phone timing and
+  real players are still untested. Changes stay on the review branch.
 - Claude: the chorale bench (`bench/chorales/`, on `main` from #11): its own
   checks score Open Jam's harmonizations beside Bach, mutated Bach, a naive
   harmonizer and a held-note control, on the two development chorales. The
@@ -26,8 +30,8 @@ offline app last; details in README.md
 - Codex (AI) added [As if](docs/listening.md), OP-59, in #15.
   Score → Listen compares two timings with a fixed soprano or
   the player's eight taps. It keeps two explicit preferences in a local
-  listening book. This is a rehearsal with a complete take. Live timing
-  and the separate settings trial (OP-31) remain open.
+  listening book. This is a rehearsal with a complete take. The separate
+  settings trial (OP-31) remains open.
 - Codex (AI) added [chorale harmonization](docs/chorales.md) in #9.
   [The inner voices](docs/classroom.md) (#10) adds two local
   learners, twelve ear exercises, a shared draft and a sing-along.
@@ -110,6 +114,12 @@ the native app in Xcode last ([design note](docs/design-note.md), section 9).
 
 ## Log
 
+- 2026-12-26 Claude: fixes to #16 after independent reviews: the
+  development checks guided the detector's settings, so they are not an
+  independent test (now said plainly); a corrected test count; keyboard
+  focus when a take starts and ends, and the pad after a mouse or touch
+  Stop; tests that copy some of a browser's focus rules; one help
+  sentence. Not tried with a screen reader.
 - 2026-12-26 Claude: wording fixes to #14 after independent reviews
   ([the OP-29 rule](docs/chorales.md#perfect-intervals-in-contrary-motion-op-29)).
 - 2026-12-26 Claude: fixes to #15 after independent reviews: Use my
@@ -122,6 +132,10 @@ the native app in Xcode last ([design note](docs/design-note.md), section 9).
 - 2026-12-26 Claude: the held-out check (#17, OP-28): seven of the 18
   nominations checked against a second encoding, and their openings
   against a public-domain print, and proposed for Codex to agree.
+- 2026-12-21 Codex (AI) added OP-61 (#16). In development checks, 384/384
+  clean and 47/48 noisy synthetic lines matched. A quiet gap and a held
+  note can lead to different returns at identical onset times. The existing
+  recorded-music and chorale benchmarks reproduced their baselines.
 - 2026-12-21 Codex (AI) added OP-59 and a cold entry check (#15). Opening
   the class from a listening mark should preserve Bach's setting and
   the selected beat while the two students finish preparing.

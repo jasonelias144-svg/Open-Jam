@@ -113,7 +113,7 @@ function bindListening(desk){
     text('Caption',['LISTENING STUDY  /  01','ANOTHER TUNE  /  02','YOUR TIMING  /  03'][n]);
     text('Invite',['Listen once. If this were the music for a scene, what would be happening?',
       'A different line. Would you still choose the same partner?',
-      'Your eight taps set the melody. Where does the pianist leave you room?'][n]);
+      'Your eight cues set the melody. Where does the pianist leave you room?'][n]);
     text('Time',seconds(p.end));text('Now','Ready');
     light=J.stave.melody($('Staff'),p.q);position=-1;
     $('Scene').value=sheet.note;
@@ -330,7 +330,16 @@ function bindListening(desk){
     text('FileMsg','MIDI prepared for '+title(role+k)+'.');
   };
   openPage(0);
-  return {clearPlayback};
+  function receive(taps){
+    if(!L.validTaps(taps))return false;
+    if(book.pages[2]&&!G.confirm('Replace My timing and its impressions? Save the listening book first to keep them.'))return false;
+    book.pages[2]=L.page(taps.slice());revision++;
+    heard=new Set(Array.from(heard).filter(k=>k[0]!=='2'));
+    role='hear';openPage(2);$('Pianist').open=false;
+    text('TapCount','Eight cues copied from Breathing room.');
+    return true;
+  }
+  return {clearPlayback,receive};
 }
 J.bindListening=bindListening;
 })(globalThis);

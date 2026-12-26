@@ -662,3 +662,100 @@ nav{gap:.7rem}
  .lfSelect select{max-width:8.8rem}
  #lfQualities>div{grid-template-columns:5rem repeat(5,1fr)}
 }
+
+/* Breathing room · the live partner shares the listening desk and staff. */
+#brLaunch{margin-bottom:.62rem}
+#brLive{margin:.16rem 0;text-wrap:balance}
+.brTitle,.brBar,.brAside,#brPad,#brBoth{display:flex;align-items:center;justify-content:space-between;gap:.6rem}
+.brTitle{margin:1.18rem 0 .74rem}
+#breath h1{font-size:clamp(2.45rem,7.25vw,5.15rem);line-height:1.06}
+#brInvite{font:1.38rem/1.34 var(--face);letter-spacing:-.018em;max-width:56ch;margin:.65rem 0 1.45rem;text-wrap:pretty}
+.brGrid{display:grid;grid-template-columns:1.19fr 1fr;border-top:1px solid var(--ink);padding:1.4rem 0 1.58rem;gap:2.2rem}
+.brInstrument,.brListen{min-width:0}
+.brListen{padding-left:2rem;border-left:1px solid var(--line)}
+.brBar{min-height:2.9rem}
+#brFourth{font:italic 1.36rem var(--face);text-underline-offset:.2em;letter-spacing:-.025em}
+#brFourth svg{width:.77em;height:.77em}
+#brState{font:italic 1.64rem var(--face);letter-spacing:-.032em}
+#brCount,#brNext{white-space:nowrap}
+#brStaff svg{width:100%;font:normal 1rem var(--face)}
+#brStaff text{font-size:17px}
+#brStaff,#brBeats{margin:0 auto .86rem;max-width:33rem}
+#brBeats{display:grid;grid-template-columns:repeat(8,1fr);gap:.37rem;aspect-ratio:474/122;align-items:center;padding:.5rem 0}
+#brBeats span{font:1rem var(--mono);text-align:center;border-top:1px solid var(--line);padding:.52rem .07rem;border-bottom:1px solid var(--line)}
+#brBeats .brActive{color:var(--paper);background:var(--ink)}
+#brPad{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
+ width:100%;min-height:5.2rem;padding:.96rem 1.22rem;text-align:left;border-radius:.72rem}
+#brPad:active:not(:disabled){background:#3a3a39}
+#brPad:disabled{opacity:1;background:#e7e7e2;border-color:var(--line);color:var(--soft)}
+#brTap{font:1.72rem/1.12 var(--face);letter-spacing:-.032em}
+#brNext{font-size:.93rem;color:inherit}
+#brKeyLabel{justify-content:flex-start;gap:.52rem;min-height:2.75rem;font-size:.955rem;margin:.18rem 0 -.36rem;cursor:pointer}
+#brKey{width:1.14rem;height:1.14rem;margin:0;accent-color:var(--ink)}
+#brPad.brDown{background:var(--paper);color:var(--ink);box-shadow:inset 0 0 0 1px}
+.brActions,.brSaves{margin:.56rem 0 0}
+.brActions button,.brSaves button{padding-inline:.32rem}
+#brStop{grid-column:1/-1}
+#brStatus,#brAbout,#brResult,#breath details p{font-size:.993rem;line-height:1.48;text-wrap:pretty;margin:.81rem 0}
+#brStatus{min-height:3.1em;margin-bottom:.42rem}
+.brAside{justify-content:flex-start;color:var(--soft);font-size:.88rem}
+.brAside svg{width:1.35rem;height:1.35rem}
+.brListen h2{font-size:1.82rem}
+.brPlot{--pad:4rem;position:relative;margin:1.22rem .28rem 1.25rem 0}
+.brPlot>div{align-items:center;display:grid;grid-template-columns:var(--pad) 1fr;font:normal .82rem var(--mono);padding:.48rem 0}
+.brPlot>div>div{border-top:1px solid #959792;position:relative}
+.brPlot b{width:2px;height:1.04rem;position:absolute;transform:translate(-50%,-50%);background:var(--ink)}
+.brPlot b.entry{width:8px;height:8px;transform:translate(-50%,-50%) rotate(45deg)}
+.brPlot b.lit{box-shadow:0 0 0 3px var(--paper),0 0 0 4px var(--ink)}
+#brNeedle{pointer-events:none;position:absolute;top:0;bottom:0;left:var(--pad);width:calc(100% - var(--pad));border-right:1px dashed #777}
+#brBoth{width:100%;justify-content:center;min-height:3.2rem}
+#brBoth small{font-size:.8rem}
+#brResult{font-family:var(--face);font-size:1.14rem;line-height:1.38}
+#breath details{border-top:1px solid var(--line);padding:0}
+#breath details[open]{padding-bottom:1rem}
+#breath summary{font:1.35rem var(--face);letter-spacing:-.025em;cursor:pointer;padding:1rem 0}
+#breath details p{max-width:75ch}
+#breath table{font:normal .9rem var(--mono);font-variant-numeric:tabular-nums;width:100%;max-width:44rem;border-collapse:collapse}
+#breath th,#breath td{padding:.54rem .35rem;text-align:right;border-bottom:1px solid var(--line)}
+#breath th:first-child,#breath td:first-child{text-align:left;padding-left:0}
+#breath td:last-child,#breath th:last-child{text-align:left;padding-left:1.1rem;font-family:var(--ui)}
+#breath tr.breathCue{background:var(--pale)}
+.brSaves{display:grid;max-width:44rem;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem}
+#brFileMsg:empty{margin:0}
+@media(max-width:61rem){
+ .brListen{padding-left:1.18rem}
+ .brGrid{gap:1.18rem}
+ .brListen h2{font-size:1.58rem}
+}
+@media(max-width:49rem){
+ .brTitle{margin:.5rem 0}
+ #brWork{max-width:none}
+ .brGrid{display:block;padding:0 0 .9rem}
+ #brInvite{margin:.45rem 0 1rem;font-size:1.13rem}
+ .brListen{padding:.9rem 0 0;margin-top:1rem;border:0;border-top:1px solid var(--ink)}
+ #brStaff,#brBeats{margin-bottom:.6rem}
+ #brPad{min-height:4.3rem;padding:.7rem 1rem}
+ #brTap{font-size:1.52rem}
+ #brNext,.brAside{font-size:.81rem}
+ #brStatus,#brResult,#brAbout{margin:.64rem 0}
+ #brStatus{font-size:.94rem}
+ .brSaves{grid-template-columns:1fr 1fr}
+ .brBar{gap:.42rem}
+ #brState{font-size:1.39rem}
+ .brPlot{margin:.7rem .2rem .82rem 0}
+}
+@media(max-width:29rem){
+ #breath table{font-size:.8rem}
+ #breath td:last-child,#breath th:last-child{padding-left:.55rem;padding-right:0}
+ #breath th,#breath td{padding-inline:.14rem}
+ .brListen h2{font-size:1.33rem}
+ #brChoice{max-width:9.65rem}
+ .brActions button,.brSaves button{font-size:.932rem}
+}
+@media(max-width:22rem){
+ #breath h1{font-size:2.17rem}
+ #breath table{font-size:.71rem}
+ #brTap{font-size:1.29rem}
+ #brPad{padding-inline:.7rem}
+ .brListen h2{font-size:1.26rem;max-width:6rem}
+}

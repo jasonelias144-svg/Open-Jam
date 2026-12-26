@@ -5,6 +5,10 @@
 Open **Score → Listen**, or add `#listen` to the app address. You need
 only a speaker or headphones. The music begins when you tap.
 
+For a partner that waits for live cues, try [Breathing room](phrasing.md).
+Its BWV 347 take can supply the eight attacks for this experiment.
+The listening book keeps its own choices.
+
 ## A first hearing
 
 1. Play the melody. If this were the music for a scene, what would be
