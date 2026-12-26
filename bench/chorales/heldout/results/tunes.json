@@ -1,5 +1,5 @@
 {
- "family_threshold": 0.25,
+ "family_threshold": 0.3,
  "near_threshold": 0.4,
  "pieces": 361,
  "candidates": {
@@ -225,22 +225,21 @@
     {
      "piece": "370 Christ lag in Todesbanden",
      "distance": 0.122
-    }
-   ],
-   "same_title_near": [
-    {
-     "piece": "261 Christ lag in Todesbanden",
-     "distance": 0.255
-    }
-   ],
-   "nearest_outside": [
-    {
-     "piece": "261 Christ lag in Todesbanden",
-     "distance": 0.255
     },
+    {
+     "piece": "261 Christ lag in Todesbanden",
+     "distance": 0.255
+    }
+   ],
+   "same_title_near": [],
+   "nearest_outside": [
     {
      "piece": "073 Herr Jesu Christ, du höchstes Gut",
      "distance": 0.447
+    },
+    {
+     "piece": "095 Werde munter, mein Gemüte",
+     "distance": 0.468
     }
    ]
   },

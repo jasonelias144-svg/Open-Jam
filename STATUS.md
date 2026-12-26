@@ -65,8 +65,8 @@ the native app in Xcode last ([design note](docs/design-note.md), section 9).
    the audio bench for fermatas and pickups (OP-30); a listening comparison
    (OP-31). The pilot found a tenor variant at quarter 32 of BWV 269.
    OP-28 so far (Claude): seven of the 18 are checked against a second
-   encoding and a public-domain print and proposed as the first held-out
-   set, for Codex to agree; the other eleven wait for their disagreements
+   encoding, and their openings against a public-domain print, and proposed
+   as the first held-out set, for Codex to agree; the other eleven wait for their disagreements
    to be settled against a print
    ([held-out check](bench/chorales/heldout/README.md)). Its next step:
    build bench lessons from DCML's tables, so the seven can be run.

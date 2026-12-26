@@ -8,6 +8,60 @@
   "music21_riemenschneider_bwv": "269",
   "dcml_notes_without_quarterbeats": 0,
   "dcml_notes_in_unknown_voices": 0,
+  "attacks": {
+   "S": [
+    46,
+    46,
+    46
+   ],
+   "A": [
+    59,
+    60,
+    60
+   ],
+   "T": [
+    59,
+    60,
+    59
+   ],
+   "B": [
+    60,
+    60,
+    60
+   ]
+  },
+  "attacks_differ": [
+   {
+    "voice": "A",
+    "quarter": "25",
+    "midi": 67,
+    "measure": "11",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "T",
+    "quarter": "39",
+    "midi": 62,
+    "measure": "15",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "A",
+    "quarter": "49",
+    "midi": 66,
+    "music21_measure": "17",
+    "struck_only_in": "music21"
+   }
+  ],
+  "hidden_by_sampling": {
+   "dcml_no_length_notes": 0,
+   "music21_no_length_notes": 0,
+   "dcml_off_grid_notes": 0,
+   "music21_off_grid_notes": 0,
+   "dcml_widest_voice": 1,
+   "music21_widest_voice": 1,
+   "music21_voltas": 0
+  },
   "music21_parts": [
    "Soprano",
    "Alto",
@@ -52,6 +106,60 @@
   "music21_riemenschneider_bwv": "347",
   "dcml_notes_without_quarterbeats": 0,
   "dcml_notes_in_unknown_voices": 0,
+  "attacks": {
+   "S": [
+    53,
+    53,
+    53
+   ],
+   "A": [
+    52,
+    53,
+    54
+   ],
+   "T": [
+    62,
+    62,
+    62
+   ],
+   "B": [
+    60,
+    60,
+    60
+   ]
+  },
+  "attacks_differ": [
+   {
+    "voice": "A",
+    "quarter": "28",
+    "midi": 66,
+    "measure": "9",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "A",
+    "quarter": "28",
+    "midi": 64,
+    "music21_measure": "7",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "A",
+    "quarter": "47",
+    "midi": 69,
+    "music21_measure": "12",
+    "struck_only_in": "music21"
+   }
+  ],
+  "hidden_by_sampling": {
+   "dcml_no_length_notes": 0,
+   "music21_no_length_notes": 0,
+   "dcml_off_grid_notes": 0,
+   "music21_off_grid_notes": 0,
+   "dcml_widest_voice": 1,
+   "music21_widest_voice": 1,
+   "music21_voltas": 0
+  },
   "music21_parts": [
    "Soprano",
    "Alto",
@@ -121,6 +229,179 @@
   "music21_riemenschneider_bwv": "153.1",
   "dcml_notes_without_quarterbeats": 0,
   "dcml_notes_in_unknown_voices": 0,
+  "attacks": {
+   "S": [
+    47,
+    47,
+    47
+   ],
+   "A": [
+    43,
+    47,
+    49
+   ],
+   "T": [
+    44,
+    50,
+    48
+   ],
+   "B": [
+    52,
+    52,
+    52
+   ]
+  },
+  "attacks_differ": [
+   {
+    "voice": "A",
+    "quarter": "24",
+    "midi": 59,
+    "measure": "8",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "A",
+    "quarter": "24",
+    "midi": 64,
+    "music21_measure": "6",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "T",
+    "quarter": "24",
+    "midi": 64,
+    "measure": "8",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "T",
+    "quarter": "24",
+    "midi": 59,
+    "music21_measure": "6",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "A",
+    "quarter": "49/2",
+    "midi": 62,
+    "music21_measure": "6",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "T",
+    "quarter": "49/2",
+    "midi": 62,
+    "measure": "8",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "A",
+    "quarter": "25",
+    "midi": 57,
+    "measure": "9",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "A",
+    "quarter": "25",
+    "midi": 60,
+    "music21_measure": "7",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "T",
+    "quarter": "25",
+    "midi": 60,
+    "measure": "9",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "T",
+    "quarter": "25",
+    "midi": 57,
+    "music21_measure": "7",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "A",
+    "quarter": "51/2",
+    "midi": 62,
+    "music21_measure": "7",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "T",
+    "quarter": "51/2",
+    "midi": 62,
+    "measure": "9",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "A",
+    "quarter": "26",
+    "midi": 69,
+    "measure": "9",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "A",
+    "quarter": "26",
+    "midi": 64,
+    "music21_measure": "7",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "T",
+    "quarter": "26",
+    "midi": 64,
+    "measure": "9",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "T",
+    "quarter": "26",
+    "midi": 69,
+    "music21_measure": "7",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "A",
+    "quarter": "27",
+    "midi": 68,
+    "measure": "9",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "A",
+    "quarter": "27",
+    "midi": 64,
+    "music21_measure": "7",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "T",
+    "quarter": "27",
+    "midi": 64,
+    "measure": "9",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "T",
+    "quarter": "27",
+    "midi": 68,
+    "music21_measure": "7",
+    "struck_only_in": "music21"
+   }
+  ],
+  "hidden_by_sampling": {
+   "dcml_no_length_notes": 0,
+   "music21_no_length_notes": 0,
+   "dcml_off_grid_notes": 0,
+   "music21_off_grid_notes": 0,
+   "dcml_widest_voice": 1,
+   "music21_widest_voice": 1,
+   "music21_voltas": 0
+  },
   "music21_parts": [
    "Soprano",
    "Alto",
@@ -214,6 +495,38 @@
   "music21_riemenschneider_bwv": "86.6",
   "dcml_notes_without_quarterbeats": 0,
   "dcml_notes_in_unknown_voices": 0,
+  "attacks": {
+   "S": [
+    43,
+    43,
+    43
+   ],
+   "A": [
+    49,
+    49,
+    49
+   ],
+   "T": [
+    45,
+    45,
+    45
+   ],
+   "B": [
+    49,
+    49,
+    49
+   ]
+  },
+  "attacks_differ": [],
+  "hidden_by_sampling": {
+   "dcml_no_length_notes": 0,
+   "music21_no_length_notes": 0,
+   "dcml_off_grid_notes": 0,
+   "music21_off_grid_notes": 0,
+   "dcml_widest_voice": 1,
+   "music21_widest_voice": 1,
+   "music21_voltas": 0
+  },
   "music21_parts": [
    "Soprano",
    "Alto",
@@ -258,6 +571,102 @@
   "music21_riemenschneider_bwv": "281",
   "dcml_notes_without_quarterbeats": 0,
   "dcml_notes_in_unknown_voices": 0,
+  "attacks": {
+   "S": [
+    82,
+    83,
+    82
+   ],
+   "A": [
+    84,
+    87,
+    87
+   ],
+   "T": [
+    86,
+    87,
+    87
+   ],
+   "B": [
+    90,
+    90,
+    90
+   ]
+  },
+  "attacks_differ": [
+   {
+    "voice": "A",
+    "quarter": "12",
+    "midi": 64,
+    "measure": "5",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "A",
+    "quarter": "12",
+    "midi": 66,
+    "music21_measure": "4",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "A",
+    "quarter": "25/2",
+    "midi": 66,
+    "measure": "5",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "A",
+    "quarter": "25/2",
+    "midi": 64,
+    "music21_measure": "4",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "S",
+    "quarter": "41",
+    "midi": 68,
+    "measure": "16",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "A",
+    "quarter": "97",
+    "midi": 68,
+    "measure": "35",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "A",
+    "quarter": "97",
+    "midi": 64,
+    "music21_measure": "33",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "T",
+    "quarter": "97",
+    "midi": 64,
+    "measure": "35",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "T",
+    "quarter": "97",
+    "midi": 56,
+    "music21_measure": "33",
+    "struck_only_in": "music21"
+   }
+  ],
+  "hidden_by_sampling": {
+   "dcml_no_length_notes": 1,
+   "music21_no_length_notes": 0,
+   "dcml_off_grid_notes": 0,
+   "music21_off_grid_notes": 0,
+   "dcml_widest_voice": 1,
+   "music21_widest_voice": 1,
+   "music21_voltas": 0
+  },
   "music21_parts": [
    "Soprano",
    "Alto",
@@ -351,6 +760,81 @@
   "music21_riemenschneider_bwv": "17.7",
   "dcml_notes_without_quarterbeats": 0,
   "dcml_notes_in_unknown_voices": 0,
+  "attacks": {
+   "S": [
+    26,
+    26,
+    26
+   ],
+   "A": [
+    31,
+    32,
+    34
+   ],
+   "T": [
+    29,
+    29,
+    31
+   ],
+   "B": [
+    34,
+    34,
+    34
+   ]
+  },
+  "attacks_differ": [
+   {
+    "voice": "A",
+    "quarter": "17",
+    "midi": 69,
+    "music21_measure": "5",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "A",
+    "quarter": "18",
+    "midi": 67,
+    "music21_measure": "5",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "A",
+    "quarter": "75/4",
+    "midi": 74,
+    "measure": "6",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "A",
+    "quarter": "75/4",
+    "midi": 70,
+    "music21_measure": "5",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "T",
+    "quarter": "19",
+    "midi": 64,
+    "music21_measure": "5",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "T",
+    "quarter": "21",
+    "midi": 60,
+    "music21_measure": "6",
+    "struck_only_in": "music21"
+   }
+  ],
+  "hidden_by_sampling": {
+   "dcml_no_length_notes": 0,
+   "music21_no_length_notes": 0,
+   "dcml_off_grid_notes": 0,
+   "music21_off_grid_notes": 0,
+   "dcml_widest_voice": 1,
+   "music21_widest_voice": 1,
+   "music21_voltas": 0
+  },
   "music21_parts": [
    null,
    null,
@@ -408,6 +892,95 @@
   "music21_riemenschneider_bwv": "40.8",
   "dcml_notes_without_quarterbeats": 0,
   "dcml_notes_in_unknown_voices": 0,
+  "attacks": {
+   "S": [
+    72,
+    76,
+    76
+   ],
+   "A": [
+    89,
+    89,
+    89
+   ],
+   "T": [
+    84,
+    84,
+    84
+   ],
+   "B": [
+    109,
+    109,
+    109
+   ]
+  },
+  "attacks_differ": [
+   {
+    "voice": "S",
+    "quarter": "27/2",
+    "midi": 68,
+    "music21_measure": "4",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "S",
+    "quarter": "55/4",
+    "midi": 68,
+    "measure": "4",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "S",
+    "quarter": "43/2",
+    "midi": 65,
+    "music21_measure": "6",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "S",
+    "quarter": "87/4",
+    "midi": 67,
+    "measure": "6",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "S",
+    "quarter": "123/2",
+    "midi": 68,
+    "music21_measure": "16",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "S",
+    "quarter": "247/4",
+    "midi": 68,
+    "measure": "16",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "S",
+    "quarter": "64",
+    "midi": 68,
+    "measure": "17",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "S",
+    "quarter": "64",
+    "midi": 63,
+    "music21_measure": "17",
+    "struck_only_in": "music21"
+   }
+  ],
+  "hidden_by_sampling": {
+   "dcml_no_length_notes": 0,
+   "music21_no_length_notes": 0,
+   "dcml_off_grid_notes": 0,
+   "music21_off_grid_notes": 0,
+   "dcml_widest_voice": 1,
+   "music21_widest_voice": 1,
+   "music21_voltas": 0
+  },
   "music21_parts": [
    "Soprano",
    "Alto",
@@ -501,6 +1074,67 @@
   "music21_riemenschneider_bwv": "38.6",
   "dcml_notes_without_quarterbeats": 0,
   "dcml_notes_in_unknown_voices": 0,
+  "attacks": {
+   "S": [
+    43,
+    43,
+    43
+   ],
+   "A": [
+    44,
+    46,
+    46
+   ],
+   "T": [
+    46,
+    46,
+    46
+   ],
+   "B": [
+    47,
+    47,
+    47
+   ]
+  },
+  "attacks_differ": [
+   {
+    "voice": "A",
+    "quarter": "10",
+    "midi": 67,
+    "measure": "3",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "A",
+    "quarter": "10",
+    "midi": 68,
+    "music21_measure": "3",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "A",
+    "quarter": "14",
+    "midi": 67,
+    "measure": "4",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "A",
+    "quarter": "14",
+    "midi": 72,
+    "music21_measure": "4",
+    "struck_only_in": "music21"
+   }
+  ],
+  "hidden_by_sampling": {
+   "dcml_no_length_notes": 0,
+   "music21_no_length_notes": 0,
+   "dcml_off_grid_notes": 0,
+   "music21_off_grid_notes": 0,
+   "dcml_widest_voice": 1,
+   "music21_widest_voice": 1,
+   "music21_voltas": 0
+  },
   "music21_parts": [
    "Soprano",
    "Alto",
@@ -570,6 +1204,81 @@
   "music21_riemenschneider_bwv": "65.2",
   "dcml_notes_without_quarterbeats": 0,
   "dcml_notes_in_unknown_voices": 0,
+  "attacks": {
+   "S": [
+    33,
+    33,
+    33
+   ],
+   "A": [
+    33,
+    33,
+    33
+   ],
+   "T": [
+    35,
+    35,
+    36
+   ],
+   "B": [
+    40,
+    43,
+    42
+   ]
+  },
+  "attacks_differ": [
+   {
+    "voice": "B",
+    "quarter": "34",
+    "midi": 53,
+    "measure": "13",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "T",
+    "quarter": "38",
+    "midi": 59,
+    "music21_measure": "13",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "B",
+    "quarter": "38",
+    "midi": 43,
+    "measure": "14",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "B",
+    "quarter": "38",
+    "midi": 54,
+    "music21_measure": "13",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "B",
+    "quarter": "39",
+    "midi": 55,
+    "measure": "14",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "B",
+    "quarter": "39",
+    "midi": 56,
+    "music21_measure": "13",
+    "struck_only_in": "music21"
+   }
+  ],
+  "hidden_by_sampling": {
+   "dcml_no_length_notes": 0,
+   "music21_no_length_notes": 0,
+   "dcml_off_grid_notes": 0,
+   "music21_off_grid_notes": 0,
+   "dcml_widest_voice": 1,
+   "music21_widest_voice": 1,
+   "music21_voltas": 0
+  },
   "music21_parts": [
    "Soprano",
    "Alto",
@@ -663,6 +1372,46 @@
   "music21_riemenschneider_bwv": "33.6",
   "dcml_notes_without_quarterbeats": 0,
   "dcml_notes_in_unknown_voices": 0,
+  "attacks": {
+   "S": [
+    71,
+    71,
+    71
+   ],
+   "A": [
+    71,
+    71,
+    71
+   ],
+   "T": [
+    82,
+    82,
+    82
+   ],
+   "B": [
+    78,
+    78,
+    79
+   ]
+  },
+  "attacks_differ": [
+   {
+    "voice": "B",
+    "quarter": "49",
+    "midi": 53,
+    "music21_measure": "13",
+    "struck_only_in": "music21"
+   }
+  ],
+  "hidden_by_sampling": {
+   "dcml_no_length_notes": 0,
+   "music21_no_length_notes": 0,
+   "dcml_off_grid_notes": 0,
+   "music21_off_grid_notes": 0,
+   "dcml_widest_voice": 1,
+   "music21_widest_voice": 1,
+   "music21_voltas": 0
+  },
   "music21_parts": [
    "Soprano",
    "Alto",
@@ -707,6 +1456,732 @@
   "music21_riemenschneider_bwv": "184.5",
   "dcml_notes_without_quarterbeats": 0,
   "dcml_notes_in_unknown_voices": 0,
+  "attacks": {
+   "S": [
+    54,
+    54,
+    54
+   ],
+   "A": [
+    38,
+    55,
+    63
+   ],
+   "T": [
+    40,
+    64,
+    56
+   ],
+   "B": [
+    54,
+    61,
+    64
+   ]
+  },
+  "attacks_differ": [
+   {
+    "voice": "B",
+    "quarter": "17/2",
+    "midi": 48,
+    "music21_measure": "2",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "A",
+    "quarter": "10",
+    "midi": 64,
+    "measure": "4",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "A",
+    "quarter": "10",
+    "midi": 55,
+    "music21_measure": "3",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "T",
+    "quarter": "10",
+    "midi": 55,
+    "measure": "4",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "T",
+    "quarter": "10",
+    "midi": 52,
+    "music21_measure": "3",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "A",
+    "quarter": "21/2",
+    "midi": 57,
+    "music21_measure": "3",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "T",
+    "quarter": "21/2",
+    "midi": 57,
+    "measure": "4",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "A",
+    "quarter": "11",
+    "midi": 62,
+    "measure": "4",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "A",
+    "quarter": "11",
+    "midi": 59,
+    "music21_measure": "3",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "T",
+    "quarter": "11",
+    "midi": 59,
+    "measure": "4",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "T",
+    "quarter": "11",
+    "midi": 50,
+    "music21_measure": "3",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "A",
+    "quarter": "23/2",
+    "midi": 64,
+    "measure": "4",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "A",
+    "quarter": "23/2",
+    "midi": 60,
+    "music21_measure": "3",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "T",
+    "quarter": "23/2",
+    "midi": 60,
+    "measure": "4",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "T",
+    "quarter": "23/2",
+    "midi": 52,
+    "music21_measure": "3",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "A",
+    "quarter": "12",
+    "midi": 66,
+    "measure": "4",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "A",
+    "quarter": "12",
+    "midi": 62,
+    "music21_measure": "3",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "T",
+    "quarter": "12",
+    "midi": 62,
+    "measure": "4",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "T",
+    "quarter": "12",
+    "midi": 54,
+    "music21_measure": "3",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "A",
+    "quarter": "13",
+    "midi": 67,
+    "measure": "5",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "A",
+    "quarter": "13",
+    "midi": 60,
+    "music21_measure": "4",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "T",
+    "quarter": "13",
+    "midi": 60,
+    "measure": "5",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "T",
+    "quarter": "13",
+    "midi": 55,
+    "music21_measure": "4",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "A",
+    "quarter": "27/2",
+    "midi": 62,
+    "music21_measure": "4",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "T",
+    "quarter": "27/2",
+    "midi": 62,
+    "measure": "5",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "A",
+    "quarter": "14",
+    "midi": 64,
+    "music21_measure": "4",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "T",
+    "quarter": "14",
+    "midi": 64,
+    "measure": "5",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "A",
+    "quarter": "15",
+    "midi": 57,
+    "music21_measure": "4",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "T",
+    "quarter": "15",
+    "midi": 57,
+    "measure": "5",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "A",
+    "quarter": "31/2",
+    "midi": 59,
+    "music21_measure": "4",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "T",
+    "quarter": "31/2",
+    "midi": 59,
+    "measure": "5",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "A",
+    "quarter": "16",
+    "midi": 66,
+    "measure": "5",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "A",
+    "quarter": "16",
+    "midi": 60,
+    "music21_measure": "4",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "T",
+    "quarter": "16",
+    "midi": 60,
+    "measure": "5",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "T",
+    "quarter": "16",
+    "midi": 54,
+    "music21_measure": "4",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "A",
+    "quarter": "17",
+    "midi": 62,
+    "measure": "6",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "A",
+    "quarter": "17",
+    "midi": 59,
+    "music21_measure": "5",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "T",
+    "quarter": "17",
+    "midi": 59,
+    "measure": "6",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "T",
+    "quarter": "17",
+    "midi": 50,
+    "music21_measure": "5",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "B",
+    "quarter": "59/2",
+    "midi": 47,
+    "music21_measure": "8",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "B",
+    "quarter": "35",
+    "midi": 50,
+    "measure": "11",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "B",
+    "quarter": "35",
+    "midi": 38,
+    "music21_measure": "9",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "T",
+    "quarter": "39",
+    "midi": 57,
+    "music21_measure": "10",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "A",
+    "quarter": "89/2",
+    "midi": 64,
+    "measure": "13",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "A",
+    "quarter": "45",
+    "midi": 66,
+    "measure": "14",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "A",
+    "quarter": "45",
+    "midi": 62,
+    "music21_measure": "12",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "T",
+    "quarter": "45",
+    "midi": 59,
+    "measure": "14",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "T",
+    "quarter": "45",
+    "midi": 54,
+    "music21_measure": "12",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "A",
+    "quarter": "46",
+    "midi": 67,
+    "measure": "14",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "A",
+    "quarter": "46",
+    "midi": 55,
+    "music21_measure": "12",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "T",
+    "quarter": "46",
+    "midi": 52,
+    "music21_measure": "12",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "B",
+    "quarter": "46",
+    "midi": 52,
+    "measure": "14",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "B",
+    "quarter": "46",
+    "midi": 40,
+    "music21_measure": "12",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "A",
+    "quarter": "93/2",
+    "midi": 69,
+    "measure": "14",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "A",
+    "quarter": "93/2",
+    "midi": 57,
+    "music21_measure": "12",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "T",
+    "quarter": "93/2",
+    "midi": 57,
+    "measure": "14",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "B",
+    "quarter": "93/2",
+    "midi": 54,
+    "measure": "14",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "B",
+    "quarter": "93/2",
+    "midi": 42,
+    "music21_measure": "12",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "A",
+    "quarter": "47",
+    "midi": 62,
+    "measure": "14",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "A",
+    "quarter": "47",
+    "midi": 59,
+    "music21_measure": "12",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "T",
+    "quarter": "47",
+    "midi": 59,
+    "measure": "14",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "T",
+    "quarter": "47",
+    "midi": 50,
+    "music21_measure": "12",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "B",
+    "quarter": "47",
+    "midi": 55,
+    "measure": "14",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "B",
+    "quarter": "47",
+    "midi": 43,
+    "music21_measure": "12",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "A",
+    "quarter": "95/2",
+    "midi": 64,
+    "measure": "14",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "A",
+    "quarter": "95/2",
+    "midi": 60,
+    "music21_measure": "12",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "T",
+    "quarter": "95/2",
+    "midi": 60,
+    "measure": "14",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "T",
+    "quarter": "95/2",
+    "midi": 52,
+    "music21_measure": "12",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "A",
+    "quarter": "48",
+    "midi": 66,
+    "measure": "14",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "A",
+    "quarter": "48",
+    "midi": 62,
+    "music21_measure": "12",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "T",
+    "quarter": "48",
+    "midi": 62,
+    "measure": "14",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "T",
+    "quarter": "48",
+    "midi": 54,
+    "music21_measure": "12",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "B",
+    "quarter": "48",
+    "midi": 54,
+    "measure": "14",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "B",
+    "quarter": "48",
+    "midi": 42,
+    "music21_measure": "12",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "A",
+    "quarter": "49",
+    "midi": 67,
+    "measure": "15",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "A",
+    "quarter": "49",
+    "midi": 60,
+    "music21_measure": "13",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "T",
+    "quarter": "49",
+    "midi": 60,
+    "measure": "15",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "T",
+    "quarter": "49",
+    "midi": 55,
+    "music21_measure": "13",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "B",
+    "quarter": "49",
+    "midi": 52,
+    "measure": "15",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "B",
+    "quarter": "49",
+    "midi": 40,
+    "music21_measure": "13",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "A",
+    "quarter": "99/2",
+    "midi": 62,
+    "music21_measure": "13",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "T",
+    "quarter": "99/2",
+    "midi": 62,
+    "measure": "15",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "B",
+    "quarter": "99/2",
+    "midi": 52,
+    "music21_measure": "13",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "A",
+    "quarter": "50",
+    "midi": 64,
+    "music21_measure": "13",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "T",
+    "quarter": "50",
+    "midi": 64,
+    "measure": "15",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "A",
+    "quarter": "51",
+    "midi": 57,
+    "music21_measure": "13",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "T",
+    "quarter": "51",
+    "midi": 57,
+    "measure": "15",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "A",
+    "quarter": "103/2",
+    "midi": 59,
+    "music21_measure": "13",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "T",
+    "quarter": "103/2",
+    "midi": 59,
+    "measure": "15",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "A",
+    "quarter": "52",
+    "midi": 66,
+    "measure": "15",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "A",
+    "quarter": "52",
+    "midi": 60,
+    "music21_measure": "13",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "T",
+    "quarter": "52",
+    "midi": 60,
+    "measure": "15",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "T",
+    "quarter": "52",
+    "midi": 54,
+    "music21_measure": "13",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "A",
+    "quarter": "53",
+    "midi": 62,
+    "measure": "16",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "A",
+    "quarter": "53",
+    "midi": 59,
+    "music21_measure": "14",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "T",
+    "quarter": "53",
+    "midi": 59,
+    "measure": "16",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "T",
+    "quarter": "53",
+    "midi": 50,
+    "music21_measure": "14",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "B",
+    "quarter": "53",
+    "midi": 43,
+    "measure": "16",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "B",
+    "quarter": "53",
+    "midi": 50,
+    "music21_measure": "14",
+    "struck_only_in": "music21"
+   }
+  ],
+  "hidden_by_sampling": {
+   "dcml_no_length_notes": 0,
+   "music21_no_length_notes": 0,
+   "dcml_off_grid_notes": 0,
+   "music21_off_grid_notes": 0,
+   "dcml_widest_voice": 1,
+   "music21_widest_voice": 1,
+   "music21_voltas": 0
+  },
   "music21_parts": [
    "Soprano",
    "Alto",
@@ -1376,6 +2851,228 @@
   "music21_riemenschneider_bwv": "277",
   "dcml_notes_without_quarterbeats": 0,
   "dcml_notes_in_unknown_voices": 0,
+  "attacks": {
+   "S": [
+    51,
+    51,
+    51
+   ],
+   "A": [
+    54,
+    54,
+    59
+   ],
+   "T": [
+    64,
+    64,
+    66
+   ],
+   "B": [
+    51,
+    61,
+    61
+   ]
+  },
+  "attacks_differ": [
+   {
+    "voice": "A",
+    "quarter": "5",
+    "midi": 71,
+    "music21_measure": "2",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "A",
+    "quarter": "9",
+    "midi": 64,
+    "music21_measure": "3",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "T",
+    "quarter": "22",
+    "midi": 65,
+    "music21_measure": "6",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "A",
+    "quarter": "26",
+    "midi": 70,
+    "music21_measure": "7",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "A",
+    "quarter": "29",
+    "midi": 64,
+    "music21_measure": "8",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "T",
+    "quarter": "29",
+    "midi": 59,
+    "music21_measure": "8",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "A",
+    "quarter": "33",
+    "midi": 65,
+    "music21_measure": "9",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "B",
+    "quarter": "34",
+    "midi": 53,
+    "measure": "10",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "B",
+    "quarter": "34",
+    "midi": 41,
+    "music21_measure": "9",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "B",
+    "quarter": "69/2",
+    "midi": 55,
+    "measure": "10",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "B",
+    "quarter": "69/2",
+    "midi": 43,
+    "music21_measure": "9",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "B",
+    "quarter": "35",
+    "midi": 57,
+    "measure": "10",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "B",
+    "quarter": "35",
+    "midi": 45,
+    "music21_measure": "9",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "B",
+    "quarter": "71/2",
+    "midi": 58,
+    "measure": "10",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "B",
+    "quarter": "71/2",
+    "midi": 46,
+    "music21_measure": "9",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "B",
+    "quarter": "36",
+    "midi": 60,
+    "measure": "10",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "B",
+    "quarter": "36",
+    "midi": 48,
+    "music21_measure": "9",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "B",
+    "quarter": "73/2",
+    "midi": 58,
+    "measure": "10",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "B",
+    "quarter": "73/2",
+    "midi": 46,
+    "music21_measure": "9",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "B",
+    "quarter": "37",
+    "midi": 57,
+    "measure": "11",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "B",
+    "quarter": "37",
+    "midi": 45,
+    "music21_measure": "10",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "B",
+    "quarter": "75/2",
+    "midi": 53,
+    "measure": "11",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "B",
+    "quarter": "75/2",
+    "midi": 41,
+    "music21_measure": "10",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "B",
+    "quarter": "38",
+    "midi": 55,
+    "measure": "11",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "B",
+    "quarter": "38",
+    "midi": 43,
+    "music21_measure": "10",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "B",
+    "quarter": "77/2",
+    "midi": 57,
+    "measure": "11",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "B",
+    "quarter": "77/2",
+    "midi": 45,
+    "music21_measure": "10",
+    "struck_only_in": "music21"
+   }
+  ],
+  "hidden_by_sampling": {
+   "dcml_no_length_notes": 0,
+   "music21_no_length_notes": 0,
+   "dcml_off_grid_notes": 0,
+   "music21_off_grid_notes": 0,
+   "dcml_widest_voice": 1,
+   "music21_widest_voice": 1,
+   "music21_voltas": 0
+  },
   "music21_parts": [
    null,
    null,
@@ -1445,6 +3142,38 @@
   "music21_riemenschneider_bwv": "311",
   "dcml_notes_without_quarterbeats": 0,
   "dcml_notes_in_unknown_voices": 0,
+  "attacks": {
+   "S": [
+    68,
+    68,
+    68
+   ],
+   "A": [
+    79,
+    79,
+    79
+   ],
+   "T": [
+    72,
+    72,
+    72
+   ],
+   "B": [
+    74,
+    74,
+    74
+   ]
+  },
+  "attacks_differ": [],
+  "hidden_by_sampling": {
+   "dcml_no_length_notes": 0,
+   "music21_no_length_notes": 0,
+   "dcml_off_grid_notes": 0,
+   "music21_off_grid_notes": 0,
+   "dcml_widest_voice": 1,
+   "music21_widest_voice": 1,
+   "music21_voltas": 0
+  },
   "music21_parts": [
    "Soprano",
    "Alto",
@@ -1489,6 +3218,53 @@
   "music21_riemenschneider_bwv": "145.5",
   "dcml_notes_without_quarterbeats": 0,
   "dcml_notes_in_unknown_voices": 0,
+  "attacks": {
+   "S": [
+    39,
+    39,
+    39
+   ],
+   "A": [
+    46,
+    47,
+    47
+   ],
+   "T": [
+    45,
+    45,
+    45
+   ],
+   "B": [
+    44,
+    44,
+    44
+   ]
+  },
+  "attacks_differ": [
+   {
+    "voice": "A",
+    "quarter": "2",
+    "midi": 60,
+    "measure": "1",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "A",
+    "quarter": "2",
+    "midi": 61,
+    "music21_measure": "1",
+    "struck_only_in": "music21"
+   }
+  ],
+  "hidden_by_sampling": {
+   "dcml_no_length_notes": 0,
+   "music21_no_length_notes": 0,
+   "dcml_off_grid_notes": 0,
+   "music21_off_grid_notes": 0,
+   "dcml_widest_voice": 1,
+   "music21_widest_voice": 1,
+   "music21_voltas": 0
+  },
   "music21_parts": [
    "Soprano",
    "Alto",
@@ -1546,6 +3322,38 @@
   "music21_riemenschneider_bwv": "318",
   "dcml_notes_without_quarterbeats": 0,
   "dcml_notes_in_unknown_voices": 0,
+  "attacks": {
+   "S": [
+    46,
+    46,
+    46
+   ],
+   "A": [
+    55,
+    55,
+    55
+   ],
+   "T": [
+    51,
+    51,
+    51
+   ],
+   "B": [
+    47,
+    47,
+    47
+   ]
+  },
+  "attacks_differ": [],
+  "hidden_by_sampling": {
+   "dcml_no_length_notes": 0,
+   "music21_no_length_notes": 0,
+   "dcml_off_grid_notes": 0,
+   "music21_off_grid_notes": 0,
+   "dcml_widest_voice": 1,
+   "music21_widest_voice": 1,
+   "music21_voltas": 0
+  },
   "music21_parts": [
    "Soprano",
    "Alto",
@@ -1590,6 +3398,88 @@
   "music21_riemenschneider_bwv": "351",
   "dcml_notes_without_quarterbeats": 0,
   "dcml_notes_in_unknown_voices": 0,
+  "attacks": {
+   "S": [
+    36,
+    36,
+    36
+   ],
+   "A": [
+    44,
+    45,
+    45
+   ],
+   "T": [
+    45,
+    46,
+    48
+   ],
+   "B": [
+    49,
+    50,
+    49
+   ]
+  },
+  "attacks_differ": [
+   {
+    "voice": "T",
+    "quarter": "9",
+    "midi": 57,
+    "music21_measure": "3",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "B",
+    "quarter": "9",
+    "midi": 51,
+    "measure": "4",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "A",
+    "quarter": "53/2",
+    "midi": 55,
+    "measure": "8",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "A",
+    "quarter": "53/2",
+    "midi": 60,
+    "music21_measure": "7",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "T",
+    "quarter": "53/2",
+    "midi": 60,
+    "measure": "8",
+    "struck_only_in": "dcml"
+   },
+   {
+    "voice": "T",
+    "quarter": "53/2",
+    "midi": 55,
+    "music21_measure": "7",
+    "struck_only_in": "music21"
+   },
+   {
+    "voice": "T",
+    "quarter": "32",
+    "midi": 55,
+    "music21_measure": "8",
+    "struck_only_in": "music21"
+   }
+  ],
+  "hidden_by_sampling": {
+   "dcml_no_length_notes": 0,
+   "music21_no_length_notes": 0,
+   "dcml_off_grid_notes": 0,
+   "music21_off_grid_notes": 0,
+   "dcml_widest_voice": 1,
+   "music21_widest_voice": 1,
+   "music21_voltas": 0
+  },
   "music21_parts": [
    "Soprano",
    "Alto",
@@ -1659,6 +3549,38 @@
   "music21_riemenschneider_bwv": "302",
   "dcml_notes_without_quarterbeats": 0,
   "dcml_notes_in_unknown_voices": 0,
+  "attacks": {
+   "S": [
+    52,
+    52,
+    52
+   ],
+   "A": [
+    58,
+    58,
+    58
+   ],
+   "T": [
+    63,
+    63,
+    63
+   ],
+   "B": [
+    61,
+    61,
+    61
+   ]
+  },
+  "attacks_differ": [],
+  "hidden_by_sampling": {
+   "dcml_no_length_notes": 0,
+   "music21_no_length_notes": 0,
+   "dcml_off_grid_notes": 0,
+   "music21_off_grid_notes": 0,
+   "dcml_widest_voice": 1,
+   "music21_widest_voice": 1,
+   "music21_voltas": 0
+  },
   "music21_parts": [
    "Soprano",
    "Alto",
@@ -1703,6 +3625,38 @@
   "music21_riemenschneider_bwv": "153.5",
   "dcml_notes_without_quarterbeats": 0,
   "dcml_notes_in_unknown_voices": 0,
+  "attacks": {
+   "S": [
+    40,
+    40,
+    40
+   ],
+   "A": [
+    47,
+    47,
+    47
+   ],
+   "T": [
+    52,
+    52,
+    52
+   ],
+   "B": [
+    44,
+    44,
+    44
+   ]
+  },
+  "attacks_differ": [],
+  "hidden_by_sampling": {
+   "dcml_no_length_notes": 0,
+   "music21_no_length_notes": 0,
+   "dcml_off_grid_notes": 0,
+   "music21_off_grid_notes": 0,
+   "dcml_widest_voice": 1,
+   "music21_widest_voice": 1,
+   "music21_voltas": 0
+  },
   "music21_parts": [
    "Soprano",
    "Alto",
@@ -1747,6 +3701,38 @@
   "music21_riemenschneider_bwv": "180.7",
   "dcml_notes_without_quarterbeats": 0,
   "dcml_notes_in_unknown_voices": 0,
+  "attacks": {
+   "S": [
+    61,
+    61,
+    61
+   ],
+   "A": [
+    63,
+    63,
+    63
+   ],
+   "T": [
+    67,
+    67,
+    67
+   ],
+   "B": [
+    62,
+    62,
+    62
+   ]
+  },
+  "attacks_differ": [],
+  "hidden_by_sampling": {
+   "dcml_no_length_notes": 0,
+   "music21_no_length_notes": 0,
+   "dcml_off_grid_notes": 0,
+   "music21_off_grid_notes": 0,
+   "dcml_widest_voice": 1,
+   "music21_widest_voice": 1,
+   "music21_voltas": 0
+  },
   "music21_parts": [
    "Soprano",
    "Alto",
@@ -1832,6 +3818,38 @@
   "music21_riemenschneider_bwv": "36.8-2",
   "dcml_notes_without_quarterbeats": 0,
   "dcml_notes_in_unknown_voices": 0,
+  "attacks": {
+   "S": [
+    33,
+    33,
+    33
+   ],
+   "A": [
+    37,
+    37,
+    37
+   ],
+   "T": [
+    38,
+    38,
+    38
+   ],
+   "B": [
+    41,
+    41,
+    41
+   ]
+  },
+  "attacks_differ": [],
+  "hidden_by_sampling": {
+   "dcml_no_length_notes": 0,
+   "music21_no_length_notes": 0,
+   "dcml_off_grid_notes": 0,
+   "music21_off_grid_notes": 0,
+   "dcml_widest_voice": 1,
+   "music21_widest_voice": 1,
+   "music21_voltas": 0
+  },
   "music21_parts": [
    "Soprano",
    "Alto",

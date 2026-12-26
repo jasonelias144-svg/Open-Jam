@@ -24,14 +24,14 @@ none is in the bench yet: that is the next step.
   second, separately made encoding of each setting. Only the comparison's
   counts and the pitches at each disagreement are kept here, not the
   encodings.
-- **A public-domain print:** *389 Choralgesänge für vierstimmigen Chor*,
-  edited by Bernhard Friedrich Richter (Breitkopf & Härtel, Leipzig; its
-  preface is dated "Leipzig [1912?]"). Its preface says it gives the
-  chorales as the Bach-Gesellschaft edition (B. A.) prints them. The scan
-  used is the one at the Internet Archive, item
-  `bach-johann-sebastian-389-choralgesange`, a later printing with an
-  English preface added (SHA-256
-  `fd5f99ec7c4ecd02eb8abda93e0243b223adede086a61695740a990f8c4754b5`,
+- **A public-domain print:** *389 Choralgesänge für vierstimmigen
+  gemischten Chor*, edited by Bernhard Friedrich Richter; his preface is
+  dated "Leipzig [1912?]" and says the chorales are given as the
+  Bach-Gesellschaft edition (B. A.) prints them. The scan used is a later
+  Wiesbaden printing (Breitkopf & Härtel, Edition Breitkopf Nr. 3765) with
+  an English preface added, which may not be public domain. It is the
+  Internet Archive's item `bach-johann-sebastian-389-choralgesange`
+  (SHA-256 `fd5f99ec7c4ecd02eb8abda93e0243b223adede086a61695740a990f8c4754b5`,
   268 pages). Nothing from it is copied here.
 - **Not used:** the first edition of 1784–87, which the 371 numbering comes
   from. IMSLP holds scans, but its downloads now sit behind a check for
@@ -49,58 +49,88 @@ none is in the bench yet: that is the next step.
    length (BWV 180.7, which music21 holds a quarter longer), so each DCML
    piece and its BWV number carry the same tune. Of the 20, 3 are in another
    key in music21 (below); they were compared after transposing to DCML's.
-   - music21's own Riemenschneider table gives no. 6 as BWV 281 and no. 7
-     as BWV 17.7. DCML's 006 is *Nun lob, mein Seel, den Herren* and 007
-     is *Christus, der ist mein Leben*, so the shortlist's 17.7 and 281
-     are right for DCML's numbering. Look up a DCML number in that table
-     only after checking the title.
-3. **The two encodings against each other,** one sounding pitch per voice
-   per sixteenth in written order, as the pilot compared Mutopia with DCML.
-   A note in a first ending has no position in DCML's written order and is
-   left out; no candidate has one.
+   - music21's own Riemenschneider table numbers the chorales differently
+     from DCML in many places: the titles differ at over a hundred of the
+     361 numbers, including nos. 6 and 7 on the shortlist (the table gives
+     no. 6 as BWV 281 and no. 7 as BWV 17.7; DCML's 006 is *Nun lob, mein
+     Seel, den Herren* and 007 is *Christus, der ist mein Leben*). So the
+     shortlist's 17.7 and 281 are right for DCML's numbering. Look up a DCML
+     number in that table only after checking the title.
+   - The same table gives each setting's number in the Kalmus edition. For
+     the seven proposed below these are 86, 16, 95, 115, 74, 160 and 264,
+     the same numbers the print uses, and BWV 303 is 75: a check on the
+     print identifications in step 4 that doesn't depend on reading it.
+3. **The two encodings against each other,** in two ways:
+   - **Sounding pitch:** the pitches each voice sounds at every sixteenth,
+     in written order, as the pilot compared Mutopia with DCML. This can't
+     tell a tied note from a repeated one.
+   - **Attacks:** where each voice strikes a note, with its pitch; a tie's
+     continuation is not an attack. This catches what sounding pitch misses.
+
+   It also counts what the sampling would hide: notes with no length (grace
+   notes), notes off the sixteenth grid, more than one pitch at once in a
+   voice, and first and second endings. The seven proposed have none of
+   these (DCML 006 has one grace note). A note in a first ending has no
+   position in DCML's written order and is left out; no candidate has
+   one.
 4. **The print, for the seven proposed:** key signature, metre, the source
    the print names, and the opening (the pickup, if any, and the first one
    or two bars) in all four voices
-   ([print-check.csv](results/print-check.csv)). All seven agree with DCML.
-   This is not a note-by-note reading of each setting: past the opening,
-   the evidence is that two encodings made apart agree on every note.
+   ([print-check.csv](results/print-check.csv)). All seven openings agree
+   with DCML. This is not a note-by-note reading of each setting. The
+   review read two places further on, and both matter:
+   - **BWV 33.6, the bass across DCML's bars 14–15** (quarters 48–49): DCML
+     ties the F3 and music21 strikes it again. The print ties it (scan page
+     17, end of the third system), so DCML is right here.
+   - **BWV 36.8, the alto in bar 3:** the print repeats notes the words need
+     (F♯4, then F♯4 G♯4, A4, then A4 B4), where both encodings hold them
+     (F♯4 dotted, G♯4, A4 dotted, B4). The two encodings agree with each
+     other and not with the print.
+
+   Neither changes the pitch a voice sounds on any beat, so neither changes
+   a bench task, which samples quarter beats. But the second shows that two
+   encodings agreeing is not the same as agreeing with the print.
 5. **Tune families,** from DCML's soprano lines alone, across all 361 DCML
    pieces ([tunes.json](results/tunes.json)). Two melodies are compared by
    the edit distance between their interval sequences, as a share of the
-   longer one, so key does not matter. Within 0.25 counts as the same tune.
-   Pieces with the same title between 0.25 and 0.40 are listed too, since
-   one text can be sung to a variant of a tune.
+   longer one, so key does not matter. Within 0.30 counts as the same tune:
+   the review found two settings of these tunes about 0.28 from their tune
+   once repeats are written out, while for the seven proposed the nearest
+   other melody is 0.395 away. Pieces with the same title up to 0.40 are
+   listed too, since one text can be sung to a variant of a tune.
 
 ## Results
 
-| DCML | BWV | Encodings agree (sixteenths) | Where they differ | Same tune in DCML |
-| --- | --- | --- | --- | --- |
-| 001 | 269 | 1,008 of 1,008 | none | none |
-| 002 | 347 | 828 of 832 | alto, bar 9 | 340 |
-| 003 | 153.1 | 608 of 640 | alto and tenor swap notes, bars 8–9 | 262; 253 by title |
-| **004** | **86.6** | **640 of 640** | none | 248, 289, 328, 334, 353 |
-| 006 | 17.7 | 1,756 of 1,776 | alto, bars 5 and 35; tenor, bar 35 | 116, 268, 295 |
-| 007 | 281 | 495 of 496 | alto, bar 6 | 315 by title |
-| 008 | 40.8 | 1,272 of 1,280 | soprano rhythm, bars 4, 6, 16, 17 | none |
-| 010 | 38.6 | 820 of 832 | alto, bars 3–4 (one a semitone) | none |
-| 012 | 65.2 | 756 of 768 | tenor and bass, bar 14 | none |
-| **013** | **33.6** | **1,008 of 1,008** | none | 358 |
-| 014 | 184.5 | 692 of 896 | 52 places in the lower three voices; music21 is a fifth higher | none |
-| 015 | 277 | 748 of 768 | bass an octave apart, bars 10–11 | 184, 370; 261 by title |
-| **016** | **311** | **1,072 of 1,072** | none | 332, 351 |
-| 017 | 145.5 | 860 of 864 | alto, bar 1, a semitone; music21 is a tone higher | none |
-| **018** | **318** | **832 of 832** | none | none |
-| 019 | 351 | 572 of 576 | alto and tenor swap notes, bar 8 | none |
-| **020** | **302** | **768 of 768** | none | 250, 273 |
-| **021** | **153.5** | **768 of 768** | none | 074, 087, 089, 098, 270, 285, 344, 366 |
-| 022 | 180.7 | 944 of 960 | the last chord's length; music21 is a tone higher | none |
-| **028** | **36.8** | **512 of 512** | none | 170 |
+| DCML | BWV | Same sounding pitch (sixteenths) | Where it differs | Attacks that differ | Same tune in DCML |
+| --- | --- | --- | --- | --- | --- |
+| 001 | 269 | 1,008 of 1,008 | none | 3 | none |
+| 002 | 347 | 828 of 832 | alto, bar 9 | 3 | 340 |
+| 003 | 153.1 | 608 of 640 | alto and tenor swap notes, bars 8–9 | 20 | 262; 253 by title |
+| **004** | **86.6** | **640 of 640** | none | **0** | 248, 289, 328, 334, 353 |
+| 006 | 17.7 | 1,756 of 1,776 | alto, bars 5 and 35; tenor, bar 35 | 9 | 116, 268, 295 |
+| 007 | 281 | 495 of 496 | alto, bar 6 | 6 | 315 by title |
+| 008 | 40.8 | 1,272 of 1,280 | soprano rhythm, bars 4, 6, 16, 17 | 8 | none |
+| 010 | 38.6 | 820 of 832 | alto, bars 3–4 (one a semitone) | 4 | none |
+| 012 | 65.2 | 756 of 768 | tenor and bass, bar 14 | 6 | none |
+| **013** | **33.6** | **1,008 of 1,008** | none | **1** (a tie; the print agrees with DCML) | 358 |
+| 014 | 184.5 | 692 of 896 | 52 places in the lower three voices; music21 is a fifth higher | 99 | none |
+| 015 | 277 | 748 of 768 | bass an octave apart, bars 10–11 | 27 | 184, 261, 370 |
+| **016** | **311** | **1,072 of 1,072** | none | **0** | 332, 351 |
+| 017 | 145.5 | 860 of 864 | alto, bar 1, a semitone; music21 is a tone higher | 2 | none |
+| **018** | **318** | **832 of 832** | none | **0** | none |
+| 019 | 351 | 572 of 576 | alto and tenor swap notes, bar 8 | 7 | none |
+| **020** | **302** | **768 of 768** | none | **0** | 250, 273 |
+| **021** | **153.5** | **768 of 768** | none | **0** | 074, 087, 089, 098, 270, 285, 344, 366 |
+| 022 | 180.7 | 944 of 960 | the last chord's length; music21 is a tone higher | 0 | none |
+| **028** | **36.8** | **512 of 512** | none | **0** | 170 |
 
-Rows 001 and 002 are the development pieces. Every disagreement, with the
-pitches on each side, is in [candidates.json](results/candidates.json).
+Rows 001 and 002 are the development pieces. Bar numbers are DCML's: a
+pickup counts as bar 1, so in the print they can be one higher than a
+reader would count. Every disagreement, with the pitches on each side, is
+in [candidates.json](results/candidates.json).
 
 - **The development pieces' tunes are not among the candidates.** BWV 269
-  has no other setting within 0.25; BWV 347's tune is also DCML 340. No
+  has no other setting within 0.30; BWV 347's tune is also DCML 340. No
   candidate is in either family.
 - **BWV 347, alto, bar 9:** DCML has F♯4 and music21 E4. The pilot found
   Mutopia agreeing with DCML here (832 of 832), so this is a second
@@ -115,8 +145,11 @@ pitches on each side, is in [candidates.json](results/candidates.json).
 ## The proposed held-out set
 
 BWV 86.6, 33.6, 311, 318, 302, 153.5 and 36.8 (DCML 004, 013, 016, 018, 020,
-021, 028). For each: the two encodings agree on every sixteenth, the print
-agrees in key, metre and opening, and the tune is not a development tune.
+021, 028). For each: the two encodings sound the same pitches at every
+sixteenth, the print agrees in key, metre and opening, and the tune is not a
+development tune. The two encodings also strike the same notes, except one
+tie in BWV 33.6, where the print agrees with DCML. In BWV 36.8, bar 3, the
+print repeats two alto notes that both encodings hold.
 
 Keep each one's tune family with it, as the handoff asks: the other DCML
 settings of the same tune (last column) stay out of any development use
@@ -130,8 +163,9 @@ set is fixed when Codex agrees.
 ## What it does not show
 
 - **A full print check.** Only the openings of the seven were read against
-  the print. Two encodings agreeing on every note is strong evidence, but
-  both could follow the same mistaken source.
+  the print, and two places further on. Two encodings agreeing is good
+  evidence on pitch, but they can still both differ from the print, as in
+  BWV 36.8, bar 3.
 - **Which key the print uses for the three transposed pieces** (BWV 184.5,
   145.5, 180.7). DCML's key is kept; key doesn't matter to the bench's
   checks, but a lesson should say which edition its key comes from.

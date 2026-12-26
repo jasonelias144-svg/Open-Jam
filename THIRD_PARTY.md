@@ -48,14 +48,22 @@ The [held-out chorale check](bench/chorales/heldout/README.md) is run by
 hand, not in CI, and nothing from it is shipped. Its exact environment is
 pinned in `bench/chorales/heldout/requirements.txt`.
 
-- **music21** 9.1.0, BSD-3-Clause (its wheel's metadata, 2026-12-25), with
-  the packages it needs at the versions listed there. Its corpus supplies a
-  second encoding of each chorale for comparison; only counts and the
-  pitches at each disagreement are kept here. *Not checked:* the licences
-  of the packages it needs, and of the corpus files themselves.
+- **music21** 9.1.0, BSD-3-Clause. Its corpus supplies a second encoding of
+  each chorale for comparison; only counts and the pitches at each
+  disagreement are kept here. *Not checked:* the licences of the corpus
+  files themselves.
+- **The packages music21 needs,** at the versions in requirements.txt, all
+  permissive: certifi (MPL-2.0); chardet (0BSD); charset-normalizer,
+  fonttools, more-itertools, pyparsing and urllib3 (MIT); cloudpickle,
+  contourpy, cycler, idna, joblib, jsonpickle, kiwisolver, python-dateutil
+  and webcolors (BSD); numpy (BSD-3-Clause, with 0BSD, MIT, Zlib and
+  CC0-1.0 parts); matplotlib (its own PSF-style licence); packaging
+  (Apache-2.0 or BSD-2-Clause); requests and tzdata (Apache-2.0). Read from
+  each wheel's metadata, 2026-12-26.
 - **A public-domain print** for reading against: Richter's *389
-  Choralgesänge* (Breitkopf & Härtel, Leipzig, [1912?]), in a scan at the
-  Internet Archive. Nothing from it is copied here.
+  Choralgesänge* (his preface dated Leipzig, [1912?]), in a later Wiesbaden
+  printing (Edition Breitkopf Nr. 3765) scanned at the Internet Archive.
+  Nothing from it is copied here.
 
 ## Model outputs in the prototype
 

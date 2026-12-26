@@ -19,7 +19,7 @@ import sys
 from fractions import Fraction
 from pathlib import Path
 
-FAMILY = 0.25
+FAMILY = 0.30
 NEAR = 0.40
 STEP = Fraction(1, 4)
 

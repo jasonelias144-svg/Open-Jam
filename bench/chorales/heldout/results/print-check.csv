@@ -1,8 +1,8 @@
-dcml_piece,candidate_bwv,print_number,print_page,scan_page,print_source,key_signature_fifths,meter,checked,result
-004 Es ist das Heil uns kommen her,86.6,86,57,64,"Cant. 86, B. A. 20 I, 134",4,C,"key, meter, source; pickup and bar 1, four voices",agrees
-"013 Allein zu dir, Herr Jesu Christ",33.6,16,10,17,"Cant. 33, B. A. 7, 114",0,C,"key, meter, source; pickup and bar 1, four voices",agrees
-016 Es woll uns Gott genädig sein,311,95,63,70,"B. A. 39, No. 58",2,C,"key, meter, source; pickup and bars 1-2, four voices",agrees
-018 Gottes Sohn ist kommen,318,115,78,85,"B. A. 39, No. 65",1,C,"key, meter, source; bars 1-2, four voices",agrees
-020 Ein feste Burg ist unser Gott,302,74,48,55,"B. A. 39, No. 49",2,C,"key, meter, source; pickup and bar 1, four voices; no. 75 (B. A. 39, No. 50) has a different alto in bar 1",agrees with no. 74
-021 Herzlich tut mich verlangen,153.5,160,108,115,"Cant. 153, B. A. 32, 46",0,C,"key, meter, source; pickup and bar 1, four voices",agrees
-"028 Nun komm, der Heiden Heiland",36.8,264,181,188,"Cant. 36, B. A. 7, 258",2,C,"key, meter, source; bars 1-2, four voices",agrees
+dcml_piece,candidate_bwv,print_number,print_page,scan_page,print_source,key_signature_fifths,meter,checked,result,notes
+004 Es ist das Heil uns kommen her,86.6,86,57,64,"Cant. 86, B. A. 20 I, 134",4,C,"key, meter, source; pickup and bar 1, four voices",agrees,Kalmus number in music21's table: 86.
+"013 Allein zu dir, Herr Jesu Christ",33.6,16,10,17,"Cant. 33, B. A. 7, 114",0,C,"key, meter, source; pickup and bar 1, four voices",agrees,"Kalmus number in music21's table: 16. Further on (found in review; confirmed in the scan and in DCML's table): the bass F3 across DCML bars 14-15 (quarters 48-49) is tied in the print (scan page 17, end of the third system), as in DCML; music21 strikes it again."
+016 Es woll uns Gott genädig sein,311,95,63,70,"B. A. 39, No. 58",2,C,"key, meter, source; pickup and bars 1-2, four voices",agrees,Kalmus number in music21's table: 95.
+018 Gottes Sohn ist kommen,318,115,78,85,"B. A. 39, No. 65",1,C,"key, meter, source; bars 1-2, four voices",agrees,Kalmus number in music21's table: 115.
+020 Ein feste Burg ist unser Gott,302,74,48,55,"B. A. 39, No. 49",2,C,"key, meter, source; pickup and bar 1, four voices; no. 75 (B. A. 39, No. 50) has a different alto in bar 1",agrees with no. 74,Kalmus number in music21's table: 74 (BWV 303 = 75).
+021 Herzlich tut mich verlangen,153.5,160,108,115,"Cant. 153, B. A. 32, 46",0,C,"key, meter, source; pickup and bar 1, four voices",agrees,Kalmus number in music21's table: 160.
+"028 Nun komm, der Heiden Heiland",36.8,264,181,188,"Cant. 36, B. A. 7, 258",2,C,"key, meter, source; bars 1-2, four voices",agrees,"Kalmus number in music21's table: 264. Further on (found in review; confirmed in the scan and in DCML's table): in bar 3 the print's alto repeats F#4 and A4 (F#4 | F#4 G#4 | A4 | A4 B4), where DCML and music21 both hold them (F#4 dotted, G#4, A4 dotted, B4). Same sounding pitch on every beat."
