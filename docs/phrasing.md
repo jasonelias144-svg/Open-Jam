@@ -113,9 +113,10 @@ the first interval, leads to a sparse return. An explicit release within
 120 ms of the new cue gives the softer connected return. These are
 adjustable design choices. No neural model trains on your playing.
 
-From `prototype/web/` with the repository's test dependencies installed
-(and `JSDOM_PATH` set to `tools/web-test/node_modules/jsdom`, as the
-replay script does), run
+From `prototype/web/` with the repository's test dependencies installed,
+and `JSDOM_PATH` set to the absolute path of
+`tools/web-test/node_modules/jsdom` as the replay script does (for example
+`export JSDOM_PATH="$PWD/../../tools/web-test/node_modules/jsdom"`), run
 
 ```sh
 mkdir -p build/phrasing

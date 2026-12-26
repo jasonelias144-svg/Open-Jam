@@ -112,4 +112,5 @@ for(const part of ['347','269','drums']){
   }
 }
 if(dir)fs.writeFileSync(path.join(dir,'expected.json'),JSON.stringify(rows));
+assert.equal(probes,30);
 console.log('Breathing room · '+probes+' matching prefixes, 14 matched leads, holds, rests, early cuts and replay checks passed.');

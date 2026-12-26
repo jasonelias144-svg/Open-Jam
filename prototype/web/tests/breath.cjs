@@ -71,8 +71,16 @@ module.exports=async({W,D,$,click,change,advance,flush,contexts,files,events,int
   assert(f('Staff').hidden&&!f('Beats').hidden);
   tap('Pad');await advance(.65);tap('Pad');await advance(.68);tap('Pad');tap('Stop');closed();
   assert.equal(f('Rows').children.length,3);
-  tap('Return');await advance(3.6);tap('Pad');await advance(4);
-  closed();assert.equal(f('Rows').children.length,8);
+  // By keyboard: focus to Stop, to the pad at the entrance, Space as the
+  // fifth cue, and back to Lead the return at the end.
+  f('Return').focus();for(const kind of ['keydown','keyup'])f('Return').dispatchEvent(new W.KeyboardEvent(kind,{key:'Enter',code:'Enter',bubbles:true}));tap('Return');await advance(.2);assert.equal(D.activeElement,f('Stop'));
+  await advance(3.4);assert.equal(D.activeElement,f('Pad'));
+  for(const kind of ['keydown','keyup'])f('Pad').dispatchEvent(new W.KeyboardEvent(kind,{code:'Space',key:' ',bubbles:true}));
+  assert.equal(label('Count'),'5 / 8');await advance(4);
+  closed();assert.equal(f('Rows').children.length,8);assert.equal(D.activeElement,f('Return'));
+  // By pointer: focus stays where the press put it, so Space still taps.
+  f('Return').dispatchEvent(new W.Event('pointerdown',{bubbles:true}));tap('Return');await advance(.2);
+  assert.notEqual(D.activeElement,f('Stop'));tap('Stop');closed();
   change('brWork','347');assert.equal(f('Rows').children.length,8);
   // Playback dispatches only past frames. Occasional silences, unsupported
   // files and stale async decoders must never manufacture an eighth cue.
@@ -97,7 +105,7 @@ module.exports=async({W,D,$,click,change,advance,flush,contexts,files,events,int
   mic('denied');tap('Mic');await flush();closed();
   assert.match(label('Status'),/unavailable/);
   // Use mic and Stop hide themselves; focus moves to the visible control.
-  f('Mic').focus();mic('pending');tap('Mic');await flush();assert.equal(D.activeElement,f('Stop'));
+  f('Mic').focus();mic('pending');for(const kind of ['keydown','keyup'])f('Mic').dispatchEvent(new W.KeyboardEvent(kind,{key:'Enter',code:'Enter',bubbles:true}));tap('Mic');await flush();assert.equal(D.activeElement,f('Stop'));
   tap('Stop');closed();assert.equal(D.activeElement,f('Mic'));
   pending.pop()(getStream());await flush();assert.equal(streams.at(-1).calls,1);
   mic('stream');tap('Mic');await flush();

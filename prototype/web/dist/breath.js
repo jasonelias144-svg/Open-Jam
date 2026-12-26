@@ -33,6 +33,10 @@ function bindBreath(desk){
     text('Next',q?'1 / 8':'4 / 4');
   }
   let taking=false,starter=null;
+  // Whether the latest press came from the keyboard rather than a pointer.
+  let viaKeys=false;
+  document.addEventListener('keydown',()=>{viaKeys=true},true);
+  for(const t of ['pointerdown','mousedown'])document.addEventListener(t,()=>{viaKeys=false},true);
   function lock(s){
     const busy=!!s,perform=busy&&!s.listen;
     const focus=document.activeElement,before=taking;taking=busy;
@@ -51,12 +55,16 @@ function bindBreath(desk){
     show('Stop',busy);
     text('StopLabel',perform&&!q&&s.method!=='return'?'Stop & keep rhythm':'Stop');
     // A take hides the button that started it, and its end hides Stop.
-    // Keep keyboard and screen-reader focus on a control that stays visible.
-    if(busy&&!before&&['Return','Mic','Recording'].some(k=>$(k)===focus)){
-      starter=focus;$('Stop').focus({preventScroll:true});
+    // For a keyboard start, keep focus on a control that stays visible, and
+    // bring it back to the starting control at the end. A mouse start leaves
+    // focus alone, so Space on the page still taps.
+    if(busy&&!before&&focus&&viaKeys){
+      if(['Return','Mic','Recording','Fourth'].some(k=>$(k)===focus)){starter=focus;$('Stop').focus({preventScroll:true})}
+      else if(focus===$('Pad'))starter=focus;
     }else if(!busy&&before){
       const back=starter;starter=null;
-      if(focus===$('Stop'))(back&&!back.hidden&&!back.disabled?back:$('Pad')).focus({preventScroll:true});
+      if(focus===$('Stop')||back&&[document.body,null,$('Pad')].includes(focus))
+        (back&&!back.hidden&&!back.disabled?back:$('Pad')).focus({preventScroll:true});
     }
   }
   function clearPlayback(reason){
@@ -270,6 +278,8 @@ function bindBreath(desk){
     if(b.full||guided&&n===8){end(s);return}
     s.auto=guided&&n!==4?heard+Math.round(720*b.line[c.i].len):null;
     $('Pad').disabled=guided&&n!==4||acoustic(s);
+    // At the entrance, Space must reach the pad, not Stop.
+    if(guided&&n===4&&starter&&document.activeElement===$('Stop'))$('Pad').focus({preventScroll:true});
     text('Next',q||guided?(n+1)+' / 8':(n+1)+' / 32');
     const next=label(q,n);
     text('Tap',s.auto!==null?'Listen…':s.method==='file'?'Next · '+next:s.method==='mic'?'Play '+next:guided?'Bring them back':q?(shaping()?'Press ':'Tap ')+next:'Tap the beat');
